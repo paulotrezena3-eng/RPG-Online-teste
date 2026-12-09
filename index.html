@@ -85,11 +85,34 @@
 
     /* Safe bottom padding for mobile nav */
     .pb-safe {
-      padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+      padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
     }
     @media (min-width: 1024px) {
       .pb-safe {
-        padding-bottom: 2rem;
+        padding-bottom: 2.5rem;
+      }
+    }
+
+    /* Print Styling for Verticalized Exam & Study Summaries */
+    @media print {
+      body.printing-mode {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      body.printing-mode aside,
+      body.printing-mode header,
+      body.printing-mode nav,
+      body.printing-mode .no-print {
+        display: none !important;
+      }
+      body.printing-mode main {
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #FFFFFF !important;
+      }
+      body.printing-mode .print-target {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
       }
     }
   </style>
@@ -97,10 +120,10 @@
 <body class="bg-navy-950 text-slate-100 min-h-screen flex flex-col lg:flex-row selection:bg-gold-500 selection:text-navy-950">
 
   <!-- TOAST NOTIFICATION CONTAINER -->
-  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none no-print"></div>
 
   <!-- DESKTOP SIDEBAR -->
-  <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 bg-navy-900 text-white border-r border-navy-800 shadow-2xl z-30">
+  <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 bg-navy-900 text-white border-r border-navy-800 shadow-2xl z-30 no-print">
     <!-- Brand Header -->
     <div class="p-6 border-b border-navy-800 flex items-center gap-3.5">
       <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-black text-xl shadow-lg shadow-gold-500/20">
@@ -136,6 +159,20 @@
         <i class="fa-solid fa-book-open-reader w-5 text-center"></i>
         <span>Sala de Estudos & Leis</span>
       </button>
+      <button onclick="switchTab('verticalizado')" data-nav="verticalizado" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-table-list w-5 text-center"></i>
+          <span>Edital Verticalizado</span>
+        </div>
+        <span class="bg-gold-500/20 text-gold-400 border border-gold-500/30 text-[10px] font-extrabold px-2 py-0.5 rounded-full">CORES</span>
+      </button>
+      <button onclick="switchTab('resumos')" data-nav="resumos" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-wand-magic-sparkles w-5 text-center"></i>
+          <span>Criador de Resumos</span>
+        </div>
+        <span id="nav-summaries-badge" class="bg-navy-800 text-gold-400 border border-navy-700 text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span>
+      </button>
       <button onclick="switchTab('questoes')" data-nav="questoes" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
         <div class="flex items-center gap-3">
           <i class="fa-solid fa-list-check w-5 text-center"></i>
@@ -166,18 +203,25 @@
   </aside>
 
   <!-- MOBILE TOP APP BAR -->
-  <header class="lg:hidden sticky top-0 z-30 bg-navy-900/95 backdrop-blur-md text-white px-4 py-3 shadow-lg border-b border-navy-800 flex items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-black text-base shadow">
+  <header class="lg:hidden sticky top-0 z-30 bg-navy-900/95 backdrop-blur-md text-white px-3.5 py-3 shadow-lg border-b border-navy-800 flex items-center justify-between gap-2 no-print">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-black text-base shadow shrink-0">
         <i class="fa-solid fa-shield-halved"></i>
       </div>
-      <div>
-        <div class="font-black text-sm tracking-wide leading-none text-white">OPERAÇÃO <span class="text-gold-400">APROVA</span></div>
-        <div id="mobile-exam-subtitle" class="text-[11px] text-slate-400 mt-0.5">GCM Campinas 2027 • VUNESP</div>
+      <div class="min-w-0">
+        <div class="font-black text-sm tracking-wide leading-none text-white truncate">OPERAÇÃO <span class="text-gold-400">APROVA</span></div>
+        <div id="mobile-exam-subtitle" class="text-[11px] text-slate-400 mt-0.5 truncate">GCM Campinas 2027 • VUNESP</div>
       </div>
     </div>
-    <div class="flex items-center gap-2">
-      <span id="mobile-shift-pill" class="text-[10px] font-bold bg-navy-800 text-gold-400 border border-gold-500/30 px-2.5 py-1 rounded-full">12x36</span>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button onclick="switchTab('verticalizado')" class="px-2.5 py-1.5 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-400 text-[11px] font-extrabold active:scale-95 transition flex items-center gap-1" title="Edital Verticalizado">
+        <i class="fa-solid fa-table-list"></i>
+        <span>Vertical</span>
+      </button>
+      <button onclick="switchTab('resumos')" class="px-2.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/30 text-gold-300 text-[11px] font-extrabold active:scale-95 transition flex items-center gap-1" title="Criador de Resumos">
+        <i class="fa-solid fa-wand-magic-sparkles text-gold-400"></i>
+        <span>Resumos</span>
+      </button>
       <button onclick="openSettingsModal()" aria-label="Configurações" class="w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 flex items-center justify-center text-slate-200 active:scale-95 transition">
         <i class="fa-solid fa-gear"></i>
       </button>
@@ -196,19 +240,36 @@
         <div class="bg-gradient-to-br from-navy-850 via-navy-900 to-navy-950 rounded-2xl p-5 sm:p-6 text-white shadow-2xl border border-navy-700/80 relative overflow-hidden">
           <div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-gold-500/10 blur-2xl pointer-events-none"></div>
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
-            <div class="space-y-2">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-400 text-xs font-bold">
-                <i class="fa-solid fa-award"></i>
-                <span id="dash-exam-badge">GCM Campinas 2027 • Banca VUNESP</span>
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-400 text-xs font-bold">
+                  <i class="fa-solid fa-award"></i>
+                  <span id="dash-exam-badge">GCM Campinas 2027 • Banca VUNESP</span>
+                </div>
+                <span id="dash-shift-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-950 border border-navy-700 text-slate-300 text-xs font-bold">
+                  <i class="fa-solid fa-calendar-check text-gold-400"></i> Escala 12x36
+                </span>
               </div>
               <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Disciplina, estratégia e aprovação.</h2>
               <p class="text-slate-300 text-sm max-w-xl">
                 Seu ecossistema integrado: cada estudo concluído agenda revisões automáticas e cada erro alimenta seu treinamento direcionado.
               </p>
+
+              <!-- Dois Botões de Destaque: Montar Edital Verticalizado & Montar Resumos -->
+              <div class="flex flex-wrap items-center gap-2.5 pt-1 no-print">
+                <button onclick="switchTab('verticalizado')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:brightness-105 text-navy-950 font-black text-xs shadow-lg transition flex items-center gap-2 active:scale-95">
+                  <i class="fa-solid fa-table-list"></i>
+                  <span>Montar Edital Verticalizado</span>
+                </button>
+                <button onclick="switchTab('resumos')" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-gold-300 border border-gold-500/40 font-extrabold text-xs shadow-md transition flex items-center gap-2 active:scale-95">
+                  <i class="fa-solid fa-wand-magic-sparkles text-gold-400"></i>
+                  <span>Montar Resumos (Colar Conteúdo)</span>
+                </button>
+              </div>
             </div>
 
             <!-- Cronômetro de Estudo Líquido -->
-            <div class="bg-navy-950/90 border border-navy-700 rounded-2xl p-4 flex flex-col items-center justify-center min-w-[235px] shadow-inner">
+            <div class="bg-navy-950/90 border border-navy-700 rounded-2xl p-4 flex flex-col items-center justify-center min-w-[235px] shadow-inner no-print">
               <span class="text-[11px] uppercase tracking-widest text-gold-400 font-bold mb-1">
                 <i class="fa-regular fa-clock mr-1"></i> Cronômetro Líquido
               </span>
@@ -294,7 +355,7 @@
               </div>
             </div>
 
-            <div class="mt-4 pt-4 border-t border-navy-800 flex flex-wrap items-center justify-between gap-3">
+            <div class="mt-4 pt-4 border-t border-navy-800 flex flex-wrap items-center justify-between gap-3 no-print">
               <button onclick="switchTab('cronograma')" class="text-xs font-bold text-slate-300 hover:text-gold-400 flex items-center gap-1 transition">
                 Ver ciclo completo <i class="fa-solid fa-arrow-right"></i>
               </button>
@@ -324,7 +385,7 @@
               </div>
             </div>
 
-            <button onclick="switchTab('questoes', 'erros')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-bold text-xs transition flex items-center justify-center gap-2 border border-rose-500/30">
+            <button onclick="switchTab('questoes', 'erros')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-bold text-xs transition flex items-center justify-center gap-2 border border-rose-500/30 no-print">
               <i class="fa-solid fa-dumbbell"></i> Treinar Pontos Fracos Agora
             </button>
           </div>
@@ -338,9 +399,9 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 class="text-2xl font-black text-white">Cronograma Inteligente</h2>
-            <p class="text-sm text-slate-400">Ciclo contínuo adaptado à sua escala. Ao concluir um bloco, o sistema agenda revisões D+1 a D+30.</p>
+            <p class="text-sm text-slate-400">Ciclo contínuo adaptado à sua escala (<span id="cycle-shift-label" class="text-gold-400 font-bold">12x36</span>). Ao concluir um bloco, o sistema agenda revisões D+1 a D+30.</p>
           </div>
-          <div class="flex flex-wrap gap-2">
+          <div class="flex flex-wrap gap-2 no-print">
             <button onclick="reorganizeDelayedTasks()" class="px-4 py-2.5 rounded-xl bg-navy-850 hover:bg-navy-800 text-slate-200 border border-navy-700 text-xs font-bold shadow-sm transition flex items-center gap-1.5">
               <i class="fa-solid fa-shuffle text-gold-400"></i> Reorganizar Atrasadas
             </button>
@@ -351,7 +412,7 @@
         </div>
 
         <!-- Form Adicionar Bloco no Ciclo -->
-        <form id="form-add-cycle" onsubmit="addCycleItem(event)" class="hidden bg-navy-850 rounded-2xl p-5 shadow-xl border border-gold-500/40 space-y-4">
+        <form id="form-add-cycle" onsubmit="addCycleItem(event)" class="hidden bg-navy-850 rounded-2xl p-5 shadow-xl border border-gold-500/40 space-y-4 no-print">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-gold-400 text-sm">Novo Bloco no Ciclo Contínuo</h3>
             <button type="button" onclick="toggleCycleForm()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
@@ -360,9 +421,9 @@
             <div>
               <label class="block text-xs font-bold text-slate-300 mb-1">Matéria</label>
               <select id="cycle-materia" required class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 text-sm focus:outline-none focus:border-gold-500">
+                <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
                 <option value="Língua Portuguesa">Língua Portuguesa</option>
                 <option value="Matemática e RLM">Matemática e RLM</option>
-                <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
                 <option value="Direito Constitucional e Penal">Direito Constitucional e Penal</option>
                 <option value="Conhecimentos Específicos GCM">Conhecimentos Específicos GCM</option>
               </select>
@@ -404,15 +465,20 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 class="text-2xl font-black text-white">Sala de Estudos & Legislação</h2>
-            <p class="text-sm text-slate-400">Teoria resumida, bizus de memorização e artigos cobrados pela VUNESP.</p>
+            <p class="text-sm text-slate-400">Teoria, resumo simplificado, informação central, bizus, pontos importantes e legislação cobrada pela VUNESP.</p>
           </div>
-          <button onclick="toggleStudyForm()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 self-start">
-            <i class="fa-solid fa-plus"></i> Novo Conteúdo / Lei
-          </button>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button onclick="switchTab('resumos')" class="px-4 py-2.5 rounded-xl bg-navy-850 hover:bg-navy-800 text-gold-400 border border-gold-500/40 text-xs font-extrabold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Colar Texto & Gerar Resumo
+            </button>
+            <button onclick="toggleStudyForm()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> Novo Conteúdo / Lei
+            </button>
+          </div>
         </div>
 
         <!-- Form Novo Conteúdo / Artigo -->
-        <form id="form-add-study" onsubmit="addStudyContent(event)" class="hidden bg-navy-850 rounded-2xl p-5 shadow-xl border border-gold-500/40 space-y-4">
+        <form id="form-add-study" onsubmit="addStudyContent(event)" class="hidden bg-navy-850 rounded-2xl p-5 shadow-xl border border-gold-500/40 space-y-4 no-print">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-gold-400 text-sm">Cadastrar Conteúdo ou Artigo de Lei</h3>
             <button type="button" onclick="toggleStudyForm()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
@@ -421,9 +487,9 @@
             <div>
               <label class="block text-xs font-bold text-slate-300 mb-1">Disciplina</label>
               <select id="study-materia" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-sm">
+                <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
                 <option value="Língua Portuguesa">Língua Portuguesa</option>
                 <option value="Matemática e RLM">Matemática e RLM</option>
-                <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
                 <option value="Direito Constitucional e Penal">Direito Constitucional e Penal</option>
                 <option value="Conhecimentos Específicos GCM">Conhecimentos Específicos GCM</option>
               </select>
@@ -439,18 +505,22 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Teoria / Texto do Artigo</label>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Teoria / Número e Conteúdo do Artigo</label>
               <textarea id="study-teoria" rows="3" required placeholder="Explicação ou texto literal da lei..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm"></textarea>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Resumo & Informação Central</label>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Resumo Simplificado & Informação Central</label>
               <textarea id="study-resumo" rows="3" required placeholder="Resumo direto ao ponto para prova..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm"></textarea>
             </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Bizu para Memorizar (Mnemônico)</label>
-              <input id="study-bizu" type="text" required placeholder="Ex: Mnemônico P-C-U-P-C..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm" />
+              <label class="block text-xs font-bold text-slate-300 mb-1">Bizu para Decorar (Mnemônico)</label>
+              <input id="study-bizu" type="text" required placeholder="Ex: Mnemônico P-P-P-C-U..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Pontos Importantes / Pegadinhas</label>
+              <input id="study-pontos" type="text" placeholder="Ex: VUNESP troca preventivo por ostensivo" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-300 mb-1">Link Legislação Oficial (Opcional)</label>
@@ -465,7 +535,7 @@
         </form>
 
         <!-- Filtros por Disciplina -->
-        <div id="study-filters" class="flex items-center gap-2 overflow-x-auto pb-1">
+        <div id="study-filters" class="flex items-center gap-2 overflow-x-auto pb-1 no-print">
           <!-- Populated dynamically -->
         </div>
 
@@ -476,7 +546,209 @@
       </section>
 
       <!-- =========================================================
-           4. CENTRAL DE QUESTÕES & BANCO DE ERROS
+           4A. EDITAL VERTICALIZADO (PERSONALIZÁVEL EM CORES)
+      ========================================================= -->
+      <section id="tab-verticalizado" class="tab-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+          <div>
+            <h2 class="text-2xl font-black text-white">Edital Verticalizado</h2>
+            <p class="text-sm text-slate-400">Monte seu edital verticalizado com cores personalizadas, caixas de Teoria, Revisão e Questões, e salve ou baixe em PDF.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="loadVerticalPreset('gcm')" class="px-3.5 py-2 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-gold-400 text-xs font-bold transition">
+              <i class="fa-solid fa-shield mr-1"></i> Modelo GCM Campinas
+            </button>
+            <button onclick="loadVerticalPreset('pcpr')" class="px-3.5 py-2 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold transition">
+              <i class="fa-solid fa-file-lines mr-1"></i> Modelo PCPR (FGV)
+            </button>
+            <button onclick="saveVerticalGuide(true)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition">
+              <i class="fa-solid fa-floppy-disk mr-1"></i> Salvar no Site
+            </button>
+            <button onclick="printTargetElement('vertical-sheet-preview')" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow transition">
+              <i class="fa-solid fa-file-pdf mr-1"></i> Baixar / Imprimir PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Painel de Configuração e Cores do Edital Verticalizado -->
+        <div class="bg-navy-850 rounded-2xl p-5 shadow-xl border border-navy-800 space-y-5 no-print">
+          <div class="flex items-center justify-between border-b border-navy-800 pb-3">
+            <h3 class="font-extrabold text-sm text-gold-400 flex items-center gap-2">
+              <i class="fa-solid fa-palette"></i> Personalizar Cores e Dados do Edital Verticalizado
+            </h3>
+            <span class="text-[11px] text-slate-400">Salvo automaticamente no navegador</span>
+          </div>
+
+          <!-- Color Pickers -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-navy-900 p-3 rounded-xl border border-navy-800 flex items-center justify-between">
+              <div>
+                <label for="vert-color-primary" class="block text-xs font-bold text-white">Cor Principal</label>
+                <span class="text-[10px] text-slate-400">Cabeçalho e títulos</span>
+              </div>
+              <input id="vert-color-primary" type="color" value="#0F1A2E" oninput="updateVerticalColorsFromInputs()" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0" />
+            </div>
+
+            <div class="bg-navy-900 p-3 rounded-xl border border-navy-800 flex items-center justify-between">
+              <div>
+                <label for="vert-color-accent" class="block text-xs font-bold text-white">Cor de Destaque</label>
+                <span class="text-[10px] text-slate-400">Bordas, badges e foco</span>
+              </div>
+              <input id="vert-color-accent" type="color" value="#D4AF37" oninput="updateVerticalColorsFromInputs()" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0" />
+            </div>
+
+            <div class="bg-navy-900 p-3 rounded-xl border border-navy-800 flex items-center justify-between">
+              <div>
+                <label for="vert-color-header" class="block text-xs font-bold text-white">Cor da Tabela</label>
+                <span class="text-[10px] text-slate-400">Faixa das colunas</span>
+              </div>
+              <input id="vert-color-header" type="color" value="#16243E" oninput="updateVerticalColorsFromInputs()" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0" />
+            </div>
+
+            <div class="bg-navy-900 p-3 rounded-xl border border-navy-800 flex items-center justify-between">
+              <div>
+                <label for="vert-color-surface" class="block text-xs font-bold text-white">Fundo dos Cards</label>
+                <span class="text-[10px] text-slate-400">Base das linhas/blocos</span>
+              </div>
+              <input id="vert-color-surface" type="color" value="#0A1324" oninput="updateVerticalColorsFromInputs()" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0" />
+            </div>
+          </div>
+
+          <!-- Dados Principais do Edital -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Título do Concurso</label>
+              <input id="vert-title" type="text" oninput="syncVerticalMeta()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Banca / Edital</label>
+              <input id="vert-banca" type="text" oninput="syncVerticalMeta()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Data da Prova / Prazo</label>
+              <input id="vert-date" type="text" oninput="syncVerticalMeta()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Etapas / Requisitos</label>
+              <input id="vert-stages" type="text" oninput="syncVerticalMeta()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold" />
+            </div>
+          </div>
+
+          <!-- Adicionar Nova Disciplina ou Tópico ao Edital Verticalizado -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2 border-t border-navy-800">
+            <form onsubmit="addVerticalSubject(event)" class="bg-navy-900/90 p-4 rounded-xl border border-navy-800 space-y-2.5">
+              <div class="text-xs font-extrabold text-gold-400"><i class="fa-solid fa-folder-plus mr-1"></i> Adicionar Nova Disciplina ao Edital</div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="vert-new-subject" type="text" required placeholder="Ex: Legislação Municipal de Campinas" class="flex-1 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
+                <input id="vert-new-weight" type="text" placeholder="Peso/Questões (ex: 15Q)" class="sm:w-32 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs shrink-0">
+                  + Disciplina
+                </button>
+              </div>
+            </form>
+
+            <form onsubmit="addVerticalTopic(event)" class="bg-navy-900/90 p-4 rounded-xl border border-navy-800 space-y-2.5">
+              <div class="text-xs font-extrabold text-gold-400"><i class="fa-solid fa-list-ul mr-1"></i> Adicionar Tópico / Item Programático</div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <select id="vert-topic-subject-select" class="sm:w-44 rounded-xl bg-navy-950 border border-navy-700 text-white px-2.5 py-2 text-xs font-semibold">
+                  <!-- Populated dynamically -->
+                </select>
+                <input id="vert-new-topic-text" type="text" required placeholder="Cole aqui o tópico do edital..." class="flex-1 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-400 font-extrabold text-xs shrink-0">
+                  + Tópico
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Folha Visual do Edital Verticalizado (Renderizado com as cores escolhidas) -->
+        <div id="vertical-sheet-preview" class="print-target rounded-2xl overflow-hidden shadow-2xl border border-navy-800">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4B. CRIADOR DE RESUMOS BIZURADOS (COLAR CONTEÚDO)
+      ========================================================= -->
+      <section id="tab-resumos" class="tab-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+          <div>
+            <h2 class="text-2xl font-black text-white">Criador de Resumos (Revisão Bizurada)</h2>
+            <p class="text-sm text-slate-400">Cole o texto da lei, teoria de português ou matéria — o sistema monta o resumo estruturado, salva no site e permite baixar ou ler quando quiser.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Coluna Esquerda: Formulário Colar Conteúdo e Gerar Resumo -->
+          <div class="lg:col-span-5 space-y-4 no-print">
+            <form id="form-generate-summary" onsubmit="generateAndSaveSummary(event)" class="bg-navy-850 rounded-2xl p-5 shadow-xl border border-gold-500/40 space-y-4">
+              <div class="flex items-center justify-between border-b border-navy-800 pb-3">
+                <h3 class="font-extrabold text-sm text-gold-400 flex items-center gap-2">
+                  <i class="fa-solid fa-file-import"></i> Colar Conteúdo para Resumo
+                </h3>
+                <button type="button" onclick="fillSampleSummaryInput()" class="text-[11px] font-bold text-gold-300 hover:underline">
+                  Preencher exemplo
+                </button>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Disciplina / Matéria</label>
+                <input id="sum-materia" type="text" required placeholder="Ex: Legislação Específica / Língua Portuguesa" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Título do Tema / Lei</label>
+                  <input id="sum-titulo" type="text" required placeholder="Ex: Crase e Regência / Art. 5º CF" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Banca / Foco</label>
+                  <input id="sum-banca" type="text" value="VUNESP • GCM Campinas" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Cole aqui o Conteúdo (Lei, Teoria de Português, Apostila...)</label>
+                <textarea id="sum-raw-text" rows="8" required placeholder="Cole aqui os artigos de lei, explicações gramaticais ou anotações de aula. O sistema vai organizar em tópicos diretos, COMO LEMBRAR, PEGADINHA e quadro resumo..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2.5 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Bizu / Macete Extra (Opcional)</label>
+                <input id="sum-bizu-extra" type="text" placeholder="Ex: Se trocar por 'ao', vai crase; se trocar por 'a', não vai!" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
+              </div>
+
+              <button type="submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:brightness-105 text-navy-950 font-black text-xs shadow-lg transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Gerar Resumo e Salvar no Site
+              </button>
+            </form>
+          </div>
+
+          <!-- Coluna Direita: Visualizador do Resumo + Biblioteca de Resumos Salvos -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Resumo Ativo / Selecionado -->
+            <div id="active-summary-viewer" class="print-target bg-navy-850 rounded-2xl p-5 sm:p-6 shadow-xl border border-navy-800 space-y-4">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Biblioteca de Resumos Salvos no Site -->
+            <div class="bg-navy-850 rounded-2xl p-5 shadow-xl border border-navy-800 space-y-3 no-print">
+              <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-sm text-white flex items-center gap-2">
+                  <i class="fa-solid fa-folder-open text-gold-400"></i> Resumos Salvos no Site (<span id="saved-summaries-count">0</span>)
+                </h3>
+                <span class="text-[11px] text-slate-400">Clique em "Ver" para abrir ou baixar</span>
+              </div>
+              <div id="saved-summaries-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. CENTRAL DE QUESTÕES & BANCO DE ERROS
       ========================================================= -->
       <section id="tab-questoes" class="tab-section hidden space-y-6">
         <!-- Sub-navegação Questões vs Banco de Erros -->
@@ -486,7 +758,7 @@
             <p class="text-sm text-slate-400">Resolva questões estilo VUNESP. Erros e chutes alimentam automaticamente seu caderno de reforço.</p>
           </div>
 
-          <div class="inline-flex bg-navy-850 border border-navy-800 p-1 rounded-xl self-start">
+          <div class="inline-flex bg-navy-850 border border-navy-800 p-1 rounded-xl self-start no-print">
             <button id="subtab-btn-praticar" onclick="switchQuestionSubtab('praticar')" class="px-4 py-2 rounded-lg text-xs font-bold bg-gold-500 text-navy-950 shadow transition">
               <i class="fa-solid fa-pen-to-square mr-1"></i> Praticar Questões
             </button>
@@ -497,16 +769,16 @@
           </div>
         </div>
 
-        <!-- SUB-ABA 4A: PRATICAR QUESTÕES -->
+        <!-- SUB-ABA 5A: PRATICAR QUESTÕES -->
         <div id="subtab-praticar" class="space-y-4">
           <!-- Barra de Filtro e Botão Nova Questão -->
-          <div class="bg-navy-850 p-4 rounded-2xl shadow-lg border border-navy-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="bg-navy-850 p-4 rounded-2xl shadow-lg border border-navy-800 flex flex-wrap items-center justify-between gap-3 no-print">
             <div class="flex flex-wrap items-center gap-2">
               <select id="filter-question-materia" onchange="renderCurrentQuestion(0)" class="rounded-xl bg-navy-950 border border-navy-700 px-3 py-2 text-xs font-semibold text-white focus:border-gold-500 focus:outline-none">
                 <option value="TODAS">Todas as Matérias</option>
+                <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
                 <option value="Língua Portuguesa">Língua Portuguesa</option>
                 <option value="Matemática e RLM">Matemática e RLM</option>
-                <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
                 <option value="Direito Constitucional e Penal">Direito Constitucional e Penal</option>
               </select>
               <span id="question-counter-badge" class="text-xs font-bold text-slate-300 bg-navy-900 border border-navy-800 px-3 py-2 rounded-xl">Questão 1 de 1</span>
@@ -518,16 +790,16 @@
           </div>
 
           <!-- Form Nova Questão -->
-          <form id="form-add-question" onsubmit="addNewQuestion(event)" class="hidden bg-navy-850 p-5 rounded-2xl shadow-xl border border-gold-500/40 space-y-3">
+          <form id="form-add-question" onsubmit="addNewQuestion(event)" class="hidden bg-navy-850 p-5 rounded-2xl shadow-xl border border-gold-500/40 space-y-3 no-print">
             <div class="flex justify-between items-center">
               <h3 class="font-bold text-sm text-gold-400">Adicionar Nova Questão</h3>
               <button type="button" onclick="toggleNewQuestionForm()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <select id="nq-materia" class="rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold">
+                <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
                 <option value="Língua Portuguesa">Língua Portuguesa</option>
                 <option value="Matemática e RLM">Matemática e RLM</option>
-                <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
                 <option value="Direito Constitucional e Penal">Direito Constitucional e Penal</option>
               </select>
               <input id="nq-assunto" type="text" required placeholder="Assunto (ex: Atribuições da GCM)" class="rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
@@ -566,7 +838,7 @@
           </div>
         </div>
 
-        <!-- SUB-ABA 4B: BANCO DE ERROS -->
+        <!-- SUB-ABA 5B: BANCO DE ERROS -->
         <div id="subtab-erros" class="hidden space-y-4">
           <div class="bg-gradient-to-r from-navy-850 to-navy-900 border border-rose-500/30 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
             <div>
@@ -589,7 +861,7 @@
       </section>
 
       <!-- =========================================================
-           5. REVISÕES (D+1 a D+30) & FLASHCARDS (ANKI)
+           6. REVISÕES (D+1 a D+30) & FLASHCARDS (ANKI)
       ========================================================= -->
       <section id="tab-revisoes" class="tab-section hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -616,7 +888,7 @@
                 <h2 class="text-xl font-black text-white">Flashcards & Anki</h2>
                 <p class="text-xs text-slate-400">Memorização ativa com exportação CSV para Anki</p>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2 no-print">
                 <button onclick="exportAnkiCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
                   <i class="fa-solid fa-file-csv"></i> Exportar Anki
                 </button>
@@ -627,7 +899,7 @@
             </div>
 
             <!-- Form Novo Flashcard -->
-            <form id="form-add-flashcard" onsubmit="addFlashcard(event)" class="hidden bg-navy-850 p-4 rounded-2xl shadow-xl border border-gold-500/40 space-y-3">
+            <form id="form-add-flashcard" onsubmit="addFlashcard(event)" class="hidden bg-navy-850 p-4 rounded-2xl shadow-xl border border-gold-500/40 space-y-3 no-print">
               <div class="flex justify-between items-center">
                 <span class="text-xs font-bold text-gold-400">Novo Cartão de Memória</span>
                 <button type="button" onclick="toggleFlashcardForm()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
@@ -648,7 +920,7 @@
       </section>
 
       <!-- =========================================================
-           6. SIMULADOS & PAINEL DE DESEMPENHO
+           7. SIMULADOS & PAINEL DE DESEMPENHO
       ========================================================= -->
       <section id="tab-desempenho" class="tab-section hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -656,7 +928,7 @@
             <h2 class="text-2xl font-black text-white">Simulados & Painel de Desempenho</h2>
             <p class="text-sm text-slate-400">Acompanhe sua evolução por matéria e realize simulados cronometrados estilo VUNESP.</p>
           </div>
-          <button onclick="startSimulado()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-black text-xs shadow-lg hover:brightness-105 transition flex items-center gap-2 self-start">
+          <button onclick="startSimulado()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-black text-xs shadow-lg hover:brightness-105 transition flex items-center gap-2 self-start no-print">
             <i class="fa-solid fa-stopwatch-20 text-base"></i> Iniciar Mini-Simulado Rápido
           </button>
         </div>
@@ -692,7 +964,7 @@
   </main>
 
   <!-- MOBILE BOTTOM NAVIGATION BAR -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-navy-900/95 backdrop-blur-md border-t border-navy-800 z-40 px-1 py-1.5 flex justify-around items-center shadow-2xl">
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-navy-900/95 backdrop-blur-md border-t border-navy-800 z-40 px-1 py-1.5 flex justify-around items-center shadow-2xl no-print">
     <button onclick="switchTab('dashboard')" data-nav="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-gold-400 transition">
       <i class="fa-solid fa-gauge-high text-base"></i>
       <span class="text-[10px] font-bold mt-1">Painel</span>
@@ -724,7 +996,7 @@
   <!-- =========================================================
        MODAL: DETALHE DE ESTUDO / LEGISLAÇÃO
   ========================================================= -->
-  <div id="study-modal" class="hidden fixed inset-0 z-50 bg-navy-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="study-modal" class="hidden fixed inset-0 z-50 bg-navy-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-navy-850 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-navy-700 text-slate-100">
       <div class="sticky top-0 bg-navy-900 border-b border-navy-800 text-white px-5 py-4 flex items-center justify-between z-10">
         <div>
@@ -744,7 +1016,7 @@
   <!-- =========================================================
        MODAL: CONFIGURAÇÕES DO CONCURSO & BACKUP
   ========================================================= -->
-  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-navy-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-navy-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-navy-850 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-navy-700 text-slate-100">
       <div class="bg-navy-900 border-b border-navy-800 text-white px-5 py-4 flex items-center justify-between">
         <h3 class="font-extrabold text-base flex items-center gap-2">
@@ -800,7 +1072,89 @@
        JAVASCRIPT: CORE ENGINE & LOCALSTORAGE PERSISTENCE
   ========================================================= -->
   <script>
-    const STORAGE_KEY = 'operacao_aprova_v1_data';
+    const STORAGE_KEY = 'operacao_aprova_v2_data';
+
+    function getGCMVerticalPreset() {
+      return {
+        title: 'EDITAL VERTICALIZADO — GCM CAMPINAS 2027',
+        banca: 'Banca VUNESP • Guarda Civil Municipal',
+        date: 'Preparação Estratégica 2027',
+        stages: 'Objetiva, TAF, Saúde, Psicológico, Inv. Social',
+        colors: {
+          primary: '#0F1A2E',
+          accent: '#D4AF37',
+          header: '#16243E',
+          surface: '#0A1324'
+        },
+        subjects: [
+          {
+            id: 'vs_gcm_1',
+            name: 'LEGISLAÇÃO ESPECÍFICA (LEI 13.022/2014)',
+            weight: 'Foco Alto',
+            topics: [
+              { id: 'vt1', text: '1. Princípios mínimos de atuação das guardas municipais (Art. 3º: proteção DH, preservação da vida, patrulhamento preventivo, compromisso social, uso progressivo da força).', theory: true, review: false, questions: false },
+              { id: 'vt2', text: '2. Competências gerais e específicas das guardas municipais (Arts. 4º e 5º) e integração com órgãos de segurança.', theory: true, review: false, questions: false },
+              { id: 'vt3', text: '3. Requisitos básicos para investidura (Art. 10: nacionalidade brasileira, nível médio, 18 anos, aptidão física/mental/psicológica) e controle.', theory: false, review: false, questions: false }
+            ]
+          },
+          {
+            id: 'vs_gcm_2',
+            name: 'LÍNGUA PORTUGUESA (ESTILO VUNESP)',
+            weight: 'Peso Alto',
+            topics: [
+              { id: 'vt4', text: '1. Interpretação e compreensão de texto; relações semânticas, conjunções (adversativas, concessivas, conclusivas) e reescrita.', theory: true, review: false, questions: false },
+              { id: 'vt5', text: '2. Concordância verbal e nominal, regência verbal e nominal, ocorrência da crase e colocação pronominal.', theory: false, review: false, questions: false },
+              { id: 'vt6', text: '3. Pontuação (vírgula), ortografia oficial e análise sintática essencial.', theory: false, review: false, questions: false }
+            ]
+          },
+          {
+            id: 'vs_gcm_3',
+            name: 'DIREITO CONSTITUCIONAL, PENAL E TRÂNSITO (CTB)',
+            weight: 'Essencial',
+            topics: [
+              { id: 'vt7', text: '1. Direitos e garantias fundamentais (Art. 5º CF/88) e Segurança Pública (Art. 144, § 8º CF/88 + entendimento STF / SUSP).', theory: false, review: false, questions: false },
+              { id: 'vt8', text: '2. Crimes contra a Administração Pública, crimes contra a pessoa/patrimônio e noções do Código de Trânsito Brasileiro (CTB).', theory: false, review: false, questions: false }
+            ]
+          }
+        ]
+      };
+    }
+
+    function getPCPRVerticalPreset() {
+      return {
+        title: 'EDITAL VERTICALIZADO — AGENTE DE POLÍCIA (PCPR)',
+        banca: 'Banca FGV • Concurso Público 01/2026',
+        date: '11/10/2026 (Turno Tarde)',
+        stages: 'Obj. (100Q), Saúde, TAF, Psico., I.S. e Títulos',
+        colors: {
+          primary: '#111827',
+          accent: '#38BDF8',
+          header: '#1E293B',
+          surface: '#090D16'
+        },
+        subjects: [
+          {
+            id: 'vs_pcpr_1',
+            name: 'LÍNGUA PORTUGUESA',
+            weight: '25 Questões',
+            topics: [
+              { id: 'vp1', text: '1. Interpretação e compreensão de texto. Organização estrutural dos textos. Marcas de textualidade: coesão, coerência e intertextualidade.', theory: false, review: false, questions: false },
+              { id: 'vp2', text: '2. Modos de organização discursiva: descrição, narração, exposição, argumentação e injunção; tipos e gêneros textuais.', theory: false, review: false, questions: false },
+              { id: 'vp3', text: '3. Pontuação, sintaxe, classes de palavras, semântica e crase.', theory: false, review: false, questions: false }
+            ]
+          },
+          {
+            id: 'vs_pcpr_2',
+            name: 'DIREITO PENAL, PROCESSUAL PENAL E CONSTITUCIONAL',
+            weight: '15 Questões',
+            topics: [
+              { id: 'vp4', text: '1. Aplicação da lei penal no tempo e espaço, teoria do crime, ilicitude, culpabilidade e crimes em espécie.', theory: false, review: false, questions: false },
+              { id: 'vp5', text: '2. Inquérito policial, provas, cadeia de custódia, prisões, medidas cautelares, Art. 5º e Art. 144 da CF/88.', theory: false, review: false, questions: false }
+            ]
+          }
+        ]
+      };
+    }
 
     // Dados iniciais realistas focados na GCM Campinas 2027 (Banca VUNESP)
     const DEFAULT_STATE = {
@@ -867,6 +1221,7 @@
           teoria: 'Art. 3º São princípios mínimos de atuação das guardas municipais: I - proteção dos direitos humanos fundamentais, do exercício da cidadania e das liberdades públicas; II - preservação da vida, redução do sofrimento e diminuição das perdas; III - patrulhamento preventivo; IV - compromisso com a evolução social da comunidade; e V - uso progressivo da força.',
           resumo: 'A VUNESP adora trocar "patrulhamento preventivo" por "ostensivo/repressivo" ou "uso progressivo da força" por "uso irrestrito". A guarda atua preventivamente e respeitando os direitos humanos.',
           bizu: 'Mnemônico "P-P-P-C-U": Proteção DH, Preservação da vida, Patrulhamento preventivo, Compromisso social, Uso progressivo da força.',
+          pontos: 'Não é polícia ostensiva repressiva nos moldes da PM; o foco é preventivo e comunitário.',
           link: 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13022.htm'
         },
         {
@@ -877,6 +1232,7 @@
           teoria: 'A banca VUNESP cobra frequentemente a substituição de conectivos sem alteração de sentido. Adversativas (mas, porém, contudo, todavia, entretanto) indicam oposição com ênfase na segunda oração. Concessivas (embora, conquanto, ainda que, posto que) indicam oposição sem anular a ideia principal.',
           resumo: 'Nunca troque "mas" por "embora" diretamente sem ajustar o modo verbal (Indicativo -> Subjuntivo). "Posto que" na VUNESP tem valor CONCESSIVO (equivalente a "embora"), não causal!',
           bizu: 'BIZU VUNESP: "POSTO QUE" = EMBORA (Concessão). Cai em 8 de cada 10 provas!',
+          pontos: 'Atenção ao verbo no subjuntivo após "embora / conquanto / posto que".',
           link: ''
         },
         {
@@ -887,6 +1243,7 @@
           teoria: 'Art. 144, § 8º: Os Municípios poderão constituir guardas municipais destinadas à proteção de seus bens, serviços e instalações, conforme dispuser a lei. O STF (RE 846.854 / ADPF 995) reconheceu que as Guardas Municipais integram o Sistema Único de Segurança Pública (SUSP) e exercem policiamento preventivo e comunitário.',
           resumo: 'Literalidade da CF/88: proteção de bens, serviços e instalações. Jurisprudência STF: integram o SUSP e podem realizar busca pessoal quando houver fundada suspeita ligada às suas atribuições.',
           bizu: 'CF/88 = B-S-I (Bens, Serviços e Instalações). Lei 13.022/14 = Proteção sistêmica da população!',
+          pontos: 'STF reconheceu a constitucionalidade do policiamento comunitário urbano pela GCM.',
           link: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
         },
         {
@@ -897,7 +1254,31 @@
           teoria: 'Para calcular aumentos ou descontos sucessivos rapidamente: multiplique os fatores. Aumento de 20% = x 1,20. Desconto de 15% = x 0,85. Dois aumentos seguidos de 10% NÃO somam 20%, mas sim 1,10 x 1,10 = 1,21 (21%).',
           resumo: 'Sempre use valor base 100 quando a questão não der o valor inicial. Exemplo: produto custa R$ 100 -> sobe 20% (R$ 120) -> cai 20% (R$ 96). Prejuízo de 4%.',
           bizu: 'Sobe 10% e cai 10% nunca volta ao zero: sempre dá perda de 1% (0,99)!',
+          pontos: 'Cuidado com percentuais incidentes sobre bases diferentes.',
           link: ''
+        }
+      ],
+      verticalGuide: getGCMVerticalPreset(),
+      summaries: [
+        {
+          id: 'sum_init_1',
+          materia: 'Legislação Específica',
+          titulo: 'Lei 13.022/2014 — Estatuto das Guardas (Resumo Bizurado)',
+          banca: 'VUNESP • GCM Campinas',
+          createdAt: 'Hoje',
+          bizu: 'COMO LEMBRAR: Princípios = P-P-P-C-U (Proteção DH, Preservação da vida, Patrulhamento preventivo, Compromisso social, Uso progressivo da força).',
+          pegadinha: 'PEGADINHA: A banca troca "patrulhamento preventivo" por "ostensivo/repressivo" ou muda a idade mínima de 18 anos para 21 anos.',
+          topics: [
+            'Natureza: Instituição de caráter civil, uniformizada e armada (conforme lei), de natureza preventiva.',
+            'Art. 3º: Princípios mínimos incluem preservação da vida, redução do sofrimento e uso progressivo da força.',
+            'Art. 10: Requisitos básicos exigem nacionalidade brasileira, nível médio completo e idade mínima de 18 anos.'
+          ],
+          tableRows: [
+            { col1: 'Idade mínima (Art. 10)', col2: '18 anos completos', col3: 'Banca costuma colocar 21 anos' },
+            { col1: 'Atuação principal', col2: 'Patrulhamento preventivo', col3: 'Respeito aos DH e uso progressivo da força' },
+            { col1: 'Escolaridade', col2: 'Nível médio completo', col3: 'Exigência expressa da Lei 13.022/14' }
+          ],
+          rawText: 'Lei 13.022/2014 institui normas gerais para as guardas municipais. Princípios mínimos: proteção dos direitos humanos fundamentais, preservação da vida, patrulhamento preventivo, compromisso com a evolução social e uso progressivo da força. Requisitos: nacionalidade brasileira, nível médio completo, idade mínima de 18 anos.'
         }
       ],
       questions: [
@@ -1061,6 +1442,7 @@
     let currentStudyFilter = 'TODAS';
     let currentFlashcardIndex = 0;
     let isFlashcardFlipped = false;
+    let activeSummaryId = appState.summaries[0]?.id || null;
 
     // Cronômetro
     let timerSeconds = 0;
@@ -1075,7 +1457,12 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-        return JSON.parse(raw);
+        const parsed = JSON.parse(raw);
+        if (!parsed.verticalGuide) parsed.verticalGuide = getGCMVerticalPreset();
+        if (!Array.isArray(parsed.summaries) || parsed.summaries.length === 0) {
+          parsed.summaries = JSON.parse(JSON.stringify(DEFAULT_STATE.summaries));
+        }
+        return parsed;
       } catch (e) {
         console.error('Erro ao carregar dados:', e);
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -1091,7 +1478,6 @@
       }
     }
 
-    // Toast Notification
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
@@ -1146,6 +1532,8 @@
       if (tabId === 'dashboard') renderDashboard();
       if (tabId === 'cronograma') renderCycle();
       if (tabId === 'estudos') renderStudyRoom();
+      if (tabId === 'verticalizado') renderVerticalEditorAndSheet();
+      if (tabId === 'resumos') renderSummariesSection();
       if (tabId === 'questoes') {
         if (subtab) switchQuestionSubtab(subtab);
         else {
@@ -1165,9 +1553,11 @@
     function updateGlobalBadges() {
       const pendingRevs = appState.revisions.filter(r => r.status === 'Pendente').length;
       const errCount = appState.errorBank.length;
+      const sumCount = appState.summaries.length;
 
       document.getElementById('nav-revisions-badge').textContent = pendingRevs;
       document.getElementById('nav-errors-badge').textContent = errCount;
+      document.getElementById('nav-summaries-badge').textContent = sumCount;
       document.getElementById('subtab-error-count').textContent = errCount;
 
       const mobErrDot = document.getElementById('mob-errors-dot');
@@ -1175,7 +1565,6 @@
       if (errCount > 0) mobErrDot.classList.remove('hidden'); else mobErrDot.classList.add('hidden');
       if (pendingRevs > 0) mobRevDot.classList.remove('hidden'); else mobRevDot.classList.add('hidden');
 
-      // Exam info headers
       const { concurso, banca, escala } = appState.config;
       document.getElementById('sidebar-exam-name').textContent = concurso;
       document.getElementById('sidebar-banca-name').textContent = `Banca: ${banca}`;
@@ -1183,7 +1572,10 @@
       document.getElementById('mobile-exam-subtitle').textContent = `${concurso} • ${banca}`;
       document.getElementById('mobile-shift-pill').textContent = escala;
       document.getElementById('dash-exam-badge').textContent = `${concurso} • Banca ${banca}`;
+      document.getElementById('dash-shift-badge').innerHTML = `<i class="fa-solid fa-calendar-check text-gold-400"></i> Escala ${escala}`;
       document.getElementById('mission-shift-tip').textContent = `Escala: ${escala}`;
+      const cycleShiftEl = document.getElementById('cycle-shift-label');
+      if (cycleShiftEl) cycleShiftEl.textContent = escala;
     }
 
     // =========================================================
@@ -1241,7 +1633,6 @@
     function renderDashboard() {
       updateGlobalBadges();
 
-      // KPIs
       const totalCycle = appState.cycle.length;
       const studiedInCycle = appState.cycle.filter(c => c.completedCount > 0).length;
       const cyclePct = totalCycle ? Math.round((studiedInCycle / totalCycle) * 100) : 0;
@@ -1262,7 +1653,6 @@
       document.getElementById('kpi-accuracy').textContent = `${acc}%`;
       document.getElementById('kpi-questions-count').textContent = `${totalAnswered} questões resolvidas`;
 
-      // Missão Diária (Primeiro item do ciclo contínuo)
       const missionCard = document.getElementById('daily-mission-card');
       const nextBlock = appState.cycle[0];
       if (nextBlock) {
@@ -1280,7 +1670,6 @@
         missionCard.innerHTML = `<p class="text-sm text-slate-400">Nenhum bloco no cronograma. Adicione matérias na aba Cronograma.</p>`;
       }
 
-      // Principais Dificuldades (Banco de Erros)
       const diffList = document.getElementById('dashboard-difficulties-list');
       if (appState.errorBank.length === 0) {
         diffList.innerHTML = `
@@ -1355,11 +1744,9 @@
       block.lastStudied = new Date().toLocaleDateString('pt-BR');
       appState.totalMinutesStudied += block.minutos;
 
-      // Rotaciona o bloco concluído para o final do ciclo contínuo
       appState.cycle.splice(idx, 1);
       appState.cycle.push(block);
 
-      // INTEGRAÇÃO AUTOMÁTICA: Agenda revisões D+1, D+3, D+7, D+15 e D+30
       scheduleSpacedRevisions(block.materia, block.assunto);
 
       saveState();
@@ -1404,6 +1791,7 @@
     }
 
     function renderCycle() {
+      updateGlobalBadges();
       const container = document.getElementById('cycle-list');
       if (appState.cycle.length === 0) {
         container.innerHTML = `<div class="bg-navy-850 border border-navy-800 p-8 rounded-2xl text-center text-slate-400 text-sm">Seu ciclo está vazio. Clique em "Adicionar Bloco" acima.</div>`;
@@ -1431,7 +1819,7 @@
               </div>
             </div>
 
-            <div class="flex items-center gap-2 self-end sm:self-center">
+            <div class="flex items-center gap-2 self-end sm:self-center no-print">
               <button onclick="completeCycleBlock('${item.id}')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
                 <i class="fa-solid fa-check"></i> Concluir Estudo
               </button>
@@ -1461,6 +1849,7 @@
         teoria: document.getElementById('study-teoria').value.trim(),
         resumo: document.getElementById('study-resumo').value.trim(),
         bizu: document.getElementById('study-bizu').value.trim(),
+        pontos: document.getElementById('study-pontos').value.trim() || 'Atenção à literalidade da lei e às pegadinhas da banca.',
         link: document.getElementById('study-link').value.trim()
       };
 
@@ -1479,7 +1868,7 @@
       filtersEl.innerHTML = materias.map(mat => {
         const active = currentStudyFilter === mat;
         return `
-          <button onclick="setStudyFilter('${mat}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${active ? 'bg-gold-500 text-navy-950 shadow' : 'bg-navy-850 text-slate-300 border border-navy-800 hover:bg-navy-800'}">
+          <button onclick="setStudyFilter('${mat.replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${active ? 'bg-gold-500 text-navy-950 shadow' : 'bg-navy-850 text-slate-300 border border-navy-800 hover:bg-navy-800'}">
             ${mat === 'TODAS' ? 'Todas as Disciplinas' : mat}
           </button>
         `;
@@ -1505,14 +1894,13 @@
             <h3 class="font-extrabold text-base text-white">${item.assunto}</h3>
             <p class="text-xs text-slate-300 mt-2 line-clamp-3 leading-relaxed">${item.resumo}</p>
 
-            <!-- Destaque Bizu -->
             <div class="mt-3 p-3 rounded-xl bg-gold-500/10 border border-gold-500/30 text-xs text-slate-200">
               <span class="font-extrabold text-gold-400 block mb-0.5"><i class="fa-solid fa-lightbulb mr-1"></i> BIZU DE PROVA:</span>
               ${item.bizu}
             </div>
           </div>
 
-          <div class="pt-3 border-t border-navy-800 flex items-center justify-between gap-2">
+          <div class="pt-3 border-t border-navy-800 flex items-center justify-between gap-2 no-print">
             <button onclick="openStudyModal('${item.id}')" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold transition">
               Ler Completo
             </button>
@@ -1540,16 +1928,23 @@
         <div class="space-y-4 text-sm">
           <div class="bg-navy-900 p-4 rounded-xl border border-navy-800">
             <h4 class="font-extrabold text-gold-400 text-xs uppercase tracking-wider mb-1.5">
-              <i class="fa-solid fa-book mr-1"></i> Teoria / Texto Legal
+              <i class="fa-solid fa-book mr-1"></i> Teoria / Artigo e Conteúdo
             </h4>
             <p class="text-slate-300 leading-relaxed whitespace-pre-line">${item.teoria}</p>
           </div>
 
           <div class="bg-blue-500/10 p-4 rounded-xl border border-blue-500/30">
             <h4 class="font-extrabold text-blue-300 text-xs uppercase tracking-wider mb-1.5">
-              <i class="fa-solid fa-bullseye mr-1"></i> Resumo & Informação Central
+              <i class="fa-solid fa-bullseye mr-1"></i> Resumo Simplificado & Informação Central
             </h4>
             <p class="text-slate-200 leading-relaxed">${item.resumo}</p>
+          </div>
+
+          <div class="bg-rose-500/10 p-4 rounded-xl border border-rose-500/30">
+            <h4 class="font-extrabold text-rose-300 text-xs uppercase tracking-wider mb-1">
+              <i class="fa-solid fa-triangle-exclamation mr-1"></i> Pontos Importantes / Pegadinhas
+            </h4>
+            <p class="text-slate-200 text-xs leading-relaxed">${item.pontos || 'Atenção às palavras-chave e exceções cobradas pela banca.'}</p>
           </div>
 
           <div class="bg-gold-500/15 p-4 rounded-xl border border-gold-500/40">
@@ -1560,7 +1955,7 @@
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-            ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold"><i class="fa-solid fa-arrow-up-right-from-square mr-1 text-gold-400"></i> Abrir Lei Oficial (Planalto)</a>` : '<span></span>'}
+            ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold"><i class="fa-solid fa-arrow-up-right-from-square mr-1 text-gold-400"></i> Legislação Oficial</a>` : '<span></span>'}
             <button onclick="createFlashcardFromStudy('${item.id}'); closeStudyModal();" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow">
               <i class="fa-solid fa-plus mr-1"></i> Gerar Flashcard deste Conteúdo
             </button>
@@ -1591,7 +1986,529 @@
     }
 
     // =========================================================
-    // 4. CENTRAL DE QUESTÕES & BANCO DE ERROS INTEGRADO
+    // 4A. EDITAL VERTICALIZADO (CORES LIVRES + SALVAR + PDF)
+    // =========================================================
+    function loadVerticalPreset(presetKey) {
+      appState.verticalGuide = presetKey === 'pcpr' ? getPCPRVerticalPreset() : getGCMVerticalPreset();
+      saveState();
+      renderVerticalEditorAndSheet();
+      showToast(presetKey === 'pcpr' ? 'Modelo Edital Verticalizado PCPR carregado!' : 'Modelo Edital Verticalizado GCM Campinas carregado!');
+    }
+
+    function updateVerticalColorsFromInputs() {
+      appState.verticalGuide.colors = {
+        primary: document.getElementById('vert-color-primary').value,
+        accent: document.getElementById('vert-color-accent').value,
+        header: document.getElementById('vert-color-header').value,
+        surface: document.getElementById('vert-color-surface').value
+      };
+      saveState();
+      renderVerticalSheetOnly();
+    }
+
+    function syncVerticalMeta() {
+      appState.verticalGuide.title = document.getElementById('vert-title').value;
+      appState.verticalGuide.banca = document.getElementById('vert-banca').value;
+      appState.verticalGuide.date = document.getElementById('vert-date').value;
+      appState.verticalGuide.stages = document.getElementById('vert-stages').value;
+      saveState();
+      renderVerticalSheetOnly();
+    }
+
+    function saveVerticalGuide(notify = true) {
+      saveState();
+      if (notify) showToast('Edital Verticalizado e cores salvos no site!');
+    }
+
+    function addVerticalSubject(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('vert-new-subject');
+      const weightInput = document.getElementById('vert-new-weight');
+      const name = nameInput.value.trim().toUpperCase();
+      const weight = weightInput.value.trim() || 'Edital';
+
+      if (!name) return;
+      appState.verticalGuide.subjects.push({
+        id: 'vs_' + Date.now(),
+        name,
+        weight,
+        topics: []
+      });
+      saveState();
+      nameInput.value = '';
+      weightInput.value = '';
+      renderVerticalEditorAndSheet();
+      showToast(`Disciplina "${name}" adicionada ao edital!`);
+    }
+
+    function addVerticalTopic(e) {
+      e.preventDefault();
+      const subjectId = document.getElementById('vert-topic-subject-select').value;
+      const textInput = document.getElementById('vert-new-topic-text');
+      const text = textInput.value.trim();
+      if (!subjectId || !text) return;
+
+      const subj = appState.verticalGuide.subjects.find(s => s.id === subjectId);
+      if (!subj) return;
+
+      subj.topics.push({
+        id: 'vt_' + Date.now(),
+        text,
+        theory: false,
+        review: false,
+        questions: false
+      });
+
+      saveState();
+      textInput.value = '';
+      renderVerticalSheetOnly();
+      showToast('Tópico adicionado ao edital verticalizado!');
+    }
+
+    function toggleVerticalCheck(subjectId, topicId, field) {
+      const subj = appState.verticalGuide.subjects.find(s => s.id === subjectId);
+      if (!subj) return;
+      const topic = subj.topics.find(t => t.id === topicId);
+      if (!topic) return;
+      topic[field] = !topic[field];
+      saveState();
+      renderVerticalSheetOnly();
+    }
+
+    function removeVerticalTopic(subjectId, topicId) {
+      const subj = appState.verticalGuide.subjects.find(s => s.id === subjectId);
+      if (!subj) return;
+      subj.topics = subj.topics.filter(t => t.id !== topicId);
+      saveState();
+      renderVerticalSheetOnly();
+    }
+
+    function renderVerticalEditorAndSheet() {
+      const vg = appState.verticalGuide;
+      document.getElementById('vert-color-primary').value = vg.colors.primary;
+      document.getElementById('vert-color-accent').value = vg.colors.accent;
+      document.getElementById('vert-color-header').value = vg.colors.header;
+      document.getElementById('vert-color-surface').value = vg.colors.surface;
+
+      document.getElementById('vert-title').value = vg.title;
+      document.getElementById('vert-banca').value = vg.banca;
+      document.getElementById('vert-date').value = vg.date;
+      document.getElementById('vert-stages').value = vg.stages;
+
+      const selectEl = document.getElementById('vert-topic-subject-select');
+      selectEl.innerHTML = vg.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+
+      renderVerticalSheetOnly();
+    }
+
+    function renderVerticalSheetOnly() {
+      const vg = appState.verticalGuide;
+      const { primary, accent, header, surface } = vg.colors;
+      const previewEl = document.getElementById('vertical-sheet-preview');
+
+      // Calcula progresso total de marcações
+      let totalChecks = 0;
+      let doneChecks = 0;
+      vg.subjects.forEach(s => {
+        s.topics.forEach(t => {
+          totalChecks += 3;
+          if (t.theory) doneChecks++;
+          if (t.review) doneChecks++;
+          if (t.questions) doneChecks++;
+        });
+      });
+      const pct = totalChecks > 0 ? Math.round((doneChecks / totalChecks) * 100) : 0;
+
+      previewEl.style.backgroundColor = surface;
+      previewEl.style.borderColor = accent;
+
+      previewEl.innerHTML = `
+        <!-- Cabeçalho do Edital Verticalizado -->
+        <div style="background-color: ${primary}; border-bottom: 3px solid ${accent};" class="p-5 sm:p-6 text-white">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span style="background-color: ${accent}; color: #060D1A;" class="text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
+              ${vg.banca}
+            </span>
+            <span class="text-xs font-bold text-slate-200 bg-black/25 px-3 py-1 rounded-full">
+              Progresso Vertical: <strong style="color: ${accent};">${pct}%</strong> (${doneChecks}/${totalChecks})
+            </span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black tracking-tight text-white">${vg.title}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 text-xs text-slate-200">
+            <div class="bg-black/20 px-3 py-2 rounded-xl"><strong style="color: ${accent};">Data / Prazo:</strong> ${vg.date}</div>
+            <div class="bg-black/20 px-3 py-2 rounded-xl"><strong style="color: ${accent};">Etapas:</strong> ${vg.stages}</div>
+          </div>
+        </div>
+
+        <!-- Disciplinas e Tabela Verticalizada -->
+        <div class="p-4 sm:p-6 space-y-6">
+          ${vg.subjects.map(subj => `
+            <div style="border-color: ${accent}40; background-color: ${primary}55;" class="rounded-2xl border overflow-hidden">
+              <div style="background-color: ${primary}; border-bottom: 1px solid ${accent}45;" class="px-4 py-3 flex items-center justify-between gap-2">
+                <h4 class="font-black text-xs sm:text-sm tracking-wide text-white">${subj.name}</h4>
+                <span style="color: ${accent}; border-color: ${accent}66;" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border bg-black/25">
+                  ${subj.weight}
+                </span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr style="background-color: ${header};" class="text-[11px] font-extrabold uppercase tracking-wider text-white border-b border-white/10">
+                      <th class="py-2.5 px-3.5">Conteúdo Programático</th>
+                      <th class="py-2.5 px-2 text-center w-20">Teoria</th>
+                      <th class="py-2.5 px-2 text-center w-20">Revisão</th>
+                      <th class="py-2.5 px-2 text-center w-24">Questões</th>
+                      <th class="py-2.5 px-2 text-center w-10 no-print"></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-white/10 text-xs text-slate-200">
+                    ${subj.topics.length === 0 ? `
+                      <tr><td colspan="5" class="p-4 text-center text-slate-400">Nenhum tópico cadastrado nesta disciplina ainda.</td></tr>
+                    ` : subj.topics.map(tp => `
+                      <tr class="hover:bg-white/5 transition">
+                        <td class="py-3 px-3.5 leading-relaxed font-medium">${tp.text}</td>
+                        <td class="py-3 px-2 text-center">
+                          <button type="button" onclick="toggleVerticalCheck('${subj.id}', '${tp.id}', 'theory')" class="w-7 h-7 rounded-lg border flex items-center justify-center mx-auto transition ${tp.theory ? 'bg-emerald-500 border-emerald-400 text-navy-950 font-black' : 'border-slate-500/60 bg-black/20 text-transparent hover:border-white'}">
+                            <i class="fa-solid fa-check text-xs"></i>
+                          </button>
+                        </td>
+                        <td class="py-3 px-2 text-center">
+                          <button type="button" onclick="toggleVerticalCheck('${subj.id}', '${tp.id}', 'review')" class="w-7 h-7 rounded-lg border flex items-center justify-center mx-auto transition ${tp.review ? 'bg-emerald-500 border-emerald-400 text-navy-950 font-black' : 'border-slate-500/60 bg-black/20 text-transparent hover:border-white'}">
+                            <i class="fa-solid fa-check text-xs"></i>
+                          </button>
+                        </td>
+                        <td class="py-3 px-2 text-center">
+                          <button type="button" onclick="toggleVerticalCheck('${subj.id}', '${tp.id}', 'questions')" class="w-7 h-7 rounded-lg border flex items-center justify-center mx-auto transition ${tp.questions ? 'bg-emerald-500 border-emerald-400 text-navy-950 font-black' : 'border-slate-500/60 bg-black/20 text-transparent hover:border-white'}">
+                            <i class="fa-solid fa-check text-xs"></i>
+                          </button>
+                        </td>
+                        <td class="py-3 px-2 text-center no-print">
+                          <button type="button" onclick="removeVerticalTopic('${subj.id}', '${tp.id}')" class="text-slate-400 hover:text-rose-400" title="Excluir tópico">
+                            <i class="fa-solid fa-xmark"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function printTargetElement(elementId) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      document.body.classList.add('printing-mode');
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('printing-mode');
+      }, 600);
+    }
+
+    // =========================================================
+    // 4B. CRIADOR DE RESUMOS BIZURADOS (COLAR TEXTO + VER + BAIXAR)
+    // =========================================================
+    function fillSampleSummaryInput() {
+      document.getElementById('sum-materia').value = 'Língua Portuguesa';
+      document.getElementById('sum-titulo').value = 'Crase — Regras Essenciais e Casos Proibidos';
+      document.getElementById('sum-banca').value = 'VUNESP • GCM Campinas 2027';
+      document.getElementById('sum-bizu-extra').value = 'COMO LEMBRAR: Troque por palavra masculina: se virar AO, vai crase (à = ao); se virar A, não vai.';
+      document.getElementById('sum-raw-text').value = `A crase é a fusão de duas vogais idênticas: a preposição "a" com o artigo definido feminino "a" (ou pronome demonstrativo "a").
+Não ocorre crase antes de palavra masculina.
+Não ocorre crase antes de verbo no infinitivo.
+Ocorre crase em locuções adverbiais femininas, como: às vezes, às pressas, à noite, à tarde.
+A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminino (minha, sua, nossa) e antes de nomes próprios femininos.`;
+      showToast('Exemplo de teoria de Português preenchido! Clique em Gerar Resumo.');
+    }
+
+    function buildStructuredSummaryFromRaw(materia, titulo, banca, rawText, customBizu) {
+      const sentences = rawText
+        .split(/\n+|\.(?=\s|$)/)
+        .map(s => s.trim())
+        .filter(s => s.length > 8);
+
+      const topics = sentences.slice(0, 6).map((s, idx) => {
+        const clean = s.endsWith('.') ? s : s + '.';
+        return `${idx + 1}. ${clean}`;
+      });
+
+      const foundTrap = sentences.find(s => /não ocorre|proibid|facultativ|exceç|cuidado|troca|errad/i.test(s));
+      const pegadinha = foundTrap
+        ? `PEGADINHA: ${foundTrap.endsWith('.') ? foundTrap : foundTrap + '.'}`
+        : `PEGADINHA: Atenção às exceções e inversões de ordem cobradas pela banca ${banca}.`;
+
+      const bizu = customBizu && customBizu.trim().length > 0
+        ? (customBizu.toUpperCase().includes('COMO LEMBRAR') || customBizu.toUpperCase().includes('BIZU') ? customBizu.trim() : `COMO LEMBRAR: ${customBizu.trim()}`)
+        : `COMO LEMBRAR: Foque nas palavras-chave de "${titulo}" e revise em D+1 e D+7.`;
+
+      const tableRows = [
+        {
+          col1: 'Ponto Central',
+          col2: topics[0] ? topics[0].replace(/^\d+\.\s*/, '').slice(0, 75) : titulo,
+          col3: 'Base obrigatória para prova'
+        },
+        {
+          col1: 'Atenção de Banca',
+          col2: pegadinha.replace(/^PEGADINHA:\s*/i, '').slice(0, 75),
+          col3: banca
+        },
+        {
+          col1: 'Revisão Rápida',
+          col2: bizu.replace(/^(COMO LEMBRAR:|BIZU:)\s*/i, '').slice(0, 75),
+          col3: 'Ciclo D+1 • D+7 • D+30'
+        }
+      ];
+
+      return {
+        id: 'sum_' + Date.now(),
+        materia,
+        titulo,
+        banca,
+        createdAt: new Date().toLocaleDateString('pt-BR'),
+        bizu,
+        pegadinha,
+        topics: topics.length > 0 ? topics : [`1. ${rawText.trim()}`],
+        tableRows,
+        rawText: rawText.trim()
+      };
+    }
+
+    function generateAndSaveSummary(e) {
+      e.preventDefault();
+      const materia = document.getElementById('sum-materia').value.trim();
+      const titulo = document.getElementById('sum-titulo').value.trim();
+      const banca = document.getElementById('sum-banca').value.trim() || `${appState.config.banca} • ${appState.config.concurso}`;
+      const rawText = document.getElementById('sum-raw-text').value.trim();
+      const customBizu = document.getElementById('sum-bizu-extra').value.trim();
+
+      const newSummary = buildStructuredSummaryFromRaw(materia, titulo, banca, rawText, customBizu);
+      appState.summaries.unshift(newSummary);
+      activeSummaryId = newSummary.id;
+      saveState();
+      e.target.reset();
+      document.getElementById('sum-banca').value = `${appState.config.banca} • ${appState.config.concurso}`;
+      renderSummariesSection();
+      showToast('Resumo bizurado gerado e salvo no site!');
+    }
+
+    function selectSummaryToView(id) {
+      activeSummaryId = id;
+      renderActiveSummaryViewer();
+      renderSavedSummariesList();
+    }
+
+    function deleteSummary(id) {
+      appState.summaries = appState.summaries.filter(s => s.id !== id);
+      if (activeSummaryId === id) {
+        activeSummaryId = appState.summaries[0]?.id || null;
+      }
+      saveState();
+      renderSummariesSection();
+      showToast('Resumo removido da biblioteca.', 'warning');
+    }
+
+    function sendSummaryToStudyRoom(id) {
+      const sum = appState.summaries.find(s => s.id === id);
+      if (!sum) return;
+      appState.studyContents.unshift({
+        id: 's_sum_' + Date.now(),
+        materia: sum.materia,
+        assunto: sum.titulo,
+        subassunto: sum.banca,
+        teoria: sum.rawText,
+        resumo: sum.topics.join(' '),
+        bizu: sum.bizu,
+        pontos: sum.pegadinha,
+        link: ''
+      });
+      saveState();
+      showToast('Resumo enviado para a Sala de Estudos!');
+    }
+
+    function sendSummaryToFlashcards(id) {
+      const sum = appState.summaries.find(s => s.id === id);
+      if (!sum) return;
+      appState.flashcards.unshift({
+        id: 'fc_sum_' + Date.now(),
+        materia: sum.materia,
+        front: `[${sum.titulo}] O que mais cai e qual o bizu principal?`,
+        back: `${sum.bizu} | ${sum.pegadinha}`,
+        level: 'Médio'
+      });
+      saveState();
+      showToast('Flashcard criado a partir do resumo!');
+    }
+
+    function downloadSummaryTXT(id) {
+      const sum = appState.summaries.find(s => s.id === id);
+      if (!sum) return;
+      const content = [
+        `OPERAÇÃO APROVA — ${sum.titulo.toUpperCase()}`,
+        `Disciplina: ${sum.materia} | Banca: ${sum.banca} | Data: ${sum.createdAt}`,
+        '====================================================',
+        '',
+        'TÓPICOS DIRETOS:',
+        ...sum.topics,
+        '',
+        sum.bizu,
+        sum.pegadinha,
+        '',
+        'CONTEÚDO BASE:',
+        sum.rawText
+      ].join('\n');
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Resumo_${sum.titulo.replace(/[^a-zA-Z0-9_-]+/g, '_')}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Resumo baixado em formato .TXT!');
+    }
+
+    function downloadSummaryHTML(id) {
+      const sum = appState.summaries.find(s => s.id === id);
+      if (!sum) return;
+      const htmlDoc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${sum.titulo}</title><style>body{font-family:Inter,sans-serif;max-width:780px;margin:24px auto;padding:20px;background:#060D1A;color:#F8FAFC;}h1{color:#FBBF24;} .box{background:#0F1A2E;border:1px solid #1E3254;padding:14px;border-radius:12px;margin:12px 0;} .bizu{border-color:#D4AF37;background:#292211;}</style></head><body><h1>${sum.titulo}</h1><p><strong>${sum.materia}</strong> • ${sum.banca}</p><div class="box"><h3>Tópicos Diretos</h3><ul>${sum.topics.map(t => `<li>${t}</li>`).join('')}</ul></div><div class="box bizu"><strong>${sum.bizu}</strong><p>${sum.pegadinha}</p></div></body></html>`;
+      const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Resumo_${sum.titulo.replace(/[^a-zA-Z0-9_-]+/g, '_')}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Resumo baixado em formato .HTML!');
+    }
+
+    function renderSummariesSection() {
+      updateGlobalBadges();
+      renderActiveSummaryViewer();
+      renderSavedSummariesList();
+    }
+
+    function renderActiveSummaryViewer() {
+      const viewer = document.getElementById('active-summary-viewer');
+      const sum = appState.summaries.find(s => s.id === activeSummaryId) || appState.summaries[0];
+
+      if (!sum) {
+        viewer.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Cole um conteúdo ao lado para gerar e salvar seu primeiro resumo bizurado.</p>`;
+        return;
+      }
+
+      viewer.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-navy-800 pb-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-gold-500 text-navy-950 text-[11px] font-black">${sum.materia}</span>
+              <span class="text-xs font-semibold text-slate-400">${sum.banca} • ${sum.createdAt}</span>
+            </div>
+            <h3 class="text-xl font-black text-white">${sum.titulo}</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5 no-print">
+            <button onclick="downloadSummaryTXT('${sum.id}')" class="px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold" title="Baixar .TXT">
+              <i class="fa-solid fa-file-lines text-gold-400 mr-1"></i> .TXT
+            </button>
+            <button onclick="downloadSummaryHTML('${sum.id}')" class="px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold" title="Baixar .HTML">
+              <i class="fa-solid fa-code text-gold-400 mr-1"></i> .HTML
+            </button>
+            <button onclick="printTargetElement('active-summary-viewer')" class="px-3 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold" title="Imprimir / Salvar PDF">
+              <i class="fa-solid fa-print mr-1"></i> PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-gold-400">Tópicos Diretos para Revisão</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+            ${sum.topics.map(t => `<li class="p-3 rounded-xl bg-navy-900 border border-navy-800 leading-relaxed">${t}</li>`).join('')}
+          </ul>
+        </div>
+
+        <!-- Quadro Comparativo / Resumo -->
+        <div class="overflow-x-auto rounded-xl border border-navy-800">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-navy-900 text-gold-400 uppercase text-[11px]">
+              <tr>
+                <th class="p-2.5 border-b border-navy-800">Eixo</th>
+                <th class="p-2.5 border-b border-navy-800">Síntese</th>
+                <th class="p-2.5 border-b border-navy-800">Observação</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-navy-800 text-slate-200 bg-navy-950/60">
+              ${sum.tableRows.map(r => `
+                <tr>
+                  <td class="p-2.5 font-bold text-white">${r.col1}</td>
+                  <td class="p-2.5">${r.col2}</td>
+                  <td class="p-2.5 text-slate-400">${r.col3}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-gold-500/15 border border-gold-500/40 text-xs text-white font-semibold">
+            ${sum.bizu}
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-xs text-rose-100 font-semibold">
+            ${sum.pegadinha}
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-navy-800 no-print">
+          <button onclick="sendSummaryToStudyRoom('${sum.id}')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
+            <i class="fa-solid fa-book-open text-gold-400 mr-1"></i> Enviar p/ Sala de Estudos
+          </button>
+          <button onclick="sendSummaryToFlashcards('${sum.id}')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-400 text-xs font-bold">
+            <i class="fa-solid fa-clone mr-1"></i> Criar Flashcard
+          </button>
+        </div>
+      `;
+    }
+
+    function renderSavedSummariesList() {
+      const listEl = document.getElementById('saved-summaries-list');
+      const countEl = document.getElementById('saved-summaries-count');
+      countEl.textContent = appState.summaries.length;
+
+      if (appState.summaries.length === 0) {
+        listEl.innerHTML = `<p class="col-span-2 text-xs text-slate-400 text-center py-4">Nenhum resumo salvo ainda.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = appState.summaries.map(s => {
+        const isSelected = s.id === activeSummaryId;
+        return `
+          <div class="p-3.5 rounded-xl border ${isSelected ? 'border-gold-500 bg-navy-900' : 'border-navy-800 bg-navy-950/70'} flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase text-gold-400">${s.materia} • ${s.createdAt}</div>
+              <div class="font-bold text-xs text-white mt-0.5 line-clamp-2">${s.titulo}</div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button onclick="selectSummaryToView('${s.id}')" class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-[11px] font-extrabold">
+                <i class="fa-solid fa-eye mr-1"></i> Ver
+              </button>
+              <div class="flex items-center gap-1.5">
+                <button onclick="downloadSummaryTXT('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 text-[11px] font-bold" title="Baixar">
+                  <i class="fa-solid fa-download"></i>
+                </button>
+                <button onclick="deleteSummary('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-[11px] font-bold" title="Excluir">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // 5. CENTRAL DE QUESTÕES & BANCO DE ERROS INTEGRADO
     // =========================================================
     function switchQuestionSubtab(sub) {
       const btnPraticar = document.getElementById('subtab-btn-praticar');
@@ -1682,7 +2599,6 @@
 
         <p class="text-sm sm:text-base font-semibold text-white leading-relaxed">${q.enunciado}</p>
 
-        <!-- Alternativas -->
         <div id="question-options" class="space-y-2.5">
           ${q.alternativas.map((alt, idx) => `
             <button type="button" onclick="selectOption(${idx})" id="opt-btn-${idx}" class="w-full text-left p-3.5 rounded-xl border border-navy-700 bg-navy-900/70 hover:border-gold-500/70 hover:bg-navy-800 transition flex items-start gap-3">
@@ -1692,7 +2608,6 @@
           `).join('')}
         </div>
 
-        <!-- Classificação de Confiança -->
         <div class="bg-navy-900 p-3.5 rounded-xl border border-navy-800">
           <span class="block text-[11px] font-extrabold uppercase text-slate-400 mb-2">Nível de Confiança na Resposta:</span>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -1704,14 +2619,16 @@
           </div>
         </div>
 
-        <!-- Ações -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
             <button type="button" onclick="renderCurrentQuestion(${index - 1})" class="px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
               <i class="fa-solid fa-chevron-left"></i> Anterior
             </button>
             <button type="button" onclick="renderCurrentQuestion(${index + 1})" class="px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
               Próxima <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <button type="button" onclick="toggleAnswerKeyPeek('${q.id}')" class="px-3.5 py-2.5 rounded-xl bg-navy-950 hover:bg-navy-800 border border-gold-500/30 text-gold-400 text-xs font-bold">
+              <i class="fa-regular fa-eye mr-1"></i> Gabarito
             </button>
           </div>
           <button type="button" id="btn-submit-answer" onclick="submitAnswer('${q.id}')" class="px-6 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs shadow-md transition">
@@ -1719,8 +2636,20 @@
           </button>
         </div>
 
-        <!-- Box de Gabarito Comentado -->
         <div id="answer-feedback-box" class="hidden rounded-2xl p-4 border"></div>
+      `;
+    }
+
+    function toggleAnswerKeyPeek(questionId) {
+      const q = appState.questions.find(item => item.id === questionId);
+      if (!q) return;
+      const letters = ['A', 'B', 'C', 'D'];
+      const feedbackBox = document.getElementById('answer-feedback-box');
+      feedbackBox.classList.remove('hidden');
+      feedbackBox.className = 'rounded-2xl p-4 border bg-navy-900 border-gold-500/40 text-slate-200';
+      feedbackBox.innerHTML = `
+        <div class="font-black text-xs text-gold-400 mb-1">GABARITO SEPARADO: ALTERNATIVA ${letters[q.correta]}</div>
+        <p class="text-xs leading-relaxed">${q.comentario}</p>
       `;
     }
 
@@ -1758,7 +2687,6 @@
       const isCorrect = selectedOptionIndex === q.correta;
       const letters = ['A', 'B', 'C', 'D'];
 
-      // Atualiza estatísticas gerais e por matéria
       appState.questionStats.totalAnswered += 1;
       if (isCorrect) appState.questionStats.totalCorrect += 1;
 
@@ -1768,7 +2696,6 @@
       appState.questionStats.bySubject[q.materia].answered += 1;
       if (isCorrect) appState.questionStats.bySubject[q.materia].correct += 1;
 
-      // Destaca alternativas
       document.querySelectorAll('#question-options button').forEach((btn, idx) => {
         btn.disabled = true;
         if (idx === q.correta) {
@@ -1778,11 +2705,10 @@
         }
       });
 
-      // INTEGRAÇÃO BANCO DE ERROS: Se errou OU marcou Chute/Dúvida
       let sentToErrorBank = false;
-      if (!isCorrect || selectedConfidence === 'Chute' || selectedConfidence === 'Dúvida') {
+      if (!isCorrect || selectedConfidence === 'Chute' || selectedConfidence === 'Dúvida' || selectedConfidence === 'Erro') {
         sentToErrorBank = true;
-        registerInErrorBank(q, selectedOptionIndex, isCorrect ? `Acerto com ${selectedConfidence}` : 'Não sabia / Interpretação');
+        registerInErrorBank(q, selectedOptionIndex, isCorrect ? `Revisar (${selectedConfidence})` : 'Não sabia / Interpretação');
       }
 
       saveState();
@@ -1948,7 +2874,7 @@
     }
 
     // =========================================================
-    // 5. REVISÕES ESPAÇADAS & FLASHCARDS (ANKI)
+    // 6. REVISÕES ESPAÇADAS & FLASHCARDS (ANKI)
     // =========================================================
     function completeRevision(revId) {
       const rev = appState.revisions.find(r => r.id === revId);
@@ -1997,7 +2923,7 @@
               </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
+            <div class="flex flex-col sm:flex-row gap-1.5 shrink-0 no-print">
               <button onclick="completeRevision('${rev.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
                 <i class="fa-solid fa-check"></i> Revisar
               </button>
@@ -2010,7 +2936,6 @@
       }).join('');
     }
 
-    // Flashcards
     function toggleFlashcardForm() {
       document.getElementById('form-add-flashcard').classList.toggle('hidden');
     }
@@ -2067,15 +2992,12 @@
           <span>Cartão ${currentFlashcardIndex + 1} de ${appState.flashcards.length}</span>
         </div>
 
-        <!-- Cartão Interativo Flip -->
         <div onclick="flipFlashcard()" class="perspective-1000 cursor-pointer select-none h-56 w-full">
           <div id="fc-card-inner" class="transform-style-3d relative w-full h-full ${isFlashcardFlipped ? 'rotate-y-180' : ''}">
-            <!-- Frente -->
             <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-navy-800 to-navy-950 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl border border-navy-700">
               <span class="text-[10px] uppercase tracking-widest text-gold-400 font-bold mb-2">PERGUNTA (TOQUE PARA VIRAR)</span>
               <p class="text-sm sm:text-base font-bold leading-relaxed">${card.front}</p>
             </div>
-            <!-- Verso -->
             <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-gradient-to-br from-gold-500 to-gold-600 text-navy-950 p-6 flex flex-col items-center justify-center text-center shadow-xl border-2 border-gold-400">
               <span class="text-[10px] uppercase tracking-widest text-navy-900 font-black mb-2">RESPOSTA & BIZU</span>
               <p class="text-sm sm:text-base font-extrabold leading-relaxed">${card.back}</p>
@@ -2083,8 +3005,7 @@
           </div>
         </div>
 
-        <!-- Controles de Dificuldade -->
-        <div class="mt-4">
+        <div class="mt-4 no-print">
           <span class="block text-center text-[11px] font-bold text-slate-400 mb-2">Como foi sua lembrança?</span>
           <div class="grid grid-cols-3 gap-2">
             <button onclick="rateFlashcard('Difícil')" class="py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-bold text-xs border border-rose-500/30 transition">
@@ -2124,7 +3045,7 @@
     }
 
     // =========================================================
-    // 6. SIMULADOS & PAINEL DE DESEMPENHO
+    // 7. SIMULADOS & PAINEL DE DESEMPENHO
     // =========================================================
     function startSimulado() {
       const arena = document.getElementById('simulado-arena');
@@ -2305,6 +3226,7 @@
     function resetAllData() {
       localStorage.removeItem(STORAGE_KEY);
       appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      activeSummaryId = appState.summaries[0]?.id || null;
       saveState();
       closeSettingsModal();
       renderDashboard();
@@ -2313,6 +3235,7 @@
 
     // Inicialização
     window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('sum-banca').value = `${appState.config.banca} • ${appState.config.concurso}`;
       renderDashboard();
     });
   </script>
