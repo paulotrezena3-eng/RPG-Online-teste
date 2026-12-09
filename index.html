@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>OPERAÇÃO APROVA — Disciplina, estratégia e aprovação</title>
+  <title>OPERAÇÃO APROVA — GCM Campinas 2027 (VUNESP)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -142,25 +142,39 @@
     <div class="px-5 py-4 bg-navy-850 border-b border-navy-800">
       <div class="flex items-center justify-between text-xs text-gold-400 font-bold uppercase tracking-wider mb-1">
         <span><i class="fa-solid fa-bullseye mr-1"></i> Foco Ativo</span>
-        <span id="sidebar-shift-badge" class="bg-navy-950 text-gold-400 px-2 py-0.5 rounded-full text-[10px] border border-navy-700">12x36</span>
+        <span id="sidebar-shift-badge" class="bg-navy-950 text-gold-400 px-2 py-0.5 rounded-full text-[10px] border border-navy-700">12×36</span>
       </div>
       <div id="sidebar-exam-name" class="font-bold text-sm text-white truncate">GCM Campinas 2027</div>
       <div id="sidebar-banca-name" class="text-xs text-slate-400">Banca: VUNESP</div>
+      <div class="mt-2.5 flex items-center justify-between text-[11px]">
+        <span id="sidebar-cloud-status" class="text-slate-400 flex items-center gap-1.5">
+          <i class="fa-solid fa-cloud text-slate-500"></i> Nuvem: Local
+        </span>
+        <button type="button" onclick="openCloudModal()" class="text-emerald-300 hover:underline font-extrabold">
+          Sincronizar Nuvem
+        </button>
+      </div>
     </div>
 
     <!-- Navigation Links -->
     <nav class="flex-1 px-3 py-4 space-y-1.5 overflow-y-auto">
-      <button type="button" onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all bg-gold-500 text-navy-950 shadow-md">
-        <i class="fa-solid fa-gauge-high w-5 text-center"></i>
-        <span>Painel Inicial</span>
+      <button type="button" onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-all bg-gold-500 text-navy-950 shadow-md">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-gauge-high w-5 text-center"></i>
+          <span>Painel Inicial</span>
+        </div>
       </button>
-      <button type="button" onclick="switchTab('cronograma')" data-nav="cronograma" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
-        <i class="fa-solid fa-rotate w-5 text-center"></i>
-        <span>Cronograma Inteligente</span>
+      <button type="button" onclick="switchTab('cronograma')" data-nav="cronograma" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-rotate w-5 text-center"></i>
+          <span>Ciclo Contínuo</span>
+        </div>
       </button>
-      <button type="button" onclick="switchTab('estudos')" data-nav="estudos" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
-        <i class="fa-solid fa-book-open-reader w-5 text-center"></i>
-        <span>Sala de Estudos & Leis</span>
+      <button type="button" onclick="switchTab('estudos')" data-nav="estudos" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-book-open-reader w-5 text-center"></i>
+          <span>Estudos & Legislação</span>
+        </div>
       </button>
       <button type="button" onclick="switchTab('verticalizado')" data-nav="verticalizado" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
         <div class="flex items-center gap-3">
@@ -179,7 +193,7 @@
       <button type="button" onclick="switchTab('questoes')" data-nav="questoes" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
         <div class="flex items-center gap-3">
           <i class="fa-solid fa-list-check w-5 text-center"></i>
-          <span>Questões & Banco de Erros</span>
+          <span>Questões & Erros</span>
         </div>
         <span id="nav-errors-badge" class="bg-rose-600 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
       </button>
@@ -190,14 +204,20 @@
         </div>
         <span id="nav-revisions-badge" class="bg-gold-500 text-navy-950 text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
       </button>
-      <button type="button" onclick="switchTab('desempenho')" data-nav="desempenho" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
-        <i class="fa-solid fa-chart-line w-5 text-center"></i>
-        <span>Simulados & Desempenho</span>
+      <button type="button" onclick="switchTab('desempenho')" data-nav="desempenho" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-chart-line w-5 text-center"></i>
+          <span>Simulados & Dados</span>
+        </div>
       </button>
     </nav>
 
-    <!-- Settings Footer Button -->
-    <div class="p-4 border-t border-navy-800">
+    <!-- Cloud & Settings Footer Buttons -->
+    <div class="p-4 border-t border-navy-800 space-y-2">
+      <button type="button" onclick="openCloudModal()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 text-xs font-extrabold transition-all border border-emerald-500/35">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <span>Sincronizar Nuvem</span>
+      </button>
       <button type="button" onclick="openSettingsModal()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 text-xs font-semibold transition-all border border-navy-700">
         <i class="fa-solid fa-sliders text-gold-400"></i>
         <span>Configurações & Backup</span>
@@ -205,28 +225,34 @@
     </div>
   </aside>
 
-  <!-- MOBILE TOP APP BAR -->
-  <header class="lg:hidden sticky top-0 z-30 bg-navy-900/95 backdrop-blur-md text-white px-3.5 py-3 shadow-lg border-b border-navy-800 flex items-center justify-between gap-2 no-print">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-black text-base shadow shrink-0">
+  <!-- TOP APP BAR (MOBILE & TABLET + QUICK ACCESS ON ALL VIEWPORTS) -->
+  <header class="lg:hidden sticky top-0 z-30 bg-navy-900/95 backdrop-blur-md text-white px-3 py-2.5 shadow-lg border-b border-navy-800 flex items-center justify-between gap-1.5 no-print">
+    <div class="flex items-center gap-2 min-w-0">
+      <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-black text-sm shadow shrink-0">
         <i class="fa-solid fa-shield-halved"></i>
       </div>
       <div class="min-w-0">
-        <div class="font-black text-sm tracking-wide leading-none text-white truncate">OPERAÇÃO <span class="text-gold-400">APROVA</span></div>
-        <div id="mobile-exam-subtitle" class="text-[11px] text-slate-400 mt-0.5 truncate">GCM Campinas 2027 • VUNESP</div>
+        <div class="font-black text-xs sm:text-sm tracking-wide leading-none text-white truncate">OPERAÇÃO <span class="text-gold-400">APROVA</span></div>
+        <div id="mobile-exam-subtitle" class="text-[10px] text-slate-400 mt-0.5 truncate">GCM Campinas 2027 • VUNESP</div>
       </div>
     </div>
-    <div class="flex items-center gap-1.5 shrink-0">
-      <button type="button" onclick="switchTab('verticalizado')" class="px-2.5 py-1.5 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-400 text-[11px] font-extrabold active:scale-95 transition flex items-center gap-1">
+
+    <div class="flex items-center gap-1 shrink-0">
+      <button type="button" onclick="switchTab('verticalizado')" class="px-2 py-1.5 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-400 text-[11px] font-extrabold active:scale-95 transition flex items-center gap-1">
         <i class="fa-solid fa-table-list"></i>
         <span>Vertical</span>
       </button>
-      <button type="button" onclick="switchTab('resumos')" class="px-2.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/30 text-gold-300 text-[11px] font-extrabold active:scale-95 transition flex items-center gap-1">
+      <button type="button" onclick="switchTab('resumos')" class="px-2 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/30 text-gold-300 text-[11px] font-extrabold active:scale-95 transition flex items-center gap-1">
         <i class="fa-solid fa-wand-magic-sparkles text-gold-400"></i>
         <span>Resumos</span>
       </button>
-      <button type="button" onclick="openSettingsModal()" aria-label="Configurações" class="w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 flex items-center justify-center text-slate-200 active:scale-95 transition">
-        <i class="fa-solid fa-gear"></i>
+      <button type="button" onclick="openCloudModal()" id="header-cloud-btn" aria-label="Nuvem" class="relative px-2.5 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-400/50 text-emerald-300 text-[11px] font-extrabold active:scale-95 transition flex items-center gap-1">
+        <i class="fa-solid fa-cloud"></i>
+        <span>Nuvem</span>
+        <span id="mobile-cloud-dot" class="hidden w-2 h-2 rounded-full bg-emerald-400"></span>
+      </button>
+      <button type="button" onclick="openSettingsModal()" aria-label="Configurações" class="w-8 h-8 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 flex items-center justify-center text-slate-200 active:scale-95 transition">
+        <i class="fa-solid fa-gear text-xs"></i>
       </button>
     </div>
   </header>
@@ -249,14 +275,18 @@
                   <span id="dash-exam-badge">GCM Campinas 2027 • Banca VUNESP</span>
                 </div>
                 <span id="dash-shift-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-950 border border-navy-700 text-slate-300 text-xs font-bold">
-                  <i class="fa-solid fa-calendar-check text-gold-400"></i> Escala 12x36
+                  <i class="fa-solid fa-calendar-check text-gold-400"></i> Escala 12×36
                 </span>
+                <button type="button" onclick="openCloudModal()" id="dash-cloud-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/25 text-xs font-extrabold transition">
+                  <i class="fa-solid fa-cloud"></i> <span>Nuvem Supabase</span>
+                </button>
               </div>
               <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Disciplina, estratégia e aprovação.</h2>
               <p class="text-slate-300 text-sm max-w-xl">
-                Seu ecossistema integrado: cada estudo concluído agenda revisões automáticas e cada erro alimenta seu treinamento direcionado.
+                Seu ecossistema integrado para a GCM Campinas 2027 (VUNESP): cada estudo concluído agenda revisões automáticas e cada erro alimenta seu treinamento direcionado.
               </p>
 
+              <!-- Ações Rápidas -->
               <div class="flex flex-wrap items-center gap-2.5 pt-1 no-print">
                 <button type="button" onclick="switchTab('verticalizado')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:brightness-105 text-navy-950 font-black text-xs shadow-lg transition flex items-center gap-2 active:scale-95">
                   <i class="fa-solid fa-table-list"></i>
@@ -266,13 +296,17 @@
                   <i class="fa-solid fa-wand-magic-sparkles text-gold-400"></i>
                   <span>Criador de Resumos</span>
                 </button>
+                <button type="button" onclick="openCloudModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/45 font-extrabold text-xs shadow-md transition flex items-center gap-2 active:scale-95">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                  <span>Sincronizar Nuvem</span>
+                </button>
               </div>
             </div>
 
-            <!-- Cronômetro de Estudo Líquido -->
+            <!-- Cronómetro Líquido -->
             <div class="bg-navy-950/90 border border-navy-700 rounded-2xl p-4 flex flex-col items-center justify-center min-w-[235px] shadow-inner no-print">
               <span class="text-[11px] uppercase tracking-widest text-gold-400 font-bold mb-1">
-                <i class="fa-regular fa-clock mr-1"></i> Cronômetro Líquido
+                <i class="fa-regular fa-clock mr-1"></i> Cronómetro Líquido
               </span>
               <div id="timer-display" class="text-3xl font-black font-mono tracking-wider text-white my-1">00:00:00</div>
               <div class="flex items-center gap-2 mt-2 w-full">
@@ -347,7 +381,7 @@
                 <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-gold-400 bg-gold-500/15 px-3 py-1 rounded-full border border-gold-500/30">
                   <i class="fa-solid fa-crosshairs text-gold-400"></i> Missão Diária de Estudos
                 </span>
-                <span id="mission-shift-tip" class="text-xs font-medium text-slate-400">Escala: 12x36</span>
+                <span id="mission-shift-tip" class="text-xs font-medium text-slate-400">Escala: 12×36</span>
               </div>
 
               <div id="daily-mission-card" class="bg-navy-800/80 border border-navy-700 rounded-2xl p-4 sm:p-5 mt-2"></div>
@@ -388,13 +422,13 @@
       </section>
 
       <!-- =========================================================
-           2. CRONOGRAMA INTELIGENTE (CICLO CONTÍNUO)
+           2. CICLO CONTÍNUO (CRONOGRAMA INTELIGENTE)
       ========================================================= -->
       <section id="tab-cronograma" class="tab-section hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 class="text-2xl font-black text-white">Cronograma Inteligente</h2>
-            <p class="text-sm text-slate-400">Ciclo contínuo adaptado à sua escala (<span id="cycle-shift-label" class="text-gold-400 font-bold">12x36</span>). Ao concluir um bloco, o sistema agenda revisões D+1, D+3, D+7, D+15 e D+30.</p>
+            <h2 class="text-2xl font-black text-white">Ciclo Contínuo</h2>
+            <p class="text-sm text-slate-400">Ciclo contínuo adaptado à sua escala (<span id="cycle-shift-label" class="text-gold-400 font-bold">12×36</span>). Ao concluir um bloco, o sistema agenda revisões D+1, D+3, D+7, D+15 e D+30.</p>
           </div>
           <div class="flex flex-wrap gap-2 no-print">
             <button type="button" onclick="reorganizeDelayedTasks()" class="px-4 py-2.5 rounded-xl bg-navy-850 hover:bg-navy-800 text-slate-200 border border-navy-700 text-xs font-bold shadow-sm transition flex items-center gap-1.5">
@@ -450,12 +484,12 @@
       </section>
 
       <!-- =========================================================
-           3. SALA DE ESTUDOS & MÓDULO DE LEGISLAÇÃO
+           3. ESTUDOS & LEGISLAÇÃO
       ========================================================= -->
       <section id="tab-estudos" class="tab-section hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 class="text-2xl font-black text-white">Sala de Estudos & Legislação</h2>
+            <h2 class="text-2xl font-black text-white">Estudos & Legislação</h2>
             <p class="text-sm text-slate-400">Teoria, resumo simplificado, informação central, bizus, pontos importantes e legislação cobrada pela VUNESP.</p>
           </div>
           <div class="flex flex-wrap gap-2 no-print">
@@ -529,13 +563,13 @@
       </section>
 
       <!-- =========================================================
-           4A. EDITAL VERTICALIZADO (MODELO PCPR + CORES + PDF)
+           4A. EDITAL VERTICALIZADO (PDF + 4 CORES + TEORIA/REV/QUESTÕES)
       ========================================================= -->
       <section id="tab-verticalizado" class="tab-section hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
           <div>
             <h2 class="text-2xl font-black text-white">Edital Verticalizado</h2>
-            <p class="text-sm text-slate-400">Monte seu edital verticalizado no estilo PCPR (resumo, etapas, TAF e tabela com Teoria, Revisão e Questões), personalize cores, importe PDF e salve ou baixe.</p>
+            <p class="text-sm text-slate-400">Importe PDF do edital, personalize 4 cores, marque Teoria / Revisão / Questões, guarde no site e imprima ou baixe.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <label for="vert-pdf-file-input" class="cursor-pointer px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow-lg transition flex items-center gap-1.5 active:scale-95">
@@ -546,14 +580,11 @@
             <button type="button" onclick="loadVerticalPreset('gcm')" class="px-3.5 py-2 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-gold-400 text-xs font-bold transition">
               <i class="fa-solid fa-shield mr-1"></i> Modelo GCM Campinas
             </button>
-            <button type="button" onclick="loadVerticalPreset('pcpr')" class="px-3.5 py-2 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold transition">
-              <i class="fa-solid fa-file-lines mr-1"></i> Modelo PCPR (FGV)
-            </button>
             <button type="button" onclick="saveVerticalGuide(true)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition">
-              <i class="fa-solid fa-floppy-disk mr-1"></i> Salvar no Site
+              <i class="fa-solid fa-floppy-disk mr-1"></i> Guardar no Site
             </button>
             <button type="button" onclick="printTargetElement('vertical-sheet-preview')" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-300 text-xs font-extrabold shadow transition">
-              <i class="fa-solid fa-print mr-1"></i> Baixar / Imprimir PDF
+              <i class="fa-solid fa-print mr-1"></i> Imprimir / Baixar
             </button>
           </div>
         </div>
@@ -566,7 +597,7 @@
                 <i class="fa-solid fa-file-import"></i> Adicionar PDF do Edital
               </div>
               <p class="text-xs text-slate-300">
-                Envie o <strong>.PDF</strong> do edital para extrair disciplinas e tópicos automaticamente no modelo verticalizado com suas cores. Se o PDF for escaneado (imagem), use <strong>Colar Texto do Edital</strong>.
+                Envie o <strong>.PDF</strong> do edital para extrair disciplinas e tópicos automaticamente no modelo verticalizado com suas 4 cores. Se o PDF for escaneado (imagem), use <strong>Colar Texto do Edital</strong>.
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -592,25 +623,25 @@
                 <i class="fa-solid fa-keyboard mr-1"></i> Colar Texto do Edital (Fallback para PDF escaneado ou sem texto)
               </span>
               <button type="button" onclick="fillSamplePdfEditalText()" class="text-[11px] font-bold text-gold-300 hover:underline">
-                Preencher exemplo de edital
+                Preencher exemplo GCM Campinas
               </button>
             </div>
             <textarea id="vert-pdf-raw-paste" rows="6" placeholder="Cole aqui o conteúdo programático do edital (ex: LÍNGUA PORTUGUESA&#10;1. Interpretação de texto...&#10;LEGISLAÇÃO ESPECÍFICA&#10;1. Lei 13.022/2014...)" class="w-full rounded-xl bg-navy-900 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
             <div class="flex justify-end">
               <button type="button" onclick="parseRawEditalTextIntoVertical()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-xs shadow transition flex items-center gap-1.5">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> Montar Edital Verticalizado & Salvar
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Montar Edital Verticalizado & Guardar
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Painel de Cores, Metadados e Adição Manual -->
+        <!-- 4 Cores Personalizadas, Metadados e Adição Manual -->
         <div class="bg-navy-850 rounded-2xl p-5 shadow-xl border border-navy-800 space-y-5 no-print">
           <div class="flex items-center justify-between border-b border-navy-800 pb-3">
             <h3 class="font-extrabold text-sm text-gold-400 flex items-center gap-2">
-              <i class="fa-solid fa-palette"></i> Cores Personalizadas e Dados do Edital Verticalizado
+              <i class="fa-solid fa-palette"></i> 4 Cores Personalizadas e Dados do Edital Verticalizado
             </h3>
-            <span class="text-[11px] text-slate-400">Salvo automaticamente no navegador</span>
+            <span class="text-[11px] text-slate-400">Guardado localmente e na nuvem Supabase</span>
           </div>
 
           <!-- 4 Seletores de Cores -->
@@ -641,14 +672,14 @@
 
             <div class="bg-navy-900 p-3 rounded-xl border border-navy-800 flex items-center justify-between">
               <div>
-                <label for="vert-color-surface" class="block text-xs font-bold text-white">Fundo dos Cards</label>
+                <label for="vert-color-surface" class="block text-xs font-bold text-white">Fundo dos Cartões</label>
                 <span class="text-[10px] text-slate-400">Superfície da folha</span>
               </div>
               <input id="vert-color-surface" type="color" value="#0A1324" oninput="updateVerticalColorsFromInputs()" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0" />
             </div>
           </div>
 
-          <!-- Campos do Cabeçalho e Resumo do Concurso -->
+          <!-- Campos do Cabeçalho -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-300 mb-1">Título do Concurso</label>
@@ -659,11 +690,11 @@
               <input id="vert-banca" type="text" oninput="syncVerticalMeta()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Data da Prova / Remuneração</label>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Data da Prova / Escala</label>
               <input id="vert-date" type="text" oninput="syncVerticalMeta()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Etapas / Requisitos & TAF</label>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Etapas / TAF</label>
               <input id="vert-stages" type="text" oninput="syncVerticalMeta()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold" />
             </div>
           </div>
@@ -705,7 +736,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
           <div>
             <h2 class="text-2xl font-black text-white">Criador de Resumos (Revisão Bizurada)</h2>
-            <p class="text-sm text-slate-400">Cole o conteúdo (lei, teoria de português etc.), gere o resumo no padrão <strong>REVISÃO BIZURADA</strong> e <strong>some novos resumos do mesmo assunto com 1 clique</strong>.</p>
+            <p class="text-sm text-slate-400">Gere resumos no formato <strong>REVISÃO BIZURADA</strong> (tópicos numerados, marcadores <code class="text-gold-400">→</code>, tabela, memorização/pegadinha/bizu e revisão final) e <strong>some novos resumos do mesmo assunto com 1 clique</strong>.</p>
           </div>
         </div>
 
@@ -735,7 +766,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label class="block text-xs font-bold text-slate-300 mb-1">Título do Bloco / Subtema</label>
-                  <input id="sum-titulo" type="text" required placeholder="Ex: Numeral, Pronome e Conjunção" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
+                  <input id="sum-titulo" type="text" required placeholder="Ex: Preposição e Conjunção" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-slate-300 mb-1">Banca / Observação</label>
@@ -762,7 +793,7 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button type="submit" class="py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:brightness-105 text-navy-950 font-black text-xs shadow-lg transition flex items-center justify-center gap-2">
-                  <i class="fa-solid fa-wand-magic-sparkles"></i> Gerar & Salvar Novo
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Gerar & Guardar Novo
                 </button>
                 <button type="button" onclick="appendInputToExistingSubject()" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs shadow-lg transition flex items-center justify-center gap-2">
                   <i class="fa-solid fa-plus-circle"></i> Somar no Mesmo Assunto
@@ -777,9 +808,9 @@
             <div class="bg-navy-850 rounded-2xl p-5 shadow-xl border border-navy-800 space-y-3 no-print">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="font-extrabold text-sm text-white flex items-center gap-2">
-                  <i class="fa-solid fa-folder-open text-gold-400"></i> Resumos Salvos no Site (<span id="saved-summaries-count">0</span>)
+                  <i class="fa-solid fa-folder-open text-gold-400"></i> Resumos Guardados no Site (<span id="saved-summaries-count">0</span>)
                 </h3>
-                <span class="text-[11px] text-slate-400">Clique em "Somar Assunto" para unificar resumos iguais com 1 clique</span>
+                <span class="text-[11px] text-slate-400">Clique em "Somar" para unir resumos iguais com 1 clique</span>
               </div>
               <div id="saved-summaries-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
             </div>
@@ -793,7 +824,7 @@
       <section id="tab-questoes" class="tab-section hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 class="text-2xl font-black text-white">Central de Questões & Banco de Erros</h2>
+            <h2 class="text-2xl font-black text-white">Questões & Banco de Erros</h2>
             <p class="text-sm text-slate-400">Resolva questões estilo VUNESP. Erros e chutes alimentam automaticamente seu caderno de reforço.</p>
           </div>
 
@@ -891,14 +922,14 @@
       </section>
 
       <!-- =========================================================
-           6. REVISÕES (D+1 a D+30) & FLASHCARDS (ANKI)
+           6. REVISÕES PROGRAMADAS (D+1 a D+30) & FLASHCARDS (ANKI)
       ========================================================= -->
       <section id="tab-revisoes" class="tab-section hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-6 space-y-4">
             <div class="flex items-center justify-between">
               <div>
-                <h2 class="text-xl font-black text-white">Revisões Espaçadas</h2>
+                <h2 class="text-xl font-black text-white">Revisões Programadas</h2>
                 <p class="text-xs text-slate-400">Ciclo automático: D+1, D+3, D+7, D+15 e D+30</p>
               </div>
               <span id="revisions-header-count" class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-extrabold">0 pendentes</span>
@@ -909,7 +940,7 @@
           <div class="lg:col-span-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="text-xl font-black text-white">Flashcards & Anki</h2>
+                <h2 class="text-xl font-black text-white">Flashcards / Anki</h2>
                 <p class="text-xs text-slate-400">Memorização ativa com exportação CSV para Anki</p>
               </div>
               <div class="flex items-center gap-2 no-print">
@@ -939,12 +970,12 @@
       </section>
 
       <!-- =========================================================
-           7. SIMULADOS & PAINEL DE DESEMPENHO
+           7. SIMULADOS & DESEMPENHO
       ========================================================= -->
       <section id="tab-desempenho" class="tab-section hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 class="text-2xl font-black text-white">Simulados & Painel de Desempenho</h2>
+            <h2 class="text-2xl font-black text-white">Simulados & Desempenho</h2>
             <p class="text-sm text-slate-400">Acompanhe sua evolução por matéria e realize simulados cronometrados estilo VUNESP.</p>
           </div>
           <button type="button" onclick="startSimulado()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-black text-xs shadow-lg hover:brightness-105 transition flex items-center gap-2 self-start no-print">
@@ -1053,18 +1084,31 @@
         <div>
           <label class="block text-xs font-bold text-slate-300 mb-1">Escala de Trabalho</label>
           <select id="cfg-escala" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 text-sm font-semibold focus:border-gold-500 focus:outline-none">
-            <option value="12x36">Escala 12x36 (Plantão)</option>
-            <option value="24x72">Escala 24x72</option>
+            <option value="12×36">Escala 12×36 (Plantão)</option>
+            <option value="24×72">Escala 24×72</option>
             <option value="Comercial (Seg-Sex)">Comercial (Seg-Sex)</option>
             <option value="Dedicação Exclusiva">Dedicação Exclusiva</option>
           </select>
         </div>
 
+        <div class="p-3 rounded-xl bg-navy-900 border border-emerald-500/30 flex items-center justify-between gap-2">
+          <div class="text-xs text-slate-300">
+            <strong class="text-emerald-300">Sincronização PC / Celular:</strong> Supabase (<code class="text-white">operacao_aprova_sync</code>)
+          </div>
+          <button type="button" onclick="closeSettingsModal(); openCloudModal();" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shrink-0">
+            Sincronizar Nuvem
+          </button>
+        </div>
+
         <div class="pt-3 border-t border-navy-800 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex gap-2">
+          <div class="flex flex-wrap gap-2">
             <button type="button" onclick="exportBackupJSON()" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
-              <i class="fa-solid fa-download mr-1 text-gold-400"></i> Exportar Backup
+              <i class="fa-solid fa-download mr-1 text-gold-400"></i> Exportar JSON
             </button>
+            <label for="import-backup-json-input" class="cursor-pointer px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
+              <i class="fa-solid fa-upload mr-1 text-emerald-400"></i> Importar JSON
+            </label>
+            <input id="import-backup-json-input" type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden" />
             <button type="button" onclick="resetAllData()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold">
               <i class="fa-solid fa-trash mr-1"></i> Resetar Padrão
             </button>
@@ -1078,14 +1122,87 @@
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT: CORE ENGINE, PDF LOADER & STATE MANAGEMENT
+       MODAL: SINCRONIZAÇÃO NA NUVEM (SUPABASE)
+  ========================================================= -->
+  <div id="cloud-modal" class="hidden fixed inset-0 z-50 bg-navy-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-navy-850 rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-emerald-500/40 text-slate-100">
+      <div class="sticky top-0 bg-navy-900 border-b border-navy-800 text-white px-5 py-4 flex items-center justify-between z-10">
+        <h3 class="font-extrabold text-base flex items-center gap-2">
+          <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> Sincronização na Nuvem (Supabase)
+        </h3>
+        <button type="button" onclick="closeCloudModal()" class="w-8 h-8 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveCloudConfig(event)" class="p-5 space-y-4">
+        <div class="p-3.5 rounded-xl bg-navy-900 border border-navy-800 text-xs text-slate-300 space-y-1">
+          <div class="font-extrabold text-gold-400">Tabela: <code class="text-white">public.operacao_aprova_sync</code></div>
+          <div>Use o <strong>mesmo ID de Perfil</strong> no celular e no computador para sincronizar seus estudos, edital verticalizado, resumos e questões.</div>
+          <div id="cloud-modal-status-line" class="text-[11px] font-bold text-emerald-300 pt-1">Status: Aguardando configuração da chave pública</div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">URL do Projeto (Supabase)</label>
+          <input id="cloud-url" type="url" required value="https://xachtinasfekiqbajgv.supabase.co" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-mono focus:border-emerald-400 focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Chave Pública (`anon` / publishable key)</label>
+          <input id="cloud-anon-key" type="password" autocomplete="off" placeholder="Cole aqui a chave pública anon/publishable do Supabase" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-mono focus:border-emerald-400 focus:outline-none" />
+          <p class="text-[10px] text-slate-400 mt-1">Use apenas a chave pública (`anon` / `publishable`). Nunca use `service_role` no navegador.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">ID de Perfil (Igual no Celular e no Computador)</label>
+          <input id="cloud-profile-id" type="text" required value="tz-eletrica-gcm-campinas" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold focus:border-emerald-400 focus:outline-none" />
+        </div>
+
+        <label class="flex items-center justify-between p-3 rounded-xl bg-navy-900 border border-navy-800 cursor-pointer">
+          <div>
+            <div class="text-xs font-bold text-white">Sincronização Automática</div>
+            <div class="text-[11px] text-slate-400">Baixa ao abrir se houver versão mais nova e envia alterações automaticamente.</div>
+          </div>
+          <input id="cloud-enabled" type="checkbox" class="w-5 h-5 accent-emerald-500 rounded" />
+        </label>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="pullFromSupabase(true)" class="py-2.5 px-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-emerald-500/40 text-emerald-300 font-extrabold text-xs transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-cloud-arrow-down"></i> Baixar da Nuvem
+          </button>
+          <button type="button" onclick="pushToSupabase(true)" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition flex items-center justify-center gap-1.5 shadow">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Enviar para a Nuvem
+          </button>
+        </div>
+
+        <div class="pt-3 border-t border-navy-800 flex justify-end gap-2">
+          <button type="button" onclick="closeCloudModal()" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 text-xs font-bold">
+            Fechar
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs shadow">
+            Guardar e Sincronizar Agora
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: CORE ENGINE, PDF LOADER & SUPABASE SYNC
   ========================================================= -->
   <script>
-    const STORAGE_KEY = 'operacao_aprova_clean_v4_data';
+    const STORAGE_KEY = 'operacao_aprova_gcm_campinas_v5_data';
+    const CLOUD_CFG_KEY = 'operacao_aprova_supabase_cfg_v2';
+    const DEFAULT_SUPABASE_URL = 'https://xachtinasfekiqbajgv.supabase.co';
+    const DEFAULT_SUPABASE_TABLE = 'operacao_aprova_sync';
+    const DEFAULT_PROFILE_ID = 'tz-eletrica-gcm-campinas';
+
     const PDFJS_CDN_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
     const PDFJS_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
     let pdfjsLoadPromise = null;
+    let cloudPushTimer = null;
+    let lastSyncLabel = 'Local';
 
     /**
      * Loads PDF.js safely on demand with a single shared promise and worker fallback.
@@ -1152,7 +1269,7 @@
       return {
         title: 'EDITAL VERTICALIZADO — GCM CAMPINAS 2027',
         banca: 'Banca VUNESP • Guarda Civil Municipal',
-        date: 'Preparação Estratégica 2027',
+        date: 'Preparação Estratégica 2027 • Escala 12×36',
         stages: 'Objetiva, TAF, Saúde, Psicológico, Inv. Social',
         colors: {
           primary: '#0F1A2E',
@@ -1194,48 +1311,13 @@
       };
     }
 
-    function getPCPRVerticalPreset() {
-      return {
-        title: 'EDITAL VERTICALIZADO — AGENTE DE POLÍCIA JUDICIÁRIA (PCPR)',
-        banca: 'Banca FGV • Concurso Público 01/2026',
-        date: '11/10/2026 (Turno Tarde)',
-        stages: 'Obj. (100Q), Saúde, TAF (Barra, Abd., Shuttle, Corda, 12min), Psico., I.S. e Títulos',
-        colors: {
-          primary: '#111827',
-          accent: '#38BDF8',
-          header: '#1E293B',
-          surface: '#090D16'
-        },
-        subjects: [
-          {
-            id: 'vs_pcpr_1',
-            name: 'LÍNGUA PORTUGUESA',
-            weight: '25 Questões',
-            topics: [
-              { id: 'vp1', text: '1. Interpretação e compreensão de texto. Organização estrutural dos textos. Marcas de textualidade: coesão, coerência e intertextualidade.', theory: false, review: false, questions: false },
-              { id: 'vp2', text: '2. Modos de organização discursiva: descrição, narração, exposição, argumentação e injunção; tipos textuais e gêneros.', theory: false, review: false, questions: false },
-              { id: 'vp3', text: '3. Pontuação, sintaxe, classes de palavras, semântica e crase.', theory: false, review: false, questions: false }
-            ]
-          },
-          {
-            id: 'vs_pcpr_2',
-            name: 'DIREITO PENAL, PROCESSUAL PENAL E CONSTITUCIONAL',
-            weight: '15 Questões',
-            topics: [
-              { id: 'vp4', text: '1. Aplicação da lei penal no tempo e espaço, teoria do crime, ilicitude, culpabilidade e crimes em espécie.', theory: false, review: false, questions: false },
-              { id: 'vp5', text: '2. Inquérito policial, provas, cadeia de custódia, prisões, medidas cautelares, Art. 5º e Art. 144 da CF/88.', theory: false, review: false, questions: false }
-            ]
-          }
-        ]
-      };
-    }
-
     const DEFAULT_STATE = {
+      updatedAt: new Date().toISOString(),
       config: {
         concurso: 'GCM Campinas 2027',
         banca: 'VUNESP',
         horasDia: 3,
-        escala: '12x36'
+        escala: '12×36'
       },
       totalMinutesStudied: 285,
       cycle: [
@@ -1324,7 +1406,7 @@
           materia: 'Matemática e RLM',
           assunto: 'Porcentagem e Aumentos Sucessivos',
           subassunto: 'Fator de Multiplicação VUNESP',
-          teoria: 'Para calcular aumentos ou descontos sucessivos rapidamente: multiplique os fatores. Aumento de 20% = x 1,20. Desconto de 15% = x 0,85. Dois aumentos seguidos de 10% NÃO somam 20%, mas sim 1,10 x 1,10 = 1,21 (21%).',
+          teoria: 'Para calcular aumentos ou descontos sucessivos rapidamente: multiplique os fatores. Aumento de 20% = × 1,20. Desconto de 15% = × 0,85. Dois aumentos seguidos de 10% NÃO somam 20%, mas sim 1,10 × 1,10 = 1,21 (21%).',
           resumo: 'Sempre use valor base 100 quando a questão não der o valor inicial. Exemplo: produto custa R$ 100 -> sobe 20% (R$ 120) -> cai 20% (R$ 96). Prejuízo de 4%.',
           bizu: 'Sobe 10% e cai 10% nunca volta ao zero: sempre dá perda de 1% (0,99)!',
           pontos: 'Cuidado com percentuais incidentes sobre bases diferentes.',
@@ -1346,7 +1428,7 @@
               heading: '1. NUMERAL E PRONOME',
               bullets: [
                 '→ Numeral: palavra que indica a quantidade exata de seres ou a ordem de sucessão numa série (cardinal, ordinal, multiplicativo, fracionário).',
-                '→ Pronome: palavra variável que substitui ou acompanha um substantivo, indicando-o como pessoa do discurso.'
+                '→ Pronome: palavra variável em gênero, número e pessoa que substitui ou acompanha um substantivo, indicando-o como pessoa do discurso.'
               ]
             }
           ],
@@ -1514,8 +1596,9 @@
       ]
     };
 
-    // Global State
+    // Global State & Cloud Config
     let appState = loadState();
+    let cloudConfig = loadCloudConfig();
     let currentTabName = 'dashboard';
     let currentQuestionIndex = 0;
     let selectedOptionIndex = null;
@@ -1534,39 +1617,250 @@
     let simuladoSecondsLeft = 300;
     let simuladoAnswers = {};
 
+    function loadCloudConfig() {
+      try {
+        const raw = localStorage.getItem(CLOUD_CFG_KEY);
+        const defaults = {
+          url: DEFAULT_SUPABASE_URL,
+          anonKey: '',
+          profileId: DEFAULT_PROFILE_ID,
+          enabled: false
+        };
+        if (!raw) return defaults;
+        return { ...defaults, ...JSON.parse(raw) };
+      } catch (_) {
+        return {
+          url: DEFAULT_SUPABASE_URL,
+          anonKey: '',
+          profileId: DEFAULT_PROFILE_ID,
+          enabled: false
+        };
+      }
+    }
+
+    function persistCloudConfig() {
+      try {
+        localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudConfig));
+        updateCloudUI();
+      } catch (_) {}
+    }
+
+    function updateCloudUI() {
+      const configured = Boolean(cloudConfig.url && cloudConfig.anonKey && cloudConfig.profileId);
+      const statusEl = document.getElementById('sidebar-cloud-status');
+      const pillEl = document.getElementById('dash-cloud-pill');
+      const mobDot = document.getElementById('mobile-cloud-dot');
+      const modalLine = document.getElementById('cloud-modal-status-line');
+
+      if (statusEl) {
+        statusEl.innerHTML = configured && cloudConfig.enabled
+          ? `<i class="fa-solid fa-cloud-check text-emerald-400"></i> Nuvem: ${lastSyncLabel}`
+          : `<i class="fa-solid fa-cloud text-slate-500"></i> Nuvem: ${configured ? 'Pausada' : 'Chave pendente'}`;
+      }
+      if (pillEl) {
+        pillEl.innerHTML = configured && cloudConfig.enabled
+          ? `<i class="fa-solid fa-cloud-check text-emerald-400"></i> <span>Nuvem Ativa (${lastSyncLabel})</span>`
+          : `<i class="fa-solid fa-cloud text-emerald-300"></i> <span>Nuvem Supabase</span>`;
+      }
+      if (mobDot) {
+        mobDot.classList.toggle('hidden', !(configured && cloudConfig.enabled));
+      }
+      if (modalLine) {
+        modalLine.textContent = configured
+          ? `Perfil: ${cloudConfig.profileId} • Auto-sync: ${cloudConfig.enabled ? 'ATIVADO' : 'DESATIVADO'} • Último: ${lastSyncLabel}`
+          : 'Status: Cole a chave pública anon/publishable para ativar a nuvem';
+      }
+    }
+
+    function openCloudModal() {
+      document.getElementById('cloud-url').value = cloudConfig.url || DEFAULT_SUPABASE_URL;
+      document.getElementById('cloud-anon-key').value = cloudConfig.anonKey || '';
+      document.getElementById('cloud-profile-id').value = cloudConfig.profileId || DEFAULT_PROFILE_ID;
+      document.getElementById('cloud-enabled').checked = Boolean(cloudConfig.enabled);
+      updateCloudUI();
+      document.getElementById('cloud-modal').classList.remove('hidden');
+    }
+
+    function closeCloudModal() {
+      document.getElementById('cloud-modal').classList.add('hidden');
+    }
+
+    async function saveCloudConfig(e) {
+      e.preventDefault();
+      cloudConfig = {
+        url: (document.getElementById('cloud-url').value || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, ''),
+        anonKey: document.getElementById('cloud-anon-key').value.trim(),
+        profileId: (document.getElementById('cloud-profile-id').value || DEFAULT_PROFILE_ID).trim(),
+        enabled: document.getElementById('cloud-enabled').checked
+      };
+      persistCloudConfig();
+
+      if (!cloudConfig.anonKey) {
+        showToast('Guardado! Cole a chave pública anon/publishable para sincronizar.', 'warning');
+        return;
+      }
+
+      const pulledNewer = await pullFromSupabase(false);
+      if (!pulledNewer) {
+        await pushToSupabase(true);
+      }
+      closeCloudModal();
+    }
+
+    function buildSupabaseHeaders() {
+      return {
+        'Content-Type': 'application/json',
+        'apikey': cloudConfig.anonKey,
+        'Authorization': `Bearer ${cloudConfig.anonKey}`,
+        'Prefer': 'resolution=merge-duplicates,return=representation'
+      };
+    }
+
+    async function pullFromSupabase(notifyIfSameOrEmpty = true) {
+      if (!cloudConfig.url || !cloudConfig.anonKey || !cloudConfig.profileId) {
+        if (notifyIfSameOrEmpty) showToast('Configure a chave pública do Supabase primeiro.', 'warning');
+        return false;
+      }
+
+      try {
+        const endpoint = `${cloudConfig.url}/rest/v1/${DEFAULT_SUPABASE_TABLE}?perfil_id=eq.${encodeURIComponent(cloudConfig.profileId)}&select=perfil_id,dados,atualizado_em`;
+        const resp = await fetch(endpoint, {
+          method: 'GET',
+          headers: buildSupabaseHeaders()
+        });
+
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status}`);
+        }
+
+        const rows = await resp.json();
+        if (!Array.isArray(rows) || rows.length === 0 || !rows[0].dados) {
+          lastSyncLabel = 'Sem dados remotos';
+          updateCloudUI();
+          if (notifyIfSameOrEmpty) showToast('Nenhum dado encontrado na nuvem ainda para este ID de Perfil.', 'warning');
+          return false;
+        }
+
+        const remoteRow = rows[0];
+        const remoteDados = typeof remoteRow.dados === 'string' ? JSON.parse(remoteRow.dados) : remoteRow.dados;
+        const remoteTime = new Date(remoteDados.updatedAt || remoteRow.atualizado_em || 0).getTime();
+        const localTime = new Date(appState.updatedAt || 0).getTime();
+
+        if (remoteTime > localTime || notifyIfSameOrEmpty) {
+          appState = normalizeLoadedState(remoteDados);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          activeSummaryId = appState.summaries[0]?.id || null;
+          lastSyncLabel = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+          updateCloudUI();
+          refreshActiveView();
+          if (notifyIfSameOrEmpty) {
+            showToast('Dados baixados da nuvem Supabase!');
+          } else if (remoteTime > localTime) {
+            showToast('Versão mais recente baixada da nuvem Supabase!');
+          }
+          return remoteTime > localTime;
+        }
+
+        lastSyncLabel = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        updateCloudUI();
+        return false;
+      } catch (err) {
+        console.error('Erro ao baixar do Supabase:', err);
+        lastSyncLabel = 'Erro rede';
+        updateCloudUI();
+        if (notifyIfSameOrEmpty) {
+          showToast('Falha ao baixar da nuvem. Verifique URL, chave e tabela.', 'error');
+        }
+        return false;
+      }
+    }
+
+    async function pushToSupabase(notify = false) {
+      if (!cloudConfig.url || !cloudConfig.anonKey || !cloudConfig.profileId) {
+        if (notify) showToast('Configure a chave pública do Supabase primeiro.', 'warning');
+        return false;
+      }
+
+      try {
+        const endpoint = `${cloudConfig.url}/rest/v1/${DEFAULT_SUPABASE_TABLE}?on_conflict=perfil_id`;
+        const payload = [{
+          perfil_id: cloudConfig.profileId,
+          dados: appState,
+          atualizado_em: appState.updatedAt || new Date().toISOString()
+        }];
+
+        const resp = await fetch(endpoint, {
+          method: 'POST',
+          headers: buildSupabaseHeaders(),
+          body: JSON.stringify(payload)
+        });
+
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status}`);
+        }
+
+        lastSyncLabel = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        updateCloudUI();
+        if (notify) {
+          showToast('Dados enviados para a nuvem Supabase!');
+        }
+        return true;
+      } catch (err) {
+        console.error('Erro ao enviar para o Supabase:', err);
+        lastSyncLabel = 'Erro envio';
+        updateCloudUI();
+        if (notify) {
+          showToast('Falha ao enviar para o Supabase. Verifique a tabela/política.', 'error');
+        }
+        return false;
+      }
+    }
+
+    function scheduleCloudPush() {
+      if (!cloudConfig.enabled || !cloudConfig.anonKey || !cloudConfig.profileId) return;
+      if (cloudPushTimer) clearTimeout(cloudPushTimer);
+      cloudPushTimer = setTimeout(() => {
+        pushToSupabase(false);
+      }, 900);
+    }
+
+    function normalizeLoadedState(parsed) {
+      const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      const merged = {
+        ...base,
+        ...parsed,
+        updatedAt: parsed.updatedAt || new Date().toISOString(),
+        config: { ...base.config, ...(parsed.config || {}) },
+        questionStats: {
+          ...base.questionStats,
+          ...(parsed.questionStats || {}),
+          bySubject: { ...base.questionStats.bySubject, ...((parsed.questionStats && parsed.questionStats.bySubject) || {}) }
+        }
+      };
+      if (!merged.verticalGuide || !merged.verticalGuide.colors || !Array.isArray(merged.verticalGuide.subjects)) {
+        merged.verticalGuide = getGCMVerticalPreset();
+      }
+      if (!Array.isArray(merged.summaries) || merged.summaries.length === 0) {
+        merged.summaries = base.summaries;
+      } else {
+        merged.summaries = merged.summaries.map(s => ({
+          ...s,
+          assunto: s.assunto || s.titulo || 'Geral',
+          mergedCount: s.mergedCount || 1,
+          sections: Array.isArray(s.sections) ? s.sections : [
+            { heading: '1. CONTEÚDO PRINCIPAL', bullets: (s.topics || []).map(t => t.startsWith('→') ? t : `→ ${t}`) }
+          ],
+          revisaoFinal: s.revisaoFinal || `REVISÃO FINAL: Foque nos pontos centrais de ${s.assunto || s.titulo}.`
+        }));
+      }
+      return merged;
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-        const parsed = JSON.parse(raw);
-        const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
-        const merged = {
-          ...base,
-          ...parsed,
-          config: { ...base.config, ...(parsed.config || {}) },
-          questionStats: {
-            ...base.questionStats,
-            ...(parsed.questionStats || {}),
-            bySubject: { ...base.questionStats.bySubject, ...((parsed.questionStats && parsed.questionStats.bySubject) || {}) }
-          }
-        };
-        if (!merged.verticalGuide || !merged.verticalGuide.colors || !Array.isArray(merged.verticalGuide.subjects)) {
-          merged.verticalGuide = getGCMVerticalPreset();
-        }
-        if (!Array.isArray(merged.summaries) || merged.summaries.length === 0) {
-          merged.summaries = base.summaries;
-        } else {
-          merged.summaries = merged.summaries.map(s => ({
-            ...s,
-            assunto: s.assunto || s.titulo || 'Geral',
-            mergedCount: s.mergedCount || 1,
-            sections: Array.isArray(s.sections) ? s.sections : [
-              { heading: '1. CONTEÚDO PRINCIPAL', bullets: (s.topics || []).map(t => t.startsWith('→') ? t : `→ ${t}`) }
-            ],
-            revisaoFinal: s.revisaoFinal || `REVISÃO FINAL: Foque nos pontos centrais de ${s.assunto || s.titulo}.`
-          }));
-        }
-        return merged;
+        return normalizeLoadedState(JSON.parse(raw));
       } catch (e) {
         console.error('Erro ao carregar dados:', e);
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -1575,11 +1869,34 @@
 
     function saveState() {
       try {
+        appState.updatedAt = new Date().toISOString();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
         updateGlobalBadges();
+        scheduleCloudPush();
       } catch (e) {
-        console.error('Erro ao salvar dados:', e);
+        console.error('Erro ao guardar dados:', e);
       }
+    }
+
+    function refreshActiveView() {
+      updateGlobalBadges();
+      if (currentTabName === 'dashboard') renderDashboard();
+      if (currentTabName === 'cronograma') renderCycle();
+      if (currentTabName === 'estudos') {
+        renderStudyFilters();
+        renderStudyCards();
+      }
+      if (currentTabName === 'verticalizado') renderVerticalEditorAndSheet();
+      if (currentTabName === 'resumos') renderSummariesSection();
+      if (currentTabName === 'questoes') {
+        renderCurrentQuestion(currentQuestionIndex);
+        renderErrorBank();
+      }
+      if (currentTabName === 'revisoes') {
+        renderRevisions();
+        renderFlashcardDeck();
+      }
+      if (currentTabName === 'desempenho') renderPerformance();
     }
 
     function showToast(message, type = 'success') {
@@ -1680,11 +1997,12 @@
     }
 
     // =========================================================
-    // 1. PAINEL INICIAL & CRONÔMETRO
+    // 1. PAINEL INICIAL & CRONÓMETRO LÍQUIDO
     // =========================================================
     function renderDashboard() {
       try {
         updateGlobalBadges();
+        updateCloudUI();
         const { concurso, banca, horasDia, escala } = appState.config;
 
         document.getElementById('sidebar-exam-name').textContent = concurso;
@@ -1725,16 +2043,16 @@
             </div>
             <h4 class="text-lg font-extrabold text-white mt-2">${nextBlock.assunto}</h4>
             <p class="text-xs text-slate-400 mt-1">
-              Concluído ${nextBlock.completedCount}x no ciclo • Último registro: <strong class="text-slate-200">${nextBlock.lastStudied}</strong>
+              Concluído ${nextBlock.completedCount}× no ciclo • Último registo: <strong class="text-slate-200">${nextBlock.lastStudied}</strong>
             </p>
           `;
         } else {
-          missionCard.innerHTML = `<p class="text-sm text-slate-400">Nenhum bloco no cronograma. Adicione um na aba Cronograma.</p>`;
+          missionCard.innerHTML = `<p class="text-sm text-slate-400">Nenhum bloco no ciclo contínuo. Adicione um na aba Ciclo.</p>`;
         }
 
         const diffContainer = document.getElementById('dashboard-difficulties-list');
         if (appState.errorBank.length === 0) {
-          diffContainer.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Nenhum ponto crítico registrado ainda.</p>`;
+          diffContainer.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Nenhum ponto crítico registado ainda.</p>`;
         } else {
           diffContainer.innerHTML = appState.errorBank.slice(0, 3).map(err => `
             <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start justify-between gap-2">
@@ -1742,12 +2060,12 @@
                 <div class="text-xs font-extrabold text-rose-300">${err.assunto}</div>
                 <div class="text-[11px] text-slate-400">${err.materia} • ${err.motivo}</div>
               </div>
-              <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold shrink-0">${err.errorCount}x erro</span>
+              <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold shrink-0">${err.errorCount}× erro</span>
             </div>
           `).join('');
         }
       } catch (err) {
-        console.error('Erro ao renderizar dashboard:', err);
+        console.error('Erro ao renderizar painel:', err);
       }
     }
 
@@ -1781,7 +2099,7 @@
     function saveTimerSession() {
       const minutesToAdd = Math.max(1, Math.round(timerSeconds / 60));
       if (timerSeconds < 5) {
-        showToast('Deixe o cronômetro rodar alguns segundos ou use Concluir Missão.', 'warning');
+        showToast('Deixe o cronómetro rodar alguns segundos ou use Concluir Missão.', 'warning');
         return;
       }
       appState.totalMinutesStudied += minutesToAdd;
@@ -1823,7 +2141,7 @@
     }
 
     // =========================================================
-    // 2. CRONOGRAMA INTELIGENTE (CICLO + REVISÕES D+1..D+30)
+    // 2. CICLO CONTÍNUO (REVISÕES D+1..D+30)
     // =========================================================
     function toggleCycleForm() {
       document.getElementById('form-add-cycle').classList.toggle('hidden');
@@ -1938,7 +2256,7 @@
                 <h4 class="text-base font-extrabold text-white mt-1">${item.assunto}</h4>
                 <div class="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-3">
                   <span><i class="fa-regular fa-clock mr-1 text-gold-400"></i> ${item.minutos} min</span>
-                  <span><i class="fa-solid fa-check-circle mr-1 text-emerald-400"></i> Feito ${item.completedCount}x</span>
+                  <span><i class="fa-solid fa-check-circle mr-1 text-emerald-400"></i> Feito ${item.completedCount}×</span>
                   <span><i class="fa-regular fa-calendar mr-1"></i> ${item.lastStudied}</span>
                 </div>
               </div>
@@ -1958,7 +2276,7 @@
     }
 
     // =========================================================
-    // 3. SALA DE ESTUDOS & MÓDULO DE LEGISLAÇÃO
+    // 3. ESTUDOS & LEGISLAÇÃO
     // =========================================================
     function toggleStudyForm() {
       document.getElementById('form-add-study').classList.toggle('hidden');
@@ -1983,7 +2301,7 @@
       toggleStudyForm();
       renderStudyFilters();
       renderStudyCards();
-      showToast('Conteúdo / legislação salvo na Sala de Estudos!');
+      showToast('Conteúdo / legislação guardado na área de Estudos!');
     }
 
     function renderStudyFilters() {
@@ -2099,7 +2417,7 @@
     }
 
     // =========================================================
-    // 4A. EDITAL VERTICALIZADO (PDF.JS ROBUSTO + CORES + SALVAR)
+    // 4A. EDITAL VERTICALIZADO (PDF.JS ROBUSTO + 4 CORES + GUARDAR)
     // =========================================================
     function setVerticalPdfStatus(message, tone = 'info') {
       const box = document.getElementById('vert-pdf-status');
@@ -2146,7 +2464,7 @@ LEGISLAÇÃO ESPECÍFICA
 MATEMÁTICA E RACIOCÍNIO LÓGICO
 1. Números inteiros, racionais, porcentagem, regra de três simples e composta.
 2. Estruturas lógicas, lógica de argumentação e resolução de problemas.`;
-      showToast('Exemplo de edital preenchido! Clique em Montar Edital Verticalizado & Salvar.');
+      showToast('Exemplo de edital GCM Campinas preenchido!');
     }
 
     async function handleVerticalPdfUpload(event) {
@@ -2158,7 +2476,7 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
 
         const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
         if (!isPdf) {
-          setVerticalPdfStatus('Selecione um arquivo <strong>.PDF</strong> válido ou use <strong>Colar Texto do Edital</strong>.', 'error');
+          setVerticalPdfStatus('Selecione um ficheiro <strong>.PDF</strong> válido ou use <strong>Colar Texto do Edital</strong>.', 'error');
           toggleVerticalPdfFallbackText();
           return;
         }
@@ -2205,7 +2523,7 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
         const cleanText = fullText.replace(/\r\n/g, '\n').trim();
         if (!cleanText || cleanText.length < 20) {
           setVerticalPdfStatus(
-            `O PDF <strong>${file.name}</strong> parece ser escaneado (imagem) ou não possui texto selecionável. Use <strong>Colar Texto do Edital</strong> abaixo para gerar o verticalizado!`,
+            `O PDF <strong>${file.name}</strong> parece ser digitalizado (imagem) ou não possui texto selecionável. Use <strong>Colar Texto do Edital</strong> abaixo para gerar o verticalizado!`,
             'warning'
           );
           document.getElementById('vert-pdf-fallback-panel').classList.remove('hidden');
@@ -2228,10 +2546,10 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
 
         const totalTopics = parsedSubjects.reduce((acc, s) => acc + s.topics.length, 0);
         setVerticalPdfStatus(
-          `PDF <strong>${file.name}</strong> montado com sucesso: <strong>${parsedSubjects.length} disciplinas</strong> e <strong>${totalTopics} tópicos</strong> com suas cores escolhidas e salvos no site!`,
+          `PDF <strong>${file.name}</strong> montado com sucesso: <strong>${parsedSubjects.length} disciplinas</strong> e <strong>${totalTopics} tópicos</strong> com suas 4 cores guardados no site!`,
           'success'
         );
-        showToast('Edital Verticalizado montado a partir do PDF e salvo no site!');
+        showToast('Edital Verticalizado montado a partir do PDF e guardado!');
       } catch (err) {
         console.error('Erro ao ler PDF:', err);
         setVerticalPdfStatus(
@@ -2333,7 +2651,7 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
       const ta = document.getElementById('vert-pdf-raw-paste');
       const rawText = ta ? ta.value.trim() : '';
       if (!rawText || rawText.length < 10) {
-        setVerticalPdfStatus('Cole o texto do edital antes de clicar em <strong>Montar Edital Verticalizado & Salvar</strong>.', 'warning');
+        setVerticalPdfStatus('Cole o texto do edital antes de clicar em <strong>Montar Edital Verticalizado & Guardar</strong>.', 'warning');
         return;
       }
 
@@ -2348,17 +2666,17 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
 
       const totalTopics = parsedSubjects.reduce((acc, s) => acc + s.topics.length, 0);
       setVerticalPdfStatus(
-        `Edital verticalizado montado com <strong>${parsedSubjects.length} disciplinas</strong> e <strong>${totalTopics} tópicos</strong> usando suas cores escolhidas e salvo no site!`,
+        `Edital verticalizado montado com <strong>${parsedSubjects.length} disciplinas</strong> e <strong>${totalTopics} tópicos</strong> usando suas 4 cores e guardado no site!`,
         'success'
       );
-      showToast('Edital Verticalizado gerado e salvo no site!');
+      showToast('Edital Verticalizado gerado e guardado!');
     }
 
     function loadVerticalPreset(presetKey) {
-      appState.verticalGuide = presetKey === 'pcpr' ? getPCPRVerticalPreset() : getGCMVerticalPreset();
+      appState.verticalGuide = getGCMVerticalPreset();
       saveState();
       renderVerticalEditorAndSheet();
-      showToast(presetKey === 'pcpr' ? 'Modelo Edital Verticalizado PCPR carregado!' : 'Modelo Edital Verticalizado GCM Campinas carregado!');
+      showToast('Modelo Edital Verticalizado GCM Campinas carregado!');
     }
 
     function updateVerticalColorsFromInputs() {
@@ -2383,7 +2701,7 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
 
     function saveVerticalGuide(notify = true) {
       saveState();
-      if (notify) showToast('Edital Verticalizado e cores salvos no site!');
+      if (notify) showToast('Edital Verticalizado e 4 cores guardados no site!');
     }
 
     function addVerticalSubject(e) {
@@ -2615,7 +2933,7 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
 Conjunção liga orações ou termos de mesma função sintática. Coordenativas: aditivas, adversativas, alternativas, conclusivas, explicativas. Subordinativas: integrantes e adverbiais.
 Interjeição exprime emoção ou apelo e não varia em substantivos compostos (salve-rainhas, ave-marias).`;
       updateMergeTargetHint();
-      showToast('Exemplo de Classes de Palavras preenchido! Clique em Somar no Mesmo Assunto.');
+      showToast('Exemplo de Classes de Palavras preenchido!');
     }
 
     function buildSectionsAndCallouts(titulo, banca, rawText, customBizu, startSectionNumber = 1) {
@@ -2701,7 +3019,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
       saveState();
       clearSummaryFormInputs();
       renderSummariesSection();
-      showToast('Resumo bizurado gerado e salvo no site!');
+      showToast('Resumo bizurado gerado e guardado no site!');
     }
 
     function appendInputToExistingSubject() {
@@ -2740,7 +3058,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
         saveState();
         clearSummaryFormInputs();
         renderSummariesSection();
-        showToast(`Primeiro resumo de "${assunto}" criado e salvo!`);
+        showToast(`Primeiro resumo de "${assunto}" criado e guardado!`);
         return;
       }
 
@@ -2821,7 +3139,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
       activeSummaryId = masterId;
       saveState();
       renderSummariesSection();
-      showToast(`${matching.length} resumos de "${master.assunto}" somados em um único material!`);
+      showToast(`${matching.length} resumos de "${master.assunto}" somados num único resumo!`);
     }
 
     function clearSummaryFormInputs() {
@@ -2845,7 +3163,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
       }
       saveState();
       renderSummariesSection();
-      showToast('Resumo removido da biblioteca.', 'warning');
+      showToast('Resumo removido.', 'warning');
     }
 
     function sendSummaryToStudyRoom(id) {
@@ -2864,7 +3182,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
         link: ''
       });
       saveState();
-      showToast('Resumo enviado para a Sala de Estudos!');
+      showToast('Resumo enviado para Estudos & Legislação!');
     }
 
     function sendSummaryToFlashcards(id) {
@@ -2908,7 +3226,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
       a.download = `Revisao_Bizurada_${(sum.assunto || sum.titulo).replace(/[^a-zA-Z0-9_-]+/g, '_')}.txt`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Resumo baixado em formato .TXT!');
+      showToast('Resumo exportado em .TXT!');
     }
 
     function downloadSummaryHTML(id) {
@@ -2928,7 +3246,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
       a.download = `Revisao_Bizurada_${(sum.assunto || sum.titulo).replace(/[^a-zA-Z0-9_-]+/g, '_')}.html`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Resumo baixado em formato .HTML!');
+      showToast('Resumo exportado em .HTML!');
     }
 
     function renderSummariesSection() {
@@ -2943,7 +3261,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
       const sum = appState.summaries.find(s => s.id === activeSummaryId) || appState.summaries[0];
 
       if (!sum) {
-        viewer.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Cole um conteúdo ao lado para gerar e salvar seu primeiro resumo bizurado.</p>`;
+        viewer.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Cole um conteúdo ao lado para gerar e guardar seu primeiro resumo bizurado.</p>`;
         return;
       }
 
@@ -2973,7 +3291,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
               <i class="fa-solid fa-code text-gold-400 mr-1"></i> .HTML
             </button>
             <button type="button" onclick="printTargetElement('active-summary-viewer')" class="px-3 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold">
-              <i class="fa-solid fa-print mr-1"></i> PDF
+              <i class="fa-solid fa-print mr-1"></i> Imprimir
             </button>
           </div>
         </div>
@@ -3027,7 +3345,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
 
         <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-navy-800 no-print">
           <button type="button" onclick="sendSummaryToStudyRoom('${sum.id}')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
-            <i class="fa-solid fa-book-open text-gold-400 mr-1"></i> Enviar p/ Sala de Estudos
+            <i class="fa-solid fa-book-open text-gold-400 mr-1"></i> Enviar p/ Estudos
           </button>
           <button type="button" onclick="sendSummaryToFlashcards('${sum.id}')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-400 text-xs font-bold">
             <i class="fa-solid fa-clone mr-1"></i> Criar Flashcard
@@ -3042,7 +3360,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
       countEl.textContent = appState.summaries.length;
 
       if (appState.summaries.length === 0) {
-        listEl.innerHTML = `<p class="col-span-2 text-xs text-slate-400 text-center py-4">Nenhum resumo salvo ainda.</p>`;
+        listEl.innerHTML = `<p class="col-span-2 text-xs text-slate-400 text-center py-4">Nenhum resumo guardado ainda.</p>`;
         return;
       }
 
@@ -3077,7 +3395,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
                 ` : ''}
               </div>
               <div class="flex items-center gap-1">
-                <button type="button" onclick="downloadSummaryTXT('${s.id}')" class="px-2 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 text-[11px] font-bold" title="Baixar .TXT">
+                <button type="button" onclick="downloadSummaryTXT('${s.id}')" class="px-2 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 text-[11px] font-bold" title="Exportar .TXT">
                   <i class="fa-solid fa-download"></i>
                 </button>
                 <button type="button" onclick="deleteSummary('${s.id}')" class="px-2 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-[11px] font-bold" title="Excluir">
@@ -3091,7 +3409,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
     }
 
     // =========================================================
-    // 5. CENTRAL DE QUESTÕES & BANCO DE ERROS
+    // 5. QUESTÕES & BANCO DE ERROS
     // =========================================================
     function switchQuestionSubtab(sub) {
       const btnPraticar = document.getElementById('subtab-btn-praticar');
@@ -3412,7 +3730,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
               <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-extrabold">${err.materia}</span>
               <span class="text-xs font-bold text-slate-300">${err.assunto}</span>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-bold">Erros: ${err.errorCount}x</span>
+            <span class="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-bold">Erros: ${err.errorCount}×</span>
           </div>
 
           <p class="text-xs sm:text-sm font-semibold text-white">${err.enunciado}</p>
@@ -3457,7 +3775,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
     }
 
     // =========================================================
-    // 6. REVISÕES ESPAÇADAS & FLASHCARDS (ANKI)
+    // 6. REVISÕES PROGRAMADAS & FLASHCARDS (ANKI)
     // =========================================================
     function completeRevision(revId) {
       const rev = appState.revisions.find(r => r.id === revId);
@@ -3485,7 +3803,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
 
       const container = document.getElementById('revisions-list');
       if (pending.length === 0) {
-        container.innerHTML = `<div class="bg-navy-850 p-6 rounded-2xl text-center text-xs text-slate-400 border border-navy-800">Todas as revisões em dia! Conclua blocos no cronograma para gerar novas.</div>`;
+        container.innerHTML = `<div class="bg-navy-850 p-6 rounded-2xl text-center text-xs text-slate-400 border border-navy-800">Todas as revisões em dia! Conclua blocos no ciclo para gerar novas.</div>`;
         return;
       }
 
@@ -3627,7 +3945,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
     }
 
     // =========================================================
-    // 7. SIMULADOS & PAINEL DE DESEMPENHO
+    // 7. SIMULADOS & DESEMPENHO
     // =========================================================
     function startSimulado() {
       const arena = document.getElementById('simulado-arena');
@@ -3767,7 +4085,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
     }
 
     // =========================================================
-    // CONFIGURAÇÕES & BACKUP
+    // CONFIGURAÇÕES, BACKUP JSON & RESET
     // =========================================================
     function openSettingsModal() {
       document.getElementById('cfg-concurso').value = appState.config.concurso;
@@ -3783,49 +4101,76 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
 
     function saveSettings(e) {
       e.preventDefault();
-      appState.config.concurso = document.getElementById('cfg-concurso').value.trim();
-      appState.config.banca = document.getElementById('cfg-banca').value.trim();
-      appState.config.horasDia = parseFloat(document.getElementById('cfg-horas').value) || 3;
-      appState.config.escala = document.getElementById('cfg-escala').value;
+      appState.config = {
+        concurso: document.getElementById('cfg-concurso').value.trim(),
+        banca: document.getElementById('cfg-banca').value.trim(),
+        horasDia: parseFloat(document.getElementById('cfg-horas').value) || 3,
+        escala: document.getElementById('cfg-escala').value
+      };
       saveState();
       closeSettingsModal();
       renderDashboard();
-      showToast('Configurações atualizadas com sucesso!');
+      showToast('Configurações do concurso atualizadas!');
     }
 
     function exportBackupJSON() {
-      const dataStr = JSON.stringify(appState, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
+      const jsonStr = JSON.stringify({ state: appState, cloudConfig }, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Backup_Operacao_Aprova_${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `Operacao_Aprova_Backup_${new Date().toISOString().split('T')[0]}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Backup JSON baixado!');
+      showToast('Backup completo exportado em .JSON!');
+    }
+
+    function importBackupJSON(event) {
+      const inputEl = event && event.target ? event.target : document.getElementById('import-backup-json-input');
+      const file = inputEl && inputEl.files ? inputEl.files[0] : null;
+      if (inputEl) inputEl.value = '';
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(String(e.target.result || '{}'));
+          const incomingState = parsed.state ? parsed.state : parsed;
+          appState = normalizeLoadedState(incomingState);
+          if (parsed.cloudConfig && typeof parsed.cloudConfig === 'object') {
+            cloudConfig = { ...cloudConfig, ...parsed.cloudConfig };
+            persistCloudConfig();
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          activeSummaryId = appState.summaries[0]?.id || null;
+          closeSettingsModal();
+          refreshActiveView();
+          showToast('Backup .JSON importado com sucesso!');
+        } catch (err) {
+          console.error('Erro ao importar JSON:', err);
+          showToast('Ficheiro .JSON inválido.', 'error');
+        }
+      };
+      reader.readAsText(file);
     }
 
     function resetAllData() {
-      localStorage.removeItem(STORAGE_KEY);
       appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
       activeSummaryId = appState.summaries[0]?.id || null;
-      saveState();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       closeSettingsModal();
-      renderDashboard();
-      showToast('Dados restaurados para o padrão GCM Campinas 2027!', 'warning');
+      switchTab('dashboard');
+      showToast('Dados restaurados para o padrão GCM Campinas 2027.', 'warning');
     }
 
-    // Single Initialization Entry Point
+    // =========================================================
+    // INICIALIZAÇÃO
+    // =========================================================
     window.addEventListener('DOMContentLoaded', () => {
-      try {
-        const sumBancaEl = document.getElementById('sum-banca');
-        if (sumBancaEl) {
-          sumBancaEl.value = `${appState.config.banca} • ${appState.config.concurso}`;
-        }
-        renderDashboard();
-        ensurePdfJsLoaded().catch(() => {});
-      } catch (err) {
-        console.error('Erro na inicialização:', err);
+      updateCloudUI();
+      renderDashboard();
+      if (cloudConfig.enabled && cloudConfig.anonKey && cloudConfig.profileId) {
+        pullFromSupabase(false);
       }
     });
   </script>
