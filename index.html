@@ -51,7 +51,6 @@
       overflow-x: hidden;
     }
 
-    /* Custom Dark Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -67,7 +66,6 @@
       background: #D4AF37;
     }
 
-    /* Flashcard 3D Flip */
     .perspective-1000 {
       perspective: 1000px;
     }
@@ -83,7 +81,6 @@
       -webkit-backface-visibility: hidden;
     }
 
-    /* Safe bottom padding for mobile nav */
     .pb-safe {
       padding-bottom: calc(6rem + env(safe-area-inset-bottom));
     }
@@ -93,7 +90,6 @@
       }
     }
 
-    /* Print Styling for Verticalized Exam & Study Summaries */
     @media print {
       body.printing-mode {
         background: #FFFFFF !important;
@@ -127,7 +123,6 @@
 
   <!-- DESKTOP SIDEBAR -->
   <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 bg-navy-900 text-white border-r border-navy-800 shadow-2xl z-30 no-print">
-    <!-- Brand Header -->
     <div class="p-6 border-b border-navy-800 flex items-center gap-3.5">
       <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-black text-xl shadow-lg shadow-gold-500/20">
         <i class="fa-solid fa-shield-halved"></i>
@@ -138,7 +133,6 @@
       </div>
     </div>
 
-    <!-- Active Exam Pill -->
     <div class="px-5 py-4 bg-navy-850 border-b border-navy-800">
       <div class="flex items-center justify-between text-xs text-gold-400 font-bold uppercase tracking-wider mb-1">
         <span><i class="fa-solid fa-bullseye mr-1"></i> Foco Ativo</span>
@@ -148,7 +142,7 @@
       <div id="sidebar-banca-name" class="text-xs text-slate-400">Banca: VUNESP</div>
       <div class="mt-2.5 flex items-center justify-between text-[11px]">
         <span id="sidebar-cloud-status" class="text-slate-400 flex items-center gap-1.5">
-          <i class="fa-solid fa-cloud text-slate-500"></i> Nuvem: Local
+          <i class="fa-solid fa-cloud text-slate-500"></i> Ligar Nuvem
         </span>
         <button type="button" onclick="openCloudModal()" class="text-emerald-300 hover:underline font-extrabold">
           Sincronizar Nuvem
@@ -156,7 +150,6 @@
       </div>
     </div>
 
-    <!-- Navigation Links -->
     <nav class="flex-1 px-3 py-4 space-y-1.5 overflow-y-auto">
       <button type="button" onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-all bg-gold-500 text-navy-950 shadow-md">
         <div class="flex items-center gap-3">
@@ -212,7 +205,6 @@
       </button>
     </nav>
 
-    <!-- Cloud & Settings Footer Buttons -->
     <div class="p-4 border-t border-navy-800 space-y-2">
       <button type="button" onclick="openCloudModal()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 text-xs font-extrabold transition-all border border-emerald-500/35">
         <i class="fa-solid fa-cloud-arrow-up"></i>
@@ -225,7 +217,7 @@
     </div>
   </aside>
 
-  <!-- TOP APP BAR (MOBILE & TABLET + QUICK ACCESS ON ALL VIEWPORTS) -->
+  <!-- TOP APP BAR (MOBILE & TABLET) -->
   <header class="lg:hidden sticky top-0 z-30 bg-navy-900/95 backdrop-blur-md text-white px-3 py-2.5 shadow-lg border-b border-navy-800 flex items-center justify-between gap-1.5 no-print">
     <div class="flex items-center gap-2 min-w-0">
       <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-black text-sm shadow shrink-0">
@@ -248,7 +240,7 @@
       </button>
       <button type="button" onclick="openCloudModal()" id="header-cloud-btn" aria-label="Nuvem" class="relative px-2.5 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-400/50 text-emerald-300 text-[11px] font-extrabold active:scale-95 transition flex items-center gap-1">
         <i class="fa-solid fa-cloud"></i>
-        <span>Nuvem</span>
+        <span id="mobile-cloud-label">Ligar Nuvem</span>
         <span id="mobile-cloud-dot" class="hidden w-2 h-2 rounded-full bg-emerald-400"></span>
       </button>
       <button type="button" onclick="openSettingsModal()" aria-label="Configurações" class="w-8 h-8 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 flex items-center justify-center text-slate-200 active:scale-95 transition">
@@ -278,7 +270,7 @@
                   <i class="fa-solid fa-calendar-check text-gold-400"></i> Escala 12×36
                 </span>
                 <button type="button" onclick="openCloudModal()" id="dash-cloud-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/25 text-xs font-extrabold transition">
-                  <i class="fa-solid fa-cloud"></i> <span>Nuvem Supabase</span>
+                  <i class="fa-solid fa-cloud"></i> <span>Ligar Nuvem</span>
                 </button>
               </div>
               <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Disciplina, estratégia e aprovação.</h2>
@@ -286,7 +278,6 @@
                 Seu ecossistema integrado para a GCM Campinas 2027 (VUNESP): cada estudo concluído agenda revisões automáticas e cada erro alimenta seu treinamento direcionado.
               </p>
 
-              <!-- Ações Rápidas -->
               <div class="flex flex-wrap items-center gap-2.5 pt-1 no-print">
                 <button type="button" onclick="switchTab('verticalizado')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:brightness-105 text-navy-950 font-black text-xs shadow-lg transition flex items-center gap-2 active:scale-95">
                   <i class="fa-solid fa-table-list"></i>
@@ -303,10 +294,9 @@
               </div>
             </div>
 
-            <!-- Cronómetro Líquido -->
             <div class="bg-navy-950/90 border border-navy-700 rounded-2xl p-4 flex flex-col items-center justify-center min-w-[235px] shadow-inner no-print">
               <span class="text-[11px] uppercase tracking-widest text-gold-400 font-bold mb-1">
-                <i class="fa-regular fa-clock mr-1"></i> Cronómetro Líquido
+                <i class="fa-regular fa-clock mr-1"></i> Cronômetro Líquido
               </span>
               <div id="timer-display" class="text-3xl font-black font-mono tracking-wider text-white my-1">00:00:00</div>
               <div class="flex items-center gap-2 mt-2 w-full">
@@ -373,7 +363,6 @@
           </div>
         </div>
 
-        <!-- Missão Diária + Principais Dificuldades -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <div class="lg:col-span-2 bg-navy-850 rounded-2xl p-5 shadow-lg border border-navy-800 flex flex-col justify-between">
             <div>
@@ -383,7 +372,6 @@
                 </span>
                 <span id="mission-shift-tip" class="text-xs font-medium text-slate-400">Escala: 12×36</span>
               </div>
-
               <div id="daily-mission-card" class="bg-navy-800/80 border border-navy-700 rounded-2xl p-4 sm:p-5 mt-2"></div>
             </div>
 
@@ -422,7 +410,7 @@
       </section>
 
       <!-- =========================================================
-           2. CICLO CONTÍNUO (CRONOGRAMA INTELIGENTE)
+           2. CICLO CONTÍNUO
       ========================================================= -->
       <section id="tab-cronograma" class="tab-section hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -449,11 +437,12 @@
             <div>
               <label class="block text-xs font-bold text-slate-300 mb-1">Matéria</label>
               <select id="cycle-materia" required class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 text-sm focus:outline-none focus:border-gold-500">
-                <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
+                <option value="Legislação Específica GCM Campinas / Leis Penais">Legislação Específica GCM Campinas / Leis Penais</option>
                 <option value="Língua Portuguesa">Língua Portuguesa</option>
                 <option value="Matemática e RLM">Matemática e RLM</option>
-                <option value="Direito Constitucional e Penal">Direito Constitucional e Penal</option>
+                <option value="Noções de Direito Constitucional e Administrativo">Noções de Direito Constitucional e Administrativo</option>
                 <option value="Conhecimentos Específicos GCM">Conhecimentos Específicos GCM</option>
+                <option value="Informática">Informática</option>
               </select>
             </div>
             <div>
@@ -490,61 +479,51 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 class="text-2xl font-black text-white">Estudos & Legislação</h2>
-            <p class="text-sm text-slate-400">Teoria, resumo simplificado, informação central, bizus, pontos importantes e legislação cobrada pela VUNESP.</p>
+            <p class="text-sm text-slate-400">Histórico de sessões estudadas por disciplina/assunto, letra da lei e bizus direcionados para a banca VUNESP.</p>
           </div>
           <div class="flex flex-wrap gap-2 no-print">
             <button type="button" onclick="switchTab('resumos')" class="px-4 py-2.5 rounded-xl bg-navy-850 hover:bg-navy-800 text-gold-400 border border-gold-500/40 text-xs font-extrabold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-wand-magic-sparkles"></i> Colar Texto & Gerar Resumo
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Criador de Resumos
             </button>
             <button type="button" onclick="toggleStudyForm()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
-              <i class="fa-solid fa-plus"></i> Novo Conteúdo / Lei
+              <i class="fa-solid fa-plus"></i> Registrar Estudo / Lei
             </button>
           </div>
         </div>
 
         <form id="form-add-study" onsubmit="addStudyContent(event)" class="hidden bg-navy-850 rounded-2xl p-5 shadow-xl border border-gold-500/40 space-y-4 no-print">
           <div class="flex items-center justify-between">
-            <h3 class="font-bold text-gold-400 text-sm">Cadastrar Conteúdo ou Artigo de Lei</h3>
+            <h3 class="font-bold text-gold-400 text-sm">Registrar Sessão de Estudo ou Artigo de Lei</h3>
             <button type="button" onclick="toggleStudyForm()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-300 mb-1">Disciplina</label>
-              <select id="study-materia" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-sm">
-                <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
-                <option value="Língua Portuguesa">Língua Portuguesa</option>
-                <option value="Matemática e RLM">Matemática e RLM</option>
-                <option value="Direito Constitucional e Penal">Direito Constitucional e Penal</option>
-                <option value="Conhecimentos Específicos GCM">Conhecimentos Específicos GCM</option>
-              </select>
+              <input id="study-materia" type="text" required placeholder="Ex: Lei Maria da Penha" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-300 mb-1">Assunto</label>
-              <input id="study-assunto" type="text" required placeholder="Ex: Princípios Mínimos das Guardas" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm" />
+              <input id="study-assunto" type="text" required placeholder="Ex: Art. 18-A - Tratamento Cruel" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Subassunto / Artigo</label>
-              <input id="study-subassunto" type="text" required placeholder="Ex: Art. 3º da Lei 13.022/2014" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm" />
+              <label class="block text-xs font-bold text-slate-300 mb-1">Referência / Data</label>
+              <input id="study-subassunto" type="text" value="VUNESP • GCM Campinas" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm" />
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Teoria / Número e Conteúdo do Artigo</label>
-              <textarea id="study-teoria" rows="3" required placeholder="Explicação ou texto literal da lei..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm"></textarea>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Letra da Lei / Teoria</label>
+              <textarea id="study-teoria" rows="3" required placeholder="Texto literal da lei ou teoria..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm"></textarea>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Resumo Simplificado & Informação Central</label>
-              <textarea id="study-resumo" rows="3" required placeholder="Resumo direto ao ponto para prova..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm"></textarea>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Observações do Assunto</label>
+              <textarea id="study-resumo" rows="3" required placeholder="Observações e parágrafos importantes..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm"></textarea>
             </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Bizu para Decorar (Mnemônico)</label>
-              <input id="study-bizu" type="text" required placeholder="Ex: Mnemônico P-P-P-C-U..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Pontos Importantes / Pegadinhas</label>
-              <input id="study-pontos" type="text" placeholder="Ex: VUNESP troca preventivo por ostensivo" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm" />
+              <label class="block text-xs font-bold text-slate-300 mb-1">Como Lembrar / Bizu / Pegadinha</label>
+              <input id="study-bizu" type="text" required placeholder="Ex: A banca costuma trocar com o art. 24 do ECA" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-300 mb-1">Link Legislação Oficial (Opcional)</label>
@@ -553,7 +532,7 @@
           </div>
           <div class="flex justify-end">
             <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs shadow">
-              Salvar Conteúdo
+              Salvar Estudo
             </button>
           </div>
         </form>
@@ -563,47 +542,47 @@
       </section>
 
       <!-- =========================================================
-           4A. EDITAL VERTICALIZADO (PDF + 4 CORES + TEORIA/REV/QUESTÕES)
+           4A. EDITAL VERTICALIZADO (PDF.JS + 4 CORES DE STATUS)
       ========================================================= -->
       <section id="tab-verticalizado" class="tab-section hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
           <div>
             <h2 class="text-2xl font-black text-white">Edital Verticalizado</h2>
-            <p class="text-sm text-slate-400">Importe PDF do edital, personalize 4 cores, marque Teoria / Revisão / Questões, guarde no site e imprima ou baixe.</p>
+            <p class="text-sm text-slate-400">Importe PDF ou texto do edital e marque o avanço com 4 status de cor: Não iniciado, Teoria lida, Questões feitas e Dominado.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <label for="vert-pdf-file-input" class="cursor-pointer px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow-lg transition flex items-center gap-1.5 active:scale-95">
               <i class="fa-solid fa-file-pdf"></i>
-              <span>Adicionar PDF</span>
+              <span>Importar PDF</span>
             </label>
             <input id="vert-pdf-file-input" type="file" accept=".pdf,application/pdf" onchange="handleVerticalPdfUpload(event)" class="hidden" />
-            <button type="button" onclick="loadVerticalPreset('gcm')" class="px-3.5 py-2 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-gold-400 text-xs font-bold transition">
+            <button type="button" onclick="loadVerticalPreset()" class="px-3.5 py-2 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-gold-400 text-xs font-bold transition">
               <i class="fa-solid fa-shield mr-1"></i> Modelo GCM Campinas
             </button>
             <button type="button" onclick="saveVerticalGuide(true)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition">
-              <i class="fa-solid fa-floppy-disk mr-1"></i> Guardar no Site
+              <i class="fa-solid fa-floppy-disk mr-1"></i> Salvar Edital
             </button>
             <button type="button" onclick="printTargetElement('vertical-sheet-preview')" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-300 text-xs font-extrabold shadow transition">
-              <i class="fa-solid fa-print mr-1"></i> Imprimir / Baixar
+              <i class="fa-solid fa-print mr-1"></i> Imprimir
             </button>
           </div>
         </div>
 
-        <!-- Importador de PDF + Fallback de Texto -->
+        <!-- Importador de PDF / Texto -->
         <div class="bg-gradient-to-br from-navy-850 to-navy-900 rounded-2xl p-5 shadow-xl border border-gold-500/40 space-y-4 no-print">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-navy-800 pb-3.5">
             <div class="space-y-1">
               <div class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-gold-400">
-                <i class="fa-solid fa-file-import"></i> Adicionar PDF do Edital
+                <i class="fa-solid fa-file-import"></i> Importar PDF ou Texto do Edital
               </div>
               <p class="text-xs text-slate-300">
-                Envie o <strong>.PDF</strong> do edital para extrair disciplinas e tópicos automaticamente no modelo verticalizado com suas 4 cores. Se o PDF for escaneado (imagem), use <strong>Colar Texto do Edital</strong>.
+                Envie o <strong>.PDF</strong> do edital ou cole o conteúdo programático para extrair disciplinas e tópicos automaticamente.
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
               <label for="vert-pdf-file-input" class="cursor-pointer px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-xs shadow transition flex items-center gap-2">
                 <i class="fa-solid fa-upload"></i>
-                <span>Adicionar PDF</span>
+                <span>Selecionar PDF</span>
               </label>
               <button type="button" onclick="toggleVerticalPdfFallbackText()" class="px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 font-bold text-xs transition flex items-center gap-1.5">
                 <i class="fa-solid fa-paste text-gold-400"></i>
@@ -620,197 +599,133 @@
           <div id="vert-pdf-fallback-panel" class="hidden bg-navy-950/90 rounded-xl p-4 border border-navy-700 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-extrabold text-gold-400">
-                <i class="fa-solid fa-keyboard mr-1"></i> Colar Texto do Edital (Fallback para PDF escaneado ou sem texto)
+                <i class="fa-solid fa-keyboard mr-1"></i> Colar Texto do Edital
               </span>
               <button type="button" onclick="fillSamplePdfEditalText()" class="text-[11px] font-bold text-gold-300 hover:underline">
                 Preencher exemplo GCM Campinas
               </button>
             </div>
-            <textarea id="vert-pdf-raw-paste" rows="6" placeholder="Cole aqui o conteúdo programático do edital (ex: LÍNGUA PORTUGUESA&#10;1. Interpretação de texto...&#10;LEGISLAÇÃO ESPECÍFICA&#10;1. Lei 13.022/2014...)" class="w-full rounded-xl bg-navy-900 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
+            <textarea id="vert-pdf-raw-paste" rows="5" placeholder="Cole aqui o conteúdo programático do edital..." class="w-full rounded-xl bg-navy-900 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
             <div class="flex justify-end">
               <button type="button" onclick="parseRawEditalTextIntoVertical()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-xs shadow transition flex items-center gap-1.5">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> Montar Edital Verticalizado & Guardar
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Extrair Tópicos & Salvar
               </button>
             </div>
           </div>
-        </div>
 
-        <!-- 4 Cores Personalizadas, Metadados e Adição Manual -->
-        <div class="bg-navy-850 rounded-2xl p-5 shadow-xl border border-navy-800 space-y-5 no-print">
-          <div class="flex items-center justify-between border-b border-navy-800 pb-3">
-            <h3 class="font-extrabold text-sm text-gold-400 flex items-center gap-2">
-              <i class="fa-solid fa-palette"></i> 4 Cores Personalizadas e Dados do Edital Verticalizado
-            </h3>
-            <span class="text-[11px] text-slate-400">Guardado localmente e na nuvem Supabase</span>
-          </div>
-
-          <!-- 4 Seletores de Cores -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="bg-navy-900 p-3 rounded-xl border border-navy-800 flex items-center justify-between">
-              <div>
-                <label for="vert-color-primary" class="block text-xs font-bold text-white">Cor Principal</label>
-                <span class="text-[10px] text-slate-400">Cabeçalho e títulos</span>
-              </div>
-              <input id="vert-color-primary" type="color" value="#0F1A2E" oninput="updateVerticalColorsFromInputs()" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0" />
-            </div>
-
-            <div class="bg-navy-900 p-3 rounded-xl border border-navy-800 flex items-center justify-between">
-              <div>
-                <label for="vert-color-accent" class="block text-xs font-bold text-white">Cor de Destaque</label>
-                <span class="text-[10px] text-slate-400">Bordas, badges e foco</span>
-              </div>
-              <input id="vert-color-accent" type="color" value="#D4AF37" oninput="updateVerticalColorsFromInputs()" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0" />
-            </div>
-
-            <div class="bg-navy-900 p-3 rounded-xl border border-navy-800 flex items-center justify-between">
-              <div>
-                <label for="vert-color-header" class="block text-xs font-bold text-white">Cor da Tabela</label>
-                <span class="text-[10px] text-slate-400">Cabeçalho das colunas</span>
-              </div>
-              <input id="vert-color-header" type="color" value="#16243E" oninput="updateVerticalColorsFromInputs()" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0" />
-            </div>
-
-            <div class="bg-navy-900 p-3 rounded-xl border border-navy-800 flex items-center justify-between">
-              <div>
-                <label for="vert-color-surface" class="block text-xs font-bold text-white">Fundo dos Cartões</label>
-                <span class="text-[10px] text-slate-400">Superfície da folha</span>
-              </div>
-              <input id="vert-color-surface" type="color" value="#0A1324" oninput="updateVerticalColorsFromInputs()" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0" />
-            </div>
-          </div>
-
-          <!-- Campos do Cabeçalho -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Título do Concurso</label>
-              <input id="vert-title" type="text" oninput="syncVerticalMeta()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Banca / Edital</label>
-              <input id="vert-banca" type="text" oninput="syncVerticalMeta()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Data da Prova / Escala</label>
-              <input id="vert-date" type="text" oninput="syncVerticalMeta()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Etapas / TAF</label>
-              <input id="vert-stages" type="text" oninput="syncVerticalMeta()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold" />
-            </div>
-          </div>
-
-          <!-- Adicionar Nova Disciplina ou Tópico -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2 border-t border-navy-800">
-            <form onsubmit="addVerticalSubject(event)" class="bg-navy-900/90 p-4 rounded-xl border border-navy-800 space-y-2.5">
-              <div class="text-xs font-extrabold text-gold-400"><i class="fa-solid fa-folder-plus mr-1"></i> Adicionar Nova Disciplina</div>
+          <!-- Adicionar Disciplina ou Tópico Manual -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2">
+            <form onsubmit="addVerticalSubject(event)" class="bg-navy-900/90 p-3.5 rounded-xl border border-navy-800 space-y-2">
+              <div class="text-xs font-extrabold text-gold-400"><i class="fa-solid fa-folder-plus mr-1"></i> Nova Disciplina</div>
               <div class="flex flex-col sm:flex-row gap-2">
                 <input id="vert-new-subject" type="text" required placeholder="Ex: Legislação Municipal de Campinas" class="flex-1 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
-                <input id="vert-new-weight" type="text" placeholder="Peso/Questões (ex: 15Q)" class="sm:w-32 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
-                <button type="submit" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs shrink-0">
-                  + Disciplina
-                </button>
+                <button type="submit" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs shrink-0">+ Disciplina</button>
               </div>
             </form>
 
-            <form onsubmit="addVerticalTopic(event)" class="bg-navy-900/90 p-4 rounded-xl border border-navy-800 space-y-2.5">
-              <div class="text-xs font-extrabold text-gold-400"><i class="fa-solid fa-list-ul mr-1"></i> Adicionar Tópico Programático</div>
+            <form onsubmit="addVerticalTopic(event)" class="bg-navy-900/90 p-3.5 rounded-xl border border-navy-800 space-y-2">
+              <div class="text-xs font-extrabold text-gold-400"><i class="fa-solid fa-list-ul mr-1"></i> Novo Tópico Programático</div>
               <div class="flex flex-col sm:flex-row gap-2">
                 <select id="vert-topic-subject-select" class="sm:w-44 rounded-xl bg-navy-950 border border-navy-700 text-white px-2.5 py-2 text-xs font-semibold"></select>
-                <input id="vert-new-topic-text" type="text" required placeholder="Digite ou cole o tópico do edital..." class="flex-1 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
-                <button type="submit" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-400 font-extrabold text-xs shrink-0">
-                  + Tópico
-                </button>
+                <input id="vert-new-topic-text" type="text" required placeholder="Digite o tópico do edital..." class="flex-1 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-400 font-extrabold text-xs shrink-0">+ Tópico</button>
               </div>
             </form>
           </div>
         </div>
 
-        <!-- Folha Renderizada do Edital Verticalizado -->
-        <div id="vertical-sheet-preview" class="print-target rounded-2xl overflow-hidden shadow-2xl border border-navy-800"></div>
+        <!-- Folha Renderizada do Edital Verticalizado com 4 Status de Cor -->
+        <div id="vertical-sheet-preview" class="print-target rounded-2xl overflow-hidden shadow-2xl border border-navy-800 bg-navy-900"></div>
       </section>
 
       <!-- =========================================================
-           4B. CRIADOR DE RESUMOS (REVISÃO BIZURADA + SOMA POR ASSUNTO)
+           4B. CRIADOR DE RESUMOS (REVISÃO BIZURADA — SOMA POR DISCIPLINA)
       ========================================================= -->
       <section id="tab-resumos" class="tab-section hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
           <div>
             <h2 class="text-2xl font-black text-white">Criador de Resumos (Revisão Bizurada)</h2>
-            <p class="text-sm text-slate-400">Gere resumos no formato <strong>REVISÃO BIZURADA</strong> (tópicos numerados, marcadores <code class="text-gold-400">→</code>, tabela, memorização/pegadinha/bizu e revisão final) e <strong>some novos resumos do mesmo assunto com 1 clique</strong>.</p>
+            <p class="text-sm text-slate-400">
+              Preencha os campos na ordem abaixo. Se <strong>Assunto</strong> ficar vazio, não aparece nada de assunto. O botão <strong class="text-emerald-400">Somar na Mesma Disciplina</strong> une automaticamente conteúdos da <strong>mesma Disciplina</strong>.
+            </p>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Formulário com exatamente os 5 campos na ordem solicitada -->
           <div class="lg:col-span-5 space-y-4 no-print">
             <form id="form-generate-summary" onsubmit="generateAndSaveSummary(event)" class="bg-navy-850 rounded-2xl p-5 shadow-xl border border-gold-500/40 space-y-4">
               <div class="flex items-center justify-between border-b border-navy-800 pb-3">
                 <h3 class="font-extrabold text-sm text-gold-400 flex items-center gap-2">
-                  <i class="fa-solid fa-file-import"></i> Colar Conteúdo para Resumo
+                  <i class="fa-solid fa-file-pen"></i> Dados da Revisão Bizurada
                 </h3>
                 <button type="button" onclick="fillSampleSummaryInput()" class="text-[11px] font-bold text-gold-300 hover:underline">
                   Preencher exemplo
                 </button>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-slate-300 mb-1">Disciplina / Matéria</label>
-                  <input id="sum-materia" type="text" required placeholder="Ex: Língua Portuguesa" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-300 mb-1">Assunto (Chave de Soma)</label>
-                  <input id="sum-assunto" type="text" required placeholder="Ex: Classes de Palavras" oninput="updateMergeTargetHint()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold text-slate-300 mb-1">Título do Bloco / Subtema</label>
-                  <input id="sum-titulo" type="text" required placeholder="Ex: Preposição e Conjunção" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
-                </div>
-                <div>
-                  <label class="block text-xs font-bold text-slate-300 mb-1">Banca / Observação</label>
-                  <input id="sum-banca" type="text" value="VUNESP • GCM Campinas" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
-                </div>
-              </div>
-
+              <!-- 1) Disciplina -->
               <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1">Cole aqui o Conteúdo Bruto</label>
-                <textarea id="sum-raw-text" rows="7" required placeholder="Cole aqui artigos de lei, teoria de português ou anotações..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2.5 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
+                <label for="sum-disciplina" class="block text-xs font-extrabold text-white mb-1">1. Disciplina <span class="text-gold-400">*</span></label>
+                <input id="sum-disciplina" type="text" required placeholder="Ex: Lei Maria da Penha ou Língua Portuguesa" oninput="updateDisciplineMergeBanner()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2.5 text-xs font-semibold focus:outline-none focus:border-gold-500" />
               </div>
 
+              <!-- 2) Assunto (Opcional) -->
               <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1">COMO LEMBRAR / PEGADINHA / BIZU (Opcional)</label>
-                <input id="sum-bizu-extra" type="text" placeholder="Ex: Cardinal = quantidade; ordinal = ordem..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
+                <label for="sum-assunto" class="block text-xs font-extrabold text-slate-200 mb-1">2. Assunto <span class="text-slate-400 font-normal">(opcional — deixe vazio se não houver)</span></label>
+                <input id="sum-assunto" type="text" placeholder="Ex: Crase, Artigo 18-A... (se vazio, não aparece na revisão)" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2.5 text-xs font-semibold focus:outline-none focus:border-gold-500" />
               </div>
 
-              <div id="merge-target-banner" class="hidden rounded-xl p-3 bg-emerald-500/10 border border-emerald-500/35 text-xs text-emerald-200 flex items-center justify-between gap-2">
-                <span id="merge-target-text">Assunto já existe na biblioteca!</span>
-                <button type="button" onclick="appendInputToExistingSubject()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] shrink-0 transition flex items-center gap-1">
-                  <i class="fa-solid fa-layer-group"></i> Somar neste Assunto
+              <!-- 3) Letra da Lei/Teoria da disciplina -->
+              <div>
+                <label for="sum-letra-teoria" class="block text-xs font-extrabold text-white mb-1">3. Letra da Lei/Teoria da disciplina</label>
+                <textarea id="sum-letra-teoria" rows="4" placeholder="Ex: Artigo 18-A&#10;Tratamento Cruel ou degradante e castigo físico" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2.5 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
+              </div>
+
+              <!-- 4) Observações do assunto -->
+              <div>
+                <label for="sum-observacoes" class="block text-xs font-extrabold text-white mb-1">4. Observações do assunto</label>
+                <textarea id="sum-observacoes" rows="3" placeholder="Ex: §2 não é permitido agredir menor de idade." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2.5 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
+              </div>
+
+              <!-- 5) Como lembrar/Bizu/Pegadinha -->
+              <div>
+                <label for="sum-bizu-pegadinha" class="block text-xs font-extrabold text-white mb-1">5. Como lembrar/Bizu/Pegadinha</label>
+                <textarea id="sum-bizu-pegadinha" rows="3" placeholder="Ex: a banca costuma trocar com o artigo 24 do ECA" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2.5 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
+              </div>
+
+              <!-- Banner dinâmico quando a Disciplina já existe salva -->
+              <div id="merge-discipline-banner" class="hidden rounded-xl p-3 bg-emerald-500/15 border border-emerald-500/45 text-xs text-emerald-200 flex items-center justify-between gap-2">
+                <span id="merge-discipline-text" class="leading-snug">Disciplina já possui resumo salvo!</span>
+                <button type="button" onclick="appendInputToExistingDiscipline()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] shrink-0 transition flex items-center gap-1 shadow">
+                  <i class="fa-solid fa-plus"></i> Somar Agora
                 </button>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <button type="submit" class="py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:brightness-105 text-navy-950 font-black text-xs shadow-lg transition flex items-center justify-center gap-2">
-                  <i class="fa-solid fa-wand-magic-sparkles"></i> Gerar & Guardar Novo
+              <!-- Botões do Formulário (Botão de Somar sempre presente e funcional pela mesma Disciplina) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <button type="submit" class="py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:brightness-105 text-navy-950 font-black text-xs shadow-lg transition flex items-center justify-center gap-2 active:scale-95">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                  <span>✨ Gerar & Guardar Novo</span>
                 </button>
-                <button type="button" onclick="appendInputToExistingSubject()" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs shadow-lg transition flex items-center justify-center gap-2">
-                  <i class="fa-solid fa-plus-circle"></i> Somar no Mesmo Assunto
+                <button type="button" id="btn-sum-same-discipline" onclick="appendInputToExistingDiscipline()" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs shadow-lg transition flex items-center justify-center gap-2 active:scale-95">
+                  <i class="fa-solid fa-layer-group"></i>
+                  <span>➕ Somar na Mesma Disciplina</span>
                 </button>
               </div>
             </form>
           </div>
 
+          <!-- Visualizador da Revisão Gerada + Biblioteca por Disciplina -->
           <div class="lg:col-span-7 space-y-5">
             <div id="active-summary-viewer" class="print-target bg-navy-850 rounded-2xl p-5 sm:p-6 shadow-xl border border-navy-800 space-y-4"></div>
 
             <div class="bg-navy-850 rounded-2xl p-5 shadow-xl border border-navy-800 space-y-3 no-print">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="font-extrabold text-sm text-white flex items-center gap-2">
-                  <i class="fa-solid fa-folder-open text-gold-400"></i> Resumos Guardados no Site (<span id="saved-summaries-count">0</span>)
+                  <i class="fa-solid fa-folder-open text-gold-400"></i> Resumos Salvos por Disciplina (<span id="saved-summaries-count">0</span>)
                 </h3>
-                <span class="text-[11px] text-slate-400">Clique em "Somar" para unir resumos iguais com 1 clique</span>
+                <span class="text-[11px] text-slate-400">Clique em "Ver" ou use "Somar" para unir da mesma disciplina</span>
               </div>
               <div id="saved-summaries-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
             </div>
@@ -845,6 +760,7 @@
               <select id="filter-question-materia" onchange="renderCurrentQuestion(0)" class="rounded-xl bg-navy-950 border border-navy-700 px-3 py-2 text-xs font-semibold text-white focus:border-gold-500 focus:outline-none">
                 <option value="TODAS">Todas as Matérias</option>
                 <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
+                <option value="Lei Maria da Penha">Lei Maria da Penha</option>
                 <option value="Língua Portuguesa">Língua Portuguesa</option>
                 <option value="Matemática e RLM">Matemática e RLM</option>
                 <option value="Direito Constitucional e Penal">Direito Constitucional e Penal</option>
@@ -863,12 +779,7 @@
               <button type="button" onclick="toggleNewQuestionForm()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <select id="nq-materia" class="rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold">
-                <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
-                <option value="Língua Portuguesa">Língua Portuguesa</option>
-                <option value="Matemática e RLM">Matemática e RLM</option>
-                <option value="Direito Constitucional e Penal">Direito Constitucional e Penal</option>
-              </select>
+              <input id="nq-materia" type="text" required value="Legislação Específica (Lei 13.022/14)" placeholder="Disciplina" class="rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold" />
               <input id="nq-assunto" type="text" required placeholder="Assunto (ex: Atribuições da GCM)" class="rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
               <input id="nq-banca" type="text" value="VUNESP" required placeholder="Banca" class="rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
             </div>
@@ -941,11 +852,11 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-xl font-black text-white">Flashcards / Anki</h2>
-                <p class="text-xs text-slate-400">Memorização ativa com exportação CSV para Anki</p>
+                <p class="text-xs text-slate-400">Memorização ativa com exportação CSV/TXT para Anki</p>
               </div>
               <div class="flex items-center gap-2 no-print">
                 <button type="button" onclick="exportAnkiCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
-                  <i class="fa-solid fa-file-csv"></i> Exportar Anki
+                  <i class="fa-solid fa-file-export"></i> Exportar Anki
                 </button>
                 <button type="button" onclick="toggleFlashcardForm()" class="px-3 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-sm transition">
                   <i class="fa-solid fa-plus"></i> Criar
@@ -958,7 +869,7 @@
                 <span class="text-xs font-bold text-gold-400">Novo Cartão de Memória</span>
                 <button type="button" onclick="toggleFlashcardForm()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
               </div>
-              <input id="fc-materia" type="text" required placeholder="Matéria (ex: Lei 13.022/2014)" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
+              <input id="fc-materia" type="text" required placeholder="Disciplina (ex: Lei Maria da Penha)" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
               <textarea id="fc-front" rows="2" required placeholder="Frente (Pergunta ou Artigo incompleto)..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs"></textarea>
               <textarea id="fc-back" rows="2" required placeholder="Verso (Resposta direta e bizu)..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs"></textarea>
               <button type="submit" class="w-full py-2 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-xs">Salvar Flashcard</button>
@@ -1042,7 +953,7 @@
     <div class="bg-navy-850 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-navy-700 text-slate-100">
       <div class="sticky top-0 bg-navy-900 border-b border-navy-800 text-white px-5 py-4 flex items-center justify-between z-10">
         <div>
-          <span id="modal-study-materia" class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Matéria</span>
+          <span id="modal-study-materia" class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Disciplina</span>
           <h3 id="modal-study-title" class="font-extrabold text-lg leading-tight text-white">Assunto</h3>
         </div>
         <button type="button" onclick="closeStudyModal()" class="w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 flex items-center justify-center">
@@ -1168,10 +1079,10 @@
 
         <div class="grid grid-cols-2 gap-2.5 pt-1">
           <button type="button" onclick="pullFromSupabase(true)" class="py-2.5 px-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-emerald-500/40 text-emerald-300 font-extrabold text-xs transition flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-cloud-arrow-down"></i> Baixar da Nuvem
+            <i class="fa-solid fa-cloud-arrow-down"></i> Baixar da Nuvem (Pull)
           </button>
           <button type="button" onclick="pushToSupabase(true)" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition flex items-center justify-center gap-1.5 shadow">
-            <i class="fa-solid fa-cloud-arrow-up"></i> Enviar para a Nuvem
+            <i class="fa-solid fa-cloud-arrow-up"></i> Enviar para a Nuvem (Push)
           </button>
         </div>
 
@@ -1188,10 +1099,10 @@
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT: CORE ENGINE, PDF LOADER & SUPABASE SYNC
+       JAVASCRIPT: CORE ENGINE, REVISÃO BIZURADA & SUPABASE SYNC
   ========================================================= -->
   <script>
-    const STORAGE_KEY = 'operacao_aprova_gcm_campinas_v5_data';
+    const STORAGE_KEY = 'operacao_aprova_gcm_campinas_v6_data';
     const CLOUD_CFG_KEY = 'operacao_aprova_supabase_cfg_v2';
     const DEFAULT_SUPABASE_URL = 'https://xachtinasfekiqbajgv.supabase.co';
     const DEFAULT_SUPABASE_TABLE = 'operacao_aprova_sync';
@@ -1202,11 +1113,27 @@
 
     let pdfjsLoadPromise = null;
     let cloudPushTimer = null;
-    let lastSyncLabel = 'Local';
+    let isCloudSyncing = false;
+    let lastSyncLabel = '';
 
-    /**
-     * Loads PDF.js safely on demand with a single shared promise and worker fallback.
-     */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeDisciplineKey(disciplina) {
+      return String(disciplina || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+    }
+
     function ensurePdfJsLoaded() {
       if (window.pdfjsLib && typeof window.pdfjsLib.getDocument === 'function') {
         try {
@@ -1265,46 +1192,43 @@
       return pdfjsLoadPromise;
     }
 
+    // 4 status colors for Edital Verticalizado
+    const VERTICAL_STATUS_META = [
+      { code: 0, label: 'Não iniciado', badgeClass: 'bg-slate-800 text-slate-300 border-slate-600', dotClass: 'bg-slate-500' },
+      { code: 1, label: 'Teoria lida', badgeClass: 'bg-blue-500/20 text-blue-300 border-blue-400/50', dotClass: 'bg-blue-400' },
+      { code: 2, label: 'Questões feitas', badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-400/50', dotClass: 'bg-amber-400' },
+      { code: 3, label: 'Dominado', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50', dotClass: 'bg-emerald-400' }
+    ];
+
     function getGCMVerticalPreset() {
       return {
         title: 'EDITAL VERTICALIZADO — GCM CAMPINAS 2027',
         banca: 'Banca VUNESP • Guarda Civil Municipal',
         date: 'Preparação Estratégica 2027 • Escala 12×36',
-        stages: 'Objetiva, TAF, Saúde, Psicológico, Inv. Social',
-        colors: {
-          primary: '#0F1A2E',
-          accent: '#D4AF37',
-          header: '#16243E',
-          surface: '#0A1324'
-        },
         subjects: [
           {
             id: 'vs_gcm_1',
-            name: 'LEGISLAÇÃO ESPECÍFICA (LEI 13.022/2014)',
-            weight: 'Foco Alto',
+            name: 'LEGISLAÇÃO ESPECÍFICA (LEI 13.022/14 & LEI MARIA DA PENHA)',
             topics: [
-              { id: 'vt1', text: '1. Princípios mínimos de atuação das guardas municipais (Art. 3º: proteção DH, preservação da vida, patrulhamento preventivo, compromisso social, uso progressivo da força).', theory: true, review: false, questions: false },
-              { id: 'vt2', text: '2. Competências gerais e específicas das guardas municipais (Arts. 4º e 5º) e integração com órgãos de segurança.', theory: true, review: false, questions: false },
-              { id: 'vt3', text: '3. Requisitos básicos para investidura (Art. 10: nacionalidade brasileira, nível médio, 18 anos, aptidão física/mental/psicológica) e controle.', theory: false, review: false, questions: false }
+              { id: 'vt1', text: '1. Lei Federal nº 13.022/2014 (Princípios mínimos, competências e requisitos para investidura).', status: 1 },
+              { id: 'vt2', text: '2. Lei Maria da Penha (Lei 11.340/2006) e medidas protetivas de urgência.', status: 2 },
+              { id: 'vt3', text: '3. Estatuto da Criança e do Adolescente (Lei 8.069/1990) e Lei Henry Borel (Art. 18-A).', status: 0 }
             ]
           },
           {
             id: 'vs_gcm_2',
             name: 'LÍNGUA PORTUGUESA (ESTILO VUNESP)',
-            weight: 'Peso Alto',
             topics: [
-              { id: 'vt4', text: '1. Interpretação e compreensão de texto; relações semânticas, conjunções (adversativas, concessivas, conclusivas) e reescrita.', theory: true, review: false, questions: false },
-              { id: 'vt5', text: '2. Concordância verbal e nominal, regência verbal e nominal, ocorrência da crase e colocação pronominal.', theory: false, review: false, questions: false },
-              { id: 'vt6', text: '3. Pontuação (vírgula), ortografia oficial e análise sintática essencial.', theory: false, review: false, questions: false }
+              { id: 'vt4', text: '1. Interpretação de texto, conjunções (adversativas e concessivas) e reescrita.', status: 1 },
+              { id: 'vt5', text: '2. Concordância verbal/nominal, regência, crase e colocação pronominal.', status: 0 }
             ]
           },
           {
             id: 'vs_gcm_3',
-            name: 'DIREITO CONSTITUCIONAL, PENAL E TRÂNSITO (CTB)',
-            weight: 'Essencial',
+            name: 'DIREITO CONSTITUCIONAL, ADMINISTRATIVO E INFORMÁTICA',
             topics: [
-              { id: 'vt7', text: '1. Direitos e garantias fundamentais (Art. 5º CF/88) e Segurança Pública (Art. 144, § 8º CF/88 + entendimento STF / SUSP).', theory: false, review: false, questions: false },
-              { id: 'vt8', text: '2. Crimes contra a Administração Pública, crimes contra a pessoa/patrimônio e noções do Código de Trânsito Brasileiro (CTB).', theory: false, review: false, questions: false }
+              { id: 'vt6', text: '1. Direitos fundamentais (Art. 5º CF/88) e Segurança Pública (Art. 144, § 8º CF/88).', status: 3 },
+              { id: 'vt7', text: '2. Princípios da Administração Pública (LIMPE) e Noções de Informática.', status: 0 }
             ]
           }
         ]
@@ -1323,8 +1247,8 @@
       cycle: [
         {
           id: 'c1',
-          materia: 'Legislação Específica (Lei 13.022/14)',
-          assunto: 'Princípios Mínimos e Competências Gerais',
+          materia: 'Legislação Específica GCM Campinas / Leis Penais',
+          assunto: 'Lei 13.022/14 e Lei Maria da Penha',
           minutos: 60,
           prioridade: 'Alta',
           completedCount: 1,
@@ -1341,7 +1265,7 @@
         },
         {
           id: 'c3',
-          materia: 'Direito Constitucional e Penal',
+          materia: 'Noções de Direito Constitucional e Administrativo',
           assunto: 'Art. 5º CF/88 e Art. 144 (Segurança Pública)',
           minutos: 60,
           prioridade: 'Alta',
@@ -1365,51 +1289,46 @@
           prioridade: 'Alta',
           completedCount: 0,
           lastStudied: 'Pendente'
+        },
+        {
+          id: 'c6',
+          materia: 'Informática',
+          assunto: 'MS Office, Navegadores e Segurança da Informação',
+          minutos: 40,
+          prioridade: 'Média',
+          completedCount: 0,
+          lastStudied: 'Pendente'
         }
       ],
       studyContents: [
         {
           id: 's1',
-          materia: 'Legislação Específica (Lei 13.022/14)',
-          assunto: 'Princípios Mínimos de Atuação das Guardas',
-          subassunto: 'Art. 3º do Estatuto Geral das Guardas Municipais',
-          teoria: 'Art. 3º São princípios mínimos de atuação das guardas municipais: I - proteção dos direitos humanos fundamentais, do exercício da cidadania e das liberdades públicas; II - preservação da vida, redução do sofrimento e diminuição das perdas; III - patrulhamento preventivo; IV - compromisso com a evolução social da comunidade; e V - uso progressivo da força.',
-          resumo: 'A VUNESP adora trocar "patrulhamento preventivo" por "ostensivo/repressivo" ou "uso progressivo da força" por "uso irrestrito". A guarda atua preventivamente e respeitando os direitos humanos.',
-          bizu: 'Mnemônico "P-P-P-C-U": Proteção DH, Preservação da vida, Patrulhamento preventivo, Compromisso social, Uso progressivo da força.',
-          pontos: 'Não é polícia ostensiva repressiva nos moldes da PM; o foco é preventivo e comunitário.',
-          link: 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13022.htm'
+          materia: 'Lei Maria da Penha',
+          assunto: 'Artigo 18-A - Tratamento Cruel ou Degradante',
+          subassunto: 'VUNESP • GCM Campinas 2027',
+          teoria: 'Artigo 18-A\nTratamento Cruel ou degradante e castigo físico',
+          resumo: '§2 não é permitido agredir menor de idade.',
+          bizu: 'a banca costuma trocar com o artigo 24 do ECA',
+          link: 'https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm'
         },
         {
           id: 's2',
-          materia: 'Língua Portuguesa',
-          assunto: 'Conjunções e Sentido Lógico (VUNESP)',
-          subassunto: 'Conjunções Adversativas e Concessivas',
-          teoria: 'A banca VUNESP cobra frequentemente a substituição de conectivos sem alteração de sentido. Adversativas (mas, porém, contudo, todavia, entretanto) indicam oposição com ênfase na segunda oração. Concessivas (embora, conquanto, ainda que, posto que) indicam oposição sem anular a ideia principal.',
-          resumo: 'Nunca troque "mas" por "embora" diretamente sem ajustar o modo verbal (Indicativo -> Subjuntivo). "Posto que" na VUNESP tem valor CONCESSIVO (equivalente a "embora"), não causal!',
-          bizu: 'BIZU VUNESP: "POSTO QUE" = EMBORA (Concessão). Cai em 8 de cada 10 provas!',
-          pontos: 'Atenção ao verbo no subjuntivo após "embora / conquanto / posto que".',
-          link: ''
+          materia: 'Legislação Específica (Lei 13.022/14)',
+          assunto: 'Princípios Mínimos de Atuação das Guardas',
+          subassunto: 'Art. 3º do Estatuto Geral das Guardas Municipais',
+          teoria: 'Art. 3º São princípios mínimos de atuação das guardas municipais: I - proteção dos direitos humanos fundamentais; II - preservação da vida; III - patrulhamento preventivo; IV - compromisso com a evolução social da comunidade; e V - uso progressivo da força.',
+          resumo: 'A guarda atua preventivamente e respeitando os direitos humanos.',
+          bizu: 'Mnemônico "P-P-P-C-U": Proteção DH, Preservação da vida, Patrulhamento preventivo, Compromisso social, Uso progressivo da força.',
+          link: 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13022.htm'
         },
         {
           id: 's3',
-          materia: 'Direito Constitucional e Penal',
-          assunto: 'Segurança Pública na Constituição Federal',
-          subassunto: 'Art. 144, § 8º da CF/88',
-          teoria: 'Art. 144, § 8º: Os Municípios poderão constituir guardas municipais destinadas à proteção de seus bens, serviços e instalações, conforme dispuser a lei. O STF (RE 846.854 / ADPF 995) reconheceu que as Guardas Municipais integram o Sistema Único de Segurança Pública (SUSP) e exercem policiamento preventivo e comunitário.',
-          resumo: 'Literalidade da CF/88: proteção de bens, serviços e instalações. Jurisprudência STF: integram o SUSP e podem realizar busca pessoal quando houver fundada suspeita ligada às suas atribuições.',
-          bizu: 'CF/88 = B-S-I (Bens, Serviços e Instalações). Lei 13.022/14 = Proteção sistêmica da população!',
-          pontos: 'STF reconheceu a constitucionalidade do policiamento comunitário urbano pela GCM.',
-          link: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
-        },
-        {
-          id: 's4',
-          materia: 'Matemática e RLM',
-          assunto: 'Porcentagem e Aumentos Sucessivos',
-          subassunto: 'Fator de Multiplicação VUNESP',
-          teoria: 'Para calcular aumentos ou descontos sucessivos rapidamente: multiplique os fatores. Aumento de 20% = × 1,20. Desconto de 15% = × 0,85. Dois aumentos seguidos de 10% NÃO somam 20%, mas sim 1,10 × 1,10 = 1,21 (21%).',
-          resumo: 'Sempre use valor base 100 quando a questão não der o valor inicial. Exemplo: produto custa R$ 100 -> sobe 20% (R$ 120) -> cai 20% (R$ 96). Prejuízo de 4%.',
-          bizu: 'Sobe 10% e cai 10% nunca volta ao zero: sempre dá perda de 1% (0,99)!',
-          pontos: 'Cuidado com percentuais incidentes sobre bases diferentes.',
+          materia: 'Língua Portuguesa',
+          assunto: 'Conjunções e Sentido Lógico (VUNESP)',
+          subassunto: 'Conjunções Adversativas e Concessivas',
+          teoria: 'Adversativas (mas, porém, contudo, todavia, entretanto) indicam oposição com ênfase na segunda oração. Concessivas (embora, conquanto, ainda que, posto que) indicam oposição sem anular a ideia principal.',
+          resumo: 'Nunca troque "mas" por "embora" diretamente sem ajustar o modo verbal (Indicativo -> Subjuntivo).',
+          bizu: 'BIZU VUNESP: "POSTO QUE" = EMBORA (Concessão). Cai em 8 de cada 10 provas!',
           link: ''
         }
       ],
@@ -1417,30 +1336,17 @@
       summaries: [
         {
           id: 'sum_init_1',
-          materia: 'Língua Portuguesa',
-          assunto: 'Classes de Palavras',
-          titulo: 'REVISÃO BIZURADA — Classes de Palavras (Parte 1)',
-          banca: 'VUNESP • GCM Campinas',
+          disciplina: 'Lei Maria da Penha',
           createdAt: 'Hoje',
-          mergedCount: 1,
-          sections: [
+          blocks: [
             {
-              heading: '1. NUMERAL E PRONOME',
-              bullets: [
-                '→ Numeral: palavra que indica a quantidade exata de seres ou a ordem de sucessão numa série (cardinal, ordinal, multiplicativo, fracionário).',
-                '→ Pronome: palavra variável em gênero, número e pessoa que substitui ou acompanha um substantivo, indicando-o como pessoa do discurso.'
-              ]
+              id: 'blk_init_1',
+              assunto: '',
+              letraTeoria: 'Artigo 18-A\nTratamento Cruel ou degradante e castigo físico',
+              observacoes: '§2 não é permitido agredir menor de idade.',
+              bizuPegadinha: 'a banca costuma trocar com o artigo 24 do ECA'
             }
-          ],
-          bizu: 'COMO LEMBRAR: cardinal = quantidade; ordinal = ordem; multiplicativo = multiplicação; fracionário = parte de um todo.',
-          pegadinha: 'PEGADINHA: pronome substantivo substitui o substantivo; pronome adjetivo acompanha o substantivo.',
-          revisaoFinal: 'REVISÃO FINAL: numeral = quantidade/ordem; pronome = substitui ou acompanha nome; contexto define a classe.',
-          tableRows: [
-            { col1: 'Cardinal / Ordinal', col2: 'um, dois / primeiro, décimo', col3: 'Quantidade absoluta / ordem' },
-            { col1: 'Pronome Substantivo', col2: 'Substitui o nome ("eles")', col3: 'Não vem junto do substantivo' },
-            { col1: 'Pronome Adjetivo', col2: 'Acompanha o nome ("aqueles garotos")', col3: 'Determina o substantivo' }
-          ],
-          rawText: 'Numeral indica quantidade ou ordem. Pronome substitui ou acompanha substantivo.'
+          ]
         }
       ],
       questions: [
@@ -1454,10 +1360,10 @@
             'Policiamento ostensivo repressivo e investigação de infrações penais comuns.',
             'Patrulhamento preventivo e uso progressivo da força.',
             'Substituição das polícias militares no policiamento de fronteiras estaduais.',
-            'Uso irrestrito da força letal para contenção de distúrbios civis.'
+            'Uso irrestrito da força letal para contenção de disturbios civis.'
           ],
           correta: 1,
-          comentario: 'Art. 3º da Lei 13.022/2014: São princípios mínimos o patrulhamento preventivo (inciso III) e o uso progressivo da força (inciso V). Investigação cabe à Polícia Civil/Federal.'
+          comentario: 'Art. 3º da Lei 13.022/2014: São princípios mínimos o patrulhamento preventivo (inciso III) e o uso progressivo da força (inciso V).'
         },
         {
           id: 'q2',
@@ -1472,7 +1378,7 @@
             'Condição, podendo ser substituída por "caso".'
           ],
           correta: 2,
-          comentario: 'Clássica pegadinha da VUNESP! "Posto que" seguido de verbo no subjuntivo ("estivesse") tem valor CONCESSIVO, equivalendo a "embora", "ainda que" ou "conquanto".'
+          comentario: '"Posto que" seguido de verbo no subjuntivo ("estivesse") tem valor CONCESSIVO, equivalendo a "embora", "ainda que" ou "conquanto".'
         },
         {
           id: 'q3',
@@ -1517,7 +1423,7 @@
             'Aptidão física, mental e psicológica.'
           ],
           correta: 2,
-          comentario: 'Atenção! O art. 10, inciso IV da Lei 13.022/2014 exige idade mínima de 18 (dezoito) anos, e não 21 anos!'
+          comentario: 'O art. 10, inciso IV da Lei 13.022/2014 exige idade mínima de 18 (dezoito) anos, e não 21 anos!'
         }
       ],
       questionStats: {
@@ -1565,24 +1471,24 @@
       flashcards: [
         {
           id: 'fc1',
+          materia: 'Lei Maria da Penha',
+          front: 'Artigo 18-A: Tratamento Cruel ou degradante e castigo físico — Qual a observação e pegadinha?',
+          back: '§2 não é permitido agredir menor de idade. | Pegadinha: a banca costuma trocar com o artigo 24 do ECA',
+          level: 'Médio'
+        },
+        {
+          id: 'fc2',
           materia: 'Legislação Específica (Lei 13.022/14)',
           front: 'Qual a idade mínima exigida pela Lei 13.022/2014 (Art. 10) para ingresso na Guarda Municipal?',
           back: '18 (dezoito) anos completos! (Cuidado: a banca costuma trocar por 21 anos).',
           level: 'Médio'
         },
         {
-          id: 'fc2',
+          id: 'fc3',
           materia: 'Língua Portuguesa',
           front: 'Qual o valor semântico da conjunção "POSTO QUE" nas provas da VUNESP?',
           back: 'Valor CONCESSIVO (equivale a "embora", "ainda que", "conquanto").',
           level: 'Difícil'
-        },
-        {
-          id: 'fc3',
-          materia: 'Direito Constitucional',
-          front: 'Segundo o Art. 144, § 8º da CF/88, qual a destinação constitucional das Guardas Municipais?',
-          back: 'Proteção de seus BENS, SERVIÇOS e INSTALAÇÕES (B-S-I), conforme dispuser a lei.',
-          level: 'Fácil'
         }
       ],
       simuladoHistory: [
@@ -1596,7 +1502,6 @@
       ]
     };
 
-    // Global State & Cloud Config
     let appState = loadState();
     let cloudConfig = loadCloudConfig();
     let currentTabName = 'dashboard';
@@ -1608,15 +1513,15 @@
     let isFlashcardFlipped = false;
     let activeSummaryId = appState.summaries[0]?.id || null;
 
-    // Timer State
     let timerSeconds = 0;
     let timerInterval = null;
-
-    // Simulado State
     let simuladoInterval = null;
     let simuladoSecondsLeft = 300;
     let simuladoAnswers = {};
 
+    // =========================================================
+    // SUPABASE CLOUD SYNC
+    // =========================================================
     function loadCloudConfig() {
       try {
         const raw = localStorage.getItem(CLOUD_CFG_KEY);
@@ -1649,25 +1554,41 @@
       const configured = Boolean(cloudConfig.url && cloudConfig.anonKey && cloudConfig.profileId);
       const statusEl = document.getElementById('sidebar-cloud-status');
       const pillEl = document.getElementById('dash-cloud-pill');
+      const mobLabel = document.getElementById('mobile-cloud-label');
       const mobDot = document.getElementById('mobile-cloud-dot');
       const modalLine = document.getElementById('cloud-modal-status-line');
 
+      let shortLabel = 'Ligar Nuvem';
+      if (isCloudSyncing) {
+        shortLabel = 'Sincronizando';
+      } else if (configured && cloudConfig.enabled) {
+        shortLabel = 'Nuvem Ativa';
+      } else if (configured) {
+        shortLabel = 'Nuvem Pronta';
+      }
+
+      if (mobLabel) mobLabel.textContent = shortLabel;
+      if (mobDot) mobDot.classList.toggle('hidden', !(configured && cloudConfig.enabled));
+
       if (statusEl) {
-        statusEl.innerHTML = configured && cloudConfig.enabled
-          ? `<i class="fa-solid fa-cloud-check text-emerald-400"></i> Nuvem: ${lastSyncLabel}`
-          : `<i class="fa-solid fa-cloud text-slate-500"></i> Nuvem: ${configured ? 'Pausada' : 'Chave pendente'}`;
+        statusEl.innerHTML = isCloudSyncing
+          ? `<i class="fa-solid fa-rotate fa-spin text-gold-400"></i> Sincronizando...`
+          : configured && cloudConfig.enabled
+          ? `<i class="fa-solid fa-cloud-check text-emerald-400"></i> Nuvem Ativa ${lastSyncLabel ? `(${lastSyncLabel})` : ''}`
+          : `<i class="fa-solid fa-cloud text-slate-500"></i> ${shortLabel}`;
       }
+
       if (pillEl) {
-        pillEl.innerHTML = configured && cloudConfig.enabled
-          ? `<i class="fa-solid fa-cloud-check text-emerald-400"></i> <span>Nuvem Ativa (${lastSyncLabel})</span>`
-          : `<i class="fa-solid fa-cloud text-emerald-300"></i> <span>Nuvem Supabase</span>`;
+        pillEl.innerHTML = isCloudSyncing
+          ? `<i class="fa-solid fa-rotate fa-spin text-gold-400"></i> <span>Sincronizando...</span>`
+          : configured && cloudConfig.enabled
+          ? `<i class="fa-solid fa-cloud-check text-emerald-400"></i> <span>Nuvem Ativa ${lastSyncLabel ? `(${lastSyncLabel})` : ''}</span>`
+          : `<i class="fa-solid fa-cloud text-emerald-300"></i> <span>${shortLabel}</span>`;
       }
-      if (mobDot) {
-        mobDot.classList.toggle('hidden', !(configured && cloudConfig.enabled));
-      }
+
       if (modalLine) {
         modalLine.textContent = configured
-          ? `Perfil: ${cloudConfig.profileId} • Auto-sync: ${cloudConfig.enabled ? 'ATIVADO' : 'DESATIVADO'} • Último: ${lastSyncLabel}`
+          ? `Perfil: ${cloudConfig.profileId} • Auto-sync: ${cloudConfig.enabled ? 'ATIVADO' : 'DESATIVADO'}${lastSyncLabel ? ` • Último: ${lastSyncLabel}` : ''}`
           : 'Status: Cole a chave pública anon/publishable para ativar a nuvem';
       }
     }
@@ -1722,6 +1643,9 @@
         return false;
       }
 
+      isCloudSyncing = true;
+      updateCloudUI();
+
       try {
         const endpoint = `${cloudConfig.url}/rest/v1/${DEFAULT_SUPABASE_TABLE}?perfil_id=eq.${encodeURIComponent(cloudConfig.profileId)}&select=perfil_id,dados,atualizado_em`;
         const resp = await fetch(endpoint, {
@@ -1735,8 +1659,7 @@
 
         const rows = await resp.json();
         if (!Array.isArray(rows) || rows.length === 0 || !rows[0].dados) {
-          lastSyncLabel = 'Sem dados remotos';
-          updateCloudUI();
+          lastSyncLabel = 'Sem dados';
           if (notifyIfSameOrEmpty) showToast('Nenhum dado encontrado na nuvem ainda para este ID de Perfil.', 'warning');
           return false;
         }
@@ -1751,7 +1674,6 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
           activeSummaryId = appState.summaries[0]?.id || null;
           lastSyncLabel = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-          updateCloudUI();
           refreshActiveView();
           if (notifyIfSameOrEmpty) {
             showToast('Dados baixados da nuvem Supabase!');
@@ -1762,16 +1684,17 @@
         }
 
         lastSyncLabel = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-        updateCloudUI();
         return false;
       } catch (err) {
         console.error('Erro ao baixar do Supabase:', err);
         lastSyncLabel = 'Erro rede';
-        updateCloudUI();
         if (notifyIfSameOrEmpty) {
           showToast('Falha ao baixar da nuvem. Verifique URL, chave e tabela.', 'error');
         }
         return false;
+      } finally {
+        isCloudSyncing = false;
+        updateCloudUI();
       }
     }
 
@@ -1780,6 +1703,9 @@
         if (notify) showToast('Configure a chave pública do Supabase primeiro.', 'warning');
         return false;
       }
+
+      isCloudSyncing = true;
+      updateCloudUI();
 
       try {
         const endpoint = `${cloudConfig.url}/rest/v1/${DEFAULT_SUPABASE_TABLE}?on_conflict=perfil_id`;
@@ -1800,7 +1726,6 @@
         }
 
         lastSyncLabel = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-        updateCloudUI();
         if (notify) {
           showToast('Dados enviados para a nuvem Supabase!');
         }
@@ -1808,11 +1733,13 @@
       } catch (err) {
         console.error('Erro ao enviar para o Supabase:', err);
         lastSyncLabel = 'Erro envio';
-        updateCloudUI();
         if (notify) {
           showToast('Falha ao enviar para o Supabase. Verifique a tabela/política.', 'error');
         }
         return false;
+      } finally {
+        isCloudSyncing = false;
+        updateCloudUI();
       }
     }
 
@@ -1837,22 +1764,61 @@
           bySubject: { ...base.questionStats.bySubject, ...((parsed.questionStats && parsed.questionStats.bySubject) || {}) }
         }
       };
-      if (!merged.verticalGuide || !merged.verticalGuide.colors || !Array.isArray(merged.verticalGuide.subjects)) {
+
+      if (!merged.verticalGuide || !Array.isArray(merged.verticalGuide.subjects)) {
         merged.verticalGuide = getGCMVerticalPreset();
+      } else {
+        merged.verticalGuide.subjects = merged.verticalGuide.subjects.map(s => ({
+          ...s,
+          topics: (s.topics || []).map(t => ({
+            id: t.id || ('vt_' + Math.random().toString(36).slice(2, 6)),
+            text: t.text || '',
+            status: typeof t.status === 'number'
+              ? t.status
+              : (t.questions ? 3 : t.review ? 2 : t.theory ? 1 : 0)
+          }))
+        }));
       }
+
       if (!Array.isArray(merged.summaries) || merged.summaries.length === 0) {
         merged.summaries = base.summaries;
       } else {
-        merged.summaries = merged.summaries.map(s => ({
-          ...s,
-          assunto: s.assunto || s.titulo || 'Geral',
-          mergedCount: s.mergedCount || 1,
-          sections: Array.isArray(s.sections) ? s.sections : [
-            { heading: '1. CONTEÚDO PRINCIPAL', bullets: (s.topics || []).map(t => t.startsWith('→') ? t : `→ ${t}`) }
-          ],
-          revisaoFinal: s.revisaoFinal || `REVISÃO FINAL: Foque nos pontos centrais de ${s.assunto || s.titulo}.`
-        }));
+        merged.summaries = merged.summaries.map(s => {
+          if (Array.isArray(s.blocks) && s.blocks.length > 0) {
+            return {
+              id: s.id || ('sum_' + Math.random().toString(36).slice(2, 7)),
+              disciplina: s.disciplina || s.materia || 'Disciplina',
+              createdAt: s.createdAt || 'Hoje',
+              blocks: s.blocks.map(b => ({
+                id: b.id || ('blk_' + Math.random().toString(36).slice(2, 7)),
+                assunto: (b.assunto || '').trim(),
+                letraTeoria: b.letraTeoria || '',
+                observacoes: b.observacoes || '',
+                bizuPegadinha: b.bizuPegadinha || ''
+              }))
+            };
+          }
+          // Migrate legacy summary format cleanly
+          const legacyBullets = Array.isArray(s.sections)
+            ? s.sections.flatMap(sec => sec.bullets || []).map(b => b.replace(/^→\s*/, '')).join('\n')
+            : (s.rawText || '');
+          return {
+            id: s.id || ('sum_' + Math.random().toString(36).slice(2, 7)),
+            disciplina: s.disciplina || s.materia || 'Disciplina',
+            createdAt: s.createdAt || 'Hoje',
+            blocks: [
+              {
+                id: 'blk_mig_' + Math.random().toString(36).slice(2, 6),
+                assunto: (s.assunto || '').trim(),
+                letraTeoria: legacyBullets,
+                observacoes: s.pegadinha || '',
+                bizuPegadinha: s.bizu || ''
+              }
+            ]
+          };
+        });
       }
+
       return merged;
     }
 
@@ -1915,7 +1881,7 @@
           error: 'fa-circle-xmark text-rose-400'
         };
         toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl text-xs font-semibold transition-all duration-300 ${colors[type] || colors.success}`;
-        toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.success} text-base"></i><span>${message}</span>`;
+        toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.success} text-base"></i><span>${escapeHtml(message)}</span>`;
         container.appendChild(toast);
         setTimeout(() => {
           toast.style.opacity = '0';
@@ -2010,7 +1976,7 @@
         document.getElementById('sidebar-shift-badge').textContent = escala;
         document.getElementById('mobile-exam-subtitle').textContent = `${concurso} • ${banca}`;
         document.getElementById('dash-exam-badge').textContent = `${concurso} • Banca ${banca}`;
-        document.getElementById('dash-shift-badge').innerHTML = `<i class="fa-solid fa-calendar-check text-gold-400"></i> Escala ${escala}`;
+        document.getElementById('dash-shift-badge').innerHTML = `<i class="fa-solid fa-calendar-check text-gold-400"></i> Escala ${escapeHtml(escala)}`;
         document.getElementById('mission-shift-tip').textContent = `Escala: ${escala}`;
         document.getElementById('kpi-daily-goal').textContent = `Meta diária: ${horasDia}h`;
 
@@ -2036,14 +2002,14 @@
           const nextBlock = appState.cycle[0];
           missionCard.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-black">${nextBlock.materia}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-black">${escapeHtml(nextBlock.materia)}</span>
               <span class="text-xs font-bold text-slate-300 bg-navy-950 border border-navy-700 px-2.5 py-1 rounded-lg">
-                <i class="fa-regular fa-clock mr-1 text-gold-400"></i> ${nextBlock.minutos} min • Prioridade ${nextBlock.prioridade}
+                <i class="fa-regular fa-clock mr-1 text-gold-400"></i> ${nextBlock.minutos} min • Prioridade ${escapeHtml(nextBlock.prioridade)}
               </span>
             </div>
-            <h4 class="text-lg font-extrabold text-white mt-2">${nextBlock.assunto}</h4>
+            <h4 class="text-lg font-extrabold text-white mt-2">${escapeHtml(nextBlock.assunto)}</h4>
             <p class="text-xs text-slate-400 mt-1">
-              Concluído ${nextBlock.completedCount}× no ciclo • Último registo: <strong class="text-slate-200">${nextBlock.lastStudied}</strong>
+              Concluído ${nextBlock.completedCount}× no ciclo • Último registo: <strong class="text-slate-200">${escapeHtml(nextBlock.lastStudied)}</strong>
             </p>
           `;
         } else {
@@ -2057,8 +2023,8 @@
           diffContainer.innerHTML = appState.errorBank.slice(0, 3).map(err => `
             <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start justify-between gap-2">
               <div>
-                <div class="text-xs font-extrabold text-rose-300">${err.assunto}</div>
-                <div class="text-[11px] text-slate-400">${err.materia} • ${err.motivo}</div>
+                <div class="text-xs font-extrabold text-rose-300">${escapeHtml(err.assunto)}</div>
+                <div class="text-[11px] text-slate-400">${escapeHtml(err.materia)} • ${escapeHtml(err.motivo)}</div>
               </div>
               <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold shrink-0">${err.errorCount}× erro</span>
             </div>
@@ -2126,7 +2092,7 @@
     function openStudyFromMission() {
       if (appState.cycle.length === 0) return;
       const mission = appState.cycle[0];
-      const match = appState.studyContents.find(s => s.materia === mission.materia) || appState.studyContents[0];
+      const match = appState.studyContents.find(s => normalizeDisciplineKey(s.materia) === normalizeDisciplineKey(mission.materia)) || appState.studyContents[0];
       if (match) {
         openStudyModal(match.id);
       } else {
@@ -2141,7 +2107,7 @@
     }
 
     // =========================================================
-    // 2. CICLO CONTÍNUO (REVISÕES D+1..D+30)
+    // 2. CICLO CONTÍNUO
     // =========================================================
     function toggleCycleForm() {
       document.getElementById('form-add-cycle').classList.toggle('hidden');
@@ -2249,15 +2215,15 @@
               </div>
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-extrabold text-gold-400">${item.materia}</span>
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${prioBadge}">${item.prioridade}</span>
+                  <span class="text-xs font-extrabold text-gold-400">${escapeHtml(item.materia)}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${prioBadge}">${escapeHtml(item.prioridade)}</span>
                   ${isNext ? '<span class="text-[10px] font-black uppercase bg-gold-500/20 text-gold-400 border border-gold-500/40 px-2 py-0.5 rounded-full">Próxima Missão</span>' : ''}
                 </div>
-                <h4 class="text-base font-extrabold text-white mt-1">${item.assunto}</h4>
+                <h4 class="text-base font-extrabold text-white mt-1">${escapeHtml(item.assunto)}</h4>
                 <div class="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-3">
                   <span><i class="fa-regular fa-clock mr-1 text-gold-400"></i> ${item.minutos} min</span>
                   <span><i class="fa-solid fa-check-circle mr-1 text-emerald-400"></i> Feito ${item.completedCount}×</span>
-                  <span><i class="fa-regular fa-calendar mr-1"></i> ${item.lastStudied}</span>
+                  <span><i class="fa-regular fa-calendar mr-1"></i> ${escapeHtml(item.lastStudied)}</span>
                 </div>
               </div>
             </div>
@@ -2286,13 +2252,12 @@
       e.preventDefault();
       const newContent = {
         id: 's_' + Date.now(),
-        materia: document.getElementById('study-materia').value,
+        materia: document.getElementById('study-materia').value.trim(),
         assunto: document.getElementById('study-assunto').value.trim(),
-        subassunto: document.getElementById('study-subassunto').value.trim(),
+        subassunto: document.getElementById('study-subassunto').value.trim() || `${appState.config.banca} • ${appState.config.concurso}`,
         teoria: document.getElementById('study-teoria').value.trim(),
         resumo: document.getElementById('study-resumo').value.trim(),
         bizu: document.getElementById('study-bizu').value.trim(),
-        pontos: document.getElementById('study-pontos').value.trim() || 'Foco na literalidade e pegadinhas da banca.',
         link: document.getElementById('study-link').value.trim()
       };
       appState.studyContents.unshift(newContent);
@@ -2301,7 +2266,7 @@
       toggleStudyForm();
       renderStudyFilters();
       renderStudyCards();
-      showToast('Conteúdo / legislação guardado na área de Estudos!');
+      showToast('Sessão de estudo / lei guardada!');
     }
 
     function renderStudyFilters() {
@@ -2310,8 +2275,8 @@
       container.innerHTML = subjects.map(sub => {
         const active = currentStudyFilter === sub;
         return `
-          <button type="button" onclick="setStudyFilter('${sub.replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${active ? 'bg-gold-500 text-navy-950 shadow' : 'bg-navy-850 text-slate-300 border border-navy-800 hover:border-gold-500/50'}">
-            ${sub === 'TODAS' ? 'Todas as Disciplinas' : sub}
+          <button type="button" onclick="setStudyFilter('${escapeHtml(sub).replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${active ? 'bg-gold-500 text-navy-950 shadow' : 'bg-navy-850 text-slate-300 border border-navy-800 hover:border-gold-500/50'}">
+            ${sub === 'TODAS' ? 'Todas as Disciplinas' : escapeHtml(sub)}
           </button>
         `;
       }).join('');
@@ -2330,7 +2295,7 @@
         : appState.studyContents.filter(s => s.materia === currentStudyFilter);
 
       if (items.length === 0) {
-        grid.innerHTML = `<div class="col-span-2 bg-navy-850 border border-navy-800 p-8 rounded-2xl text-center text-sm text-slate-400">Nenhum conteúdo encontrado.</div>`;
+        grid.innerHTML = `<div class="col-span-2 bg-navy-850 border border-navy-800 p-8 rounded-2xl text-center text-sm text-slate-400">Nenhum estudo registado ainda.</div>`;
         return;
       }
 
@@ -2338,15 +2303,17 @@
         <div class="bg-navy-850 rounded-2xl p-5 shadow-lg border border-navy-800 flex flex-col justify-between hover:border-gold-500/50 transition">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-1 rounded-lg bg-navy-950 border border-navy-700 text-gold-400 text-[11px] font-extrabold">${item.materia}</span>
-              <span class="text-[11px] font-semibold text-slate-400 truncate">${item.subassunto}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-navy-950 border border-navy-700 text-gold-400 text-[11px] font-extrabold">${escapeHtml(item.materia)}</span>
+              <span class="text-[11px] font-semibold text-slate-400 truncate">${escapeHtml(item.subassunto)}</span>
             </div>
-            <h3 class="text-base font-extrabold text-white">${item.assunto}</h3>
-            <p class="text-xs text-slate-300 mt-2 line-clamp-3 leading-relaxed">${item.resumo}</p>
+            <h3 class="text-base font-extrabold text-white">${escapeHtml(item.assunto)}</h3>
+            <p class="text-xs text-slate-300 mt-2 whitespace-pre-line line-clamp-3 leading-relaxed">${escapeHtml(item.teoria)}</p>
 
-            <div class="mt-3 p-3 rounded-xl bg-gold-500/10 border border-gold-500/30 text-xs text-gold-300 font-semibold">
-              <i class="fa-solid fa-lightbulb text-gold-400 mr-1"></i> ${item.bizu}
-            </div>
+            ${item.bizu ? `
+              <div class="mt-3 p-3 rounded-xl bg-gold-500/10 border border-gold-500/30 text-xs text-gold-300 font-semibold whitespace-pre-line">
+                <i class="fa-solid fa-lightbulb text-gold-400 mr-1"></i> ${escapeHtml(item.bizu)}
+              </div>
+            ` : ''}
           </div>
 
           <div class="mt-4 pt-3 border-t border-navy-800 flex items-center justify-between gap-2 no-print">
@@ -2370,27 +2337,23 @@
       document.getElementById('modal-study-body').innerHTML = `
         <div class="space-y-4 text-sm text-slate-200">
           <div class="p-4 rounded-xl bg-navy-900 border border-navy-800">
-            <h4 class="text-xs font-extrabold uppercase text-gold-400 mb-1.5"><i class="fa-solid fa-book mr-1"></i> Teoria / Texto Legal</h4>
-            <p class="leading-relaxed text-xs sm:text-sm text-slate-200">${item.teoria}</p>
+            <h4 class="text-xs font-extrabold uppercase text-gold-400 mb-1.5"><i class="fa-solid fa-book mr-1"></i> Letra da Lei / Teoria</h4>
+            <p class="leading-relaxed text-xs sm:text-sm text-slate-200 whitespace-pre-line">${escapeHtml(item.teoria)}</p>
           </div>
 
           <div class="p-4 rounded-xl bg-blue-500/10 border border-blue-500/30">
-            <h4 class="text-xs font-extrabold uppercase text-blue-300 mb-1.5"><i class="fa-solid fa-bolt mr-1"></i> Resumo Simplificado & Informação Central</h4>
-            <p class="leading-relaxed text-xs sm:text-sm text-slate-200">${item.resumo}</p>
+            <h4 class="text-xs font-extrabold uppercase text-blue-300 mb-1.5"><i class="fa-solid fa-bolt mr-1"></i> Observações do Assunto</h4>
+            <p class="leading-relaxed text-xs sm:text-sm text-slate-200 whitespace-pre-line">${escapeHtml(item.resumo)}</p>
           </div>
 
           <div class="p-4 rounded-xl bg-gold-500/15 border border-gold-500/40">
-            <h4 class="text-xs font-extrabold uppercase text-gold-400 mb-1"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Bizu para Memorizar</h4>
-            <p class="font-bold text-xs sm:text-sm text-white">${item.bizu}</p>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-200">
-            <strong class="text-rose-400">Pontos Importantes para Concursos:</strong> ${item.pontos}
+            <h4 class="text-xs font-extrabold uppercase text-gold-400 mb-1"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Como Lembrar / Bizu / Pegadinha</h4>
+            <p class="font-bold text-xs sm:text-sm text-white whitespace-pre-line">${escapeHtml(item.bizu)}</p>
           </div>
 
           ${item.link ? `
-            <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-gold-400 hover:underline">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Acessar legislação oficial no Planalto
+            <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-gold-400 hover:underline">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Acessar legislação oficial
             </a>
           ` : ''}
         </div>
@@ -2408,7 +2371,7 @@
       appState.flashcards.unshift({
         id: 'fc_' + Date.now(),
         materia: item.materia,
-        front: `${item.assunto} (${item.subassunto}) — Qual o ponto chave e bizu?`,
+        front: `${item.assunto} — Qual o ponto chave e bizu?`,
         back: `${item.resumo} | BIZU: ${item.bizu}`,
         level: 'Médio'
       });
@@ -2417,7 +2380,7 @@
     }
 
     // =========================================================
-    // 4A. EDITAL VERTICALIZADO (PDF.JS ROBUSTO + 4 CORES + GUARDAR)
+    // 4A. EDITAL VERTICALIZADO (PDF.JS + 4 CORES DE STATUS)
     // =========================================================
     function setVerticalPdfStatus(message, tone = 'info') {
       const box = document.getElementById('vert-pdf-status');
@@ -2460,10 +2423,9 @@ LÍNGUA PORTUGUESA
 3. Concordância verbal e nominal, regência verbal e nominal e colocação pronominal.
 LEGISLAÇÃO ESPECÍFICA
 1. Lei Federal nº 13.022/2014 (Estatuto Geral das Guardas Municipais).
-2. Art. 144 da Constituição Federal de 1988 - Segurança Pública.
+2. Lei Maria da Penha (Lei 11.340/2006) e Estatuto da Criança e do Adolescente (Art. 18-A).
 MATEMÁTICA E RACIOCÍNIO LÓGICO
-1. Números inteiros, racionais, porcentagem, regra de três simples e composta.
-2. Estruturas lógicas, lógica de argumentação e resolução de problemas.`;
+1. Porcentagem, regra de três simples e composta e resolução de problemas.`;
       showToast('Exemplo de edital GCM Campinas preenchido!');
     }
 
@@ -2481,7 +2443,7 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
           return;
         }
 
-        setVerticalPdfStatus(`Carregando leitor e lendo <strong>${file.name}</strong>...`, 'info');
+        setVerticalPdfStatus(`Carregando leitor e lendo <strong>${escapeHtml(file.name)}</strong>...`, 'info');
 
         const pdfjsLib = await ensurePdfJsLoaded();
         const arrayBuffer = await file.arrayBuffer();
@@ -2523,7 +2485,7 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
         const cleanText = fullText.replace(/\r\n/g, '\n').trim();
         if (!cleanText || cleanText.length < 20) {
           setVerticalPdfStatus(
-            `O PDF <strong>${file.name}</strong> parece ser digitalizado (imagem) ou não possui texto selecionável. Use <strong>Colar Texto do Edital</strong> abaixo para gerar o verticalizado!`,
+            `O PDF <strong>${escapeHtml(file.name)}</strong> parece ser digitalizado (imagem). Use <strong>Colar Texto do Edital</strong> abaixo!`,
             'warning'
           );
           document.getElementById('vert-pdf-fallback-panel').classList.remove('hidden');
@@ -2546,14 +2508,14 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
 
         const totalTopics = parsedSubjects.reduce((acc, s) => acc + s.topics.length, 0);
         setVerticalPdfStatus(
-          `PDF <strong>${file.name}</strong> montado com sucesso: <strong>${parsedSubjects.length} disciplinas</strong> e <strong>${totalTopics} tópicos</strong> com suas 4 cores guardados no site!`,
+          `PDF <strong>${escapeHtml(file.name)}</strong> extraído: <strong>${parsedSubjects.length} disciplinas</strong> e <strong>${totalTopics} tópicos</strong> salvos!`,
           'success'
         );
-        showToast('Edital Verticalizado montado a partir do PDF e guardado!');
+        showToast('Edital Verticalizado importado do PDF e salvo!');
       } catch (err) {
         console.error('Erro ao ler PDF:', err);
         setVerticalPdfStatus(
-          `Não foi possível ler o PDF automaticamente (${err && err.message ? err.message : 'erro de leitura'}). Cole o texto do edital em <strong>Colar Texto do Edital</strong> para montar!`,
+          `Erro ao ler o PDF (${escapeHtml(err && err.message ? err.message : 'erro')}). Cole o texto do edital em <strong>Colar Texto do Edital</strong>!`,
           'error'
         );
         document.getElementById('vert-pdf-fallback-panel').classList.remove('hidden');
@@ -2574,7 +2536,6 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
 
       const subjects = [];
       let currentSubject = null;
-
       const subjectKeywords = /^(LÍNGUA PORTUGUESA|PORTUGUÊS|MATEMÁTICA|RACIOCÍNIO LÓGICO|DIREITO CONSTITUCIONAL|DIREITO ADMINISTRATIVO|DIREITO PENAL|DIREITO PROCESSUAL PENAL|LEGISLAÇÃO|CONHECIMENTOS GERAIS|CONHECIMENTOS ESPECÍFICOS|INFORMÁTICA|NOÇÕES DE INFORMÁTICA|HISTÓRIA|GEOGRAFIA|ATUALIDADES|CRIMINOLOGIA|LEGISLAÇÃO MUNICIPAL)/i;
 
       lines.forEach((line, idx) => {
@@ -2594,7 +2555,6 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
             currentSubject = {
               id: `vs_pdf_${Date.now()}_${idx}`,
               name: line.toUpperCase(),
-              weight: 'PDF',
               topics: []
             };
             subjects.push(currentSubject);
@@ -2606,7 +2566,6 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
           currentSubject = {
             id: `vs_pdf_base_${Date.now()}`,
             name: `CONTEÚDO PROGRAMÁTICO (${sourceLabel.toUpperCase()})`,
-            weight: 'PDF',
             topics: []
           };
           subjects.push(currentSubject);
@@ -2624,9 +2583,7 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
         currentSubject.topics.push({
           id: `vt_pdf_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 5)}`,
           text: line,
-          theory: false,
-          review: false,
-          questions: false
+          status: 0
         });
       });
 
@@ -2635,14 +2592,11 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
 
       return [{
         id: `vs_fb_${Date.now()}`,
-        name: 'CONTEÚDO EXTRAÍDO DO EDITAL (PDF)',
-        weight: 'PDF',
+        name: 'CONTEÚDO EXTRAÍDO DO EDITAL',
         topics: lines.slice(0, 25).map((line, i) => ({
           id: `vt_fb_${Date.now()}_${i}`,
           text: line,
-          theory: false,
-          review: false,
-          questions: false
+          status: 0
         }))
       }];
     }
@@ -2651,7 +2605,7 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
       const ta = document.getElementById('vert-pdf-raw-paste');
       const rawText = ta ? ta.value.trim() : '';
       if (!rawText || rawText.length < 10) {
-        setVerticalPdfStatus('Cole o texto do edital antes de clicar em <strong>Montar Edital Verticalizado & Guardar</strong>.', 'warning');
+        setVerticalPdfStatus('Cole o texto do edital antes de clicar em <strong>Extrair Tópicos & Salvar</strong>.', 'warning');
         return;
       }
 
@@ -2666,61 +2620,37 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
 
       const totalTopics = parsedSubjects.reduce((acc, s) => acc + s.topics.length, 0);
       setVerticalPdfStatus(
-        `Edital verticalizado montado com <strong>${parsedSubjects.length} disciplinas</strong> e <strong>${totalTopics} tópicos</strong> usando suas 4 cores e guardado no site!`,
+        `Edital verticalizado montado com <strong>${parsedSubjects.length} disciplinas</strong> e <strong>${totalTopics} tópicos</strong>!`,
         'success'
       );
-      showToast('Edital Verticalizado gerado e guardado!');
+      showToast('Edital Verticalizado extraído e salvo!');
     }
 
-    function loadVerticalPreset(presetKey) {
+    function loadVerticalPreset() {
       appState.verticalGuide = getGCMVerticalPreset();
       saveState();
       renderVerticalEditorAndSheet();
       showToast('Modelo Edital Verticalizado GCM Campinas carregado!');
     }
 
-    function updateVerticalColorsFromInputs() {
-      appState.verticalGuide.colors = {
-        primary: document.getElementById('vert-color-primary').value,
-        accent: document.getElementById('vert-color-accent').value,
-        header: document.getElementById('vert-color-header').value,
-        surface: document.getElementById('vert-color-surface').value
-      };
-      saveState();
-      renderVerticalSheetOnly();
-    }
-
-    function syncVerticalMeta() {
-      appState.verticalGuide.title = document.getElementById('vert-title').value;
-      appState.verticalGuide.banca = document.getElementById('vert-banca').value;
-      appState.verticalGuide.date = document.getElementById('vert-date').value;
-      appState.verticalGuide.stages = document.getElementById('vert-stages').value;
-      saveState();
-      renderVerticalSheetOnly();
-    }
-
     function saveVerticalGuide(notify = true) {
       saveState();
-      if (notify) showToast('Edital Verticalizado e 4 cores guardados no site!');
+      if (notify) showToast('Edital Verticalizado salvo no site!');
     }
 
     function addVerticalSubject(e) {
       e.preventDefault();
       const nameInput = document.getElementById('vert-new-subject');
-      const weightInput = document.getElementById('vert-new-weight');
       const name = nameInput.value.trim().toUpperCase();
-      const weight = weightInput.value.trim() || 'Edital';
       if (!name) return;
 
       appState.verticalGuide.subjects.push({
         id: 'vs_' + Date.now(),
         name,
-        weight,
         topics: []
       });
       saveState();
       nameInput.value = '';
-      weightInput.value = '';
       renderVerticalEditorAndSheet();
       showToast(`Disciplina "${name}" adicionada ao edital!`);
     }
@@ -2738,9 +2668,7 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
       subj.topics.push({
         id: 'vt_' + Date.now(),
         text,
-        theory: false,
-        review: false,
-        questions: false
+        status: 0
       });
 
       saveState();
@@ -2749,12 +2677,22 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
       showToast('Tópico adicionado ao edital verticalizado!');
     }
 
-    function toggleVerticalCheck(subjectId, topicId, field) {
+    function setVerticalTopicStatus(subjectId, topicId, newStatus) {
       const subj = appState.verticalGuide.subjects.find(s => s.id === subjectId);
       if (!subj) return;
       const topic = subj.topics.find(t => t.id === topicId);
       if (!topic) return;
-      topic[field] = !topic[field];
+      topic.status = Number(newStatus);
+      saveState();
+      renderVerticalSheetOnly();
+    }
+
+    function cycleVerticalTopicStatus(subjectId, topicId) {
+      const subj = appState.verticalGuide.subjects.find(s => s.id === subjectId);
+      if (!subj) return;
+      const topic = subj.topics.find(t => t.id === topicId);
+      if (!topic) return;
+      topic.status = ((Number(topic.status) || 0) + 1) % 4;
       saveState();
       renderVerticalSheetOnly();
     }
@@ -2769,113 +2707,96 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
 
     function renderVerticalEditorAndSheet() {
       const vg = appState.verticalGuide;
-      document.getElementById('vert-color-primary').value = vg.colors.primary;
-      document.getElementById('vert-color-accent').value = vg.colors.accent;
-      document.getElementById('vert-color-header').value = vg.colors.header;
-      document.getElementById('vert-color-surface').value = vg.colors.surface;
-
-      document.getElementById('vert-title').value = vg.title;
-      document.getElementById('vert-banca').value = vg.banca;
-      document.getElementById('vert-date').value = vg.date;
-      document.getElementById('vert-stages').value = vg.stages;
-
       const selectEl = document.getElementById('vert-topic-subject-select');
-      selectEl.innerHTML = vg.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
-
+      if (selectEl) {
+        selectEl.innerHTML = vg.subjects.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
+      }
       renderVerticalSheetOnly();
     }
 
     function renderVerticalSheetOnly() {
       const vg = appState.verticalGuide;
-      const { primary, accent, header, surface } = vg.colors;
       const previewEl = document.getElementById('vertical-sheet-preview');
 
-      let totalChecks = 0;
-      let doneChecks = 0;
+      let totalPoints = 0;
+      let earnedPoints = 0;
       vg.subjects.forEach(s => {
         s.topics.forEach(t => {
-          totalChecks += 3;
-          if (t.theory) doneChecks++;
-          if (t.review) doneChecks++;
-          if (t.questions) doneChecks++;
+          totalPoints += 3;
+          earnedPoints += Math.min(3, Math.max(0, Number(t.status) || 0));
         });
       });
-      const pct = totalChecks > 0 ? Math.round((doneChecks / totalChecks) * 100) : 0;
-
-      previewEl.style.backgroundColor = surface;
-      previewEl.style.borderColor = accent;
+      const globalPct = totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0;
 
       previewEl.innerHTML = `
-        <div style="background-color: ${primary}; border-bottom: 3px solid ${accent};" class="p-5 sm:p-6 text-white">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span style="background-color: ${accent}; color: #060D1A;" class="text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
-              ${vg.banca}
+        <div class="bg-navy-850 border-b-2 border-gold-500 p-5 sm:p-6 text-white space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="bg-gold-500 text-navy-950 text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
+              ${escapeHtml(vg.banca)}
             </span>
-            <span class="text-xs font-bold text-slate-200 bg-black/25 px-3 py-1 rounded-full">
-              Progresso Vertical: <strong style="color: ${accent};">${pct}%</strong> (${doneChecks}/${totalChecks})
+            <span class="text-xs font-bold text-slate-200 bg-navy-950 border border-navy-700 px-3 py-1 rounded-full">
+              Avanço Geral: <strong class="text-gold-400">${globalPct}%</strong>
             </span>
           </div>
-          <h3 class="text-xl sm:text-2xl font-black tracking-tight text-white">${vg.title}</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 text-xs text-slate-200">
-            <div class="bg-black/20 px-3 py-2 rounded-xl"><strong style="color: ${accent};">Prova / Prazo:</strong> ${vg.date}</div>
-            <div class="bg-black/20 px-3 py-2 rounded-xl"><strong style="color: ${accent};">Etapas / TAF:</strong> ${vg.stages}</div>
+          <h3 class="text-xl sm:text-2xl font-black tracking-tight text-white">${escapeHtml(vg.title)}</h3>
+
+          <!-- Legenda das 4 Cores de Status -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            ${VERTICAL_STATUS_META.map(st => `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-bold ${st.badgeClass}">
+                <span class="w-2 h-2 rounded-full ${st.dotClass}"></span> ${st.label}
+              </span>
+            `).join('')}
           </div>
         </div>
 
         <div class="p-4 sm:p-6 space-y-6">
-          ${vg.subjects.map(subj => `
-            <div style="border-color: ${accent}40; background-color: ${primary}55;" class="rounded-2xl border overflow-hidden">
-              <div style="background-color: ${primary}; border-bottom: 1px solid ${accent}45;" class="px-4 py-3 flex items-center justify-between gap-2">
-                <h4 class="font-black text-xs sm:text-sm tracking-wide text-white">${subj.name}</h4>
-                <span style="color: ${accent}; border-color: ${accent}66;" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border bg-black/25">
-                  ${subj.weight}
-                </span>
-              </div>
+          ${vg.subjects.map(subj => {
+            const subTotal = subj.topics.length * 3;
+            const subEarned = subj.topics.reduce((acc, t) => acc + (Number(t.status) || 0), 0);
+            const subPct = subTotal > 0 ? Math.round((subEarned / subTotal) * 100) : 0;
 
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                  <thead>
-                    <tr style="background-color: ${header};" class="text-[11px] font-extrabold uppercase tracking-wider text-white border-b border-white/10">
-                      <th class="py-2.5 px-3.5">Conteúdo Programático</th>
-                      <th class="py-2.5 px-2 text-center w-20">Teoria</th>
-                      <th class="py-2.5 px-2 text-center w-20">Revisão</th>
-                      <th class="py-2.5 px-2 text-center w-24">Questões</th>
-                      <th class="py-2.5 px-2 text-center w-10 no-print"></th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-white/10 text-xs text-slate-200">
-                    ${subj.topics.length === 0 ? `
-                      <tr><td colspan="5" class="p-4 text-center text-slate-400">Nenhum tópico cadastrado nesta disciplina ainda.</td></tr>
-                    ` : subj.topics.map(tp => `
-                      <tr class="hover:bg-white/5 transition">
-                        <td class="py-3 px-3.5 leading-relaxed font-medium">${tp.text}</td>
-                        <td class="py-3 px-2 text-center">
-                          <button type="button" onclick="toggleVerticalCheck('${subj.id}', '${tp.id}', 'theory')" class="w-7 h-7 rounded-lg border flex items-center justify-center mx-auto transition ${tp.theory ? 'bg-emerald-500 border-emerald-400 text-navy-950 font-black' : 'border-slate-500/60 bg-black/20 text-transparent hover:border-white'}">
-                            <i class="fa-solid fa-check text-xs"></i>
-                          </button>
-                        </td>
-                        <td class="py-3 px-2 text-center">
-                          <button type="button" onclick="toggleVerticalCheck('${subj.id}', '${tp.id}', 'review')" class="w-7 h-7 rounded-lg border flex items-center justify-center mx-auto transition ${tp.review ? 'bg-emerald-500 border-emerald-400 text-navy-950 font-black' : 'border-slate-500/60 bg-black/20 text-transparent hover:border-white'}">
-                            <i class="fa-solid fa-check text-xs"></i>
-                          </button>
-                        </td>
-                        <td class="py-3 px-2 text-center">
-                          <button type="button" onclick="toggleVerticalCheck('${subj.id}', '${tp.id}', 'questions')" class="w-7 h-7 rounded-lg border flex items-center justify-center mx-auto transition ${tp.questions ? 'bg-emerald-500 border-emerald-400 text-navy-950 font-black' : 'border-slate-500/60 bg-black/20 text-transparent hover:border-white'}">
-                            <i class="fa-solid fa-check text-xs"></i>
-                          </button>
-                        </td>
-                        <td class="py-3 px-2 text-center no-print">
-                          <button type="button" onclick="removeVerticalTopic('${subj.id}', '${tp.id}')" class="text-slate-400 hover:text-rose-400" title="Excluir tópico">
+            return `
+              <div class="rounded-2xl border border-navy-700 bg-navy-850/70 overflow-hidden">
+                <div class="bg-navy-800 border-b border-navy-700 px-4 py-3 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <h4 class="font-black text-xs sm:text-sm tracking-wide text-white">${escapeHtml(subj.name)}</h4>
+                    <span class="text-xs font-black text-gold-400 bg-navy-950 px-2.5 py-0.5 rounded-full border border-navy-700 shrink-0">${subPct}%</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-navy-950 rounded-full overflow-hidden">
+                    <div class="bg-gold-500 h-full rounded-full transition-all duration-300" style="width: ${subPct}%"></div>
+                  </div>
+                </div>
+
+                <div class="divide-y divide-navy-800">
+                  ${subj.topics.length === 0 ? `
+                    <div class="p-4 text-center text-xs text-slate-400">Nenhum tópico cadastrado nesta disciplina ainda.</div>
+                  ` : subj.topics.map(tp => {
+                    const stMeta = VERTICAL_STATUS_META[Number(tp.status) || 0] || VERTICAL_STATUS_META[0];
+                    return `
+                      <div class="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-navy-800/40 transition">
+                        <div class="text-xs text-slate-200 leading-relaxed font-medium flex-1">${escapeHtml(tp.text)}</div>
+                        <div class="flex items-center gap-1.5 shrink-0 no-print">
+                          ${VERTICAL_STATUS_META.map(opt => {
+                            const active = (Number(tp.status) || 0) === opt.code;
+                            return `
+                              <button type="button" onclick="setVerticalTopicStatus('${subj.id}', '${tp.id}', ${opt.code})" title="${opt.label}" class="px-2 py-1 rounded-lg border text-[10px] font-extrabold transition ${active ? opt.badgeClass + ' ring-1 ring-white/30' : 'bg-navy-950 border-navy-800 text-slate-500 hover:text-slate-300'}">
+                                ${opt.label.split(' ')[0]}
+                              </button>
+                            `;
+                          }).join('')}
+                          <button type="button" onclick="removeVerticalTopic('${subj.id}', '${tp.id}')" class="ml-1 text-slate-500 hover:text-rose-400 px-1.5" title="Excluir tópico">
                             <i class="fa-solid fa-xmark"></i>
                           </button>
-                        </td>
-                      </tr>
-                    `).join('')}
-                  </tbody>
-                </table>
+                        </div>
+                        <span class="hidden print:inline-block text-[11px] font-bold px-2 py-0.5 rounded border ${stMeta.badgeClass}">${stMeta.label}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
               </div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       `;
     }
@@ -2895,123 +2816,85 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
     }
 
     // =========================================================
-    // 4B. CRIADOR DE RESUMOS (REVISÃO BIZURADA + SOMA POR ASSUNTO)
+    // 4B. CRIADOR DE RESUMOS (REVISÃO BIZURADA — SOMA POR DISCIPLINA)
     // =========================================================
-    function normalizeSubjectKey(materia, assunto) {
-      return `${String(materia || '').trim().toLowerCase()}||${String(assunto || '').trim().toLowerCase()}`;
+    function findExistingSummaryByDiscipline(disciplina) {
+      const targetKey = normalizeDisciplineKey(disciplina);
+      if (!targetKey) return null;
+      return appState.summaries.find(s => normalizeDisciplineKey(s.disciplina) === targetKey) || null;
     }
 
-    function findExistingSummaryForSubject(materia, assunto) {
-      const targetKey = normalizeSubjectKey(materia, assunto);
-      if (!targetKey || targetKey === '||') return null;
-      return appState.summaries.find(s => normalizeSubjectKey(s.materia, s.assunto) === targetKey) || null;
-    }
+    function updateDisciplineMergeBanner() {
+      const disciplinaInput = document.getElementById('sum-disciplina');
+      const banner = document.getElementById('merge-discipline-banner');
+      const textEl = document.getElementById('merge-discipline-text');
+      if (!disciplinaInput || !banner || !textEl) return;
 
-    function updateMergeTargetHint() {
-      const materia = document.getElementById('sum-materia')?.value.trim() || '';
-      const assunto = document.getElementById('sum-assunto')?.value.trim() || '';
-      const banner = document.getElementById('merge-target-banner');
-      const textEl = document.getElementById('merge-target-text');
-      if (!banner || !textEl) return;
+      const disciplinaVal = disciplinaInput.value.trim();
+      const match = findExistingSummaryByDiscipline(disciplinaVal);
 
-      const match = findExistingSummaryForSubject(materia, assunto);
-      if (match && assunto.length > 1) {
+      if (match && disciplinaVal.length > 1) {
+        const blockCount = Array.isArray(match.blocks) ? match.blocks.length : 1;
         banner.classList.remove('hidden');
-        textEl.innerHTML = `Já existe resumo de <strong>${match.assunto}</strong> (${match.mergedCount || 1} parte(s)). Clique para somar!`;
+        textEl.innerHTML = `Já existe resumo de <strong>${escapeHtml(match.disciplina)}</strong> (${blockCount} bloco(s)). Use <strong>Somar na Mesma Disciplina</strong> para unir!`;
       } else {
         banner.classList.add('hidden');
       }
     }
 
     function fillSampleSummaryInput() {
-      document.getElementById('sum-materia').value = 'Língua Portuguesa';
-      document.getElementById('sum-assunto').value = 'Classes de Palavras';
-      document.getElementById('sum-titulo').value = 'Preposição, Conjunção e Interjeição';
-      document.getElementById('sum-banca').value = 'VUNESP • GCM Campinas 2027';
-      document.getElementById('sum-bizu-extra').value = 'COMO LEMBRAR: "pois" após o verbo = conclusivo; antes do verbo = explicativo.';
-      document.getElementById('sum-raw-text').value = `Preposição é palavra invariável que liga dois termos (regente e regido). Combinação une sem perda sonora (a + o = ao); contração ocorre com redução sonora (de + o = do).
-Conjunção liga orações ou termos de mesma função sintática. Coordenativas: aditivas, adversativas, alternativas, conclusivas, explicativas. Subordinativas: integrantes e adverbiais.
-Interjeição exprime emoção ou apelo e não varia em substantivos compostos (salve-rainhas, ave-marias).`;
-      updateMergeTargetHint();
-      showToast('Exemplo de Classes de Palavras preenchido!');
+      document.getElementById('sum-disciplina').value = 'Lei Maria da Penha';
+      document.getElementById('sum-assunto').value = '';
+      document.getElementById('sum-letra-teoria').value = 'Artigo 18-A\nTratamento Cruel ou degradante e castigo físico';
+      document.getElementById('sum-observacoes').value = '§2 não é permitido agredir menor de idade.';
+      document.getElementById('sum-bizu-pegadinha').value = 'a banca costuma trocar com o artigo 24 do ECA';
+      updateDisciplineMergeBanner();
+      showToast('Exemplo da Lei Maria da Penha preenchido!');
     }
 
-    function buildSectionsAndCallouts(titulo, banca, rawText, customBizu, startSectionNumber = 1) {
-      const blocks = String(rawText || '')
-        .split(/\n+/)
-        .map(b => b.trim())
-        .filter(b => b.length > 3);
+    function readSummaryFormBlock() {
+      const disciplina = (document.getElementById('sum-disciplina')?.value || '').trim();
+      const assunto = (document.getElementById('sum-assunto')?.value || '').trim();
+      const letraTeoria = (document.getElementById('sum-letra-teoria')?.value || '').trim();
+      const observacoes = (document.getElementById('sum-observacoes')?.value || '').trim();
+      const bizuPegadinha = (document.getElementById('sum-bizu-pegadinha')?.value || '').trim();
 
-      const sections = [];
-      let secNum = startSectionNumber;
+      return { disciplina, assunto, letraTeoria, observacoes, bizuPegadinha };
+    }
 
-      blocks.forEach((blk) => {
-        const parts = blk
-          .split(/\.(?=\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9]|$)/)
-          .map(p => p.trim())
-          .filter(p => p.length > 4);
-
-        const bullets = parts.map(p => {
-          const clean = p.replace(/^→\s*/, '').trim();
-          const finalText = /[.!?]$/.test(clean) ? clean : `${clean}.`;
-          return `→ ${finalText}`;
-        });
-
-        sections.push({
-          heading: `${secNum}. ${titulo.toUpperCase()}${blocks.length > 1 ? ` (BLOCO ${secNum})` : ''}`,
-          bullets: bullets.length > 0 ? bullets : [`→ ${blk}`]
-        });
-        secNum++;
-      });
-
-      const allSentences = String(rawText || '')
-        .split(/\n+|\.(?=\s|$)/)
-        .map(s => s.trim())
-        .filter(s => s.length > 8);
-
-      const foundTrap = allSentences.find(s => /pegadinha|não ocorre|proibid|facultativ|exceç|cuidado|troca|antes do verbo|após o verbo/i.test(s));
-      const pegadinha = foundTrap
-        ? (foundTrap.toUpperCase().startsWith('PEGADINHA') ? foundTrap : `PEGADINHA: ${foundTrap.endsWith('.') ? foundTrap : foundTrap + '.'}`)
-        : `PEGADINHA: Atenção às exceções de regência, concordância e sentido cobradas pela banca ${banca}.`;
-
-      const bizu = customBizu && customBizu.trim().length > 0
-        ? (/^(COMO LEMBRAR|BIZU)/i.test(customBizu.trim()) ? customBizu.trim() : `COMO LEMBRAR: ${customBizu.trim()}`)
-        : `COMO LEMBRAR: Destaque as palavras-chave de "${titulo}" e revise em D+1, D+7 e D+30.`;
-
-      const tableRows = sections.slice(0, 3).map((sec, idx) => ({
-        col1: sec.heading.replace(/^\d+\.\s*/, '').slice(0, 34),
-        col2: (sec.bullets[0] || '').replace(/^→\s*/, '').slice(0, 72),
-        col3: idx === 0 ? 'Conceito & regra' : idx === 1 ? 'Aplicação / exceção' : banca
-      }));
-
-      return { sections, bizu, pegadinha, tableRows };
+    function clearSummaryFormInputs() {
+      const form = document.getElementById('form-generate-summary');
+      if (form) form.reset();
+      updateDisciplineMergeBanner();
     }
 
     function generateAndSaveSummary(e) {
       e.preventDefault();
-      const materia = document.getElementById('sum-materia').value.trim();
-      const assunto = document.getElementById('sum-assunto').value.trim() || 'Geral';
-      const titulo = document.getElementById('sum-titulo').value.trim();
-      const banca = document.getElementById('sum-banca').value.trim() || `${appState.config.banca} • ${appState.config.concurso}`;
-      const rawText = document.getElementById('sum-raw-text').value.trim();
-      const customBizu = document.getElementById('sum-bizu-extra').value.trim();
+      const { disciplina, assunto, letraTeoria, observacoes, bizuPegadinha } = readSummaryFormBlock();
 
-      const built = buildSectionsAndCallouts(titulo, banca, rawText, customBizu, 1);
+      if (!disciplina) {
+        showToast('Preencha o campo Disciplina!', 'warning');
+        return;
+      }
+
+      if (!letraTeoria && !observacoes && !bizuPegadinha) {
+        showToast('Preencha ao menos um campo de conteúdo (Letra da Lei/Teoria, Observações ou Bizu).', 'warning');
+        return;
+      }
 
       const newSummary = {
         id: 'sum_' + Date.now(),
-        materia,
-        assunto,
-        titulo: `REVISÃO BIZURADA — ${assunto}: ${titulo}`,
-        banca,
+        disciplina,
         createdAt: new Date().toLocaleDateString('pt-BR'),
-        mergedCount: 1,
-        sections: built.sections,
-        bizu: built.bizu,
-        pegadinha: built.pegadinha,
-        revisaoFinal: `REVISÃO FINAL (${assunto}): Revise os tópicos numerados, os bizus de memorização e resolva questões da banca ${banca}.`,
-        tableRows: built.tableRows,
-        rawText
+        blocks: [
+          {
+            id: 'blk_' + Date.now(),
+            assunto,
+            letraTeoria,
+            observacoes,
+            bizuPegadinha
+          }
+        ]
       };
 
       appState.summaries.unshift(newSummary);
@@ -3019,141 +2902,125 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
       saveState();
       clearSummaryFormInputs();
       renderSummariesSection();
-      showToast('Resumo bizurado gerado e guardado no site!');
+      showToast(`Revisão de "${disciplina}" gerada e salva!`);
     }
 
-    function appendInputToExistingSubject() {
-      const materia = document.getElementById('sum-materia')?.value.trim() || '';
-      const assunto = document.getElementById('sum-assunto')?.value.trim() || '';
-      const titulo = document.getElementById('sum-titulo')?.value.trim() || assunto || 'Novo Trecho';
-      const banca = document.getElementById('sum-banca')?.value.trim() || `${appState.config.banca} • ${appState.config.concurso}`;
-      const rawText = document.getElementById('sum-raw-text')?.value.trim() || '';
-      const customBizu = document.getElementById('sum-bizu-extra')?.value.trim() || '';
+    function appendInputToExistingDiscipline() {
+      const { disciplina, assunto, letraTeoria, observacoes, bizuPegadinha } = readSummaryFormBlock();
 
-      if (!materia || !assunto || !rawText) {
-        showToast('Preencha Disciplina, Assunto e cole o Conteúdo para somar!', 'warning');
+      if (!disciplina) {
+        showToast('Preencha o campo Disciplina para somar!', 'warning');
+        document.getElementById('sum-disciplina')?.focus();
         return;
       }
 
-      const existing = findExistingSummaryForSubject(materia, assunto);
+      if (!letraTeoria && !observacoes && !bizuPegadinha) {
+        showToast('Preencha Letra da Lei/Teoria, Observações ou Bizu para somar na disciplina.', 'warning');
+        return;
+      }
+
+      const existing = findExistingSummaryByDiscipline(disciplina);
       if (!existing) {
-        const built = buildSectionsAndCallouts(titulo, banca, rawText, customBizu, 1);
+        // Cria o primeiro registro daquela disciplina para permitir próximas somas
         const created = {
           id: 'sum_' + Date.now(),
-          materia,
-          assunto,
-          titulo: `REVISÃO BIZURADA — ${assunto}`,
-          banca,
+          disciplina,
           createdAt: new Date().toLocaleDateString('pt-BR'),
-          mergedCount: 1,
-          sections: built.sections,
-          bizu: built.bizu,
-          pegadinha: built.pegadinha,
-          revisaoFinal: `REVISÃO FINAL (${assunto}): Consolidado de ${materia} para ${banca}.`,
-          tableRows: built.tableRows,
-          rawText
+          blocks: [
+            {
+              id: 'blk_' + Date.now(),
+              assunto,
+              letraTeoria,
+              observacoes,
+              bizuPegadinha
+            }
+          ]
         };
         appState.summaries.unshift(created);
         activeSummaryId = created.id;
         saveState();
         clearSummaryFormInputs();
         renderSummariesSection();
-        showToast(`Primeiro resumo de "${assunto}" criado e guardado!`);
+        showToast(`Primeiro resumo de "${disciplina}" criado! Na próxima vez, toque em Somar na Mesma Disciplina para unir.`);
         return;
       }
 
-      const nextSecNum = (existing.sections ? existing.sections.length : 0) + 1;
-      const built = buildSectionsAndCallouts(titulo, banca, rawText, customBizu, nextSecNum);
+      if (!Array.isArray(existing.blocks)) {
+        existing.blocks = [];
+      }
 
-      existing.sections = [...(existing.sections || []), ...built.sections];
-      existing.mergedCount = (existing.mergedCount || 1) + 1;
+      existing.blocks.push({
+        id: 'blk_' + Date.now(),
+        assunto,
+        letraTeoria,
+        observacoes,
+        bizuPegadinha
+      });
       existing.createdAt = new Date().toLocaleDateString('pt-BR');
-      existing.titulo = `REVISÃO BIZURADA — ${assunto} (${existing.mergedCount} partes somadas)`;
-      existing.rawText = `${existing.rawText || ''}\n\n--- ${titulo} ---\n${rawText}`;
-
-      if (customBizu && customBizu.trim()) {
-        existing.bizu = `${existing.bizu} | ${built.bizu}`;
-      }
-      if (built.pegadinha && !existing.pegadinha.includes(built.pegadinha.slice(0, 25))) {
-        existing.pegadinha = `${existing.pegadinha} | ${built.pegadinha}`;
-      }
-
-      const newRows = built.tableRows.slice(0, 2);
-      existing.tableRows = [...(existing.tableRows || []), ...newRows].slice(-6);
-      existing.revisaoFinal = `REVISÃO FINAL (${assunto} • ${existing.mergedCount} blocos): Revise todas as seções somadas deste assunto antes da prova.`;
 
       activeSummaryId = existing.id;
       saveState();
       clearSummaryFormInputs();
       renderSummariesSection();
-      showToast(`Somado ao resumo de "${assunto}"! Agora com ${existing.mergedCount} partes.`);
+      showToast(`Somado na disciplina "${existing.disciplina}"! Total: ${existing.blocks.length} bloco(s).`);
     }
 
-    function mergeAllSummariesOfSubject(subjectKey) {
-      const matching = appState.summaries.filter(s => normalizeSubjectKey(s.materia, s.assunto) === subjectKey);
+    function mergeAllSummariesOfDiscipline(discKey) {
+      const matching = appState.summaries.filter(s => normalizeDisciplineKey(s.disciplina) === discKey);
       if (matching.length < 2) {
-        showToast('Já existe apenas 1 resumo unificado para este assunto.', 'warning');
+        showToast('Esta disciplina já está unificada num único resumo.', 'warning');
         return;
       }
 
       const chronological = [...matching].reverse();
       const master = chronological[0];
-      master.sections = [];
-      master.tableRows = [];
-      let secCounter = 1;
-      const bizus = [];
-      const traps = [];
-      const raws = [];
+      const mergedBlocks = [];
 
-      chronological.forEach((item) => {
-        (item.sections || []).forEach((sec) => {
-          const cleanHeading = String(sec.heading || 'CONTEÚDO').replace(/^\d+\.\s*/, '');
-          master.sections.push({
-            heading: `${secCounter}. ${cleanHeading}`,
-            bullets: sec.bullets || []
+      chronological.forEach(item => {
+        (item.blocks || []).forEach(b => {
+          mergedBlocks.push({
+            id: b.id || ('blk_' + Math.random().toString(36).slice(2, 7)),
+            assunto: (b.assunto || '').trim(),
+            letraTeoria: b.letraTeoria || '',
+            observacoes: b.observacoes || '',
+            bizuPegadinha: b.bizuPegadinha || ''
           });
-          secCounter++;
         });
-        if (item.bizu && !bizus.includes(item.bizu)) bizus.push(item.bizu);
-        if (item.pegadinha && !traps.includes(item.pegadinha)) traps.push(item.pegadinha);
-        if (item.rawText) raws.push(item.rawText);
-        if (Array.isArray(item.tableRows)) {
-          master.tableRows.push(...item.tableRows);
-        }
       });
 
-      master.mergedCount = matching.length;
-      master.titulo = `REVISÃO BIZURADA — ${master.assunto} (${matching.length} resumos somados)`;
-      master.bizu = bizus.join(' | ');
-      master.pegadinha = traps.join(' | ');
-      master.tableRows = master.tableRows.slice(-6);
-      master.rawText = raws.join('\n\n');
-      master.revisaoFinal = `REVISÃO FINAL (${master.assunto}): Material completo unificando ${matching.length} resumos do assunto.`;
+      master.blocks = mergedBlocks;
+      master.createdAt = new Date().toLocaleDateString('pt-BR');
 
       const masterId = master.id;
       appState.summaries = appState.summaries.filter(s => {
-        if (normalizeSubjectKey(s.materia, s.assunto) !== subjectKey) return true;
+        if (normalizeDisciplineKey(s.disciplina) !== discKey) return true;
         return s.id === masterId;
       });
 
       activeSummaryId = masterId;
       saveState();
       renderSummariesSection();
-      showToast(`${matching.length} resumos de "${master.assunto}" somados num único resumo!`);
-    }
-
-    function clearSummaryFormInputs() {
-      const f = document.getElementById('form-generate-summary');
-      if (f) f.reset();
-      const b = document.getElementById('sum-banca');
-      if (b) b.value = `${appState.config.banca} • ${appState.config.concurso}`;
-      updateMergeTargetHint();
+      showToast(`${matching.length} resumos da disciplina "${master.disciplina}" somados num só!`);
     }
 
     function selectSummaryToView(id) {
       activeSummaryId = id;
       renderActiveSummaryViewer();
       renderSavedSummariesList();
+    }
+
+    function editSummaryInForm(id) {
+      const sum = appState.summaries.find(s => s.id === id);
+      if (!sum) return;
+      const lastBlock = (sum.blocks && sum.blocks[sum.blocks.length - 1]) || {};
+      document.getElementById('sum-disciplina').value = sum.disciplina || '';
+      document.getElementById('sum-assunto').value = lastBlock.assunto || '';
+      document.getElementById('sum-letra-teoria').value = lastBlock.letraTeoria || '';
+      document.getElementById('sum-observacoes').value = lastBlock.observacoes || '';
+      document.getElementById('sum-bizu-pegadinha').value = lastBlock.bizuPegadinha || '';
+      updateDisciplineMergeBanner();
+      document.getElementById('form-generate-summary')?.scrollIntoView({ behavior: 'smooth' });
+      showToast(`Campos preenchidos com "${sum.disciplina}". Edite ou some um novo bloco!`);
     }
 
     function deleteSummary(id) {
@@ -3169,16 +3036,20 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
     function sendSummaryToStudyRoom(id) {
       const sum = appState.summaries.find(s => s.id === id);
       if (!sum) return;
-      const flatBullets = (sum.sections || []).flatMap(sec => sec.bullets || []).join(' ');
+      const blocks = sum.blocks || [];
+      const firstAssunto = blocks.find(b => b.assunto)?.assunto || sum.disciplina;
+      const allTeoria = blocks.map(b => (b.assunto ? `[${b.assunto}]\n` : '') + (b.letraTeoria || '')).filter(Boolean).join('\n\n');
+      const allObs = blocks.map(b => b.observacoes || '').filter(Boolean).join('\n\n');
+      const allBizu = blocks.map(b => b.bizuPegadinha || '').filter(Boolean).join(' | ');
+
       appState.studyContents.unshift({
         id: 's_sum_' + Date.now(),
-        materia: sum.materia,
-        assunto: sum.assunto || sum.titulo,
-        subassunto: sum.banca,
-        teoria: sum.rawText,
-        resumo: flatBullets,
-        bizu: sum.bizu,
-        pontos: sum.pegadinha,
+        materia: sum.disciplina,
+        assunto: firstAssunto,
+        subassunto: `${appState.config.banca} • ${appState.config.concurso}`,
+        teoria: allTeoria,
+        resumo: allObs,
+        bizu: allBizu,
         link: ''
       });
       saveState();
@@ -3188,42 +3059,67 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
     function sendSummaryToFlashcards(id) {
       const sum = appState.summaries.find(s => s.id === id);
       if (!sum) return;
+      const blocks = sum.blocks || [];
+      const first = blocks[0] || {};
+      const frontTitle = first.assunto ? `${sum.disciplina} (${first.assunto})` : sum.disciplina;
+      const backParts = [first.letraTeoria, first.observacoes, first.bizuPegadinha ? `Bizu/Pegadinha: ${first.bizuPegadinha}` : ''].filter(Boolean);
+
       appState.flashcards.unshift({
         id: 'fc_sum_' + Date.now(),
-        materia: sum.materia,
-        front: `[${sum.assunto || sum.titulo}] O que mais cai e qual o bizu principal?`,
-        back: `${sum.bizu} | ${sum.pegadinha}`,
+        materia: sum.disciplina,
+        front: `[${frontTitle}] Qual a letra da lei, observação e bizu?`,
+        back: backParts.join(' | '),
         level: 'Médio'
       });
       saveState();
       showToast('Flashcard criado a partir do resumo!');
     }
 
-    function downloadSummaryTXT(id) {
-      const sum = appState.summaries.find(s => s.id === id);
-      if (!sum) return;
+    function buildSummaryPlainText(sum) {
       const lines = [
-        'REVISÃO BIZURADA — OPERAÇÃO APROVA',
-        `${sum.materia.toUpperCase()} | ASSUNTO: ${(sum.assunto || sum.titulo).toUpperCase()}`,
-        `${sum.titulo}`,
-        `Banca: ${sum.banca} | Data: ${sum.createdAt}`,
+        `${sum.disciplina}`,
         '====================================================',
         ''
       ];
-      (sum.sections || []).forEach(sec => {
-        lines.push(sec.heading);
-        (sec.bullets || []).forEach(b => lines.push(`  ${b}`));
-        lines.push('');
-      });
-      lines.push(sum.bizu || '');
-      lines.push(sum.pegadinha || '');
-      lines.push(sum.revisaoFinal || '');
 
-      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8;' });
+      (sum.blocks || []).forEach((blk, idx) => {
+        if (idx > 0) {
+          lines.push('----------------------------------------------------');
+          lines.push('');
+        }
+        if (blk.assunto && blk.assunto.trim().length > 0) {
+          lines.push(`Assunto: ${blk.assunto.trim()}`);
+          lines.push('');
+        }
+        if (blk.letraTeoria && blk.letraTeoria.trim().length > 0) {
+          lines.push('(Letra da Lei/Teoria)');
+          lines.push(blk.letraTeoria);
+          lines.push('');
+        }
+        if (blk.observacoes && blk.observacoes.trim().length > 0) {
+          lines.push('(Observações do assunto)');
+          lines.push(blk.observacoes);
+          lines.push('');
+        }
+        if (blk.bizuPegadinha && blk.bizuPegadinha.trim().length > 0) {
+          lines.push('(Como lembrar/pegadinha/bizu)');
+          lines.push(blk.bizuPegadinha);
+          lines.push('');
+        }
+      });
+
+      return lines.join('\n');
+    }
+
+    function downloadSummaryTXT(id) {
+      const sum = appState.summaries.find(s => s.id === id);
+      if (!sum) return;
+      const textContent = buildSummaryPlainText(sum);
+      const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Revisao_Bizurada_${(sum.assunto || sum.titulo).replace(/[^a-zA-Z0-9_-]+/g, '_')}.txt`;
+      a.download = `Revisao_Bizurada_${sum.disciplina.replace(/[^a-zA-Z0-9_-]+/g, '_')}.txt`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('Resumo exportado em .TXT!');
@@ -3232,18 +3128,21 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
     function downloadSummaryHTML(id) {
       const sum = appState.summaries.find(s => s.id === id);
       if (!sum) return;
-      const sectionsHtml = (sum.sections || []).map(sec => `
-        <div class="box">
-          <h3>${sec.heading}</h3>
-          <ul>${(sec.bullets || []).map(b => `<li>${b}</li>`).join('')}</ul>
-        </div>
+
+      const blocksHtml = (sum.blocks || []).map((blk, idx) => `
+        ${idx > 0 ? '<hr style="border:0;border-top:1px dashed #334155;margin:20px 0;">' : ''}
+        ${blk.assunto && blk.assunto.trim() ? `<div class="assunto">${escapeHtml(blk.assunto.trim())}</div>` : ''}
+        ${blk.letraTeoria && blk.letraTeoria.trim() ? `<div class="box"><div class="lbl">(Letra da Lei/Teoria)</div><div class="txt">${escapeHtml(blk.letraTeoria)}</div></div>` : ''}
+        ${blk.observacoes && blk.observacoes.trim() ? `<div class="box"><div class="lbl">(Observações do assunto)</div><div class="txt">${escapeHtml(blk.observacoes)}</div></div>` : ''}
+        ${blk.bizuPegadinha && blk.bizuPegadinha.trim() ? `<div class="box bizu"><div class="lbl">(Como lembrar/pegadinha/bizu)</div><div class="txt">${escapeHtml(blk.bizuPegadinha)}</div></div>` : ''}
       `).join('');
-      const htmlDoc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${sum.titulo}</title><style>body{font-family:Inter,sans-serif;max-width:780px;margin:24px auto;padding:20px;background:#060D1A;color:#F8FAFC;}h1,h3{color:#FBBF24;} .box{background:#0F1A2E;border:1px solid #1E3254;padding:14px;border-radius:12px;margin:12px 0;} .bizu{border-color:#D4AF37;background:#292211;} ul{list-style:none;padding-left:0;} li{margin:6px 0;}</style></head><body><div>REVISÃO BIZURADA • ${sum.materia}</div><h1>${sum.titulo}</h1>${sectionsHtml}<div class="box bizu"><strong>${sum.bizu}</strong><p>${sum.pegadinha}</p><p><strong>${sum.revisaoFinal || ''}</strong></p></div></body></html>`;
+
+      const htmlDoc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${escapeHtml(sum.disciplina)}</title><style>body{font-family:Inter,sans-serif;max-width:780px;margin:24px auto;padding:20px;background:#060D1A;color:#F8FAFC;}h1{color:#FBBF24;margin-bottom:12px;}.assunto{font-weight:700;color:#E2E8F0;margin:8px 0 12px;}.box{background:#0F1A2E;border:1px solid #1E3254;padding:14px;border-radius:12px;margin:10px 0;}.bizu{border-color:#D4AF37;background:#292211;}.lbl{font-size:12px;font-weight:800;color:#FBBF24;margin-bottom:6px;}.txt{white-space:pre-line;line-height:1.55;}</style></head><body><h1>${escapeHtml(sum.disciplina)}</h1>${blocksHtml}</body></html>`;
       const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Revisao_Bizurada_${(sum.assunto || sum.titulo).replace(/[^a-zA-Z0-9_-]+/g, '_')}.html`;
+      a.download = `Revisao_Bizurada_${sum.disciplina.replace(/[^a-zA-Z0-9_-]+/g, '_')}.html`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('Resumo exportado em .HTML!');
@@ -3251,7 +3150,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
 
     function renderSummariesSection() {
       updateGlobalBadges();
-      updateMergeTargetHint();
+      updateDisciplineMergeBanner();
       renderActiveSummaryViewer();
       renderSavedSummariesList();
     }
@@ -3261,27 +3160,29 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
       const sum = appState.summaries.find(s => s.id === activeSummaryId) || appState.summaries[0];
 
       if (!sum) {
-        viewer.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Cole um conteúdo ao lado para gerar e guardar seu primeiro resumo bizurado.</p>`;
+        viewer.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Preencha os campos ao lado para gerar e guardar sua primeira revisão bizurada.</p>`;
         return;
       }
 
-      const subjectKey = normalizeSubjectKey(sum.materia, sum.assunto);
-      const sameSubjectCount = appState.summaries.filter(s => normalizeSubjectKey(s.materia, s.assunto) === subjectKey).length;
+      const discKey = normalizeDisciplineKey(sum.disciplina);
+      const sameDiscCount = appState.summaries.filter(s => normalizeDisciplineKey(s.disciplina) === discKey).length;
+      const blocks = sum.blocks || [];
 
       viewer.innerHTML = `
         <div class="flex flex-wrap items-start justify-between gap-3 border-b border-navy-800 pb-4">
           <div>
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
               <span class="px-2.5 py-0.5 rounded-lg bg-gold-500 text-navy-950 text-[11px] font-black uppercase">REVISÃO BIZURADA</span>
-              <span class="px-2.5 py-0.5 rounded-lg bg-navy-950 border border-navy-700 text-gold-300 text-[11px] font-bold">${sum.materia} • ${sum.assunto || 'Geral'}</span>
-              <span class="text-xs font-semibold text-slate-400">${sum.banca} • ${sum.createdAt}</span>
+              <span class="text-xs font-semibold text-slate-400">${escapeHtml(sum.createdAt)} • ${blocks.length} bloco(s)</span>
             </div>
-            <h3 class="text-xl font-black text-white">${sum.titulo}</h3>
+            <!-- 1. Disciplina -->
+            <h3 class="text-2xl font-black text-white">${escapeHtml(sum.disciplina)}</h3>
           </div>
+
           <div class="flex flex-wrap gap-1.5 no-print">
-            ${sameSubjectCount > 1 ? `
-              <button type="button" onclick="mergeAllSummariesOfSubject('${subjectKey.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
-                <i class="fa-solid fa-layer-group mr-1"></i> Somar ${sameSubjectCount} do Assunto
+            ${sameDiscCount > 1 ? `
+              <button type="button" onclick="mergeAllSummariesOfDiscipline('${discKey.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
+                <i class="fa-solid fa-layer-group mr-1"></i> Somar ${sameDiscCount} da Disciplina
               </button>
             ` : ''}
             <button type="button" onclick="downloadSummaryTXT('${sum.id}')" class="px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
@@ -3296,59 +3197,58 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
           </div>
         </div>
 
-        <div class="space-y-4">
-          ${(sum.sections || []).map(sec => `
-            <div class="p-4 rounded-xl bg-navy-900 border border-navy-800 space-y-2">
-              <h4 class="text-xs sm:text-sm font-black uppercase tracking-wide text-gold-400">${sec.heading}</h4>
-              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200">
-                ${(sec.bullets || []).map(b => `<li class="leading-relaxed">${b}</li>`).join('')}
-              </ul>
-            </div>
-          `).join('')}
+        <!-- Blocos na ordem exata solicitada -->
+        <div class="space-y-5">
+          ${blocks.map((blk, idx) => {
+            const hasAssunto = Boolean(blk.assunto && blk.assunto.trim().length > 0);
+            const hasLetra = Boolean(blk.letraTeoria && blk.letraTeoria.trim().length > 0);
+            const hasObs = Boolean(blk.observacoes && blk.observacoes.trim().length > 0);
+            const hasBizu = Boolean(blk.bizuPegadinha && blk.bizuPegadinha.trim().length > 0);
+
+            return `
+              <div class="${idx > 0 ? 'pt-5 border-t border-dashed border-navy-700' : ''} space-y-3">
+                ${hasAssunto ? `
+                  <div class="text-sm sm:text-base font-extrabold text-gold-300">
+                    ${escapeHtml(blk.assunto.trim())}
+                  </div>
+                ` : ''}
+
+                ${hasLetra ? `
+                  <div class="p-4 rounded-xl bg-navy-900 border border-navy-800 space-y-1.5">
+                    <div class="text-xs font-extrabold text-gold-400">(Letra da Lei/Teoria)</div>
+                    <div class="text-xs sm:text-sm text-white leading-relaxed whitespace-pre-line font-medium">${escapeHtml(blk.letraTeoria)}</div>
+                  </div>
+                ` : ''}
+
+                ${hasObs ? `
+                  <div class="p-4 rounded-xl bg-navy-900 border border-blue-500/30 space-y-1.5">
+                    <div class="text-xs font-extrabold text-blue-300">(Observações do assunto)</div>
+                    <div class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(blk.observacoes)}</div>
+                  </div>
+                ` : ''}
+
+                ${hasBizu ? `
+                  <div class="p-4 rounded-xl bg-gold-500/15 border border-gold-500/40 space-y-1.5">
+                    <div class="text-xs font-extrabold text-gold-400">(Como lembrar/pegadinha/bizu)</div>
+                    <div class="text-xs sm:text-sm text-white font-semibold leading-relaxed whitespace-pre-line">${escapeHtml(blk.bizuPegadinha)}</div>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
         </div>
 
-        ${Array.isArray(sum.tableRows) && sum.tableRows.length > 0 ? `
-          <div class="overflow-x-auto rounded-xl border border-navy-800">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead class="bg-navy-900 text-gold-400 uppercase text-[11px]">
-                <tr>
-                  <th class="p-2.5 border-b border-navy-800">Ponto / Classificação</th>
-                  <th class="p-2.5 border-b border-navy-800">Síntese / Exemplos</th>
-                  <th class="p-2.5 border-b border-navy-800">Foco de Prova</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-navy-800 text-slate-200 bg-navy-950/60">
-                ${sum.tableRows.map(r => `
-                  <tr>
-                    <td class="p-2.5 font-bold text-white">${r.col1}</td>
-                    <td class="p-2.5">${r.col2}</td>
-                    <td class="p-2.5 text-slate-400">${r.col3}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
+        <div class="pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-navy-800 no-print">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="sendSummaryToStudyRoom('${sum.id}')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
+              <i class="fa-solid fa-book-open text-gold-400 mr-1"></i> Enviar p/ Estudos
+            </button>
+            <button type="button" onclick="sendSummaryToFlashcards('${sum.id}')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-400 text-xs font-bold">
+              <i class="fa-solid fa-clone mr-1"></i> Criar Flashcard
+            </button>
           </div>
-        ` : ''}
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="p-3.5 rounded-xl bg-gold-500/15 border border-gold-500/40 text-xs text-white font-semibold leading-relaxed">
-            ${sum.bizu}
-          </div>
-          <div class="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-xs text-rose-100 font-semibold leading-relaxed">
-            ${sum.pegadinha}
-          </div>
-        </div>
-
-        <div class="p-3.5 rounded-xl bg-navy-950 border border-gold-500/30 text-xs text-gold-300 font-bold">
-          <i class="fa-solid fa-check-double text-gold-400 mr-1.5"></i> ${sum.revisaoFinal || `REVISÃO FINAL: ${sum.assunto || sum.titulo}`}
-        </div>
-
-        <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-navy-800 no-print">
-          <button type="button" onclick="sendSummaryToStudyRoom('${sum.id}')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
-            <i class="fa-solid fa-book-open text-gold-400 mr-1"></i> Enviar p/ Estudos
-          </button>
-          <button type="button" onclick="sendSummaryToFlashcards('${sum.id}')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-400 text-xs font-bold">
-            <i class="fa-solid fa-clone mr-1"></i> Criar Flashcard
+          <button type="button" onclick="editSummaryInForm('${sum.id}')" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-300 text-xs font-bold">
+            <i class="fa-solid fa-pen-to-square text-gold-400 mr-1"></i> Carregar no Formulário
           </button>
         </div>
       `;
@@ -3364,24 +3264,28 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
         return;
       }
 
-      const countsByKey = {};
+      const countsByDisc = {};
       appState.summaries.forEach(s => {
-        const k = normalizeSubjectKey(s.materia, s.assunto);
-        countsByKey[k] = (countsByKey[k] || 0) + 1;
+        const k = normalizeDisciplineKey(s.disciplina);
+        countsByDisc[k] = (countsByDisc[k] || 0) + 1;
       });
 
       listEl.innerHTML = appState.summaries.map(s => {
         const isSelected = s.id === activeSummaryId;
-        const k = normalizeSubjectKey(s.materia, s.assunto);
-        const duplicateCount = countsByKey[k] || 1;
+        const k = normalizeDisciplineKey(s.disciplina);
+        const duplicateCount = countsByDisc[k] || 1;
+        const blocksCount = Array.isArray(s.blocks) ? s.blocks.length : 1;
+        const firstAssunto = (s.blocks || []).find(b => b.assunto && b.assunto.trim())?.assunto || '';
+
         return `
           <div class="p-3.5 rounded-xl border ${isSelected ? 'border-gold-500 bg-navy-900' : 'border-navy-800 bg-navy-950/70'} flex flex-col justify-between gap-2.5">
             <div>
               <div class="flex items-center justify-between gap-1 text-[10px] font-extrabold uppercase text-gold-400">
-                <span class="truncate">${s.materia} • ${s.assunto || 'Geral'}</span>
-                <span class="text-slate-400 shrink-0">${s.createdAt}</span>
+                <span>${blocksCount} bloco(s)</span>
+                <span class="text-slate-400 shrink-0">${escapeHtml(s.createdAt)}</span>
               </div>
-              <div class="font-bold text-xs text-white mt-0.5 line-clamp-2">${s.titulo}</div>
+              <div class="font-extrabold text-sm text-white mt-0.5">${escapeHtml(s.disciplina)}</div>
+              ${firstAssunto ? `<div class="text-[11px] text-slate-400 mt-0.5 truncate">${escapeHtml(firstAssunto)}</div>` : ''}
             </div>
             <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1">
               <div class="flex items-center gap-1.5">
@@ -3389,14 +3293,14 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
                   <i class="fa-solid fa-eye mr-1"></i> Ver
                 </button>
                 ${duplicateCount > 1 ? `
-                  <button type="button" onclick="mergeAllSummariesOfSubject('${k.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold" title="Somar todos os resumos deste assunto">
+                  <button type="button" onclick="mergeAllSummariesOfDiscipline('${k.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold" title="Somar resumos da mesma disciplina">
                     <i class="fa-solid fa-layer-group mr-1"></i> Somar (${duplicateCount})
                   </button>
                 ` : ''}
               </div>
               <div class="flex items-center gap-1">
-                <button type="button" onclick="downloadSummaryTXT('${s.id}')" class="px-2 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 text-[11px] font-bold" title="Exportar .TXT">
-                  <i class="fa-solid fa-download"></i>
+                <button type="button" onclick="editSummaryInForm('${s.id}')" class="px-2 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 text-[11px] font-bold" title="Editar / Somar">
+                  <i class="fa-solid fa-pen"></i>
                 </button>
                 <button type="button" onclick="deleteSummary('${s.id}')" class="px-2 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-[11px] font-bold" title="Excluir">
                   <i class="fa-solid fa-trash"></i>
@@ -3440,7 +3344,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
       e.preventDefault();
       const newQ = {
         id: 'q_' + Date.now(),
-        materia: document.getElementById('nq-materia').value,
+        materia: document.getElementById('nq-materia').value.trim(),
         assunto: document.getElementById('nq-assunto').value.trim(),
         banca: document.getElementById('nq-banca').value.trim(),
         enunciado: document.getElementById('nq-enunciado').value.trim(),
@@ -3492,19 +3396,19 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
       stage.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-navy-800">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-black">${q.banca}</span>
-            <span class="px-2.5 py-1 rounded-lg bg-navy-950 border border-navy-700 text-slate-200 text-xs font-bold">${q.materia}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-black">${escapeHtml(q.banca)}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-navy-950 border border-navy-700 text-slate-200 text-xs font-bold">${escapeHtml(q.materia)}</span>
           </div>
-          <span class="text-xs font-semibold text-slate-400">${q.assunto}</span>
+          <span class="text-xs font-semibold text-slate-400">${escapeHtml(q.assunto)}</span>
         </div>
 
-        <p class="text-sm sm:text-base font-semibold text-white leading-relaxed">${q.enunciado}</p>
+        <p class="text-sm sm:text-base font-semibold text-white leading-relaxed">${escapeHtml(q.enunciado)}</p>
 
         <div id="question-options" class="space-y-2.5">
           ${q.alternativas.map((alt, idx) => `
             <button type="button" onclick="selectOption(${idx})" id="opt-btn-${idx}" class="w-full text-left p-3.5 rounded-xl border border-navy-700 bg-navy-900/70 hover:border-gold-500/70 hover:bg-navy-800 transition flex items-start gap-3">
               <span class="w-7 h-7 rounded-lg bg-navy-800 border border-navy-700 text-gold-400 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[idx]}</span>
-              <span class="text-xs sm:text-sm text-slate-200">${alt}</span>
+              <span class="text-xs sm:text-sm text-slate-200">${escapeHtml(alt)}</span>
             </button>
           `).join('')}
         </div>
@@ -3549,8 +3453,8 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
       feedbackBox.classList.remove('hidden');
       feedbackBox.className = 'rounded-2xl p-4 border bg-navy-900 border-gold-500/40 text-slate-200';
       feedbackBox.innerHTML = `
-        <div class="font-black text-xs text-gold-400 mb-1">GABARITO SEPARADO: ALTERNATIVA ${letters[q.correta]}</div>
-        <p class="text-xs leading-relaxed">${q.comentario}</p>
+        <div class="font-black text-xs text-gold-400 mb-1">GABARITO: ALTERNATIVA ${letters[q.correta]}</div>
+        <p class="text-xs leading-relaxed">${escapeHtml(q.comentario)}</p>
       `;
     }
 
@@ -3625,7 +3529,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
           </span>
           ${sentToErrorBank ? '<span class="text-[11px] font-bold bg-rose-600 text-white px-2.5 py-0.5 rounded-full">Enviada ao Banco de Erros</span>' : ''}
         </div>
-        <p class="text-xs leading-relaxed mt-1 text-slate-200"><strong>Comentário:</strong> ${q.comentario}</p>
+        <p class="text-xs leading-relaxed mt-1 text-slate-200"><strong>Comentário:</strong> ${escapeHtml(q.comentario)}</p>
       `;
 
       document.getElementById('btn-submit-answer').disabled = true;
@@ -3727,27 +3631,27 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
         <div class="bg-navy-850 rounded-2xl p-5 shadow-lg border border-rose-500/30 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-extrabold">${err.materia}</span>
-              <span class="text-xs font-bold text-slate-300">${err.assunto}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-extrabold">${escapeHtml(err.materia)}</span>
+              <span class="text-xs font-bold text-slate-300">${escapeHtml(err.assunto)}</span>
             </div>
             <span class="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-bold">Erros: ${err.errorCount}×</span>
           </div>
 
-          <p class="text-xs sm:text-sm font-semibold text-white">${err.enunciado}</p>
+          <p class="text-xs sm:text-sm font-semibold text-white">${escapeHtml(err.enunciado)}</p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-200">
               <strong class="block text-[11px] uppercase text-rose-400 mb-0.5">Sua Resposta:</strong>
-              ${err.chosenText}
+              ${escapeHtml(err.chosenText)}
             </div>
             <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-200">
               <strong class="block text-[11px] uppercase text-emerald-400 mb-0.5">Gabarito Correto:</strong>
-              ${err.correctText}
+              ${escapeHtml(err.correctText)}
             </div>
           </div>
 
           <div class="text-xs text-slate-300 bg-navy-900 p-3 rounded-xl border border-navy-800">
-            <strong class="text-gold-400">Explicação:</strong> ${err.comentario}
+            <strong class="text-gold-400">Explicação:</strong> ${escapeHtml(err.comentario)}
           </div>
 
           <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
@@ -3815,10 +3719,10 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
           <div class="bg-navy-850 rounded-2xl p-4 shadow-lg border ${isDueToday ? 'border-amber-500/60' : 'border-navy-800'} flex items-center justify-between gap-3">
             <div>
               <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md bg-gold-500 text-navy-950 text-[11px] font-black">${rev.stage}</span>
-                <span class="text-xs font-bold text-slate-300">${rev.materia}</span>
+                <span class="px-2 py-0.5 rounded-md bg-gold-500 text-navy-950 text-[11px] font-black">${escapeHtml(rev.stage)}</span>
+                <span class="text-xs font-bold text-slate-300">${escapeHtml(rev.materia)}</span>
               </div>
-              <div class="font-extrabold text-sm text-white mt-1">${rev.assunto}</div>
+              <div class="font-extrabold text-sm text-white mt-1">${escapeHtml(rev.assunto)}</div>
               <div class="text-[11px] ${isDueToday ? 'text-amber-400 font-bold' : 'text-slate-400'} mt-0.5">
                 <i class="fa-regular fa-calendar mr-1"></i> Data: ${rev.dueDate.split('-').reverse().join('/')} ${isDueToday ? '(Hoje)' : ''}
               </div>
@@ -3888,7 +3792,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
 
       container.innerHTML = `
         <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
-          <span class="font-bold text-gold-400">${card.materia}</span>
+          <span class="font-bold text-gold-400">${escapeHtml(card.materia)}</span>
           <span>Cartão ${currentFlashcardIndex + 1} de ${appState.flashcards.length}</span>
         </div>
 
@@ -3896,11 +3800,11 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
           <div id="fc-card-inner" class="transform-style-3d relative w-full h-full ${isFlashcardFlipped ? 'rotate-y-180' : ''}">
             <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-navy-800 to-navy-950 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl border border-navy-700">
               <span class="text-[10px] uppercase tracking-widest text-gold-400 font-bold mb-2">PERGUNTA (TOQUE PARA VIRAR)</span>
-              <p class="text-sm sm:text-base font-bold leading-relaxed">${card.front}</p>
+              <p class="text-sm sm:text-base font-bold leading-relaxed whitespace-pre-line">${escapeHtml(card.front)}</p>
             </div>
             <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-gradient-to-br from-gold-500 to-gold-600 text-navy-950 p-6 flex flex-col items-center justify-center text-center shadow-xl border-2 border-gold-400">
               <span class="text-[10px] uppercase tracking-widest text-navy-900 font-black mb-2">RESPOSTA & BIZU</span>
-              <p class="text-sm sm:text-base font-extrabold leading-relaxed">${card.back}</p>
+              <p class="text-sm sm:text-base font-extrabold leading-relaxed whitespace-pre-line">${escapeHtml(card.back)}</p>
             </div>
           </div>
         </div>
@@ -3928,20 +3832,20 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
         return;
       }
       const rows = appState.flashcards.map(fc => {
-        const front = `"${fc.front.replace(/"/g, '""')}"`;
-        const back = `"${fc.back.replace(/"/g, '""')}"`;
-        const tag = `"OperacaoAprova_${fc.materia.replace(/\s+/g, '_')}"`;
-        return `${front};${back};${tag}`;
+        const front = fc.front.replace(/\r?\n/g, '<br>').replace(/\t/g, ' ');
+        const back = fc.back.replace(/\r?\n/g, '<br>').replace(/\t/g, ' ');
+        const tag = `OperacaoAprova_${fc.materia.replace(/\s+/g, '_')}`;
+        return `${front}\t${back}\t${tag}`;
       });
-      const csvContent = '\uFEFF' + rows.join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const content = '\uFEFF' + rows.join('\n');
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'Operacao_Aprova_Flashcards_Anki.csv';
+      a.download = 'Operacao_Aprova_Flashcards_Anki.txt';
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Arquivo CSV exportado! Pronto para importar no Anki.');
+      showToast('Arquivo .TXT tabulado exportado! Pronto para importar no Anki.');
     }
 
     // =========================================================
@@ -3973,8 +3877,8 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
       arena.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-navy-800 pb-4">
           <div>
-            <span class="text-xs font-bold uppercase text-gold-400">Modo Prova Real • ${appState.config.banca}</span>
-            <h3 class="text-lg font-black text-white">Mini-Simulado ${appState.config.concurso}</h3>
+            <span class="text-xs font-bold uppercase text-gold-400">Modo Prova Real • ${escapeHtml(appState.config.banca)}</span>
+            <h3 class="text-lg font-black text-white">Mini-Simulado ${escapeHtml(appState.config.concurso)}</h3>
           </div>
           <div class="flex items-center gap-3">
             <div class="bg-navy-950 px-3.5 py-2 rounded-xl border border-gold-500/40 font-mono font-black text-gold-400 text-base">
@@ -3987,13 +3891,13 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
         <div class="space-y-5 max-h-[60vh] overflow-y-auto pr-1">
           ${simQuestions.map((q, qIdx) => `
             <div class="bg-navy-900 p-4 rounded-xl border border-navy-800 space-y-2.5">
-              <div class="text-[11px] font-bold text-gold-400">${qIdx + 1}. [${q.materia}]</div>
-              <p class="text-xs sm:text-sm text-white font-medium">${q.enunciado}</p>
+              <div class="text-[11px] font-bold text-gold-400">${qIdx + 1}. [${escapeHtml(q.materia)}]</div>
+              <p class="text-xs sm:text-sm text-white font-medium">${escapeHtml(q.enunciado)}</p>
               <div class="space-y-1.5 pt-1">
                 ${q.alternativas.map((alt, aIdx) => `
                   <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-navy-950 hover:bg-navy-800 border border-navy-800 cursor-pointer text-xs text-slate-200">
                     <input type="radio" name="sim_q_${q.id}" onchange="simuladoAnswers['${q.id}'] = ${aIdx}" class="accent-gold-500" />
-                    <span><strong class="text-gold-400">${letters[aIdx]})</strong> ${alt}</span>
+                    <span><strong class="text-gold-400">${letters[aIdx]})</strong> ${escapeHtml(alt)}</span>
                   </label>
                 `).join('')}
               </div>
@@ -4061,7 +3965,7 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
           return `
             <div>
               <div class="flex items-center justify-between text-xs mb-1.5">
-                <span class="font-bold text-white truncate pr-2">${mat}</span>
+                <span class="font-bold text-white truncate pr-2">${escapeHtml(mat)}</span>
                 <span class="font-extrabold text-slate-200 shrink-0">${pct}% (${data.correct}/${data.answered}) • <span class="text-[11px] font-semibold text-slate-400">${statusLabel}</span></span>
               </div>
               <div class="w-full h-3 bg-navy-950 border border-navy-800 rounded-full overflow-hidden">
@@ -4076,10 +3980,10 @@ Interjeição exprime emoção ou apelo e não varia em substantivos compostos (
       historyContainer.innerHTML = appState.simuladoHistory.map(sim => `
         <div class="p-3.5 rounded-xl bg-navy-900 border border-navy-800 flex items-center justify-between">
           <div>
-            <div class="font-extrabold text-xs text-white">${sim.title}</div>
-            <div class="text-[11px] text-slate-400 mt-0.5"><i class="fa-regular fa-calendar mr-1 text-gold-400"></i> ${sim.date} • Tempo: ${sim.timeUsed}</div>
+            <div class="font-extrabold text-xs text-white">${escapeHtml(sim.title)}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5"><i class="fa-regular fa-calendar mr-1 text-gold-400"></i> ${escapeHtml(sim.date)} • Tempo: ${escapeHtml(sim.timeUsed)}</div>
           </div>
-          <span class="px-3 py-1 rounded-lg bg-gold-500 text-navy-950 font-black text-xs">${sim.score}</span>
+          <span class="px-3 py-1 rounded-lg bg-gold-500 text-navy-950 font-black text-xs">${escapeHtml(sim.score)}</span>
         </div>
       `).join('');
     }
