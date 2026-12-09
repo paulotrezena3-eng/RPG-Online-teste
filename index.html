@@ -17,7 +17,7 @@ button:disabled{opacity:.45;cursor:not-allowed}button.pri,button.tab.active{back
 .full{grid-column:1/-1}label{display:block;font-size:.75rem;color:var(--m);margin-bottom:3px}input,select,textarea{width:100%;background:var(--c2);border:1px solid var(--b);color:var(--t);padding:7px 9px;border-radius:7px}
 .hidden{display:none!important}#toast{position:fixed;bottom:14px;right:14px;background:var(--c);border:1px solid var(--g);padding:9px 14px;border-radius:9px;font-size:.82rem;z-index:99}
 </style></head><body>
-<header><div><h1>⚔️ RPG DA LEI — TZ ELÉTRICA</h1><p class="sub">16 legislações • Níveis, Patentes, HP, Loja e Revisão</p></div>
+<header><div><h1>⚔️ RPG DA LEI — TZ ELÉTRICA</h1><p class="sub">16 legislações • 11 Fases • Níveis, Patentes, HP, Loja e Revisão</p></div>
 <div class="row"><button onclick="renameHero()">✏️ Herói</button><button onclick="resetGame()">↺ Novo Jogo</button></div></header>
 <section class="hud">
   <div class="box"><div class="sub">HERÓI & PATENTE</div><div class="val" id="hHero">Recruta — Nv. 1</div><div class="sub" id="hRank">Aspirante da Lei</div><div class="bar"><div class="fill" id="xpFill"></div></div><div class="sub" id="hXp">0 / 100 XP</div></div>
@@ -30,7 +30,7 @@ button:disabled{opacity:.45;cursor:not-allowed}button.pri,button.tab.active{back
   <button class="tab" id="t-review" onclick="tab('review')">🔥 Revisão</button><button class="tab" id="t-shop" onclick="tab('shop')">🛒 Loja</button>
   <button class="tab" id="t-create" onclick="tab('create')">➕ Questões</button>
 </nav>
-<section id="v-map" class="panel"><h2>🗺️ Reinos (Mínimo 70% de acerto para vencer)</h2><div class="grid" id="realmGrid"></div></section>
+<section id="v-map" class="panel"><h2>🗺️ Reinos (Mínimo de 70% de acerto para vencer)</h2><div class="grid" id="realmGrid"></div></section>
 <section id="v-battle" class="panel hidden">
   <div id="bEmpty"><h2>⚔️ Arena</h2><p class="sub" style="margin-bottom:10px">Escolha uma fase no Mapa ou inicie a Revisão.</p><button class="pri" onclick="tab('map')">Ver Reinos</button></div>
   <div id="bActive" class="hidden">
@@ -57,7 +57,7 @@ button:disabled{opacity:.45;cursor:not-allowed}button.pri,button.tab.active{back
 </form></section>
 <div class="hidden" id="toast"></div>
 <script>
-const KEY='tz_rpg_147',RANKS=['Aspirante','Guarda','Agente','Inspetor','Subcomandante','Comandante'];
+const KEY='tz_rpg_147_v2',RANKS=['Aspirante','Guarda','Agente','Inspetor','Subcomandante','Comandante'];
 const REALMS=[
   {id:'r1',name:'1. Guarda & Ordem Municipal',attr:'EST',laws:['Lei 13.022/2014 (Guardas)','Lei 13.675/2018 (SUSP)','CTN Arts. 77-79'],stages:[
     {id:'r1s1',title:'Fase 1: Guardas & SUSP',xp:45,coins:20,note:'Lei 13.022/2014: proteção de bens, serviços e instalações municipais. Lei 13.675/2018: cria SUSP e PNSPDS.',qs:[
@@ -76,21 +76,28 @@ const REALMS=[
     {id:'r2s2',title:'Chefe: ECA & Pessoa Idosa',xp:70,coins:35,note:'ECA: criança até 12 anos incompletos; adolescente de 12 a 18. Idoso: atendimento preferencial.',qs:[
       {law:'ECA Art. 2º',prompt:'É considerada criança quem tem até:',opts:['10 anos','12 anos incompletos','14 anos','16 anos'],c:1,exp:'Criança até 12 anos incompletos; adolescente de 12 a 18 anos.'},
       {law:'Estatuto do Idoso',prompt:'A prioridade ao idoso inclui:',opts:['Atendimento preferencial imediato e individualizado','Restrição a ônibus','Menos proteção','Condição de renda'],c:0,exp:'Atendimento preferencial imediato e individualizado.'}
+    ]},
+    {id:'r2s3',title:'Fase 2: Maria da Penha & Discriminação',xp:60,coins:30,note:'Lei 11.340/2006 (arts. 1º-24A): medidas protetivas de urgência. Lei Est. 14.187/2010: combate à discriminação racial.',qs:[
+      {law:'Lei 11.340/2006',prompt:'As medidas protetivas de urgência da Lei Maria da Penha podem ser aplicadas:',opts:['Só após condenação definitiva','De imediato pelo juiz, independentemente de ação prévia ou coabitação','Só se morarem juntos','Apenas pelo delegado sem revisão judicial'],c:1,exp:'Têm aplicação imediata e independem de ação penal ou cível prévia.'}
     ]}
   ]},
   {id:'r3',name:'3. Cidadela Penal',attr:'ATQ',laws:['CP DL 2.848/1940 (Arts. 121-154B, 155-183A, 312-327)'],stages:[
     {id:'r3s1',title:'Fase 1: Pessoa & Patrimônio',xp:55,coins:25,note:'CP art. 155: furto é subtrair coisa alheia móvel.',qs:[{law:'CP Art. 155',prompt:'Subtrair coisa alheia móvel para si ou outrem:',opts:['Roubo','Furto','Extorsão','Apropriação'],c:1,exp:'Furto (art. 155).'}]},
-    {id:'r3s2',title:'Chefe: Adm. Pública',xp:70,coins:35,note:'CP art. 327: conceito penal de funcionário público.',qs:[{law:'CP Art. 327',prompt:'Funcionário público penal exerce:',opts:['Só cargo estável','Cargo, emprego ou função pública','Só empresa privada','Profissão liberal'],c:1,exp:'Art. 327 do CP.'}]}
+    {id:'r3s2',title:'Chefe: Adm. Pública',xp:70,coins:35,note:'CP art. 327: conceito penal de funcionário público.',qs:[{law:'CP Art. 327',prompt:'Funcionário público penal exerce:',opts:['Só cargo estável','Cargo, emprego ou função pública','Só empresa privada','Profissão liberal'],c:1,exp:'Art. 327 do CP.'}]},
+    {id:'r3s3',title:'Fase 2: Roubo & Crimes Penais',xp:65,coins:30,note:'CP arts. 121-154B e 155-183A: crimes contra a pessoa e contra o patrimônio.',qs:[{law:'CP Art. 157',prompt:'Subtrair coisa móvel alheia mediante grave ameaça ou violência à pessoa caracteriza:',opts:['Furto simples','Roubo','Apropriação indébita','Estelionato'],c:1,exp:'Roubo (art. 157 do CP) envolve violência ou grave ameaça à pessoa.'}]}
   ]},
   {id:'r4',name:'4. Arsenal & Legalidade',attr:'PRE',laws:['Lei 13.060/2014','Decreto 12.341/2024','Decreto 11.615/2023','Lei 13.869/2019 (Abuso)'],stages:[
     {id:'r4s1',title:'Fase 1: Força & Armas',xp:60,coins:30,note:'Lei 13.060/2014 e Dec. 12.341/2024: necessidade, razoabilidade e proporcionalidade. Dec. 11.615/2023: armas.',qs:[{law:'Lei 13.060/2014',prompt:'Uso de menor potencial ofensivo exige:',opts:['Só rapidez','Necessidade, razoabilidade e proporcionalidade','Sem treino','Arma de fogo primeiro'],c:1,exp:'Necessidade, razoabilidade e proporcionalidade.'}]},
-    {id:'r4s2',title:'Chefe: Abuso de Autoridade',xp:75,coins:40,note:'Divergência interpretativa não configura abuso (Lei 13.869/2019).',qs:[{law:'Lei 13.869/2019',prompt:'Divergência na interpretação de lei:',opts:['É abuso automático','Não configura abuso nos termos da lei','Gera culpa certa','Bloqueia apuração'],c:1,exp:'Não configura abuso por si só.'}]}
+    {id:'r4s2',title:'Chefe: Abuso de Autoridade',xp:75,coins:40,note:'Divergência interpretativa não configura abuso (Lei 13.869/2019).',qs:[{law:'Lei 13.869/2019',prompt:'Divergência na interpretação de lei:',opts:['É abuso automático','Não configura abuso nos termos da lei','Gera culpa certa','Bloqueia apuração'],c:1,exp:'Não configura abuso por si só.'}]},
+    {id:'r4s3',title:'Fase 2: Dec. 12.341/2024 & Armas',xp:70,coins:35,note:'Decreto 12.341/2024 regulamenta a Lei 13.060/2014; Decreto 11.615/2023 regulamenta o controle de armas.',qs:[{law:'Decreto 12.341/2024',prompt:'O Decreto nº 12.341/2024 regulamenta a lei sobre:',opts:['Estatuto do Idoso','Uso de instrumentos de menor potencial ofensivo na segurança pública','CTN','Crimes Ambientais'],c:1,exp:'Regulamenta a Lei nº 13.060/2014.'}]}
   ]},
   {id:'r5',name:'5. Fortaleza Processual (CPP)',attr:'INV',laws:['CPP (Inquérito Arts. 4-23; Flagrante Arts. 301-310A)'],stages:[
+    {id:'r5s0',title:'Fase 1: Inquérito Policial',xp:60,coins:30,note:'CPP arts. 4º-23: inquérito policial apura infrações penais e sua autoria.',qs:[{law:'CPP Art. 4º',prompt:'A polícia judiciária tem por fim principal:',opts:['Julgar infrações','A apuração das infrações penais e da sua autoria','Executar penas','Substituir o MP'],c:1,exp:'Art. 4º do CPP.'}]},
     {id:'r5s1',title:'Chefe: Inquérito & Flagrante',xp:75,coins:40,note:'CPP art. 301: povo pode e autoridade policial/agentes devem prender em flagrante.',qs:[{law:'CPP Art. 301',prompt:'No flagrante delito:',opts:['Só delegado prende','Povo pode e autoridades/agentes devem prender','Exige mandado','Só MP autoriza'],c:1,exp:'Flagrante facultativo e obrigatório (art. 301).'}]}
   ]},
   {id:'r6',name:'6. Trânsito & Meio Ambiente',attr:'MOB',laws:['CTB (Lei 9.503/1997)','Crimes Ambientais (Lei 9.605/1998 Arts. 29-69A)'],stages:[
-    {id:'r6s1',title:'Chefe: CTB & Ambiente',xp:80,coins:45,note:'CTB e Lei 9.605/1998 (arts. 29-69A: fauna, flora, poluição).',qs:[{law:'Lei 9.605/1998',prompt:'Arts. 29-69A tratam de crimes contra:',opts:['Só tributos','Fauna, flora, poluição e meio ambiente','Só rodovias','Só honra'],c:1,exp:'Crimes ambientais (fauna, flora, poluição etc.).'}]}
+    {id:'r6s0',title:'Fase 1: Trânsito (CTB)',xp:60,coins:30,note:'CTB (Lei 9.503/1997): segurança viária e órgãos do Sistema Nacional de Trânsito.',qs:[{law:'CTB — Lei 9.503/1997',prompt:'O trânsito seguro é direito de todos e dever dos órgãos do:',opts:['Sistema Nacional de Trânsito (SNT)','SUS','CNJ','TCU'],c:0,exp:'Competência dos órgãos/entidades do SNT.'}]},
+    {id:'r6s1',title:'Chefe: CTB & Crimes Ambientais',xp:80,coins:45,note:'CTB e Lei 9.605/1998 (arts. 29-69A: fauna, flora, poluição).',qs:[{law:'Lei 9.605/1998',prompt:'Arts. 29-69A tratam de crimes contra:',opts:['Só tributos','Fauna, flora, poluição e meio ambiente','Só rodovias','Só honra'],c:1,exp:'Crimes ambientais (fauna, flora, poluição etc.).'}]}
   ]}
 ];
 let st=JSON.parse(localStorage.getItem(KEY))||{name:'Recruta',lvl:1,xp:0,coins:60,items:{potion:1,fifty:1},attrs:{EST:1,ESC:1,ATQ:1,PRE:1,INV:1,MOB:1},done:[],ans:0,cor:0,rev:[],custom:{}},bat=null;
