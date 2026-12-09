@@ -1,65 +1,70 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>RPG da Lei — TZ Elétrica</title><style>
-:root{--bg:#0c0e13;--c:#151922;--c2:#1d222e;--b:#2b3242;--g:#f5b700;--t:#f3f4f6;--m:#9aa3b2;--ok:#22c55e;--err:#ef4444}
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}body{background:var(--bg);color:var(--t);padding:16px;max-width:1100px;margin:auto}
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>RPG da Lei — TZ Elétrica</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet"/><style>
+:root{--bg:#0b0d12;--c:#151922;--c2:#1c212c;--b:#3a4358;--g:#f5b700;--g2:#ffd447;--t:#f3f4f6;--m:#a3adc2;--ok:#22c55e;--err:#ef4444;--sh:#050608}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Silkscreen',system-ui,sans-serif;border-radius:0}
+body{background:radial-gradient(circle at top,#161b26 0%,var(--bg) 65%);color:var(--t);padding:14px;max-width:1100px;margin:auto;image-rendering:pixelated}
 header,.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}.row{justify-content:flex-start}
-header{border-bottom:1px solid var(--b);padding-bottom:12px;margin-bottom:14px}h1{font-size:1.25rem;color:var(--g)}.sub{font-size:.8rem;color:var(--m)}
-button{background:var(--c2);color:var(--t);border:1px solid var(--b);padding:7px 11px;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:600}
-button:disabled{opacity:.45;cursor:not-allowed}button.pri,button.tab.active{background:var(--g);color:#111;border-color:var(--g)}
+header{border-bottom:3px solid var(--g);padding-bottom:12px;margin-bottom:14px;box-shadow:0 3px 0 var(--sh)}
+h1{font-family:'Press Start 2P',monospace;font-size:1rem;color:var(--g);text-shadow:3px 3px 0 var(--sh);line-height:1.4}.sub{font-size:.76rem;color:var(--m)}
+button{background:var(--c2);color:var(--t);border:2px solid var(--b);padding:8px 11px;cursor:pointer;font-size:.76rem;font-weight:700;box-shadow:3px 3px 0 var(--sh)}
+button:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sh)}
+button:disabled{opacity:.45;cursor:not-allowed}button.pri,button.tab.active{background:var(--g);color:#111;border-color:var(--g2)}
 .hud,.grid,.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px}
-.box,.panel{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:13px}.panel{padding:16px;margin-bottom:14px}.panel h2{font-size:1rem;color:var(--g);margin-bottom:8px}
-.val{font-size:1.18rem;font-weight:700;color:var(--g);margin:3px 0}.bar,.btrack{width:100%;height:7px;background:var(--c2);border-radius:99px;overflow:hidden;margin-top:5px}
-.fill{height:100%;background:linear-gradient(90deg,var(--g),#ff8800);width:0}.bfill{height:100%;background:var(--err);width:100%}
-.grid{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}.card{background:var(--c2);border:1px solid var(--b);border-radius:11px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;gap:9px}
-.locked{opacity:.58;border-style:dashed}.badge{font-size:.7rem;padding:2px 7px;border-radius:99px;background:rgba(245,183,0,.15);color:var(--g)}
-.laws{list-style:none;font-size:.77rem;color:var(--m)}.stg.done{border-color:var(--ok);color:#86efac}.opts{display:flex;flex-direction:column;gap:7px;margin-top:10px}
-.opt{text-align:left;background:var(--c)}.opt.ok{border-color:var(--ok);background:rgba(34,197,94,.16)}.opt.err{border-color:var(--err);background:rgba(239,68,68,.16)}.opt.cut{opacity:.25;text-decoration:line-through}
-.fb,.scroll{margin-top:10px;padding:10px;border-radius:8px;background:var(--c);border-left:3px solid var(--g);font-size:.83rem}.scroll{border-color:#38bdf8;color:#e0f2fe}
-.full{grid-column:1/-1}label{display:block;font-size:.75rem;color:var(--m);margin-bottom:3px}input,select,textarea{width:100%;background:var(--c2);border:1px solid var(--b);color:var(--t);padding:7px 9px;border-radius:7px}
-.hidden{display:none!important}#toast{position:fixed;bottom:14px;right:14px;background:var(--c);border:1px solid var(--g);padding:9px 14px;border-radius:9px;font-size:.82rem;z-index:99}
+.box,.panel{background:var(--c);border:2px solid var(--b);padding:12px;box-shadow:4px 4px 0 var(--sh)}.panel{padding:15px;margin-bottom:14px}
+.panel h2{font-family:'Press Start 2P',monospace;font-size:.82rem;color:var(--g);margin-bottom:10px;line-height:1.4;text-shadow:2px 2px 0 var(--sh)}
+.val{font-family:'Press Start 2P',monospace;font-size:.95rem;color:var(--g);margin:6px 0;line-height:1.35}.bar,.btrack{width:100%;height:10px;background:#090b10;border:2px solid var(--b);margin-top:6px}
+.fill{height:100%;background:repeating-linear-gradient(90deg,var(--g) 0 8px,#d97706 8px 12px);width:0}.bfill{height:100%;background:repeating-linear-gradient(90deg,var(--err) 0 8px,#991b1b 8px 12px);width:100%}
+.grid{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}.card{background:var(--c2);border:2px solid var(--b);padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:9px;box-shadow:3px 3px 0 var(--sh)}
+.locked{opacity:.58;border-style:dashed}.badge{font-size:.68rem;padding:3px 7px;background:#261f0a;color:var(--g);border:1px solid var(--g)}
+.laws{list-style:none;font-size:.74rem;color:var(--m);line-height:1.4}.stg.done{border-color:var(--ok);color:#86efac}.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.opt{text-align:left;background:var(--c);line-height:1.35}.opt.ok{border-color:var(--ok);background:#12291a;color:#bbf7d0}.opt.err{border-color:var(--err);background:#2b1215;color:#fecaca}.opt.cut{opacity:.25;text-decoration:line-through}
+.fb,.scroll{margin-top:10px;padding:10px;background:#10141d;border:2px solid var(--g);font-size:.78rem;line-height:1.4}.scroll{border-color:#38bdf8;background:#0d1b26;color:#e0f2fe}
+.full{grid-column:1/-1}label{display:block;font-size:.72rem;color:var(--m);margin-bottom:4px}input,select,textarea{width:100%;background:#0e121a;border:2px solid var(--b);color:var(--t);padding:7px 9px;font-size:.78rem}
+.hidden{display:none!important}#toast{position:fixed;bottom:14px;right:14px;background:var(--c);border:2px solid var(--g);padding:10px 14px;font-size:.76rem;z-index:99;box-shadow:4px 4px 0 var(--sh)}
 </style></head><body>
-<header><div><h1>⚔️ RPG DA LEI — TZ ELÉTRICA</h1><p class="sub">16 legislações • 11 Fases • Níveis, Patentes, HP, Loja e Revisão</p></div>
-<div class="row"><button onclick="renameHero()">✏️ Herói</button><button onclick="resetGame()">↺ Novo Jogo</button></div></header>
+<header><div><h1>⚔️ RPG DA LEI — TZ ELÉTRICA</h1><p class="sub">[16 LEIS • 11 FASES • REINO MEDIEVAL]</p></div>
+<div class="row"><button onclick="renameHero()">✏️ HERÓI</button><button onclick="resetGame()">↺ NOVO JOGO</button></div></header>
 <section class="hud">
-  <div class="box"><div class="sub">HERÓI & PATENTE</div><div class="val" id="hHero">Recruta — Nv. 1</div><div class="sub" id="hRank">Aspirante da Lei</div><div class="bar"><div class="fill" id="xpFill"></div></div><div class="sub" id="hXp">0 / 100 XP</div></div>
-  <div class="box"><div class="sub">MOEDAS & ITENS</div><div class="val" id="hCoins">🪙 60</div><div class="sub" id="hItems">🧪 1 | 🎯 1</div></div>
-  <div class="box"><div class="sub">ATRIBUTOS</div><div class="val" style="font-size:.9rem;color:#38bdf8" id="hAttrs">EST 1•ESC 1•ATQ 1•PRE 1•INV 1•MOB 1</div><div class="sub" id="hAcc">Precisão: 0%</div></div>
-  <div class="box"><div class="sub">PROGRESSO</div><div class="val" style="font-size:1.05rem;color:var(--ok)" id="hDone">0 Fases</div><div class="sub" id="hRev">Revisão: 0</div></div>
+  <div class="box"><div class="sub">HERÓI & PATENTE</div><div class="val" id="hHero">Recruta Nv.1</div><div class="sub" id="hRank">Aspirante da Lei</div><div class="bar"><div class="fill" id="xpFill"></div></div><div class="sub" style="margin-top:4px" id="hXp">0 / 100 XP</div></div>
+  <div class="box"><div class="sub">TESOURO & ITENS</div><div class="val" id="hCoins">🪙 60</div><div class="sub" id="hItems">🧪 1 | 🎯 1</div></div>
+  <div class="box"><div class="sub">ATRIBUTOS</div><div class="val" style="font-size:.72rem;color:#38bdf8" id="hAttrs">EST 1•ESC 1•ATQ 1•PRE 1•INV 1•MOB 1</div><div class="sub" id="hAcc">Precisão: 0%</div></div>
+  <div class="box"><div class="sub">CAMPANHA</div><div class="val" style="font-size:.86rem;color:var(--ok)" id="hDone">0 Fases</div><div class="sub" id="hRev">Masmorra: 0</div></div>
 </section>
 <nav class="row" style="margin-bottom:14px">
-  <button class="tab active" id="t-map" onclick="tab('map')">🗺️ Reinos</button><button class="tab" id="t-battle" onclick="tab('battle')">⚔️ Arena</button>
-  <button class="tab" id="t-review" onclick="tab('review')">🔥 Revisão</button><button class="tab" id="t-shop" onclick="tab('shop')">🛒 Loja</button>
-  <button class="tab" id="t-create" onclick="tab('create')">➕ Questões</button>
+  <button class="tab active" id="t-map" onclick="tab('map')">🗺️ REINOS</button><button class="tab" id="t-battle" onclick="tab('battle')">⚔️ ARENA</button>
+  <button class="tab" id="t-review" onclick="tab('review')">🔥 MASMORRA</button><button class="tab" id="t-shop" onclick="tab('shop')">🛒 LOJA</button>
+  <button class="tab" id="t-create" onclick="tab('create')">➕ FORJAR Q.</button>
 </nav>
-<section id="v-map" class="panel"><h2>🗺️ Reinos (Mínimo de 70% de acerto para vencer)</h2><div class="grid" id="realmGrid"></div></section>
+<section id="v-map" class="panel"><h2>🗺️ MAPA DOS REINOS (70% PARA VENCER)</h2><div class="grid" id="realmGrid"></div></section>
 <section id="v-battle" class="panel hidden">
-  <div id="bEmpty"><h2>⚔️ Arena</h2><p class="sub" style="margin-bottom:10px">Escolha uma fase no Mapa ou inicie a Revisão.</p><button class="pri" onclick="tab('map')">Ver Reinos</button></div>
+  <div id="bEmpty"><h2>⚔️ ARENA DE COMBATE</h2><p class="sub" style="margin-bottom:10px">Escolha uma fase nos Reinos ou entre na Masmorra.</p><button class="pri" onclick="tab('map')">VER REINOS</button></div>
   <div id="bActive" class="hidden">
     <div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><strong id="bTitle" style="color:var(--g)">Fase</strong><span id="bHearts">❤️❤️❤️</span></div>
     <div class="sub" id="bProg">Q1</div><div class="btrack"><div class="bfill" id="bossBar"></div></div></div>
-    <div class="row"><button onclick="bat.usedLaw=1;scrollBox.classList.toggle('hidden')">📜 Lei</button><button onclick="use50()" id="btn50">🎯 50/50</button><button onclick="usePot()" id="btnPot">🧪 +1 ❤️</button><button onclick="exitBattle()">🏳️ Sair</button></div>
+    <div class="row"><button onclick="bat.usedLaw=1;scrollBox.classList.toggle('hidden')">📜 PERGAMINHO</button><button onclick="use50()" id="btn50">🎯 50/50</button><button onclick="usePot()" id="btnPot">🧪 +1 ❤️</button><button onclick="exitBattle()">🏳️ RECUAR</button></div>
     <div class="scroll hidden" id="scrollBox"></div>
-    <div class="card" style="margin-top:10px"><div id="qLaw" style="font-size:.76rem;color:var(--g);font-weight:700"></div><div id="qPrompt" style="font-weight:600"></div><div class="opts" id="qOpts"></div><div class="fb hidden" id="qFb"></div></div>
-    <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="pri hidden" id="btnNext" onclick="nextQ()">Próxima →</button></div>
+    <div class="card" style="margin-top:10px"><div id="qLaw" style="font-size:.72rem;color:var(--g);font-weight:700"></div><div id="qPrompt" style="font-size:.82rem;line-height:1.4"></div><div class="opts" id="qOpts"></div><div class="fb hidden" id="qFb"></div></div>
+    <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="pri hidden" id="btnNext" onclick="nextQ()">PRÓXIMA →</button></div>
   </div>
 </section>
-<section id="v-review" class="panel hidden"><h2>🔥 Masmorra de Revisão (+35 XP)</h2><div id="revList" class="sub" style="margin-bottom:10px"></div><button class="pri" id="btnRev" onclick="startReview()">⚔️ Revisar</button></section>
-<section id="v-shop" class="panel hidden"><h2>🛒 Loja</h2><div class="grid">
-  <div class="card"><strong>🧪 Poção (+1 ❤️)</strong><button class="pri" onclick="buy('potion',25)">25 🪙</button></div>
-  <div class="card"><strong>🎯 50/50</strong><button class="pri" onclick="buy('fifty',30)">30 🪙</button></div>
-  <div class="card"><strong>🛡️ +25 XP</strong><button class="pri" onclick="buyXp(40)">40 🪙</button></div>
+<section id="v-review" class="panel hidden"><h2>🔥 MASMORRA DE REVISÃO (+35 XP)</h2><div id="revList" class="sub" style="margin-bottom:10px"></div><button class="pri" id="btnRev" onclick="startReview()">⚔️ ENFRENTAR</button></section>
+<section id="v-shop" class="panel hidden"><h2>🛒 QUARTEL & LOJA</h2><div class="grid">
+  <div class="card"><strong>🧪 POÇÃO (+1 ❤️)</strong><button class="pri" onclick="buy('potion',25)">25 🪙</button></div>
+  <div class="card"><strong>🎯 ANULAR 50/50</strong><button class="pri" onclick="buy('fifty',30)">30 🪙</button></div>
+  <div class="card"><strong>🛡️ TREINO (+25 XP)</strong><button class="pri" onclick="buyXp(40)">40 🪙</button></div>
 </div></section>
-<section id="v-create" class="panel hidden"><h2>➕ Nova Questão</h2><form class="fgrid" onsubmit="addQ(event)">
-  <div><label>Fase</label><select id="nStage"></select></div><div><label>Lei/Artigo</label><input id="nLaw" required/></div>
-  <div class="full"><label>Dica da Lei</label><input id="nTip" required/></div><div class="full"><label>Enunciado</label><textarea id="nPrompt" required></textarea></div>
-  <div><label>A</label><input id="o0" required/></div><div><label>B</label><input id="o1" required/></div><div><label>C</label><input id="o2" required/></div><div><label>D</label><input id="o3" required/></div>
-  <div><label>Correta</label><select id="nCor"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>
-  <div class="full"><label>Comentário</label><input id="nExp" required/></div><div class="full"><button class="pri" type="submit">Salvar</button></div>
+<section id="v-create" class="panel hidden"><h2>➕ FORJAR QUESTÃO</h2><form class="fgrid" onsubmit="addQ(event)">
+  <div><label>FASE</label><select id="nStage"></select></div><div><label>LEI / ARTIGO</label><input id="nLaw" required/></div>
+  <div class="full"><label>DICA DO PERGAMINHO</label><input id="nTip" required/></div><div class="full"><label>ENUNCIADO</label><textarea id="nPrompt" required></textarea></div>
+  <div><label>ALT. A</label><input id="o0" required/></div><div><label>ALT. B</label><input id="o1" required/></div><div><label>ALT. C</label><input id="o2" required/></div><div><label>ALT. D</label><input id="o3" required/></div>
+  <div><label>GABARITO</label><select id="nCor"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>
+  <div class="full"><label>COMENTÁRIO</label><input id="nExp" required/></div><div class="full"><button class="pri" type="submit">FORJAR NO JOGO</button></div>
 </form></section>
 <div class="hidden" id="toast"></div>
 <script>
-const KEY='tz_rpg_147_v2',RANKS=['Aspirante','Guarda','Agente','Inspetor','Subcomandante','Comandante'];
+const KEY='tz_rpg_pixel_v1',RANKS=['Aspirante','Guarda','Agente','Inspetor','Subcomandante','Comandante'];
 const REALMS=[
-  {id:'r1',name:'1. Guarda & Ordem Municipal',attr:'EST',laws:['Lei 13.022/2014 (Guardas)','Lei 13.675/2018 (SUSP)','CTN Arts. 77-79'],stages:[
+  {id:'r1',name:'1. GUARDA & ORDEM',attr:'EST',laws:['Lei 13.022/2014 (Guardas)','Lei 13.675/2018 (SUSP)','CTN Arts. 77-79'],stages:[
     {id:'r1s1',title:'Fase 1: Guardas & SUSP',xp:45,coins:20,note:'Lei 13.022/2014: proteção de bens, serviços e instalações municipais. Lei 13.675/2018: cria SUSP e PNSPDS.',qs:[
       {law:'Lei 13.022/2014',prompt:'Competência geral básica das guardas municipais:',opts:['Proteção de bens, serviços, logradouros públicos municipais e instalações do Município','Investigação criminal exclusiva','Julgamento tributário','Presidir inquérito'],c:0,exp:'Proteção de bens, serviços, logradouros e instalações municipais.'},
       {law:'Lei 13.675/2018',prompt:'A Lei 13.675/2018 instituiu o SUSP e a:',opts:['PNSPDS','Lei de Trânsito','Lei Fiscal','Execução Militar'],c:0,exp:'Cria o SUSP e a Política Nacional de Segurança Pública e Defesa Social.'}
@@ -68,7 +73,7 @@ const REALMS=[
       {law:'CTN Art. 77',prompt:'Fato gerador das taxas:',opts:['Imóvel rural','Exercício regular do poder de polícia ou serviço público específico e divisível','Renda','Exportação'],c:1,exp:'CTN art. 77: poder de polícia ou serviço público específico e divisível.'}
     ]}
   ]},
-  {id:'r2',name:'2. Direitos & Vulneráveis',attr:'ESC',laws:['DUDH','Lei Est. 14.187/2010','ECA (Lei 8.069/1990)','Idoso (Lei 10.741/2003)','Maria da Penha (11.340/2006)'],stages:[
+  {id:'r2',name:'2. DIREITOS & VULNERÁVEIS',attr:'ESC',laws:['DUDH','Lei Est. 14.187/2010','ECA (Lei 8.069/1990)','Idoso (Lei 10.741/2003)','Maria da Penha (11.340/2006)'],stages:[
     {id:'r2s1',title:'Fase 1: DUDH, Igualdade & Mulher',xp:50,coins:25,note:'DUDH art. 1º: livres e iguais em dignidade e direitos. Lei 11.340/2006: violência doméstica e familiar contra a mulher.',qs:[
       {law:'Lei 11.340/2006',prompt:'A Lei Maria da Penha aplica-se:',opts:['Só com 5 anos de união','Independentemente de coabitação, no âmbito doméstico, familiar ou afeto','Só com casamento','Só em lesão grave'],c:1,exp:'Independe de coabitação (art. 5º).'},
       {law:'DUDH Art. 1º',prompt:'Todos os seres humanos nascem:',opts:['Sem igualdade','Livres e iguais em dignidade e direitos','Após os 18 anos','Só com cidadania'],c:1,exp:'Art. 1º da DUDH.'}
@@ -77,45 +82,45 @@ const REALMS=[
       {law:'ECA Art. 2º',prompt:'É considerada criança quem tem até:',opts:['10 anos','12 anos incompletos','14 anos','16 anos'],c:1,exp:'Criança até 12 anos incompletos; adolescente de 12 a 18 anos.'},
       {law:'Estatuto do Idoso',prompt:'A prioridade ao idoso inclui:',opts:['Atendimento preferencial imediato e individualizado','Restrição a ônibus','Menos proteção','Condição de renda'],c:0,exp:'Atendimento preferencial imediato e individualizado.'}
     ]},
-    {id:'r2s3',title:'Fase 2: Maria da Penha & Discriminação',xp:60,coins:30,note:'Lei 11.340/2006 (arts. 1º-24A): medidas protetivas de urgência. Lei Est. 14.187/2010: combate à discriminação racial.',qs:[
+    {id:'r2s3',title:'Fase 2: Maria da Penha & Raça',xp:60,coins:30,note:'Lei 11.340/2006 (arts. 1º-24A): medidas protetivas de urgência. Lei Est. 14.187/2010: combate à discriminação racial.',qs:[
       {law:'Lei 11.340/2006',prompt:'As medidas protetivas de urgência da Lei Maria da Penha podem ser aplicadas:',opts:['Só após condenação definitiva','De imediato pelo juiz, independentemente de ação prévia ou coabitação','Só se morarem juntos','Apenas pelo delegado sem revisão judicial'],c:1,exp:'Têm aplicação imediata e independem de ação penal ou cível prévia.'}
     ]}
   ]},
-  {id:'r3',name:'3. Cidadela Penal',attr:'ATQ',laws:['CP DL 2.848/1940 (Arts. 121-154B, 155-183A, 312-327)'],stages:[
+  {id:'r3',name:'3. CIDADELA PENAL',attr:'ATQ',laws:['CP DL 2.848/1940 (Arts. 121-154B, 155-183A, 312-327)'],stages:[
     {id:'r3s1',title:'Fase 1: Pessoa & Patrimônio',xp:55,coins:25,note:'CP art. 155: furto é subtrair coisa alheia móvel.',qs:[{law:'CP Art. 155',prompt:'Subtrair coisa alheia móvel para si ou outrem:',opts:['Roubo','Furto','Extorsão','Apropriação'],c:1,exp:'Furto (art. 155).'}]},
     {id:'r3s2',title:'Chefe: Adm. Pública',xp:70,coins:35,note:'CP art. 327: conceito penal de funcionário público.',qs:[{law:'CP Art. 327',prompt:'Funcionário público penal exerce:',opts:['Só cargo estável','Cargo, emprego ou função pública','Só empresa privada','Profissão liberal'],c:1,exp:'Art. 327 do CP.'}]},
     {id:'r3s3',title:'Fase 2: Roubo & Crimes Penais',xp:65,coins:30,note:'CP arts. 121-154B e 155-183A: crimes contra a pessoa e contra o patrimônio.',qs:[{law:'CP Art. 157',prompt:'Subtrair coisa móvel alheia mediante grave ameaça ou violência à pessoa caracteriza:',opts:['Furto simples','Roubo','Apropriação indébita','Estelionato'],c:1,exp:'Roubo (art. 157 do CP) envolve violência ou grave ameaça à pessoa.'}]}
   ]},
-  {id:'r4',name:'4. Arsenal & Legalidade',attr:'PRE',laws:['Lei 13.060/2014','Decreto 12.341/2024','Decreto 11.615/2023','Lei 13.869/2019 (Abuso)'],stages:[
+  {id:'r4',name:'4. ARSENAL & LEGALIDADE',attr:'PRE',laws:['Lei 13.060/2014','Decreto 12.341/2024','Decreto 11.615/2023','Lei 13.869/2019 (Abuso)'],stages:[
     {id:'r4s1',title:'Fase 1: Força & Armas',xp:60,coins:30,note:'Lei 13.060/2014 e Dec. 12.341/2024: necessidade, razoabilidade e proporcionalidade. Dec. 11.615/2023: armas.',qs:[{law:'Lei 13.060/2014',prompt:'Uso de menor potencial ofensivo exige:',opts:['Só rapidez','Necessidade, razoabilidade e proporcionalidade','Sem treino','Arma de fogo primeiro'],c:1,exp:'Necessidade, razoabilidade e proporcionalidade.'}]},
     {id:'r4s2',title:'Chefe: Abuso de Autoridade',xp:75,coins:40,note:'Divergência interpretativa não configura abuso (Lei 13.869/2019).',qs:[{law:'Lei 13.869/2019',prompt:'Divergência na interpretação de lei:',opts:['É abuso automático','Não configura abuso nos termos da lei','Gera culpa certa','Bloqueia apuração'],c:1,exp:'Não configura abuso por si só.'}]},
     {id:'r4s3',title:'Fase 2: Dec. 12.341/2024 & Armas',xp:70,coins:35,note:'Decreto 12.341/2024 regulamenta a Lei 13.060/2014; Decreto 11.615/2023 regulamenta o controle de armas.',qs:[{law:'Decreto 12.341/2024',prompt:'O Decreto nº 12.341/2024 regulamenta a lei sobre:',opts:['Estatuto do Idoso','Uso de instrumentos de menor potencial ofensivo na segurança pública','CTN','Crimes Ambientais'],c:1,exp:'Regulamenta a Lei nº 13.060/2014.'}]}
   ]},
-  {id:'r5',name:'5. Fortaleza Processual (CPP)',attr:'INV',laws:['CPP (Inquérito Arts. 4-23; Flagrante Arts. 301-310A)'],stages:[
+  {id:'r5',name:'5. FORTALEZA CPP',attr:'INV',laws:['CPP (Inquérito Arts. 4-23; Flagrante Arts. 301-310A)'],stages:[
     {id:'r5s0',title:'Fase 1: Inquérito Policial',xp:60,coins:30,note:'CPP arts. 4º-23: inquérito policial apura infrações penais e sua autoria.',qs:[{law:'CPP Art. 4º',prompt:'A polícia judiciária tem por fim principal:',opts:['Julgar infrações','A apuração das infrações penais e da sua autoria','Executar penas','Substituir o MP'],c:1,exp:'Art. 4º do CPP.'}]},
     {id:'r5s1',title:'Chefe: Inquérito & Flagrante',xp:75,coins:40,note:'CPP art. 301: povo pode e autoridade policial/agentes devem prender em flagrante.',qs:[{law:'CPP Art. 301',prompt:'No flagrante delito:',opts:['Só delegado prende','Povo pode e autoridades/agentes devem prender','Exige mandado','Só MP autoriza'],c:1,exp:'Flagrante facultativo e obrigatório (art. 301).'}]}
   ]},
-  {id:'r6',name:'6. Trânsito & Meio Ambiente',attr:'MOB',laws:['CTB (Lei 9.503/1997)','Crimes Ambientais (Lei 9.605/1998 Arts. 29-69A)'],stages:[
+  {id:'r6',name:'6. TRÂNSITO & AMBIENTE',attr:'MOB',laws:['CTB (Lei 9.503/1997)','Crimes Ambientais (Lei 9.605/1998 Arts. 29-69A)'],stages:[
     {id:'r6s0',title:'Fase 1: Trânsito (CTB)',xp:60,coins:30,note:'CTB (Lei 9.503/1997): segurança viária e órgãos do Sistema Nacional de Trânsito.',qs:[{law:'CTB — Lei 9.503/1997',prompt:'O trânsito seguro é direito de todos e dever dos órgãos do:',opts:['Sistema Nacional de Trânsito (SNT)','SUS','CNJ','TCU'],c:0,exp:'Competência dos órgãos/entidades do SNT.'}]},
-    {id:'r6s1',title:'Chefe: CTB & Crimes Ambientais',xp:80,coins:45,note:'CTB e Lei 9.605/1998 (arts. 29-69A: fauna, flora, poluição).',qs:[{law:'Lei 9.605/1998',prompt:'Arts. 29-69A tratam de crimes contra:',opts:['Só tributos','Fauna, flora, poluição e meio ambiente','Só rodovias','Só honra'],c:1,exp:'Crimes ambientais (fauna, flora, poluição etc.).'}]}
+    {id:'r6s1',title:'Chefe: CTB & Ambiente',xp:80,coins:45,note:'CTB e Lei 9.605/1998 (arts. 29-69A: fauna, flora, poluição).',qs:[{law:'Lei 9.605/1998',prompt:'Arts. 29-69A tratam de crimes contra:',opts:['Só tributos','Fauna, flora, poluição e meio ambiente','Só rodovias','Só honra'],c:1,exp:'Crimes ambientais (fauna, flora, poluição etc.).'}]}
   ]}
 ];
 let st=JSON.parse(localStorage.getItem(KEY))||{name:'Recruta',lvl:1,xp:0,coins:60,items:{potion:1,fifty:1},attrs:{EST:1,ESC:1,ATQ:1,PRE:1,INV:1,MOB:1},done:[],ans:0,cor:0,rev:[],custom:{}},bat=null;
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st)),toast=m=>{toastEl.textContent=m;toastEl.classList.remove('hidden');clearTimeout(window._t);window._t=setTimeout(()=>toastEl.classList.add('hidden'),2300)},toastEl=document.getElementById('toast');
 const need=l=>l*100,stageQs=s=>[...s.qs,...(st.custom[s.id]||[])],unlocked=i=>i===0||REALMS[i-1].stages.some(s=>st.done.includes(s.id));
-function addXp(n){st.xp+=n;while(st.xp>=need(st.lvl)){st.xp-=need(st.lvl);st.lvl++;st.coins+=25;toast(`🎉 Nv. ${st.lvl}! +25 🪙`)}save();hud()}
+function addXp(n){st.xp+=n;while(st.xp>=need(st.lvl)){st.xp-=need(st.lvl);st.lvl++;st.coins+=25;toast(`🎉 NV.${st.lvl}! +25 🪙`)}save();hud()}
 function hud(){
   const nd=need(st.lvl),acc=st.ans?Math.round((st.cor/st.ans)*100):0,a=st.attrs;
-  hHero.textContent=`${st.name} — Nv. ${st.lvl}`;hRank.textContent=RANKS[Math.min(5,Math.floor((st.lvl-1)/2))];
+  hHero.textContent=`${st.name} Nv.${st.lvl}`;hRank.textContent=RANKS[Math.min(5,Math.floor((st.lvl-1)/2))];
   xpFill.style.width=Math.min(100,Math.round((st.xp/nd)*100))+'%';hXp.textContent=`${st.xp}/${nd} XP`;
   hCoins.textContent=`🪙 ${st.coins}`;hItems.textContent=`🧪 ${st.items.potion} | 🎯 ${st.items.fifty}`;
   hAttrs.textContent=`EST ${a.EST}•ESC ${a.ESC}•ATQ ${a.ATQ}•PRE ${a.PRE}•INV ${a.INV}•MOB ${a.MOB}`;
-  hAcc.textContent=`Precisão: ${acc}% (${st.cor}/${st.ans})`;hDone.textContent=`${st.done.length} Fases`;hRev.textContent=`Revisão: ${st.rev.length}`;
+  hAcc.textContent=`Precisão: ${acc}% (${st.cor}/${st.ans})`;hDone.textContent=`${st.done.length} Fases`;hRev.textContent=`Masmorra: ${st.rev.length}`;
 }
 function tab(t){['map','battle','review','shop','create'].forEach(x=>{document.getElementById('v-'+x).classList.toggle('hidden',x!==t);document.getElementById('t-'+x).classList.toggle('active',x===t)});if(t==='map')renderMap();if(t==='review')renderRev();if(t==='create')fillSelect()}
 function renderMap(){
   realmGrid.innerHTML='';REALMS.forEach((r,i)=>{const ok=unlocked(i),d=document.createElement('div');d.className='card'+(ok?'':' locked');
-  d.innerHTML=`<div><div class="row" style="justify-content:space-between"><strong>${r.name}</strong><span class="badge">${r.attr}</span></div><ul class="laws" style="margin-top:6px">${r.laws.map(l=>`<li>• ${l}</li>`).join('')}</ul></div><div class="row">${r.stages.map(s=>`<button class="stg ${st.done.includes(s.id)?'done':''}" ${ok?'':'disabled'} onclick="startStage('${r.id}','${s.id}')">${st.done.includes(s.id)?'✅ ':'⚔️ '}${s.title} (${stageQs(s).length}q)</button>`).join('')}</div>`;realmGrid.appendChild(d)});
+  d.innerHTML=`<div><div class="row" style="justify-content:space-between"><strong>${r.name}</strong><span class="badge">${r.attr}</span></div><ul class="laws" style="margin-top:6px">${r.laws.map(l=>`<li>⚔️ ${l}</li>`).join('')}</ul></div><div class="row">${r.stages.map(s=>`<button class="stg ${st.done.includes(s.id)?'done':''}" ${ok?'':'disabled'} onclick="startStage('${r.id}','${s.id}')">${st.done.includes(s.id)?'✅ ':'⚔️ '}${s.title} (${stageQs(s).length}q)</button>`).join('')}</div>`;realmGrid.appendChild(d)});
 }
 function startStage(rid,sid){const r=REALMS.find(x=>x.id===rid),s=r.stages.find(x=>x.id===sid);bat={mode:'stage',r,s,qs:stageQs(s),i:0,hp:3,ok:0,usedLaw:0,doneQ:0};tab('battle');bEmpty.classList.add('hidden');bActive.classList.remove('hidden');scrollBox.classList.add('hidden');scrollBox.textContent=s.note;renderQ()}
 function startReview(){if(!st.rev.length)return toast('Sem pendências!');bat={mode:'review',r:{attr:'EST'},s:{title:'Revisão',xp:35,coins:20},qs:[...st.rev],i:0,hp:3,ok:0,usedLaw:0,doneQ:0};tab('battle');bEmpty.classList.add('hidden');bActive.classList.remove('hidden');scrollBox.classList.add('hidden');scrollBox.textContent='Revise as questões erradas.';renderQ()}
@@ -128,26 +133,26 @@ function renderQ(){
 }
 function ans(idx,btn){
   if(bat.doneQ)return;bat.doneQ=1;const q=bat.qs[bat.i],btns=[...document.querySelectorAll('.opt')];btns.forEach(x=>x.disabled=1);st.ans++;qFb.classList.remove('hidden');
-  if(idx===q.c){btn.classList.add('ok');bat.ok++;st.cor++;st.rev=st.rev.filter(x=>x.prompt!==q.prompt);qFb.innerHTML=`<strong style="color:var(--ok)">✅ Certo!</strong> ${q.exp}`}
-  else{btn.classList.add('err');btns[q.c].classList.add('ok');bat.hp--;if(!st.rev.some(x=>x.prompt===q.prompt))st.rev.push(q);qFb.innerHTML=`<strong style="color:var(--err)">❌ Erro (-1 ❤️)</strong> ${q.exp}`}
+  if(idx===q.c){btn.classList.add('ok');bat.ok++;st.cor++;st.rev=st.rev.filter(x=>x.prompt!==q.prompt);qFb.innerHTML=`<strong style="color:var(--ok)">✅ CERTO!</strong> ${q.exp}`}
+  else{btn.classList.add('err');btns[q.c].classList.add('ok');bat.hp--;if(!st.rev.some(x=>x.prompt===q.prompt))st.rev.push(q);qFb.innerHTML=`<strong style="color:var(--err)">❌ ERRO (-1 ❤️)</strong> ${q.exp}`}
   save();hud();bHearts.textContent='❤️'.repeat(bat.hp)+'🖤'.repeat(3-bat.hp);
-  if(bat.hp<=0){btnNext.textContent='Mapa';btnNext.classList.remove('hidden');btnNext.onclick=exitBattle;return}
-  btnNext.classList.remove('hidden');btnNext.textContent=bat.i+1<bat.qs.length?'Próxima →':'Concluir';btnNext.onclick=bat.i+1<bat.qs.length?()=>{bat.i++;renderQ()}:endBattle;
+  if(bat.hp<=0){btnNext.textContent='REINOS';btnNext.classList.remove('hidden');btnNext.onclick=exitBattle;return}
+  btnNext.classList.remove('hidden');btnNext.textContent=bat.i+1<bat.qs.length?'PRÓXIMA →':'CONCLUIR';btnNext.onclick=bat.i+1<bat.qs.length?()=>{bat.i++;renderQ()}:endBattle;
 }
 function endBattle(){
   const pct=Math.round((bat.ok/bat.qs.length)*100);
   if(pct>=70){const xp=bat.s.xp*(bat.usedLaw?1:2);if(bat.mode==='stage'&&!st.done.includes(bat.s.id)){st.done.push(bat.s.id);st.attrs[bat.r.attr]++}st.coins+=bat.s.coins;addXp(xp);toast(`🏆 ${pct}%! +${xp} XP +${bat.s.coins} 🪙`)}
-  else toast(`⚠️ ${pct}% (mín. 70%)`);save();hud();exitBattle();
+  else toast(`⚠️ ${pct}% (MÍN. 70%)`);save();hud();exitBattle();
 }
 function exitBattle(){bat=null;bActive.classList.add('hidden');bEmpty.classList.remove('hidden');tab('map')}
-function use50(){if(!bat||bat.doneQ||st.items.fifty<=0)return;const q=bat.qs[bat.i];[...document.querySelectorAll('.opt')].filter(b=>+b.dataset.i!==q.c&&!b.classList.contains('cut')).slice(0,2).forEach(b=>{b.classList.add('cut');b.disabled=1});st.items.fifty--;save();hud();btn50.disabled=1;toast('🎯 50/50 usado!')}
+function use50(){if(!bat||bat.doneQ||st.items.fifty<=0)return;const q=bat.qs[bat.i];[...document.querySelectorAll('.opt')].filter(b=>+b.dataset.i!==q.c&&!b.classList.contains('cut')).slice(0,2).forEach(b=>{b.classList.add('cut');b.disabled=1});st.items.fifty--;save();hud();btn50.disabled=1;toast('🎯 50/50 ATIVADO!')}
 function usePot(){if(!bat||st.items.potion<=0||bat.hp>=3)return;bat.hp++;st.items.potion--;save();hud();bHearts.textContent='❤️'.repeat(bat.hp)+'🖤'.repeat(3-bat.hp);btnPot.disabled=st.items.potion<=0||bat.hp>=3;toast('🧪 +1 ❤️')}
-function buy(k,c){if(st.coins<c)return toast('Sem moedas!');st.coins-=c;st.items[k]++;save();hud();toast('Comprado!')}
-function buyXp(c){if(st.coins<c)return toast('Sem moedas!');st.coins-=c;addXp(25);toast('🛡️ +25 XP!')}
-function renderRev(){revList.innerHTML=st.rev.length?st.rev.map((q,i)=>`<div style="padding:6px;border-bottom:1px solid var(--b)">${i+1}. [${q.law}] ${q.prompt}</div>`).join(''):'✨ Sem pendências!';btnRev.disabled=!st.rev.length}
+function buy(k,c){if(st.coins<c)return toast('SEM MOEDAS!');st.coins-=c;st.items[k]++;save();hud();toast('ITEM OBTIDO!')}
+function buyXp(c){if(st.coins<c)return toast('SEM MOEDAS!');st.coins-=c;addXp(25);toast('🛡️ +25 XP!')}
+function renderRev(){revList.innerHTML=st.rev.length?st.rev.map((q,i)=>`<div style="padding:6px;border-bottom:1px solid var(--b)">${i+1}. [${q.law}] ${q.prompt}</div>`).join(''):'✨ MASMORRA LIMPA!';btnRev.disabled=!st.rev.length}
 function fillSelect(){nStage.innerHTML='';REALMS.forEach(r=>r.stages.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=`${r.name} — ${s.title}`;nStage.appendChild(o)}))}
-function addQ(e){e.preventDefault();const sid=nStage.value;st.custom[sid]=st.custom[sid]||[];st.custom[sid].push({law:nLaw.value.trim(),prompt:nPrompt.value.trim(),opts:[o0.value.trim(),o1.value.trim(),o2.value.trim(),o3.value.trim()],c:+nCor.value,exp:nExp.value.trim()});save();e.target.reset();toast('✅ Salva!')}
-function renameHero(){const n=prompt('Nome:',st.name);if(n&&n.trim()){st.name=n.trim().slice(0,20);save();hud()}}
-function resetGame(){if(confirm('Zerar progresso?')){localStorage.removeItem(KEY);location.reload()}}
+function addQ(e){e.preventDefault();const sid=nStage.value;st.custom[sid]=st.custom[sid]||[];st.custom[sid].push({law:nLaw.value.trim(),prompt:nPrompt.value.trim(),opts:[o0.value.trim(),o1.value.trim(),o2.value.trim(),o3.value.trim()],c:+nCor.value,exp:nExp.value.trim()});save();e.target.reset();toast('✅ FORJADA!')}
+function renameHero(){const n=prompt('Nome do herói:',st.name);if(n&&n.trim()){st.name=n.trim().slice(0,18);save();hud()}}
+function resetGame(){if(confirm('Zerar progresso e voltar ao Nível 1?')){localStorage.removeItem(KEY);location.reload()}}
 hud();renderMap();
 </script></body></html>
