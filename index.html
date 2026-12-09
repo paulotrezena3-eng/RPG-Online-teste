@@ -1,6 +1,6 @@
 ```html
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -16,6 +16,7 @@
 
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -23,17 +24,18 @@
           },
           colors: {
             navy: {
-              950: '#060F1E',
-              900: '#0A192F',
-              800: '#112240',
-              700: '#1D3557',
-              600: '#2A4A7F',
+              950: '#060D1A',
+              900: '#0A1324',
+              850: '#0F1A2E',
+              800: '#16243E',
+              700: '#1E3254',
+              600: '#2A4572',
             },
             gold: {
               600: '#B8941F',
               500: '#D4AF37',
-              400: '#F3C623',
-              100: '#FDF8E6',
+              400: '#FBBF24',
+              100: '#292211',
             }
           }
         }
@@ -44,23 +46,26 @@
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #F1F5F9;
-      color: #0F172A;
+      background-color: #060D1A;
+      color: #F8FAFC;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
     }
 
-    /* Custom Scrollbar */
+    /* Custom Dark Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #E2E8F0;
+      background: #060D1A;
     }
     ::-webkit-scrollbar-thumb {
-      background: #94A3B8;
+      background: #1E3254;
       border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
     }
 
     /* Flashcard 3D Flip */
@@ -81,7 +86,7 @@
 
     /* Safe bottom padding for mobile nav */
     .pb-safe {
-      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+      padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
     }
     @media (min-width: 1024px) {
       .pb-safe {
@@ -90,7 +95,7 @@
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col lg:flex-row">
+<body class="bg-navy-950 text-slate-100 min-h-screen flex flex-col lg:flex-row selection:bg-gold-500 selection:text-navy-950">
 
   <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
@@ -104,15 +109,15 @@
       </div>
       <div>
         <h1 class="font-black tracking-wider text-lg text-white leading-tight">OPERAÇÃO <span class="text-gold-400">APROVA</span></h1>
-        <p class="text-[11px] text-slate-300 font-medium">Disciplina, estratégia e aprovação.</p>
+        <p class="text-[11px] text-slate-400 font-medium">Disciplina, estratégia e aprovação.</p>
       </div>
     </div>
 
     <!-- Active Exam Pill -->
-    <div class="px-5 py-4 bg-navy-800/70 border-b border-navy-800">
+    <div class="px-5 py-4 bg-navy-850 border-b border-navy-800">
       <div class="flex items-center justify-between text-xs text-gold-400 font-bold uppercase tracking-wider mb-1">
         <span><i class="fa-solid fa-bullseye mr-1"></i> Foco Ativo</span>
-        <span id="sidebar-shift-badge" class="bg-navy-900 text-slate-200 px-2 py-0.5 rounded-full text-[10px] border border-navy-700">12x36</span>
+        <span id="sidebar-shift-badge" class="bg-navy-950 text-gold-400 px-2 py-0.5 rounded-full text-[10px] border border-navy-700">12x36</span>
       </div>
       <div id="sidebar-exam-name" class="font-bold text-sm text-white truncate">GCM Campinas 2027</div>
       <div id="sidebar-banca-name" class="text-xs text-slate-400">Banca: VUNESP</div>
@@ -120,7 +125,7 @@
 
     <!-- Navigation Links -->
     <nav class="flex-1 px-3 py-4 space-y-1.5 overflow-y-auto">
-      <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-gold-500 text-navy-950 shadow-md">
+      <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all bg-gold-500 text-navy-950 shadow-md">
         <i class="fa-solid fa-gauge-high w-5 text-center"></i>
         <span>Painel Inicial</span>
       </button>
@@ -137,7 +142,7 @@
           <i class="fa-solid fa-list-check w-5 text-center"></i>
           <span>Questões & Banco de Erros</span>
         </div>
-        <span id="nav-errors-badge" class="bg-rose-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+        <span id="nav-errors-badge" class="bg-rose-600 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
       </button>
       <button onclick="switchTab('revisoes')" data-nav="revisoes" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
         <div class="flex items-center gap-3">
@@ -162,26 +167,26 @@
   </aside>
 
   <!-- MOBILE TOP APP BAR -->
-  <header class="lg:hidden sticky top-0 z-30 bg-navy-900 text-white px-4 py-3 shadow-lg border-b border-navy-800 flex items-center justify-between">
+  <header class="lg:hidden sticky top-0 z-30 bg-navy-900/95 backdrop-blur-md text-white px-4 py-3 shadow-lg border-b border-navy-800 flex items-center justify-between">
     <div class="flex items-center gap-2.5">
       <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-black text-base shadow">
         <i class="fa-solid fa-shield-halved"></i>
       </div>
       <div>
-        <div class="font-black text-sm tracking-wide leading-none">OPERAÇÃO <span class="text-gold-400">APROVA</span></div>
-        <div id="mobile-exam-subtitle" class="text-[11px] text-slate-300 mt-0.5">GCM Campinas 2027 • VUNESP</div>
+        <div class="font-black text-sm tracking-wide leading-none text-white">OPERAÇÃO <span class="text-gold-400">APROVA</span></div>
+        <div id="mobile-exam-subtitle" class="text-[11px] text-slate-400 mt-0.5">GCM Campinas 2027 • VUNESP</div>
       </div>
     </div>
     <div class="flex items-center gap-2">
       <span id="mobile-shift-pill" class="text-[10px] font-bold bg-navy-800 text-gold-400 border border-gold-500/30 px-2.5 py-1 rounded-full">12x36</span>
-      <button onclick="openSettingsModal()" aria-label="Configurações" class="w-9 h-9 rounded-xl bg-navy-800 flex items-center justify-center text-slate-200 active:scale-95 transition">
+      <button onclick="openSettingsModal()" aria-label="Configurações" class="w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 flex items-center justify-center text-slate-200 active:scale-95 transition">
         <i class="fa-solid fa-gear"></i>
       </button>
     </div>
   </header>
 
   <!-- MAIN CONTENT WORKSPACE -->
-  <main class="flex-1 lg:pl-72 w-full max-w-full">
+  <main class="flex-1 lg:pl-72 w-full max-w-full bg-navy-950">
     <div class="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 pb-safe">
 
       <!-- =========================================================
@@ -189,34 +194,34 @@
       ========================================================= -->
       <section id="tab-dashboard" class="tab-section space-y-6">
         <!-- Hero Banner + Cronômetro -->
-        <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 rounded-2xl p-5 sm:p-6 text-white shadow-xl border border-navy-700 relative overflow-hidden">
-          <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-gold-500/10 blur-2xl pointer-events-none"></div>
+        <div class="bg-gradient-to-br from-navy-850 via-navy-900 to-navy-950 rounded-2xl p-5 sm:p-6 text-white shadow-2xl border border-navy-700/80 relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-gold-500/10 blur-2xl pointer-events-none"></div>
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
             <div class="space-y-2">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-400 text-xs font-bold">
                 <i class="fa-solid fa-award"></i>
                 <span id="dash-exam-badge">GCM Campinas 2027 • Banca VUNESP</span>
               </div>
-              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Disciplina, estratégia e aprovação.</h2>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Disciplina, estratégia e aprovação.</h2>
               <p class="text-slate-300 text-sm max-w-xl">
                 Seu ecossistema integrado: cada estudo concluído agenda revisões automáticas e cada erro alimenta seu treinamento direcionado.
               </p>
             </div>
 
             <!-- Cronômetro de Estudo Líquido -->
-            <div class="bg-navy-950/80 border border-navy-700 rounded-2xl p-4 flex flex-col items-center justify-center min-w-[230px] shadow-inner">
+            <div class="bg-navy-950/90 border border-navy-700 rounded-2xl p-4 flex flex-col items-center justify-center min-w-[235px] shadow-inner">
               <span class="text-[11px] uppercase tracking-widest text-gold-400 font-bold mb-1">
                 <i class="fa-regular fa-clock mr-1"></i> Cronômetro Líquido
               </span>
               <div id="timer-display" class="text-3xl font-black font-mono tracking-wider text-white my-1">00:00:00</div>
               <div class="flex items-center gap-2 mt-2 w-full">
-                <button id="btn-timer-toggle" onclick="toggleTimer()" class="flex-1 py-2 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                <button id="btn-timer-toggle" onclick="toggleTimer()" class="flex-1 py-2.5 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 shadow">
                   <i class="fa-solid fa-play"></i> Iniciar
                 </button>
-                <button onclick="saveTimerSession()" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1 transition active:scale-95" title="Registrar tempo estudado">
+                <button onclick="saveTimerSession()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1 transition active:scale-95" title="Registrar tempo estudado">
                   <i class="fa-solid fa-check"></i> Salvar
                 </button>
-                <button onclick="resetTimer()" class="py-2 px-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 text-xs transition" title="Zerar">
+                <button onclick="resetTimer()" class="py-2.5 px-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-300 text-xs transition" title="Zerar">
                   <i class="fa-solid fa-rotate-left"></i>
                 </button>
               </div>
@@ -226,79 +231,79 @@
 
         <!-- 4 KPI Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+          <div class="bg-navy-850 rounded-2xl p-4 shadow-lg border border-navy-800">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-semibold text-slate-500">Progresso Ciclo</span>
-              <span class="w-8 h-8 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xs">
+              <span class="text-xs font-semibold text-slate-400">Progresso Ciclo</span>
+              <span class="w-8 h-8 rounded-xl bg-navy-800 border border-navy-700 text-gold-400 flex items-center justify-center text-xs">
                 <i class="fa-solid fa-bars-progress"></i>
               </span>
             </div>
-            <div id="kpi-cycle-progress" class="text-2xl font-black text-navy-900">0%</div>
-            <div class="w-full bg-slate-100 h-2 rounded-full mt-2 overflow-hidden">
+            <div id="kpi-cycle-progress" class="text-2xl font-black text-white">0%</div>
+            <div class="w-full bg-navy-950 h-2 rounded-full mt-2 overflow-hidden border border-navy-800">
               <div id="kpi-cycle-bar" class="bg-gold-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+          <div class="bg-navy-850 rounded-2xl p-4 shadow-lg border border-navy-800">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-semibold text-slate-500">Tempo Estudado</span>
-              <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xs">
+              <span class="text-xs font-semibold text-slate-400">Tempo Estudado</span>
+              <span class="w-8 h-8 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center text-xs">
                 <i class="fa-solid fa-stopwatch"></i>
               </span>
             </div>
-            <div id="kpi-study-time" class="text-2xl font-black text-navy-900">0h 00m</div>
-            <div id="kpi-daily-goal" class="text-[11px] text-slate-500 mt-1">Meta diária: 3h</div>
+            <div id="kpi-study-time" class="text-2xl font-black text-white">0h 00m</div>
+            <div id="kpi-daily-goal" class="text-[11px] text-slate-400 mt-1">Meta diária: 3h</div>
           </div>
 
-          <div onclick="switchTab('revisoes')" class="cursor-pointer bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 hover:border-gold-500 transition">
+          <div onclick="switchTab('revisoes')" class="cursor-pointer bg-navy-850 rounded-2xl p-4 shadow-lg border border-navy-800 hover:border-gold-500/60 transition">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-semibold text-slate-500">Revisões Pendentes</span>
-              <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xs">
+              <span class="text-xs font-semibold text-slate-400">Revisões Pendentes</span>
+              <span class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xs">
                 <i class="fa-solid fa-bell"></i>
               </span>
             </div>
-            <div id="kpi-pending-revisions" class="text-2xl font-black text-amber-600">0</div>
-            <div class="text-[11px] text-slate-500 mt-1">Ciclo D+1 a D+30</div>
+            <div id="kpi-pending-revisions" class="text-2xl font-black text-amber-400">0</div>
+            <div class="text-[11px] text-slate-400 mt-1">Ciclo D+1 a D+30</div>
           </div>
 
-          <div onclick="switchTab('questoes')" class="cursor-pointer bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 hover:border-gold-500 transition">
+          <div onclick="switchTab('questoes')" class="cursor-pointer bg-navy-850 rounded-2xl p-4 shadow-lg border border-navy-800 hover:border-gold-500/60 transition">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-semibold text-slate-500">Taxa de Acerto</span>
-              <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs">
+              <span class="text-xs font-semibold text-slate-400">Taxa de Acerto</span>
+              <span class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xs">
                 <i class="fa-solid fa-bullseye"></i>
               </span>
             </div>
-            <div id="kpi-accuracy" class="text-2xl font-black text-emerald-600">0%</div>
-            <div id="kpi-questions-count" class="text-[11px] text-slate-500 mt-1">0 questões resolvidas</div>
+            <div id="kpi-accuracy" class="text-2xl font-black text-emerald-400">0%</div>
+            <div id="kpi-questions-count" class="text-[11px] text-slate-400 mt-1">0 questões resolvidas</div>
           </div>
         </div>
 
         <!-- Missão Diária + Principais Dificuldades -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
           <!-- Missão Diária de Estudos -->
-          <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div class="lg:col-span-2 bg-navy-850 rounded-2xl p-5 shadow-lg border border-navy-800 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-navy-900 bg-gold-100 px-3 py-1 rounded-full border border-gold-500/30">
-                  <i class="fa-solid fa-crosshairs text-gold-600"></i> Missão Diária de Estudos
+                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-gold-400 bg-gold-500/15 px-3 py-1 rounded-full border border-gold-500/30">
+                  <i class="fa-solid fa-crosshairs text-gold-400"></i> Missão Diária de Estudos
                 </span>
-                <span id="mission-shift-tip" class="text-xs font-medium text-slate-500">Escala: 12x36</span>
+                <span id="mission-shift-tip" class="text-xs font-medium text-slate-400">Escala: 12x36</span>
               </div>
 
-              <div id="daily-mission-card" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 mt-2">
+              <div id="daily-mission-card" class="bg-navy-800/80 border border-navy-700 rounded-2xl p-4 sm:p-5 mt-2">
                 <!-- Populated dynamically -->
               </div>
             </div>
 
-            <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-              <button onclick="switchTab('cronograma')" class="text-xs font-bold text-navy-800 hover:text-gold-600 flex items-center gap-1">
+            <div class="mt-4 pt-4 border-t border-navy-800 flex flex-wrap items-center justify-between gap-3">
+              <button onclick="switchTab('cronograma')" class="text-xs font-bold text-slate-300 hover:text-gold-400 flex items-center gap-1 transition">
                 Ver ciclo completo <i class="fa-solid fa-arrow-right"></i>
               </button>
               <div class="flex items-center gap-2">
-                <button onclick="openStudyFromMission()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
+                <button onclick="openStudyFromMission()" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-white text-xs font-bold transition">
                   <i class="fa-solid fa-book-open mr-1 text-gold-400"></i> Abrir Teoria & Bizus
                 </button>
-                <button onclick="completeCurrentMission()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-sm transition">
+                <button onclick="completeCurrentMission()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-md transition">
                   <i class="fa-solid fa-check-double mr-1"></i> Concluir Missão
                 </button>
               </div>
@@ -306,21 +311,21 @@
           </div>
 
           <!-- Principais Dificuldades (Integrado ao Banco de Erros) -->
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div class="bg-navy-850 rounded-2xl p-5 shadow-lg border border-navy-800 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
-                <h3 class="font-extrabold text-navy-900 text-base flex items-center gap-2">
-                  <i class="fa-solid fa-triangle-exclamation text-rose-500"></i> Principais Dificuldades
+                <h3 class="font-extrabold text-white text-base flex items-center gap-2">
+                  <i class="fa-solid fa-triangle-exclamation text-rose-400"></i> Principais Dificuldades
                 </h3>
-                <span class="text-[11px] font-bold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full">Radar de Erros</span>
+                <span class="text-[11px] font-bold text-rose-300 bg-rose-500/20 border border-rose-500/30 px-2.5 py-0.5 rounded-full">Radar de Erros</span>
               </div>
-              <p class="text-xs text-slate-500 mb-3">Assuntos detectados automaticamente pelo seu Banco de Erros:</p>
+              <p class="text-xs text-slate-400 mb-3">Assuntos detectados automaticamente pelo seu Banco de Erros:</p>
               <div id="dashboard-difficulties-list" class="space-y-2.5">
                 <!-- Populated dynamically -->
               </div>
             </div>
 
-            <button onclick="switchTab('questoes', 'erros')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition flex items-center justify-center gap-2 border border-rose-200">
+            <button onclick="switchTab('questoes', 'erros')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-bold text-xs transition flex items-center justify-center gap-2 border border-rose-500/30">
               <i class="fa-solid fa-dumbbell"></i> Treinar Pontos Fracos Agora
             </button>
           </div>
@@ -333,29 +338,29 @@
       <section id="tab-cronograma" class="tab-section hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 class="text-2xl font-black text-navy-900">Cronograma Inteligente</h2>
-            <p class="text-sm text-slate-500">Ciclo contínuo adaptado à sua escala. Ao concluir um bloco, o sistema agenda revisões D+1 a D+30.</p>
+            <h2 class="text-2xl font-black text-white">Cronograma Inteligente</h2>
+            <p class="text-sm text-slate-400">Ciclo contínuo adaptado à sua escala. Ao concluir um bloco, o sistema agenda revisões D+1 a D+30.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="reorganizeDelayedTasks()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-navy-900 border border-slate-300 text-xs font-bold shadow-sm transition flex items-center gap-1.5">
-              <i class="fa-solid fa-shuffle text-gold-600"></i> Reorganizar Atrasadas
+            <button onclick="reorganizeDelayedTasks()" class="px-4 py-2.5 rounded-xl bg-navy-850 hover:bg-navy-800 text-slate-200 border border-navy-700 text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-shuffle text-gold-400"></i> Reorganizar Atrasadas
             </button>
-            <button onclick="toggleCycleForm()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
-              <i class="fa-solid fa-plus text-gold-400"></i> Adicionar Bloco
+            <button onclick="toggleCycleForm()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> Adicionar Bloco
             </button>
           </div>
         </div>
 
         <!-- Form Adicionar Bloco no Ciclo -->
-        <form id="form-add-cycle" onsubmit="addCycleItem(event)" class="hidden bg-white rounded-2xl p-5 shadow-md border border-gold-500/40 space-y-4">
+        <form id="form-add-cycle" onsubmit="addCycleItem(event)" class="hidden bg-navy-850 rounded-2xl p-5 shadow-xl border border-gold-500/40 space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="font-bold text-navy-900 text-sm">Novo Bloco no Ciclo Contínuo</h3>
-            <button type="button" onclick="toggleCycleForm()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="font-bold text-gold-400 text-sm">Novo Bloco no Ciclo Contínuo</h3>
+            <button type="button" onclick="toggleCycleForm()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Matéria</label>
-              <select id="cycle-materia" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-navy-900">
+              <label class="block text-xs font-bold text-slate-300 mb-1">Matéria</label>
+              <select id="cycle-materia" required class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 text-sm focus:outline-none focus:border-gold-500">
                 <option value="Língua Portuguesa">Língua Portuguesa</option>
                 <option value="Matemática e RLM">Matemática e RLM</option>
                 <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
@@ -364,16 +369,16 @@
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Assunto</label>
-              <input id="cycle-assunto" type="text" required placeholder="Ex: Crase e Regência" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+              <label class="block text-xs font-bold text-slate-300 mb-1">Assunto</label>
+              <input id="cycle-assunto" type="text" required placeholder="Ex: Crase e Regência" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2.5 text-sm focus:outline-none focus:border-gold-500" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Tempo Previsto (min)</label>
-              <input id="cycle-minutos" type="number" min="15" max="240" value="60" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+              <label class="block text-xs font-bold text-slate-300 mb-1">Tempo Previsto (min)</label>
+              <input id="cycle-minutos" type="number" min="15" max="240" value="60" required class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 text-sm focus:outline-none focus:border-gold-500" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Prioridade</label>
-              <select id="cycle-prioridade" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-navy-900">
+              <label class="block text-xs font-bold text-slate-300 mb-1">Prioridade</label>
+              <select id="cycle-prioridade" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 text-sm focus:outline-none focus:border-gold-500">
                 <option value="Alta">Alta (Peso Maior)</option>
                 <option value="Média">Média</option>
                 <option value="Revisão/Reforço">Reforço</option>
@@ -399,24 +404,24 @@
       <section id="tab-estudos" class="tab-section hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 class="text-2xl font-black text-navy-900">Sala de Estudos & Legislação</h2>
-            <p class="text-sm text-slate-500">Teoria resumida, bizus de memorização e artigos cobrados pela VUNESP.</p>
+            <h2 class="text-2xl font-black text-white">Sala de Estudos & Legislação</h2>
+            <p class="text-sm text-slate-400">Teoria resumida, bizus de memorização e artigos cobrados pela VUNESP.</p>
           </div>
-          <button onclick="toggleStudyForm()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 self-start">
-            <i class="fa-solid fa-plus text-gold-400"></i> Novo Conteúdo / Lei
+          <button onclick="toggleStudyForm()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 self-start">
+            <i class="fa-solid fa-plus"></i> Novo Conteúdo / Lei
           </button>
         </div>
 
         <!-- Form Novo Conteúdo / Artigo -->
-        <form id="form-add-study" onsubmit="addStudyContent(event)" class="hidden bg-white rounded-2xl p-5 shadow-md border border-gold-500/40 space-y-4">
+        <form id="form-add-study" onsubmit="addStudyContent(event)" class="hidden bg-navy-850 rounded-2xl p-5 shadow-xl border border-gold-500/40 space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="font-bold text-navy-900 text-sm">Cadastrar Conteúdo ou Artigo de Lei</h3>
-            <button type="button" onclick="toggleStudyForm()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="font-bold text-gold-400 text-sm">Cadastrar Conteúdo ou Artigo de Lei</h3>
+            <button type="button" onclick="toggleStudyForm()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Disciplina</label>
-              <select id="study-materia" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+              <label class="block text-xs font-bold text-slate-300 mb-1">Disciplina</label>
+              <select id="study-materia" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-sm">
                 <option value="Língua Portuguesa">Língua Portuguesa</option>
                 <option value="Matemática e RLM">Matemática e RLM</option>
                 <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
@@ -425,32 +430,32 @@
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Assunto</label>
-              <input id="study-assunto" type="text" required placeholder="Ex: Princípios Mínimos das Guardas" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              <label class="block text-xs font-bold text-slate-300 mb-1">Assunto</label>
+              <input id="study-assunto" type="text" required placeholder="Ex: Princípios Mínimos das Guardas" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Subassunto / Artigo</label>
-              <input id="study-subassunto" type="text" required placeholder="Ex: Art. 3º da Lei 13.022/2014" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Teoria / Texto do Artigo</label>
-              <textarea id="study-teoria" rows="3" required placeholder="Explicação ou texto literal da lei..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Resumo & Informação Central</label>
-              <textarea id="study-resumo" rows="3" required placeholder="Resumo direto ao ponto para prova..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Subassunto / Artigo</label>
+              <input id="study-subassunto" type="text" required placeholder="Ex: Art. 3º da Lei 13.022/2014" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm" />
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Bizu para Memorizar (Mnemônico)</label>
-              <input id="study-bizu" type="text" required placeholder="Ex: Mnemônico P-C-U-P-C..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              <label class="block text-xs font-bold text-slate-300 mb-1">Teoria / Texto do Artigo</label>
+              <textarea id="study-teoria" rows="3" required placeholder="Explicação ou texto literal da lei..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm"></textarea>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Link Legislação Oficial (Opcional)</label>
-              <input id="study-link" type="url" placeholder="https://www.planalto.gov.br/..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              <label class="block text-xs font-bold text-slate-300 mb-1">Resumo & Informação Central</label>
+              <textarea id="study-resumo" rows="3" required placeholder="Resumo direto ao ponto para prova..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm"></textarea>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Bizu para Memorizar (Mnemônico)</label>
+              <input id="study-bizu" type="text" required placeholder="Ex: Mnemônico P-C-U-P-C..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Link Legislação Oficial (Opcional)</label>
+              <input id="study-link" type="url" placeholder="https://www.planalto.gov.br/..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-sm" />
             </div>
           </div>
           <div class="flex justify-end">
@@ -478,17 +483,17 @@
         <!-- Sub-navegação Questões vs Banco de Erros -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 class="text-2xl font-black text-navy-900">Central de Questões & Banco de Erros</h2>
-            <p class="text-sm text-slate-500">Resolva questões estilo VUNESP. Erros e chutes alimentam automaticamente seu caderno de reforço.</p>
+            <h2 class="text-2xl font-black text-white">Central de Questões & Banco de Erros</h2>
+            <p class="text-sm text-slate-400">Resolva questões estilo VUNESP. Erros e chutes alimentam automaticamente seu caderno de reforço.</p>
           </div>
 
-          <div class="inline-flex bg-slate-200 p-1 rounded-xl self-start">
-            <button id="subtab-btn-praticar" onclick="switchQuestionSubtab('praticar')" class="px-4 py-2 rounded-lg text-xs font-bold bg-navy-900 text-white shadow transition">
+          <div class="inline-flex bg-navy-850 border border-navy-800 p-1 rounded-xl self-start">
+            <button id="subtab-btn-praticar" onclick="switchQuestionSubtab('praticar')" class="px-4 py-2 rounded-lg text-xs font-bold bg-gold-500 text-navy-950 shadow transition">
               <i class="fa-solid fa-pen-to-square mr-1"></i> Praticar Questões
             </button>
-            <button id="subtab-btn-erros" onclick="switchQuestionSubtab('erros')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-navy-900 transition flex items-center gap-1.5">
-              <i class="fa-solid fa-bug text-rose-500"></i> Banco de Erros
-              <span id="subtab-error-count" class="bg-rose-500 text-white text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+            <button id="subtab-btn-erros" onclick="switchQuestionSubtab('erros')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+              <i class="fa-solid fa-bug text-rose-400"></i> Banco de Erros
+              <span id="subtab-error-count" class="bg-rose-600 text-white text-[10px] px-1.5 py-0.2 rounded-full">0</span>
             </button>
           </div>
         </div>
@@ -496,50 +501,50 @@
         <!-- SUB-ABA 4A: PRATICAR QUESTÕES -->
         <div id="subtab-praticar" class="space-y-4">
           <!-- Barra de Filtro e Botão Nova Questão -->
-          <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="bg-navy-850 p-4 rounded-2xl shadow-lg border border-navy-800 flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
-              <select id="filter-question-materia" onchange="renderCurrentQuestion(0)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-navy-900">
+              <select id="filter-question-materia" onchange="renderCurrentQuestion(0)" class="rounded-xl bg-navy-950 border border-navy-700 px-3 py-2 text-xs font-semibold text-white focus:border-gold-500 focus:outline-none">
                 <option value="TODAS">Todas as Matérias</option>
                 <option value="Língua Portuguesa">Língua Portuguesa</option>
                 <option value="Matemática e RLM">Matemática e RLM</option>
                 <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
                 <option value="Direito Constitucional e Penal">Direito Constitucional e Penal</option>
               </select>
-              <span id="question-counter-badge" class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-2 rounded-xl">Questão 1 de 1</span>
+              <span id="question-counter-badge" class="text-xs font-bold text-slate-300 bg-navy-900 border border-navy-800 px-3 py-2 rounded-xl">Questão 1 de 1</span>
             </div>
 
-            <button onclick="toggleNewQuestionForm()" class="px-3.5 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-navy-800 transition">
+            <button onclick="toggleNewQuestionForm()" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-white text-xs font-bold transition">
               <i class="fa-solid fa-plus text-gold-400 mr-1"></i> Cadastrar Questão
             </button>
           </div>
 
           <!-- Form Nova Questão -->
-          <form id="form-add-question" onsubmit="addNewQuestion(event)" class="hidden bg-white p-5 rounded-2xl shadow-md border border-gold-500/40 space-y-3">
+          <form id="form-add-question" onsubmit="addNewQuestion(event)" class="hidden bg-navy-850 p-5 rounded-2xl shadow-xl border border-gold-500/40 space-y-3">
             <div class="flex justify-between items-center">
-              <h3 class="font-bold text-sm text-navy-900">Adicionar Nova Questão</h3>
-              <button type="button" onclick="toggleNewQuestionForm()" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+              <h3 class="font-bold text-sm text-gold-400">Adicionar Nova Questão</h3>
+              <button type="button" onclick="toggleNewQuestionForm()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <select id="nq-materia" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+              <select id="nq-materia" class="rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold">
                 <option value="Língua Portuguesa">Língua Portuguesa</option>
                 <option value="Matemática e RLM">Matemática e RLM</option>
                 <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
                 <option value="Direito Constitucional e Penal">Direito Constitucional e Penal</option>
               </select>
-              <input id="nq-assunto" type="text" required placeholder="Assunto (ex: Atribuições da GCM)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-              <input id="nq-banca" type="text" value="VUNESP" required placeholder="Banca" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              <input id="nq-assunto" type="text" required placeholder="Assunto (ex: Atribuições da GCM)" class="rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
+              <input id="nq-banca" type="text" value="VUNESP" required placeholder="Banca" class="rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
             </div>
-            <textarea id="nq-enunciado" rows="2" required placeholder="Enunciado da questão..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea>
+            <textarea id="nq-enunciado" rows="2" required placeholder="Enunciado da questão..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs"></textarea>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input id="nq-alt-a" type="text" required placeholder="Alternativa A" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-              <input id="nq-alt-b" type="text" required placeholder="Alternativa B" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-              <input id="nq-alt-c" type="text" required placeholder="Alternativa C" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-              <input id="nq-alt-d" type="text" required placeholder="Alternativa D" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              <input id="nq-alt-a" type="text" required placeholder="Alternativa A" class="rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
+              <input id="nq-alt-b" type="text" required placeholder="Alternativa B" class="rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
+              <input id="nq-alt-c" type="text" required placeholder="Alternativa C" class="rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
+              <input id="nq-alt-d" type="text" required placeholder="Alternativa D" class="rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Gabarito Correto</label>
-                <select id="nq-correta" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold">
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Gabarito Correto</label>
+                <select id="nq-correta" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-bold">
                   <option value="0">Alternativa A</option>
                   <option value="1">Alternativa B</option>
                   <option value="2">Alternativa C</option>
@@ -547,8 +552,8 @@
                 </select>
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Gabarito Comentado</label>
-                <input id="nq-comentario" type="text" required placeholder="Explicação objetiva da resposta..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Gabarito Comentado</label>
+                <input id="nq-comentario" type="text" required placeholder="Explicação objetiva da resposta..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
               </div>
             </div>
             <div class="flex justify-end">
@@ -557,17 +562,17 @@
           </form>
 
           <!-- Card da Questão Ativa -->
-          <div id="question-stage" class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+          <div id="question-stage" class="bg-navy-850 rounded-2xl p-5 sm:p-6 shadow-lg border border-navy-800 space-y-5">
             <!-- Populated dynamically -->
           </div>
         </div>
 
         <!-- SUB-ABA 4B: BANCO DE ERROS -->
         <div id="subtab-erros" class="hidden space-y-4">
-          <div class="bg-navy-900 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="bg-gradient-to-r from-navy-850 to-navy-900 border border-rose-500/30 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
             <div>
               <h3 class="font-extrabold text-base text-gold-400 flex items-center gap-2">
-                <i class="fa-solid fa-shield-virus"></i> Caderno Inteligente de Erros
+                <i class="fa-solid fa-shield-virus text-rose-400"></i> Caderno Inteligente de Erros
               </h3>
               <p class="text-xs text-slate-300 mt-1">
                 Classifique o motivo do erro e transforme automaticamente em Flashcard ou Revisão D+1.
@@ -594,10 +599,10 @@
           <div class="lg:col-span-6 space-y-4">
             <div class="flex items-center justify-between">
               <div>
-                <h2 class="text-xl font-black text-navy-900">Revisões Espaçadas</h2>
-                <p class="text-xs text-slate-500">Ciclo automático: D+1, D+3, D+7, D+15 e D+30</p>
+                <h2 class="text-xl font-black text-white">Revisões Espaçadas</h2>
+                <p class="text-xs text-slate-400">Ciclo automático: D+1, D+3, D+7, D+15 e D+30</p>
               </div>
-              <span id="revisions-header-count" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">0 pendentes</span>
+              <span id="revisions-header-count" class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-extrabold">0 pendentes</span>
             </div>
 
             <div id="revisions-list" class="space-y-3">
@@ -609,33 +614,33 @@
           <div class="lg:col-span-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="text-xl font-black text-navy-900">Flashcards & Anki</h2>
-                <p class="text-xs text-slate-500">Memorização ativa com exportação CSV para Anki</p>
+                <h2 class="text-xl font-black text-white">Flashcards & Anki</h2>
+                <p class="text-xs text-slate-400">Memorização ativa com exportação CSV para Anki</p>
               </div>
               <div class="flex items-center gap-2">
                 <button onclick="exportAnkiCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
                   <i class="fa-solid fa-file-csv"></i> Exportar Anki
                 </button>
-                <button onclick="toggleFlashcardForm()" class="px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shadow-sm transition">
-                  <i class="fa-solid fa-plus text-gold-400"></i> Criar
+                <button onclick="toggleFlashcardForm()" class="px-3 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-sm transition">
+                  <i class="fa-solid fa-plus"></i> Criar
                 </button>
               </div>
             </div>
 
             <!-- Form Novo Flashcard -->
-            <form id="form-add-flashcard" onsubmit="addFlashcard(event)" class="hidden bg-white p-4 rounded-2xl shadow-md border border-gold-500/40 space-y-3">
+            <form id="form-add-flashcard" onsubmit="addFlashcard(event)" class="hidden bg-navy-850 p-4 rounded-2xl shadow-xl border border-gold-500/40 space-y-3">
               <div class="flex justify-between items-center">
-                <span class="text-xs font-bold text-navy-900">Novo Cartão de Memória</span>
-                <button type="button" onclick="toggleFlashcardForm()" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+                <span class="text-xs font-bold text-gold-400">Novo Cartão de Memória</span>
+                <button type="button" onclick="toggleFlashcardForm()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
               </div>
-              <input id="fc-materia" type="text" required placeholder="Matéria (ex: Lei 13.022/2014)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
-              <textarea id="fc-front" rows="2" required placeholder="Frente (Pergunta ou Artigo incompleto)..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea>
-              <textarea id="fc-back" rows="2" required placeholder="Verso (Resposta direta e bizu)..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea>
+              <input id="fc-materia" type="text" required placeholder="Matéria (ex: Lei 13.022/2014)" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
+              <textarea id="fc-front" rows="2" required placeholder="Frente (Pergunta ou Artigo incompleto)..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs"></textarea>
+              <textarea id="fc-back" rows="2" required placeholder="Verso (Resposta direta e bizu)..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs"></textarea>
               <button type="submit" class="w-full py-2 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-xs">Salvar Flashcard</button>
             </form>
 
             <!-- Deck Interativo -->
-            <div id="flashcard-deck-container" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+            <div id="flashcard-deck-container" class="bg-navy-850 rounded-2xl p-5 shadow-lg border border-navy-800">
               <!-- Populated dynamically -->
             </div>
           </div>
@@ -649,33 +654,33 @@
       <section id="tab-desempenho" class="tab-section hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 class="text-2xl font-black text-navy-900">Simulados & Painel de Desempenho</h2>
-            <p class="text-sm text-slate-500">Acompanhe sua evolução por matéria e realize simulados cronometrados estilo VUNESP.</p>
+            <h2 class="text-2xl font-black text-white">Simulados & Painel de Desempenho</h2>
+            <p class="text-sm text-slate-400">Acompanhe sua evolução por matéria e realize simulados cronometrados estilo VUNESP.</p>
           </div>
-          <button onclick="startSimulado()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-black text-xs shadow-md hover:brightness-105 transition flex items-center gap-2 self-start">
+          <button onclick="startSimulado()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-black text-xs shadow-lg hover:brightness-105 transition flex items-center gap-2 self-start">
             <i class="fa-solid fa-stopwatch-20 text-base"></i> Iniciar Mini-Simulado Rápido
           </button>
         </div>
 
         <!-- Arena do Simulado (Oculta até iniciar) -->
-        <div id="simulado-arena" class="hidden bg-navy-900 text-white rounded-2xl p-5 sm:p-6 shadow-xl border border-gold-500/40 space-y-5">
+        <div id="simulado-arena" class="hidden bg-navy-850 text-white rounded-2xl p-5 sm:p-6 shadow-2xl border border-gold-500/40 space-y-5">
           <!-- Populated dynamically -->
         </div>
 
         <!-- Gráficos de Desempenho por Matéria -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
-            <h3 class="font-extrabold text-navy-900 text-base flex items-center gap-2">
-              <i class="fa-solid fa-chart-column text-gold-600"></i> Percentual de Acertos por Matéria
+          <div class="bg-navy-850 rounded-2xl p-5 shadow-lg border border-navy-800 space-y-4">
+            <h3 class="font-extrabold text-white text-base flex items-center gap-2">
+              <i class="fa-solid fa-chart-column text-gold-400"></i> Percentual de Acertos por Matéria
             </h3>
             <div id="performance-bars" class="space-y-4">
               <!-- Populated dynamically -->
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
-            <h3 class="font-extrabold text-navy-900 text-base flex items-center gap-2">
-              <i class="fa-solid fa-trophy text-gold-600"></i> Histórico de Simulados & Diagnóstico
+          <div class="bg-navy-850 rounded-2xl p-5 shadow-lg border border-navy-800 space-y-4">
+            <h3 class="font-extrabold text-white text-base flex items-center gap-2">
+              <i class="fa-solid fa-trophy text-gold-400"></i> Histórico de Simulados & Diagnóstico
             </h3>
             <div id="simulado-history-list" class="space-y-3">
               <!-- Populated dynamically -->
@@ -720,14 +725,14 @@
   <!-- =========================================================
        MODAL: DETALHE DE ESTUDO / LEGISLAÇÃO
   ========================================================= -->
-  <div id="study-modal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
-      <div class="sticky top-0 bg-navy-900 text-white px-5 py-4 flex items-center justify-between z-10">
+  <div id="study-modal" class="hidden fixed inset-0 z-50 bg-navy-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-navy-850 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-navy-700 text-slate-100">
+      <div class="sticky top-0 bg-navy-900 border-b border-navy-800 text-white px-5 py-4 flex items-center justify-between z-10">
         <div>
           <span id="modal-study-materia" class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Matéria</span>
-          <h3 id="modal-study-title" class="font-extrabold text-lg leading-tight">Assunto</h3>
+          <h3 id="modal-study-title" class="font-extrabold text-lg leading-tight text-white">Assunto</h3>
         </div>
-        <button onclick="closeStudyModal()" class="w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 flex items-center justify-center">
+        <button onclick="closeStudyModal()" class="w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -740,34 +745,34 @@
   <!-- =========================================================
        MODAL: CONFIGURAÇÕES DO CONCURSO & BACKUP
   ========================================================= -->
-  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
-      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-navy-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-navy-850 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-navy-700 text-slate-100">
+      <div class="bg-navy-900 border-b border-navy-800 text-white px-5 py-4 flex items-center justify-between">
         <h3 class="font-extrabold text-base flex items-center gap-2">
           <i class="fa-solid fa-sliders text-gold-400"></i> Configurações do Operação Aprova
         </h3>
-        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg bg-navy-800 text-slate-300 flex items-center justify-center">
+        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-300 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
       <form onsubmit="saveSettings(event)" class="p-5 space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Concurso Alvo</label>
-          <input id="cfg-concurso" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold" />
+          <label class="block text-xs font-bold text-slate-300 mb-1">Concurso Alvo</label>
+          <input id="cfg-concurso" type="text" required class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 text-sm font-semibold focus:border-gold-500 focus:outline-none" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Banca Examinadora</label>
-            <input id="cfg-banca" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold" />
+            <label class="block text-xs font-bold text-slate-300 mb-1">Banca Examinadora</label>
+            <input id="cfg-banca" type="text" required class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 text-sm font-semibold focus:border-gold-500 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Meta Diária (Horas)</label>
-            <input id="cfg-horas" type="number" min="1" max="12" step="0.5" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold" />
+            <label class="block text-xs font-bold text-slate-300 mb-1">Meta Diária (Horas)</label>
+            <input id="cfg-horas" type="number" min="1" max="12" step="0.5" required class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 text-sm font-semibold focus:border-gold-500 focus:outline-none" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Escala de Trabalho</label>
-          <select id="cfg-escala" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold">
+          <label class="block text-xs font-bold text-slate-300 mb-1">Escala de Trabalho</label>
+          <select id="cfg-escala" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 text-sm font-semibold focus:border-gold-500 focus:outline-none">
             <option value="12x36">Escala 12x36 (Plantão)</option>
             <option value="24x72">Escala 24x72</option>
             <option value="Comercial (Seg-Sex)">Comercial (Seg-Sex)</option>
@@ -775,12 +780,12 @@
           </select>
         </div>
 
-        <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="pt-3 border-t border-navy-800 flex flex-wrap items-center justify-between gap-2">
           <div class="flex gap-2">
-            <button type="button" onclick="exportBackupJSON()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-              <i class="fa-solid fa-download mr-1"></i> Exportar Backup
+            <button type="button" onclick="exportBackupJSON()" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
+              <i class="fa-solid fa-download mr-1 text-gold-400"></i> Exportar Backup
             </button>
-            <button type="button" onclick="resetAllData()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">
+            <button type="button" onclick="resetAllData()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold">
               <i class="fa-solid fa-trash mr-1"></i> Resetar Padrão
             </button>
           </div>
@@ -1092,16 +1097,16 @@
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       const colors = {
-        success: 'bg-navy-900 border-gold-500 text-white',
-        warning: 'bg-amber-600 border-amber-300 text-white',
-        error: 'bg-rose-600 border-rose-300 text-white'
+        success: 'bg-navy-850 border-gold-500 text-white',
+        warning: 'bg-amber-900/95 border-amber-400 text-amber-100',
+        error: 'bg-rose-900/95 border-rose-400 text-rose-100'
       };
       const icons = {
         success: 'fa-circle-check text-gold-400',
-        warning: 'fa-triangle-exclamation text-white',
-        error: 'fa-circle-xmark text-white'
+        warning: 'fa-triangle-exclamation text-amber-400',
+        error: 'fa-circle-xmark text-rose-400'
       };
-      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl text-xs font-semibold transition-all duration-300 transform translate-y-0 ${colors[type] || colors.success}`;
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl text-xs font-semibold transition-all duration-300 transform translate-y-0 ${colors[type] || colors.success}`;
       toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.success} text-base"></i><span>${message}</span>`;
       container.appendChild(toast);
       setTimeout(() => {
@@ -1198,14 +1203,14 @@
         clearInterval(timerInterval);
         timerInterval = null;
         btn.innerHTML = '<i class="fa-solid fa-play"></i> Retomar';
-        btn.classList.replace('bg-amber-500', 'bg-gold-500');
+        btn.classList.replace('bg-amber-400', 'bg-gold-500');
       } else {
         timerInterval = setInterval(() => {
           timerSeconds++;
           document.getElementById('timer-display').textContent = formatDuration(timerSeconds);
         }, 1000);
         btn.innerHTML = '<i class="fa-solid fa-pause"></i> Pausar';
-        btn.classList.replace('bg-gold-500', 'bg-amber-500');
+        btn.classList.replace('bg-gold-500', 'bg-amber-400');
       }
     }
 
@@ -1231,7 +1236,7 @@
       document.getElementById('timer-display').textContent = '00:00:00';
       const btn = document.getElementById('btn-timer-toggle');
       btn.innerHTML = '<i class="fa-solid fa-play"></i> Iniciar';
-      btn.className = 'flex-1 py-2 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95';
+      btn.className = 'flex-1 py-2.5 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 shadow';
     }
 
     function renderDashboard() {
@@ -1264,35 +1269,35 @@
       if (nextBlock) {
         missionCard.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-extrabold text-navy-900 bg-navy-900/10 px-2.5 py-1 rounded-lg">${nextBlock.materia}</span>
-            <span class="text-xs font-bold text-slate-600"><i class="fa-regular fa-clock text-gold-600 mr-1"></i> ${nextBlock.minutos} min • Prioridade ${nextBlock.prioridade}</span>
+            <span class="text-xs font-extrabold text-gold-400 bg-navy-950 border border-navy-700 px-2.5 py-1 rounded-lg">${nextBlock.materia}</span>
+            <span class="text-xs font-bold text-slate-300"><i class="fa-regular fa-clock text-gold-400 mr-1"></i> ${nextBlock.minutos} min • Prioridade ${nextBlock.prioridade}</span>
           </div>
-          <h4 class="text-lg font-extrabold text-navy-950">${nextBlock.assunto}</h4>
-          <p class="text-xs text-slate-500 mt-1">
-            Ciclos concluídos neste bloco: <strong>${nextBlock.completedCount}x</strong> • Último estudo: ${nextBlock.lastStudied}
+          <h4 class="text-lg font-extrabold text-white">${nextBlock.assunto}</h4>
+          <p class="text-xs text-slate-400 mt-1">
+            Ciclos concluídos neste bloco: <strong class="text-slate-200">${nextBlock.completedCount}x</strong> • Último estudo: ${nextBlock.lastStudied}
           </p>
         `;
       } else {
-        missionCard.innerHTML = `<p class="text-sm text-slate-500">Nenhum bloco no cronograma. Adicione matérias na aba Cronograma.</p>`;
+        missionCard.innerHTML = `<p class="text-sm text-slate-400">Nenhum bloco no cronograma. Adicione matérias na aba Cronograma.</p>`;
       }
 
       // Principais Dificuldades (Banco de Erros)
       const diffList = document.getElementById('dashboard-difficulties-list');
       if (appState.errorBank.length === 0) {
         diffList.innerHTML = `
-          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+          <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
             <i class="fa-solid fa-circle-check mr-1"></i> Nenhum erro pendente registrado! Continue resolvendo questões.
           </div>
         `;
       } else {
         diffList.innerHTML = appState.errorBank.slice(0, 3).map(err => `
-          <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200/80">
-            <div class="flex items-center justify-between text-[11px] font-bold text-rose-700">
+          <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25">
+            <div class="flex items-center justify-between text-[11px] font-bold text-rose-300">
               <span class="truncate">${err.materia}</span>
               <span class="bg-rose-600 text-white px-2 py-0.5 rounded-full shrink-0">${err.errorCount}x erro</span>
             </div>
-            <div class="text-xs font-bold text-navy-900 mt-1 truncate">${err.assunto}</div>
-            <div class="text-[11px] text-slate-600 mt-0.5">Motivo: ${err.motivo}</div>
+            <div class="text-xs font-bold text-white mt-1 truncate">${err.assunto}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Motivo: ${err.motivo}</div>
           </div>
         `).join('');
       }
@@ -1385,7 +1390,6 @@
 
     function reorganizeDelayedTasks() {
       if (appState.cycle.length < 2) return;
-      // Move o primeiro item atrasado para o final da fila sem perder progresso
       const postponed = appState.cycle.shift();
       appState.cycle.push(postponed);
       saveState();
@@ -1403,27 +1407,27 @@
     function renderCycle() {
       const container = document.getElementById('cycle-list');
       if (appState.cycle.length === 0) {
-        container.innerHTML = `<div class="bg-white p-8 rounded-2xl text-center text-slate-500 text-sm">Seu ciclo está vazio. Clique em "Adicionar Bloco" acima.</div>`;
+        container.innerHTML = `<div class="bg-navy-850 border border-navy-800 p-8 rounded-2xl text-center text-slate-400 text-sm">Seu ciclo está vazio. Clique em "Adicionar Bloco" acima.</div>`;
         return;
       }
 
       container.innerHTML = appState.cycle.map((item, index) => {
         const isNext = index === 0;
         return `
-          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border ${isNext ? 'border-gold-500 ring-2 ring-gold-500/20' : 'border-slate-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition">
+          <div class="bg-navy-850 rounded-2xl p-4 sm:p-5 shadow-lg border ${isNext ? 'border-gold-500 ring-2 ring-gold-500/20' : 'border-navy-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition">
             <div class="flex items-start gap-3.5">
-              <div class="w-9 h-9 rounded-xl ${isNext ? 'bg-gold-500 text-navy-950 font-black' : 'bg-navy-900 text-white font-bold'} flex items-center justify-center text-sm shrink-0">
+              <div class="w-9 h-9 rounded-xl ${isNext ? 'bg-gold-500 text-navy-950 font-black' : 'bg-navy-800 border border-navy-700 text-slate-200 font-bold'} flex items-center justify-center text-sm shrink-0">
                 ${index + 1}º
               </div>
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  ${isNext ? '<span class="text-[10px] font-black uppercase bg-gold-100 text-gold-600 px-2 py-0.5 rounded-full border border-gold-500/30">Próximo da Fila</span>' : ''}
-                  <span class="text-xs font-bold text-navy-800">${item.materia}</span>
+                  ${isNext ? '<span class="text-[10px] font-black uppercase bg-gold-500/20 text-gold-400 px-2 py-0.5 rounded-full border border-gold-500/30">Próximo da Fila</span>' : ''}
+                  <span class="text-xs font-bold text-slate-300">${item.materia}</span>
                   <span class="text-[11px] text-slate-400">• ${item.minutos} min</span>
                 </div>
-                <h4 class="font-extrabold text-base text-slate-900 mt-0.5">${item.assunto}</h4>
-                <div class="text-xs text-slate-500 mt-1">
-                  Prioridade: <strong>${item.prioridade}</strong> • Ciclos concluídos: <strong>${item.completedCount}x</strong> • Último: ${item.lastStudied}
+                <h4 class="font-extrabold text-base text-white mt-0.5">${item.assunto}</h4>
+                <div class="text-xs text-slate-400 mt-1">
+                  Prioridade: <strong class="text-slate-200">${item.prioridade}</strong> • Ciclos concluídos: <strong class="text-slate-200">${item.completedCount}x</strong> • Último: ${item.lastStudied}
                 </div>
               </div>
             </div>
@@ -1432,7 +1436,7 @@
               <button onclick="completeCycleBlock('${item.id}')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
                 <i class="fa-solid fa-check"></i> Concluir Estudo
               </button>
-              <button onclick="removeCycleItem('${item.id}')" class="p-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition" title="Remover">
+              <button onclick="removeCycleItem('${item.id}')" class="p-2.5 rounded-xl bg-navy-800 hover:bg-rose-500/20 border border-navy-700 text-slate-400 hover:text-rose-400 transition" title="Remover">
                 <i class="fa-solid fa-trash-can text-xs"></i>
               </button>
             </div>
@@ -1476,7 +1480,7 @@
       filtersEl.innerHTML = materias.map(mat => {
         const active = currentStudyFilter === mat;
         return `
-          <button onclick="setStudyFilter('${mat}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${active ? 'bg-navy-900 text-gold-400 shadow' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
+          <button onclick="setStudyFilter('${mat}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${active ? 'bg-gold-500 text-navy-950 shadow' : 'bg-navy-850 text-slate-300 border border-navy-800 hover:bg-navy-800'}">
             ${mat === 'TODAS' ? 'Todas as Disciplinas' : mat}
           </button>
         `;
@@ -1488,33 +1492,33 @@
 
       const grid = document.getElementById('study-cards-grid');
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-2 bg-white p-8 rounded-2xl text-center text-sm text-slate-500">Nenhum material encontrado para este filtro.</div>`;
+        grid.innerHTML = `<div class="col-span-2 bg-navy-850 border border-navy-800 p-8 rounded-2xl text-center text-sm text-slate-400">Nenhum material encontrado para este filtro.</div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(item => `
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:border-gold-500 transition flex flex-col justify-between space-y-4">
+        <div class="bg-navy-850 rounded-2xl p-5 shadow-lg border border-navy-800 hover:border-gold-500/60 transition flex flex-col justify-between space-y-4">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-extrabold text-navy-900 bg-slate-100 px-2.5 py-1 rounded-lg">${item.materia}</span>
-              <span class="text-[11px] font-semibold text-gold-600"><i class="fa-solid fa-scale-balanced mr-1"></i> ${item.subassunto}</span>
+              <span class="text-[11px] font-extrabold text-slate-200 bg-navy-950 border border-navy-700 px-2.5 py-1 rounded-lg">${item.materia}</span>
+              <span class="text-[11px] font-semibold text-gold-400"><i class="fa-solid fa-scale-balanced mr-1"></i> ${item.subassunto}</span>
             </div>
-            <h3 class="font-extrabold text-base text-navy-950">${item.assunto}</h3>
-            <p class="text-xs text-slate-600 mt-2 line-clamp-3 leading-relaxed">${item.resumo}</p>
+            <h3 class="font-extrabold text-base text-white">${item.assunto}</h3>
+            <p class="text-xs text-slate-300 mt-2 line-clamp-3 leading-relaxed">${item.resumo}</p>
 
             <!-- Destaque Bizu -->
-            <div class="mt-3 p-3 rounded-xl bg-gold-100/70 border border-gold-500/30 text-xs text-navy-950">
-              <span class="font-extrabold text-gold-600 block mb-0.5"><i class="fa-solid fa-lightbulb mr-1"></i> BIZU DE PROVA:</span>
+            <div class="mt-3 p-3 rounded-xl bg-gold-500/10 border border-gold-500/30 text-xs text-slate-200">
+              <span class="font-extrabold text-gold-400 block mb-0.5"><i class="fa-solid fa-lightbulb mr-1"></i> BIZU DE PROVA:</span>
               ${item.bizu}
             </div>
           </div>
 
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-            <button onclick="openStudyModal('${item.id}')" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
+          <div class="pt-3 border-t border-navy-800 flex items-center justify-between gap-2">
+            <button onclick="openStudyModal('${item.id}')" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold transition">
               Ler Completo
             </button>
-            <button onclick="createFlashcardFromStudy('${item.id}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-gold-100 text-navy-900 text-xs font-bold transition" title="Gerar Flashcard deste assunto">
-              <i class="fa-solid fa-clone text-gold-600 mr-1"></i> + Flashcard
+            <button onclick="createFlashcardFromStudy('${item.id}')" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold transition" title="Gerar Flashcard deste assunto">
+              <i class="fa-solid fa-clone text-gold-400 mr-1"></i> + Flashcard
             </button>
           </div>
         </div>
@@ -1535,30 +1539,30 @@
 
       document.getElementById('modal-study-body').innerHTML = `
         <div class="space-y-4 text-sm">
-          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-            <h4 class="font-extrabold text-navy-900 text-xs uppercase tracking-wider mb-1.5">
-              <i class="fa-solid fa-book text-gold-600 mr-1"></i> Teoria / Texto Legal
+          <div class="bg-navy-900 p-4 rounded-xl border border-navy-800">
+            <h4 class="font-extrabold text-gold-400 text-xs uppercase tracking-wider mb-1.5">
+              <i class="fa-solid fa-book mr-1"></i> Teoria / Texto Legal
             </h4>
-            <p class="text-slate-700 leading-relaxed whitespace-pre-line">${item.teoria}</p>
+            <p class="text-slate-300 leading-relaxed whitespace-pre-line">${item.teoria}</p>
           </div>
 
-          <div class="bg-blue-50/60 p-4 rounded-xl border border-blue-200">
-            <h4 class="font-extrabold text-navy-900 text-xs uppercase tracking-wider mb-1.5">
-              <i class="fa-solid fa-bullseye text-blue-600 mr-1"></i> Resumo & Informação Central
+          <div class="bg-blue-500/10 p-4 rounded-xl border border-blue-500/30">
+            <h4 class="font-extrabold text-blue-300 text-xs uppercase tracking-wider mb-1.5">
+              <i class="fa-solid fa-bullseye mr-1"></i> Resumo & Informação Central
             </h4>
-            <p class="text-slate-800 leading-relaxed">${item.resumo}</p>
+            <p class="text-slate-200 leading-relaxed">${item.resumo}</p>
           </div>
 
-          <div class="bg-gold-100 p-4 rounded-xl border border-gold-500/40">
-            <h4 class="font-extrabold text-navy-950 text-xs uppercase tracking-wider mb-1">
-              <i class="fa-solid fa-bolt text-gold-600 mr-1"></i> Bizu para Decorar
+          <div class="bg-gold-500/15 p-4 rounded-xl border border-gold-500/40">
+            <h4 class="font-extrabold text-gold-400 text-xs uppercase tracking-wider mb-1">
+              <i class="fa-solid fa-bolt mr-1"></i> Bizu para Decorar
             </h4>
-            <p class="text-navy-950 font-semibold">${item.bizu}</p>
+            <p class="text-white font-semibold">${item.bizu}</p>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-            ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Abrir Lei Oficial (Planalto)</a>` : '<span></span>'}
-            <button onclick="createFlashcardFromStudy('${item.id}'); closeStudyModal();" class="px-4 py-2.5 rounded-xl bg-gold-500 text-navy-950 text-xs font-extrabold shadow">
+            ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold"><i class="fa-solid fa-arrow-up-right-from-square mr-1 text-gold-400"></i> Abrir Lei Oficial (Planalto)</a>` : '<span></span>'}
+            <button onclick="createFlashcardFromStudy('${item.id}'); closeStudyModal();" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow">
               <i class="fa-solid fa-plus mr-1"></i> Gerar Flashcard deste Conteúdo
             </button>
           </div>
@@ -1597,14 +1601,14 @@
       const secErros = document.getElementById('subtab-erros');
 
       if (sub === 'praticar') {
-        btnPraticar.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-navy-900 text-white shadow transition';
-        btnErros.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-navy-900 transition flex items-center gap-1.5';
+        btnPraticar.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-gold-500 text-navy-950 shadow transition';
+        btnErros.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5';
         secPraticar.classList.remove('hidden');
         secErros.classList.add('hidden');
         renderCurrentQuestion(currentQuestionIndex);
       } else {
         btnErros.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-rose-600 text-white shadow transition flex items-center gap-1.5';
-        btnPraticar.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-navy-900 transition';
+        btnPraticar.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
         secErros.classList.remove('hidden');
         secPraticar.classList.add('hidden');
         renderErrorBank();
@@ -1654,7 +1658,7 @@
 
       if (list.length === 0) {
         badge.textContent = '0 questões';
-        stage.innerHTML = `<p class="text-center text-sm text-slate-500 py-8">Nenhuma questão cadastrada para esta matéria ainda.</p>`;
+        stage.innerHTML = `<p class="text-center text-sm text-slate-400 py-8">Nenhuma questão cadastrada para esta matéria ainda.</p>`;
         return;
       }
 
@@ -1669,32 +1673,32 @@
       const letters = ['A', 'B', 'C', 'D'];
 
       stage.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-navy-800">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-gold-400 text-xs font-extrabold">${q.banca}</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-navy-900 text-xs font-bold">${q.materia}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-black">${q.banca}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-navy-950 border border-navy-700 text-slate-200 text-xs font-bold">${q.materia}</span>
           </div>
-          <span class="text-xs font-semibold text-slate-500">${q.assunto}</span>
+          <span class="text-xs font-semibold text-slate-400">${q.assunto}</span>
         </div>
 
-        <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">${q.enunciado}</p>
+        <p class="text-sm sm:text-base font-semibold text-white leading-relaxed">${q.enunciado}</p>
 
         <!-- Alternativas -->
         <div id="question-options" class="space-y-2.5">
           ${q.alternativas.map((alt, idx) => `
-            <button type="button" onclick="selectOption(${idx})" id="opt-btn-${idx}" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-navy-900 hover:bg-slate-50 transition flex items-start gap-3">
-              <span class="w-7 h-7 rounded-lg bg-slate-100 text-navy-900 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[idx]}</span>
-              <span class="text-xs sm:text-sm text-slate-800">${alt}</span>
+            <button type="button" onclick="selectOption(${idx})" id="opt-btn-${idx}" class="w-full text-left p-3.5 rounded-xl border border-navy-700 bg-navy-900/70 hover:border-gold-500/70 hover:bg-navy-800 transition flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-navy-800 border border-navy-700 text-gold-400 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[idx]}</span>
+              <span class="text-xs sm:text-sm text-slate-200">${alt}</span>
             </button>
           `).join('')}
         </div>
 
         <!-- Classificação de Confiança -->
-        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-          <span class="block text-[11px] font-extrabold uppercase text-slate-500 mb-2">Nível de Confiança na Resposta:</span>
+        <div class="bg-navy-900 p-3.5 rounded-xl border border-navy-800">
+          <span class="block text-[11px] font-extrabold uppercase text-slate-400 mb-2">Nível de Confiança na Resposta:</span>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             ${['Acerto Seguro', 'Dúvida', 'Chute', 'Erro'].map(conf => `
-              <button type="button" onclick="setConfidence('${conf}')" class="conf-btn py-2 px-3 rounded-lg text-xs font-bold border transition ${selectedConfidence === conf ? 'bg-navy-900 text-gold-400 border-navy-900' : 'bg-white text-slate-600 border-slate-200'}">
+              <button type="button" onclick="setConfidence('${conf}')" class="conf-btn py-2 px-3 rounded-lg text-xs font-bold border transition ${selectedConfidence === conf ? 'bg-gold-500 text-navy-950 border-gold-500' : 'bg-navy-850 text-slate-300 border-navy-700 hover:border-navy-600'}">
                 ${conf}
               </button>
             `).join('')}
@@ -1704,10 +1708,10 @@
         <!-- Ações -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
           <div class="flex gap-2">
-            <button type="button" onclick="renderCurrentQuestion(${index - 1})" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+            <button type="button" onclick="renderCurrentQuestion(${index - 1})" class="px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
               <i class="fa-solid fa-chevron-left"></i> Anterior
             </button>
-            <button type="button" onclick="renderCurrentQuestion(${index + 1})" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+            <button type="button" onclick="renderCurrentQuestion(${index + 1})" class="px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
               Próxima <i class="fa-solid fa-chevron-right"></i>
             </button>
           </div>
@@ -1725,9 +1729,9 @@
       selectedOptionIndex = idx;
       document.querySelectorAll('#question-options button').forEach((btn, i) => {
         if (i === idx) {
-          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-navy-900 bg-navy-900/5 transition flex items-start gap-3';
+          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-gold-500 bg-gold-500/15 transition flex items-start gap-3';
         } else {
-          btn.className = 'w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-navy-900 hover:bg-slate-50 transition flex items-start gap-3';
+          btn.className = 'w-full text-left p-3.5 rounded-xl border border-navy-700 bg-navy-900/70 hover:border-gold-500/70 hover:bg-navy-800 transition flex items-start gap-3';
         }
       });
     }
@@ -1736,9 +1740,9 @@
       selectedConfidence = conf;
       document.querySelectorAll('.conf-btn').forEach(btn => {
         if (btn.textContent.trim() === conf) {
-          btn.className = 'conf-btn py-2 px-3 rounded-lg text-xs font-bold border transition bg-navy-900 text-gold-400 border-navy-900';
+          btn.className = 'conf-btn py-2 px-3 rounded-lg text-xs font-bold border transition bg-gold-500 text-navy-950 border-gold-500';
         } else {
-          btn.className = 'conf-btn py-2 px-3 rounded-lg text-xs font-bold border transition bg-white text-slate-600 border-slate-200';
+          btn.className = 'conf-btn py-2 px-3 rounded-lg text-xs font-bold border transition bg-navy-850 text-slate-300 border-navy-700 hover:border-navy-600';
         }
       });
     }
@@ -1769,9 +1773,9 @@
       document.querySelectorAll('#question-options button').forEach((btn, idx) => {
         btn.disabled = true;
         if (idx === q.correta) {
-          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 flex items-start gap-3';
+          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-500/15 flex items-start gap-3';
         } else if (idx === selectedOptionIndex && !isCorrect) {
-          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-rose-600 bg-rose-50 flex items-start gap-3';
+          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-500/15 flex items-start gap-3';
         }
       });
 
@@ -1786,16 +1790,16 @@
 
       const feedbackBox = document.getElementById('answer-feedback-box');
       feedbackBox.classList.remove('hidden');
-      feedbackBox.className = `rounded-2xl p-4 border ${isCorrect ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-rose-50 border-rose-300 text-rose-950'}`;
+      feedbackBox.className = `rounded-2xl p-4 border ${isCorrect ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-100' : 'bg-rose-500/15 border-rose-500/40 text-rose-100'}`;
 
       feedbackBox.innerHTML = `
         <div class="flex items-center justify-between mb-1.5">
           <span class="font-black text-sm">
-            ${isCorrect ? '<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Resposta Correta!' : `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> Resposta Incorreta! Gabarito: ${letters[q.correta]}`}
+            ${isCorrect ? '<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> Resposta Correta!' : `<i class="fa-solid fa-circle-xmark text-rose-400 mr-1"></i> Resposta Incorreta! Gabarito: ${letters[q.correta]}`}
           </span>
           ${sentToErrorBank ? '<span class="text-[11px] font-bold bg-rose-600 text-white px-2.5 py-0.5 rounded-full">Enviada ao Banco de Erros</span>' : ''}
         </div>
-        <p class="text-xs leading-relaxed mt-1"><strong>Comentário:</strong> ${q.comentario}</p>
+        <p class="text-xs leading-relaxed mt-1 text-slate-200"><strong>Comentário:</strong> ${q.comentario}</p>
       `;
 
       document.getElementById('btn-submit-answer').disabled = true;
@@ -1836,7 +1840,6 @@
       const item = appState.errorBank.find(e => e.id === errId);
       if (!item) return;
 
-      // Gera Flashcard + Revisão D+1
       appState.flashcards.unshift({
         id: 'fc_err_' + Date.now(),
         materia: item.materia,
@@ -1890,41 +1893,41 @@
     function renderErrorBank() {
       const container = document.getElementById('error-bank-list');
       if (appState.errorBank.length === 0) {
-        container.innerHTML = `<div class="bg-white p-8 rounded-2xl text-center text-sm text-slate-500">Nenhuma questão no Banco de Erros ainda. Excelente!</div>`;
+        container.innerHTML = `<div class="bg-navy-850 border border-navy-800 p-8 rounded-2xl text-center text-sm text-slate-400">Nenhuma questão no Banco de Erros ainda. Excelente!</div>`;
         return;
       }
 
       container.innerHTML = appState.errorBank.map(err => `
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-rose-200 space-y-3">
+        <div class="bg-navy-850 rounded-2xl p-5 shadow-lg border border-rose-500/30 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">${err.materia}</span>
-              <span class="text-xs font-bold text-slate-600">${err.assunto}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-extrabold">${err.materia}</span>
+              <span class="text-xs font-bold text-slate-300">${err.assunto}</span>
             </div>
             <span class="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-bold">Erros: ${err.errorCount}x</span>
           </div>
 
-          <p class="text-xs sm:text-sm font-semibold text-slate-900">${err.enunciado}</p>
+          <p class="text-xs sm:text-sm font-semibold text-white">${err.enunciado}</p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
-              <strong class="block text-[11px] uppercase text-rose-700 mb-0.5">Sua Resposta:</strong>
+            <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-200">
+              <strong class="block text-[11px] uppercase text-rose-400 mb-0.5">Sua Resposta:</strong>
               ${err.chosenText}
             </div>
-            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
-              <strong class="block text-[11px] uppercase text-emerald-700 mb-0.5">Gabarito Correto:</strong>
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-200">
+              <strong class="block text-[11px] uppercase text-emerald-400 mb-0.5">Gabarito Correto:</strong>
               ${err.correctText}
             </div>
           </div>
 
-          <div class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
-            <strong>Explicação:</strong> ${err.comentario}
+          <div class="text-xs text-slate-300 bg-navy-900 p-3 rounded-xl border border-navy-800">
+            <strong class="text-gold-400">Explicação:</strong> ${err.comentario}
           </div>
 
           <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2">
-              <label class="text-[11px] font-bold text-slate-500">Motivo:</label>
-              <select onchange="updateErrorMotivo('${err.id}', this.value)" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold">
+              <label class="text-[11px] font-bold text-slate-400">Motivo:</label>
+              <select onchange="updateErrorMotivo('${err.id}', this.value)" class="rounded-lg bg-navy-950 border border-navy-700 text-white px-2.5 py-1.5 text-xs font-semibold">
                 <option value="Falta de atenção" ${err.motivo === 'Falta de atenção' ? 'selected' : ''}>Falta de atenção</option>
                 <option value="Não sabia a teoria" ${err.motivo === 'Não sabia a teoria' ? 'selected' : ''}>Não sabia a teoria</option>
                 <option value="Esqueci a letra da lei" ${err.motivo === 'Esqueci a letra da lei' ? 'selected' : ''}>Esqueci a letra da lei</option>
@@ -1933,10 +1936,10 @@
             </div>
 
             <div class="flex items-center gap-2">
-              <button onclick="transformErrorToStudy('${err.id}')" class="px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 text-xs font-bold transition">
+              <button onclick="transformErrorToStudy('${err.id}')" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-400 text-xs font-bold transition">
                 <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Gerar Flashcard & D+1
               </button>
-              <button onclick="removeErrorItem('${err.id}')" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition" title="Marcar como dominado">
+              <button onclick="removeErrorItem('${err.id}')" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition" title="Marcar como dominado">
                 <i class="fa-solid fa-check"></i> Superado
               </button>
             </div>
@@ -1974,7 +1977,7 @@
 
       const container = document.getElementById('revisions-list');
       if (pending.length === 0) {
-        container.innerHTML = `<div class="bg-white p-6 rounded-2xl text-center text-xs text-slate-500 border border-slate-200">Todas as revisões em dia! Conclua blocos no cronograma para gerar novas.</div>`;
+        container.innerHTML = `<div class="bg-navy-850 p-6 rounded-2xl text-center text-xs text-slate-400 border border-navy-800">Todas as revisões em dia! Conclua blocos no cronograma para gerar novas.</div>`;
         return;
       }
 
@@ -1983,14 +1986,14 @@
       container.innerHTML = pending.map(rev => {
         const isDueToday = rev.dueDate <= todayStr;
         return `
-          <div class="bg-white rounded-2xl p-4 shadow-sm border ${isDueToday ? 'border-amber-400' : 'border-slate-200'} flex items-center justify-between gap-3">
+          <div class="bg-navy-850 rounded-2xl p-4 shadow-lg border ${isDueToday ? 'border-amber-500/60' : 'border-navy-800'} flex items-center justify-between gap-3">
             <div>
               <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md bg-navy-900 text-gold-400 text-[11px] font-black">${rev.stage}</span>
-                <span class="text-xs font-bold text-slate-700">${rev.materia}</span>
+                <span class="px-2 py-0.5 rounded-md bg-gold-500 text-navy-950 text-[11px] font-black">${rev.stage}</span>
+                <span class="text-xs font-bold text-slate-300">${rev.materia}</span>
               </div>
-              <div class="font-extrabold text-sm text-navy-950 mt-1">${rev.assunto}</div>
-              <div class="text-[11px] ${isDueToday ? 'text-amber-600 font-bold' : 'text-slate-400'} mt-0.5">
+              <div class="font-extrabold text-sm text-white mt-1">${rev.assunto}</div>
+              <div class="text-[11px] ${isDueToday ? 'text-amber-400 font-bold' : 'text-slate-400'} mt-0.5">
                 <i class="fa-regular fa-calendar mr-1"></i> Data: ${rev.dueDate.split('-').reverse().join('/')} ${isDueToday ? '(Hoje)' : ''}
               </div>
             </div>
@@ -1999,7 +2002,7 @@
               <button onclick="completeRevision('${rev.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
                 <i class="fa-solid fa-check"></i> Revisar
               </button>
-              <button onclick="rescheduleRevision('${rev.id}')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition" title="Adiar 1 dia">
+              <button onclick="rescheduleRevision('${rev.id}')" class="px-2.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-300 text-xs font-bold transition" title="Adiar 1 dia">
                 +1d
               </button>
             </div>
@@ -2052,7 +2055,7 @@
     function renderFlashcardDeck() {
       const container = document.getElementById('flashcard-deck-container');
       if (appState.flashcards.length === 0) {
-        container.innerHTML = `<p class="text-center text-xs text-slate-500 py-8">Nenhum flashcard criado.</p>`;
+        container.innerHTML = `<p class="text-center text-xs text-slate-400 py-8">Nenhum flashcard criado.</p>`;
         return;
       }
 
@@ -2060,8 +2063,8 @@
       const card = appState.flashcards[currentFlashcardIndex];
 
       container.innerHTML = `
-        <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
-          <span class="font-bold text-navy-900">${card.materia}</span>
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+          <span class="font-bold text-gold-400">${card.materia}</span>
           <span>Cartão ${currentFlashcardIndex + 1} de ${appState.flashcards.length}</span>
         </div>
 
@@ -2069,13 +2072,13 @@
         <div onclick="flipFlashcard()" class="perspective-1000 cursor-pointer select-none h-56 w-full">
           <div id="fc-card-inner" class="transform-style-3d relative w-full h-full ${isFlashcardFlipped ? 'rotate-y-180' : ''}">
             <!-- Frente -->
-            <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-800 text-white p-6 flex flex-col items-center justify-center text-center shadow-lg border border-navy-700">
+            <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-navy-800 to-navy-950 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl border border-navy-700">
               <span class="text-[10px] uppercase tracking-widest text-gold-400 font-bold mb-2">PERGUNTA (TOQUE PARA VIRAR)</span>
               <p class="text-sm sm:text-base font-bold leading-relaxed">${card.front}</p>
             </div>
             <!-- Verso -->
-            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-gold-100 text-navy-950 p-6 flex flex-col items-center justify-center text-center shadow-lg border-2 border-gold-500">
-              <span class="text-[10px] uppercase tracking-widest text-gold-600 font-extrabold mb-2">RESPOSTA & BIZU</span>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-gradient-to-br from-gold-500 to-gold-600 text-navy-950 p-6 flex flex-col items-center justify-center text-center shadow-xl border-2 border-gold-400">
+              <span class="text-[10px] uppercase tracking-widest text-navy-900 font-black mb-2">RESPOSTA & BIZU</span>
               <p class="text-sm sm:text-base font-extrabold leading-relaxed">${card.back}</p>
             </div>
           </div>
@@ -2085,13 +2088,13 @@
         <div class="mt-4">
           <span class="block text-center text-[11px] font-bold text-slate-400 mb-2">Como foi sua lembrança?</span>
           <div class="grid grid-cols-3 gap-2">
-            <button onclick="rateFlashcard('Difícil')" class="py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs border border-rose-200 transition">
+            <button onclick="rateFlashcard('Difícil')" class="py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-bold text-xs border border-rose-500/30 transition">
               Difícil
             </button>
-            <button onclick="rateFlashcard('Médio')" class="py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold text-xs border border-amber-200 transition">
+            <button onclick="rateFlashcard('Médio')" class="py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-bold text-xs border border-amber-500/30 transition">
               Médio
             </button>
-            <button onclick="rateFlashcard('Fácil')" class="py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs border border-emerald-200 transition">
+            <button onclick="rateFlashcard('Fácil')" class="py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold text-xs border border-emerald-500/30 transition">
               Fácil
             </button>
           </div>
@@ -2104,7 +2107,6 @@
         showToast('Crie ao menos 1 flashcard antes de exportar.', 'warning');
         return;
       }
-      // Formato compatível com importação direta no Anki (Frente;Verso;Tag)
       const rows = appState.flashcards.map(fc => {
         const front = `"${fc.front.replace(/"/g, '""')}"`;
         const back = `"${fc.back.replace(/"/g, '""')}"`;
@@ -2129,7 +2131,7 @@
       const arena = document.getElementById('simulado-arena');
       arena.classList.remove('hidden');
       simuladoAnswers = {};
-      simuladoSecondsLeft = 300; // 5 minutos para mini-simulado
+      simuladoSecondsLeft = 300;
 
       if (simuladoInterval) clearInterval(simuladoInterval);
       simuladoInterval = setInterval(() => {
@@ -2149,10 +2151,10 @@
       const simQuestions = appState.questions.slice(0, 5);
 
       arena.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-navy-700 pb-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-navy-800 pb-4">
           <div>
             <span class="text-xs font-bold uppercase text-gold-400">Modo Prova Real • ${appState.config.banca}</span>
-            <h3 class="text-lg font-black">Mini-Simulado ${appState.config.concurso}</h3>
+            <h3 class="text-lg font-black text-white">Mini-Simulado ${appState.config.concurso}</h3>
           </div>
           <div class="flex items-center gap-3">
             <div class="bg-navy-950 px-3.5 py-2 rounded-xl border border-gold-500/40 font-mono font-black text-gold-400 text-base">
@@ -2164,14 +2166,14 @@
 
         <div class="space-y-5 max-h-[60vh] overflow-y-auto pr-1">
           ${simQuestions.map((q, qIdx) => `
-            <div class="bg-navy-800/80 p-4 rounded-xl border border-navy-700 space-y-2.5">
+            <div class="bg-navy-900 p-4 rounded-xl border border-navy-800 space-y-2.5">
               <div class="text-[11px] font-bold text-gold-400">${qIdx + 1}. [${q.materia}]</div>
               <p class="text-xs sm:text-sm text-white font-medium">${q.enunciado}</p>
               <div class="space-y-1.5 pt-1">
                 ${q.alternativas.map((alt, aIdx) => `
-                  <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-navy-900/70 hover:bg-navy-900 cursor-pointer text-xs text-slate-200">
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-navy-950 hover:bg-navy-800 border border-navy-800 cursor-pointer text-xs text-slate-200">
                     <input type="radio" name="sim_q_${q.id}" onchange="simuladoAnswers['${q.id}'] = ${aIdx}" class="accent-gold-500" />
-                    <span><strong>${letters[aIdx]})</strong> ${alt}</span>
+                    <span><strong class="text-gold-400">${letters[aIdx]})</strong> ${alt}</span>
                   </label>
                 `).join('')}
               </div>
@@ -2229,7 +2231,7 @@
       const subjects = Object.entries(appState.questionStats.bySubject);
 
       if (subjects.length === 0) {
-        barsContainer.innerHTML = `<p class="text-xs text-slate-500">Resolva questões para gerar os gráficos por matéria.</p>`;
+        barsContainer.innerHTML = `<p class="text-xs text-slate-400">Resolva questões para gerar os gráficos por matéria.</p>`;
       } else {
         barsContainer.innerHTML = subjects.map(([mat, data]) => {
           const pct = data.answered > 0 ? Math.round((data.correct / data.answered) * 100) : 0;
@@ -2238,11 +2240,11 @@
 
           return `
             <div>
-              <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-bold text-navy-900 truncate pr-2">${mat}</span>
-                <span class="font-extrabold text-slate-700 shrink-0">${pct}% (${data.correct}/${data.answered}) • <span class="text-[11px] font-semibold text-slate-500">${statusLabel}</span></span>
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-bold text-white truncate pr-2">${mat}</span>
+                <span class="font-extrabold text-slate-200 shrink-0">${pct}% (${data.correct}/${data.answered}) • <span class="text-[11px] font-semibold text-slate-400">${statusLabel}</span></span>
               </div>
-              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div class="w-full h-3 bg-navy-950 border border-navy-800 rounded-full overflow-hidden">
                 <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
               </div>
             </div>
@@ -2252,12 +2254,12 @@
 
       const historyContainer = document.getElementById('simulado-history-list');
       historyContainer.innerHTML = appState.simuladoHistory.map(sim => `
-        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+        <div class="p-3.5 rounded-xl bg-navy-900 border border-navy-800 flex items-center justify-between">
           <div>
-            <div class="font-extrabold text-xs text-navy-900">${sim.title}</div>
-            <div class="text-[11px] text-slate-500 mt-0.5"><i class="fa-regular fa-calendar mr-1"></i> ${sim.date} • Tempo: ${sim.timeUsed}</div>
+            <div class="font-extrabold text-xs text-white">${sim.title}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5"><i class="fa-regular fa-calendar mr-1 text-gold-400"></i> ${sim.date} • Tempo: ${sim.timeUsed}</div>
           </div>
-          <span class="px-3 py-1 rounded-lg bg-navy-900 text-gold-400 font-black text-xs">${sim.score}</span>
+          <span class="px-3 py-1 rounded-lg bg-gold-500 text-navy-950 font-black text-xs">${sim.score}</span>
         </div>
       `).join('');
     }
@@ -2317,3 +2319,4 @@
   </script>
 </body>
 </html>
+```
