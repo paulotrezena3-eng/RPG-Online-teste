@@ -1,1545 +1,2320 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RPG da Lei — 32-Bit Edition (TZ Elétrica)</title>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OPERAÇÃO APROVA — Disciplina, estratégia e aprovação</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#060F1E',
+              900: '#0A192F',
+              800: '#112240',
+              700: '#1D3557',
+              600: '#2A4A7F',
+            },
+            gold: {
+              600: '#B8941F',
+              500: '#D4AF37',
+              400: '#F3C623',
+              100: '#FDF8E6',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    :root {
-      --bg: #06080d;
-      --panel: rgba(15, 21, 34, 0.94);
-      --panel-2: rgba(24, 33, 52, 0.94);
-      --bdr: #47587a;
-      --gold: #f5b700;
-      --gold-hi: #ffe57f;
-      --parchment: #ead9a8;
-      --ink: #22160a;
-      --txt: #f3f4f6;
-      --mut: #a8b7d1;
-      --ok: #22c55e;
-      --err: #ef4444;
-      --mana: #38bdf8;
-      --sh: #020306;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Silkscreen', system-ui, sans-serif;
-      border-radius: 0;
-    }
-
     body {
-      background:
-        radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.12), transparent 42%),
-        radial-gradient(circle at 80% 0%, rgba(245, 183, 0, 0.12), transparent 45%),
-        linear-gradient(180deg, #0c1220 0%, var(--bg) 75%);
-      color: var(--txt);
-      padding: 12px;
-      max-width: 1220px;
-      margin: 0 auto;
+      font-family: 'Inter', sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
     }
 
-    header, .row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E2E8F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 9999px;
     }
 
-    .row { justify-content: flex-start; }
-
-    header {
-      border-bottom: 3px solid var(--gold);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 0 var(--sh);
+    /* Flashcard 3D Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
 
-    h1 {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 0.88rem;
-      color: var(--gold);
-      text-shadow: 3px 3px 0 var(--sh);
-      line-height: 1.4;
+    /* Safe bottom padding for mobile nav */
+    .pb-safe {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
     }
-
-    .sub { font-size: 0.72rem; color: var(--mut); }
-
-    button {
-      background: linear-gradient(180deg, #222e47 0%, #161f31 100%);
-      color: var(--txt);
-      border: 2px solid var(--bdr);
-      padding: 8px 11px;
-      cursor: pointer;
-      font-size: 0.72rem;
-      font-weight: 700;
-      box-shadow: 3px 3px 0 var(--sh);
+    @media (min-width: 1024px) {
+      .pb-safe {
+        padding-bottom: 2rem;
+      }
     }
-
-    button:active:not(:disabled) {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 var(--sh);
-    }
-
-    button:disabled { opacity: 0.42; cursor: not-allowed; }
-    button.pri { background: linear-gradient(180deg, #ffd23f 0%, #e09f00 100%); color: #111; border-color: var(--gold-hi); }
-    button.act2 { background: linear-gradient(180deg, #1b4970 0%, #102b44 100%); border-color: var(--mana); color: #e0f2fe; }
-    button.camp { background: linear-gradient(180deg, #194a2e 0%, #0f2e1c 100%); border-color: var(--ok); color: #bbf7d0; }
-
-    .hud {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .hud-box {
-      background: var(--panel);
-      border: 2px solid var(--bdr);
-      padding: 9px 10px;
-      box-shadow: 3px 3px 0 var(--sh);
-      font-size: 0.69rem;
-    }
-
-    .hud-val {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 0.73rem;
-      color: var(--gold);
-      margin-top: 4px;
-      line-height: 1.35;
-    }
-
-    .xp-track {
-      width: 100%;
-      height: 7px;
-      background: #070a10;
-      border: 1px solid var(--bdr);
-      margin-top: 6px;
-    }
-
-    .xp-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #f59e0b, #fde047);
-      width: 0%;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr 276px;
-      gap: 12px;
-    }
-
-    @media (max-width: 880px) {
-      .layout { grid-template-columns: 1fr; }
-    }
-
-    .panel {
-      background: var(--panel);
-      border: 2px solid var(--bdr);
-      padding: 12px;
-      box-shadow: 4px 4px 0 var(--sh);
-      margin-bottom: 12px;
-    }
-
-    .panel-title {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 0.72rem;
-      color: var(--gold);
-      margin-bottom: 8px;
-      line-height: 1.4;
-      text-shadow: 2px 2px 0 var(--sh);
-    }
-
-    canvas.stage-canvas {
-      display: block;
-      width: 100%;
-      border: 2px solid var(--bdr);
-      image-rendering: pixelated;
-      background: #090e17;
-    }
-
-    canvas.radar-canvas {
-      display: block;
-      width: 100%;
-      border: 2px solid var(--bdr);
-      image-rendering: pixelated;
-      background: #080c12;
-      margin-bottom: 8px;
-    }
-
-    .controls-bar {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 12px;
-      align-items: center;
-      margin-top: 10px;
-      background: var(--panel-2);
-      border: 2px solid var(--bdr);
-      padding: 10px;
-    }
-
-    @media (max-width: 620px) {
-      .controls-bar { grid-template-columns: 1fr; justify-items: center; }
-    }
-
-    .dpad {
-      display: grid;
-      grid-template-columns: repeat(3, 54px);
-      grid-template-rows: repeat(3, 44px);
-      gap: 4px;
-    }
-
-    .dpad button {
-      padding: 0;
-      font-size: 0.92rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .dpad .blank { visibility: hidden; }
-
-    .dng-item {
-      font-size: 0.67rem;
-      padding: 6px 0;
-      border-bottom: 1px solid #26324a;
-      color: var(--mut);
-      line-height: 1.35;
-    }
-
-    .dng-item:last-child { border-bottom: none; }
-    .dng-item b { color: var(--gold); }
-
-    .q-box {
-      background: var(--panel-2);
-      border: 2px solid var(--bdr);
-      padding: 11px;
-      margin-top: 10px;
-    }
-
-    .opts {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-top: 9px;
-    }
-
-    .opt {
-      text-align: left;
-      background: var(--panel);
-      font-size: 0.73rem;
-      line-height: 1.35;
-    }
-
-    .opt.selected { border-color: var(--gold); background: #2b230e; }
-    .opt.correct { border-color: var(--ok); background: #102c1c; color: #bbf7d0; }
-    .opt.wrong { border-color: var(--err); background: #2e1116; color: #fecaca; }
-
-    .log-box {
-      margin-top: 10px;
-      background: #0a0f17;
-      border: 2px solid var(--bdr);
-      border-left: 4px solid var(--gold);
-      padding: 9px 11px;
-      font-size: 0.72rem;
-      line-height: 1.4;
-    }
-
-    .scroll-box {
-      margin-top: 8px;
-      background: #0b2033;
-      border: 2px solid var(--mana);
-      padding: 9px 11px;
-      font-size: 0.72rem;
-      line-height: 1.4;
-      color: #e0f2fe;
-    }
-
-    .shake { animation: shakeScreen 0.28s linear 2; }
-    @keyframes shakeScreen {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 8px;
-    }
-
-    .full { grid-column: 1 / -1; }
-    label { display: block; font-size: 0.68rem; color: var(--mut); margin-bottom: 3px; }
-    input, select, textarea {
-      width: 100%;
-      background: #0b0f16;
-      border: 2px solid var(--bdr);
-      color: var(--txt);
-      padding: 7px 8px;
-      font-size: 0.73rem;
-    }
-    textarea { min-height: 58px; resize: vertical; }
-
-    .hidden { display: none !important; }
   </style>
 </head>
-<body>
-  <header>
-    <div>
-      <h1>⚔️ RPG DA LEI — 32-BIT EDITION</h1>
-      <p class="sub">Iluminação & Sombras 32-Bit • Classes em Pixel Art • Ataques Inimigos • 16 Legislações • TZ Elétrica</p>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col lg:flex-row">
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- DESKTOP SIDEBAR -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 bg-navy-900 text-white border-r border-navy-800 shadow-2xl z-30">
+    <!-- Brand Header -->
+    <div class="p-6 border-b border-navy-800 flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-black text-xl shadow-lg shadow-gold-500/20">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <div>
+        <h1 class="font-black tracking-wider text-lg text-white leading-tight">OPERAÇÃO <span class="text-gold-400">APROVA</span></h1>
+        <p class="text-[11px] text-slate-300 font-medium">Disciplina, estratégia e aprovação.</p>
+      </div>
     </div>
-    <div class="row">
-      <button onclick="toggleForge()">➕ FORJAR QUESTÃO</button>
-      <button class="camp" onclick="healCamp()">🏕️ ACAMPAR (+1 ❤️ / 15 🪙)</button>
-      <button onclick="renameHero()">✏️ HERÓI</button>
-      <button onclick="resetGame()">↺ ZERAR</button>
+
+    <!-- Active Exam Pill -->
+    <div class="px-5 py-4 bg-navy-800/70 border-b border-navy-800">
+      <div class="flex items-center justify-between text-xs text-gold-400 font-bold uppercase tracking-wider mb-1">
+        <span><i class="fa-solid fa-bullseye mr-1"></i> Foco Ativo</span>
+        <span id="sidebar-shift-badge" class="bg-navy-900 text-slate-200 px-2 py-0.5 rounded-full text-[10px] border border-navy-700">12x36</span>
+      </div>
+      <div id="sidebar-exam-name" class="font-bold text-sm text-white truncate">GCM Campinas 2027</div>
+      <div id="sidebar-banca-name" class="text-xs text-slate-400">Banca: VUNESP</div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 px-3 py-4 space-y-1.5 overflow-y-auto">
+      <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-gold-500 text-navy-950 shadow-md">
+        <i class="fa-solid fa-gauge-high w-5 text-center"></i>
+        <span>Painel Inicial</span>
+      </button>
+      <button onclick="switchTab('cronograma')" data-nav="cronograma" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+        <i class="fa-solid fa-rotate w-5 text-center"></i>
+        <span>Cronograma Inteligente</span>
+      </button>
+      <button onclick="switchTab('estudos')" data-nav="estudos" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+        <i class="fa-solid fa-book-open-reader w-5 text-center"></i>
+        <span>Sala de Estudos & Leis</span>
+      </button>
+      <button onclick="switchTab('questoes')" data-nav="questoes" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-list-check w-5 text-center"></i>
+          <span>Questões & Banco de Erros</span>
+        </div>
+        <span id="nav-errors-badge" class="bg-rose-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+      </button>
+      <button onclick="switchTab('revisoes')" data-nav="revisoes" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-brain w-5 text-center"></i>
+          <span>Revisões & Flashcards</span>
+        </div>
+        <span id="nav-revisions-badge" class="bg-gold-500 text-navy-950 text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+      </button>
+      <button onclick="switchTab('desempenho')" data-nav="desempenho" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+        <i class="fa-solid fa-chart-line w-5 text-center"></i>
+        <span>Simulados & Desempenho</span>
+      </button>
+    </nav>
+
+    <!-- Settings Footer Button -->
+    <div class="p-4 border-t border-navy-800">
+      <button onclick="openSettingsModal()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 text-xs font-semibold transition-all border border-navy-700">
+        <i class="fa-solid fa-sliders text-gold-400"></i>
+        <span>Configurações & Backup</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MOBILE TOP APP BAR -->
+  <header class="lg:hidden sticky top-0 z-30 bg-navy-900 text-white px-4 py-3 shadow-lg border-b border-navy-800 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-black text-base shadow">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <div>
+        <div class="font-black text-sm tracking-wide leading-none">OPERAÇÃO <span class="text-gold-400">APROVA</span></div>
+        <div id="mobile-exam-subtitle" class="text-[11px] text-slate-300 mt-0.5">GCM Campinas 2027 • VUNESP</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <span id="mobile-shift-pill" class="text-[10px] font-bold bg-navy-800 text-gold-400 border border-gold-500/30 px-2.5 py-1 rounded-full">12x36</span>
+      <button onclick="openSettingsModal()" aria-label="Configurações" class="w-9 h-9 rounded-xl bg-navy-800 flex items-center justify-center text-slate-200 active:scale-95 transition">
+        <i class="fa-solid fa-gear"></i>
+      </button>
     </div>
   </header>
 
-  <section class="hud">
-    <div class="hud-box">
-      <div>HERÓI & NÍVEL</div>
-      <div class="hud-val" id="hHero">Recruta Nv.1</div>
-      <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
-      <div class="sub" style="margin-top:4px" id="hXp">0 / 100 XP</div>
-    </div>
-    <div class="hud-box">
-      <div>HP, PERGAMINHO & OURO</div>
-      <div class="hud-val" id="hVitals">❤️ 3/3 • 🪙 60</div>
-      <div class="sub" id="hScrolls">📜 Pergaminhos: 2</div>
-    </div>
-    <div class="hud-box">
-      <div>MASMORRAS VENCIDAS</div>
-      <div class="hud-val" style="color:var(--ok)" id="hCleared">0 / 6</div>
-      <div class="sub" id="hCoord">Grade: (5, 2)</div>
-    </div>
-    <div class="hud-box">
-      <div>LOCAL ATUAL</div>
-      <div class="hud-val" style="color:var(--mana)" id="hPlace">Fortaleza</div>
-      <div class="sub" id="hLawFocus">16 leis do programa</div>
-    </div>
-  </section>
+  <!-- MAIN CONTENT WORKSPACE -->
+  <main class="flex-1 lg:pl-72 w-full max-w-full">
+    <div class="max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 pb-safe">
 
-  <section id="forgePanel" class="panel hidden">
-    <div class="panel-title">➕ FORJAR QUESTÃO NA MASMORRA</div>
-    <form class="form-grid" onsubmit="addCustomQuestion(event)">
-      <div>
-        <label>MASMORRA</label>
-        <select id="fDng"></select>
-      </div>
-      <div>
-        <label>LEI / ARTIGO</label>
-        <input id="fLaw" placeholder="Ex.: Lei 13.022/2014, Art. 5º" required />
-      </div>
-      <div class="full">
-        <label>DICA DO PERGAMINHO</label>
-        <input id="fTip" placeholder="Resumo da regra para o turno..." required />
-      </div>
-      <div class="full">
-        <label>ENUNCIADO</label>
-        <textarea id="fPrompt" required></textarea>
-      </div>
-      <div><label>ALT. A</label><input id="fA" required /></div>
-      <div><label>ALT. B</label><input id="fB" required /></div>
-      <div><label>ALT. C</label><input id="fC" required /></div>
-      <div><label>ALT. D</label><input id="fD" required /></div>
-      <div>
-        <label>GABARITO</label>
-        <select id="fCorrect">
-          <option value="0">A</option>
-          <option value="1">B</option>
-          <option value="2">C</option>
-          <option value="3">D</option>
-        </select>
-      </div>
-      <div class="full">
-        <label>COMENTÁRIO</label>
-        <input id="fExp" required />
-      </div>
-      <div class="full row">
-        <button class="pri" type="submit">SALVAR</button>
-        <button type="button" onclick="toggleForge()">FECHAR</button>
-      </div>
-    </form>
-  </section>
-
-  <div class="layout">
-    <div>
-      <!-- MUNDO ISOMÉTRICO 32-BIT -->
-      <div id="worldPanel" class="panel">
-        <div class="panel-title">🏰 REINO 32-BIT — MAPA TÁTICO ISOMÉTRICO</div>
-        <canvas id="isoCanvas" class="stage-canvas" width="660" height="400"></canvas>
-
-        <div class="controls-bar">
-          <div>
-            <div id="worldHint" class="sub" style="margin-bottom:6px; color:var(--gold)">
-              Avance pela ponte de pedra ou encostas até uma masmorra.
+      <!-- =========================================================
+           1. PAINEL INICIAL (DASHBOARD)
+      ========================================================= -->
+      <section id="tab-dashboard" class="tab-section space-y-6">
+        <!-- Hero Banner + Cronômetro -->
+        <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 rounded-2xl p-5 sm:p-6 text-white shadow-xl border border-navy-700 relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-gold-500/10 blur-2xl pointer-events-none"></div>
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-400 text-xs font-bold">
+                <i class="fa-solid fa-award"></i>
+                <span id="dash-exam-badge">GCM Campinas 2027 • Banca VUNESP</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Disciplina, estratégia e aprovação.</h2>
+              <p class="text-slate-300 text-sm max-w-xl">
+                Seu ecossistema integrado: cada estudo concluído agenda revisões automáticas e cada erro alimenta seu treinamento direcionado.
+              </p>
             </div>
-            <div class="row">
-              <button class="pri" id="btnEnter" disabled onclick="enterBattle()">⚔️ ENTRAR NA MASMORRA</button>
-              <button class="camp" onclick="healCamp()">🏕️ DESCANSAR (+1 ❤️)</button>
+
+            <!-- Cronômetro de Estudo Líquido -->
+            <div class="bg-navy-950/80 border border-navy-700 rounded-2xl p-4 flex flex-col items-center justify-center min-w-[230px] shadow-inner">
+              <span class="text-[11px] uppercase tracking-widest text-gold-400 font-bold mb-1">
+                <i class="fa-regular fa-clock mr-1"></i> Cronômetro Líquido
+              </span>
+              <div id="timer-display" class="text-3xl font-black font-mono tracking-wider text-white my-1">00:00:00</div>
+              <div class="flex items-center gap-2 mt-2 w-full">
+                <button id="btn-timer-toggle" onclick="toggleTimer()" class="flex-1 py-2 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                  <i class="fa-solid fa-play"></i> Iniciar
+                </button>
+                <button onclick="saveTimerSession()" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1 transition active:scale-95" title="Registrar tempo estudado">
+                  <i class="fa-solid fa-check"></i> Salvar
+                </button>
+                <button onclick="resetTimer()" class="py-2 px-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 text-xs transition" title="Zerar">
+                  <i class="fa-solid fa-rotate-left"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-slate-500">Progresso Ciclo</span>
+              <span class="w-8 h-8 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-bars-progress"></i>
+              </span>
+            </div>
+            <div id="kpi-cycle-progress" class="text-2xl font-black text-navy-900">0%</div>
+            <div class="w-full bg-slate-100 h-2 rounded-full mt-2 overflow-hidden">
+              <div id="kpi-cycle-bar" class="bg-gold-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
             </div>
           </div>
 
-          <div class="dpad" aria-label="Setas de movimento">
-            <span class="blank"></span>
-            <button onclick="moveHero(0,-1)">▲</button>
-            <span class="blank"></span>
-            <button onclick="moveHero(-1,0)">◀</button>
-            <button onclick="moveHero(0,1)">▼</button>
-            <button onclick="moveHero(1,0)">▶</button>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-slate-500">Tempo Estudado</span>
+              <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-stopwatch"></i>
+              </span>
+            </div>
+            <div id="kpi-study-time" class="text-2xl font-black text-navy-900">0h 00m</div>
+            <div id="kpi-daily-goal" class="text-[11px] text-slate-500 mt-1">Meta diária: 3h</div>
+          </div>
+
+          <div onclick="switchTab('revisoes')" class="cursor-pointer bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 hover:border-gold-500 transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-slate-500">Revisões Pendentes</span>
+              <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-bell"></i>
+              </span>
+            </div>
+            <div id="kpi-pending-revisions" class="text-2xl font-black text-amber-600">0</div>
+            <div class="text-[11px] text-slate-500 mt-1">Ciclo D+1 a D+30</div>
+          </div>
+
+          <div onclick="switchTab('questoes')" class="cursor-pointer bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 hover:border-gold-500 transition">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-slate-500">Taxa de Acerto</span>
+              <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-bullseye"></i>
+              </span>
+            </div>
+            <div id="kpi-accuracy" class="text-2xl font-black text-emerald-600">0%</div>
+            <div id="kpi-questions-count" class="text-[11px] text-slate-500 mt-1">0 questões resolvidas</div>
           </div>
         </div>
-      </div>
 
-      <!-- BATALHA LATERAL 32-BIT -->
-      <div id="battlePanel" class="panel hidden">
-        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+        <!-- Missão Diária + Principais Dificuldades -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Missão Diária de Estudos -->
+          <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-navy-900 bg-gold-100 px-3 py-1 rounded-full border border-gold-500/30">
+                  <i class="fa-solid fa-crosshairs text-gold-600"></i> Missão Diária de Estudos
+                </span>
+                <span id="mission-shift-tip" class="text-xs font-medium text-slate-500">Escala: 12x36</span>
+              </div>
+
+              <div id="daily-mission-card" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 mt-2">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <button onclick="switchTab('cronograma')" class="text-xs font-bold text-navy-800 hover:text-gold-600 flex items-center gap-1">
+                Ver ciclo completo <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <div class="flex items-center gap-2">
+                <button onclick="openStudyFromMission()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
+                  <i class="fa-solid fa-book-open mr-1 text-gold-400"></i> Abrir Teoria & Bizus
+                </button>
+                <button onclick="completeCurrentMission()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-sm transition">
+                  <i class="fa-solid fa-check-double mr-1"></i> Concluir Missão
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Principais Dificuldades (Integrado ao Banco de Erros) -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-extrabold text-navy-900 text-base flex items-center gap-2">
+                  <i class="fa-solid fa-triangle-exclamation text-rose-500"></i> Principais Dificuldades
+                </h3>
+                <span class="text-[11px] font-bold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full">Radar de Erros</span>
+              </div>
+              <p class="text-xs text-slate-500 mb-3">Assuntos detectados automaticamente pelo seu Banco de Erros:</p>
+              <div id="dashboard-difficulties-list" class="space-y-2.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <button onclick="switchTab('questoes', 'erros')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition flex items-center justify-center gap-2 border border-rose-200">
+              <i class="fa-solid fa-dumbbell"></i> Treinar Pontos Fracos Agora
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. CRONOGRAMA INTELIGENTE (CICLO CONTÍNUO)
+      ========================================================= -->
+      <section id="tab-cronograma" class="tab-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div class="panel-title" id="bTitle" style="margin-bottom:2px">BATALHA 32-BIT</div>
-            <div class="sub" id="bTurnInfo">Turno do Herói • Escolha A, B, C ou D</div>
+            <h2 class="text-2xl font-black text-navy-900">Cronograma Inteligente</h2>
+            <p class="text-sm text-slate-500">Ciclo contínuo adaptado à sua escala. Ao concluir um bloco, o sistema agenda revisões D+1 a D+30.</p>
           </div>
-          <div style="text-align:right; font-size:0.73rem;">
-            <span id="bEnemyHpTxt" style="color:#fca5a5;">Inimigo HP: 100%</span>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="reorganizeDelayedTasks()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-navy-900 border border-slate-300 text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-shuffle text-gold-600"></i> Reorganizar Atrasadas
+            </button>
+            <button onclick="toggleCycleForm()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-plus text-gold-400"></i> Adicionar Bloco
+            </button>
           </div>
         </div>
 
-        <canvas id="battleCanvas" class="stage-canvas" width="660" height="235"></canvas>
+        <!-- Form Adicionar Bloco no Ciclo -->
+        <form id="form-add-cycle" onsubmit="addCycleItem(event)" class="hidden bg-white rounded-2xl p-5 shadow-md border border-gold-500/40 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-navy-900 text-sm">Novo Bloco no Ciclo Contínuo</h3>
+            <button type="button" onclick="toggleCycleForm()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Matéria</label>
+              <select id="cycle-materia" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-navy-900">
+                <option value="Língua Portuguesa">Língua Portuguesa</option>
+                <option value="Matemática e RLM">Matemática e RLM</option>
+                <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
+                <option value="Direito Constitucional e Penal">Direito Constitucional e Penal</option>
+                <option value="Conhecimentos Específicos GCM">Conhecimentos Específicos GCM</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Assunto</label>
+              <input id="cycle-assunto" type="text" required placeholder="Ex: Crase e Regência" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tempo Previsto (min)</label>
+              <input id="cycle-minutos" type="number" min="15" max="240" value="60" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Prioridade</label>
+              <select id="cycle-prioridade" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-navy-900">
+                <option value="Alta">Alta (Peso Maior)</option>
+                <option value="Média">Média</option>
+                <option value="Revisão/Reforço">Reforço</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs shadow">
+              Salvar no Ciclo
+            </button>
+          </div>
+        </form>
 
-        <div id="bScrollBox" class="scroll-box hidden"></div>
-        <div id="bLogBox" class="log-box">Selecione uma alternativa abaixo e acione <b>1. GOLPEAR</b> ou <b>2. PERGAMINHO</b>.</div>
+        <!-- Lista do Ciclo Contínuo -->
+        <div id="cycle-list" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
 
-        <div class="q-box">
-          <div id="qLaw" style="font-size:0.7rem; color:var(--mana); font-weight:700;">LEI</div>
-          <div id="qPrompt" style="font-size:0.78rem; line-height:1.42; margin-top:4px;"></div>
-          <div class="opts" id="qOpts"></div>
+      <!-- =========================================================
+           3. SALA DE ESTUDOS & MÓDULO DE LEGISLAÇÃO
+      ========================================================= -->
+      <section id="tab-estudos" class="tab-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-navy-900">Sala de Estudos & Legislação</h2>
+            <p class="text-sm text-slate-500">Teoria resumida, bizus de memorização e artigos cobrados pela VUNESP.</p>
+          </div>
+          <button onclick="toggleStudyForm()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 self-start">
+            <i class="fa-solid fa-plus text-gold-400"></i> Novo Conteúdo / Lei
+          </button>
         </div>
 
-        <div class="row" style="margin-top:10px">
-          <button class="pri" id="btnAction1" onclick="doAttack()">⚔️ 1. GOLPEAR</button>
-          <button class="act2" id="btnAction2" onclick="doScroll()">📜 2. PERGAMINHO</button>
-          <button onclick="exitBattle()">🏳️ RECUAR</button>
+        <!-- Form Novo Conteúdo / Artigo -->
+        <form id="form-add-study" onsubmit="addStudyContent(event)" class="hidden bg-white rounded-2xl p-5 shadow-md border border-gold-500/40 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-navy-900 text-sm">Cadastrar Conteúdo ou Artigo de Lei</h3>
+            <button type="button" onclick="toggleStudyForm()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Disciplina</label>
+              <select id="study-materia" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                <option value="Língua Portuguesa">Língua Portuguesa</option>
+                <option value="Matemática e RLM">Matemática e RLM</option>
+                <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
+                <option value="Direito Constitucional e Penal">Direito Constitucional e Penal</option>
+                <option value="Conhecimentos Específicos GCM">Conhecimentos Específicos GCM</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Assunto</label>
+              <input id="study-assunto" type="text" required placeholder="Ex: Princípios Mínimos das Guardas" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Subassunto / Artigo</label>
+              <input id="study-subassunto" type="text" required placeholder="Ex: Art. 3º da Lei 13.022/2014" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Teoria / Texto do Artigo</label>
+              <textarea id="study-teoria" rows="3" required placeholder="Explicação ou texto literal da lei..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Resumo & Informação Central</label>
+              <textarea id="study-resumo" rows="3" required placeholder="Resumo direto ao ponto para prova..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Bizu para Memorizar (Mnemônico)</label>
+              <input id="study-bizu" type="text" required placeholder="Ex: Mnemônico P-C-U-P-C..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Link Legislação Oficial (Opcional)</label>
+              <input id="study-link" type="url" placeholder="https://www.planalto.gov.br/..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs shadow">
+              Salvar Conteúdo
+            </button>
+          </div>
+        </form>
+
+        <!-- Filtros por Disciplina -->
+        <div id="study-filters" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <!-- Populated dynamically -->
         </div>
+
+        <!-- Cards de Conteúdo e Legislação -->
+        <div id="study-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. CENTRAL DE QUESTÕES & BANCO DE ERROS
+      ========================================================= -->
+      <section id="tab-questoes" class="tab-section hidden space-y-6">
+        <!-- Sub-navegação Questões vs Banco de Erros -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-navy-900">Central de Questões & Banco de Erros</h2>
+            <p class="text-sm text-slate-500">Resolva questões estilo VUNESP. Erros e chutes alimentam automaticamente seu caderno de reforço.</p>
+          </div>
+
+          <div class="inline-flex bg-slate-200 p-1 rounded-xl self-start">
+            <button id="subtab-btn-praticar" onclick="switchQuestionSubtab('praticar')" class="px-4 py-2 rounded-lg text-xs font-bold bg-navy-900 text-white shadow transition">
+              <i class="fa-solid fa-pen-to-square mr-1"></i> Praticar Questões
+            </button>
+            <button id="subtab-btn-erros" onclick="switchQuestionSubtab('erros')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-navy-900 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-bug text-rose-500"></i> Banco de Erros
+              <span id="subtab-error-count" class="bg-rose-500 text-white text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB-ABA 4A: PRATICAR QUESTÕES -->
+        <div id="subtab-praticar" class="space-y-4">
+          <!-- Barra de Filtro e Botão Nova Questão -->
+          <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="filter-question-materia" onchange="renderCurrentQuestion(0)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-navy-900">
+                <option value="TODAS">Todas as Matérias</option>
+                <option value="Língua Portuguesa">Língua Portuguesa</option>
+                <option value="Matemática e RLM">Matemática e RLM</option>
+                <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
+                <option value="Direito Constitucional e Penal">Direito Constitucional e Penal</option>
+              </select>
+              <span id="question-counter-badge" class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-2 rounded-xl">Questão 1 de 1</span>
+            </div>
+
+            <button onclick="toggleNewQuestionForm()" class="px-3.5 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-navy-800 transition">
+              <i class="fa-solid fa-plus text-gold-400 mr-1"></i> Cadastrar Questão
+            </button>
+          </div>
+
+          <!-- Form Nova Questão -->
+          <form id="form-add-question" onsubmit="addNewQuestion(event)" class="hidden bg-white p-5 rounded-2xl shadow-md border border-gold-500/40 space-y-3">
+            <div class="flex justify-between items-center">
+              <h3 class="font-bold text-sm text-navy-900">Adicionar Nova Questão</h3>
+              <button type="button" onclick="toggleNewQuestionForm()" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <select id="nq-materia" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold">
+                <option value="Língua Portuguesa">Língua Portuguesa</option>
+                <option value="Matemática e RLM">Matemática e RLM</option>
+                <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
+                <option value="Direito Constitucional e Penal">Direito Constitucional e Penal</option>
+              </select>
+              <input id="nq-assunto" type="text" required placeholder="Assunto (ex: Atribuições da GCM)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              <input id="nq-banca" type="text" value="VUNESP" required placeholder="Banca" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+            </div>
+            <textarea id="nq-enunciado" rows="2" required placeholder="Enunciado da questão..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="nq-alt-a" type="text" required placeholder="Alternativa A" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              <input id="nq-alt-b" type="text" required placeholder="Alternativa B" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              <input id="nq-alt-c" type="text" required placeholder="Alternativa C" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              <input id="nq-alt-d" type="text" required placeholder="Alternativa D" class="rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Gabarito Correto</label>
+                <select id="nq-correta" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold">
+                  <option value="0">Alternativa A</option>
+                  <option value="1">Alternativa B</option>
+                  <option value="2">Alternativa C</option>
+                  <option value="3">Alternativa D</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Gabarito Comentado</label>
+                <input id="nq-comentario" type="text" required placeholder="Explicação objetiva da resposta..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-xs">Salvar Questão</button>
+            </div>
+          </form>
+
+          <!-- Card da Questão Ativa -->
+          <div id="question-stage" class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- SUB-ABA 4B: BANCO DE ERROS -->
+        <div id="subtab-erros" class="hidden space-y-4">
+          <div class="bg-navy-900 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="font-extrabold text-base text-gold-400 flex items-center gap-2">
+                <i class="fa-solid fa-shield-virus"></i> Caderno Inteligente de Erros
+              </h3>
+              <p class="text-xs text-slate-300 mt-1">
+                Classifique o motivo do erro e transforme automaticamente em Flashcard ou Revisão D+1.
+              </p>
+            </div>
+            <button onclick="generateRevisionsFromAllErrors()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs shadow transition shrink-0">
+              <i class="fa-solid fa-bolt mr-1"></i> Agendar Revisão de Todos os Erros
+            </button>
+          </div>
+
+          <div id="error-bank-list" class="space-y-4">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. REVISÕES (D+1 a D+30) & FLASHCARDS (ANKI)
+      ========================================================= -->
+      <section id="tab-revisoes" class="tab-section hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+          <!-- Coluna Esquerda: Sistema de Revisões Espaçadas -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-xl font-black text-navy-900">Revisões Espaçadas</h2>
+                <p class="text-xs text-slate-500">Ciclo automático: D+1, D+3, D+7, D+15 e D+30</p>
+              </div>
+              <span id="revisions-header-count" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">0 pendentes</span>
+            </div>
+
+            <div id="revisions-list" class="space-y-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Flashcards & Exportação Anki -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-xl font-black text-navy-900">Flashcards & Anki</h2>
+                <p class="text-xs text-slate-500">Memorização ativa com exportação CSV para Anki</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="exportAnkiCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-file-csv"></i> Exportar Anki
+                </button>
+                <button onclick="toggleFlashcardForm()" class="px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shadow-sm transition">
+                  <i class="fa-solid fa-plus text-gold-400"></i> Criar
+                </button>
+              </div>
+            </div>
+
+            <!-- Form Novo Flashcard -->
+            <form id="form-add-flashcard" onsubmit="addFlashcard(event)" class="hidden bg-white p-4 rounded-2xl shadow-md border border-gold-500/40 space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-navy-900">Novo Cartão de Memória</span>
+                <button type="button" onclick="toggleFlashcardForm()" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+              <input id="fc-materia" type="text" required placeholder="Matéria (ex: Lei 13.022/2014)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              <textarea id="fc-front" rows="2" required placeholder="Frente (Pergunta ou Artigo incompleto)..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea>
+              <textarea id="fc-back" rows="2" required placeholder="Verso (Resposta direta e bizu)..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea>
+              <button type="submit" class="w-full py-2 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-xs">Salvar Flashcard</button>
+            </form>
+
+            <!-- Deck Interativo -->
+            <div id="flashcard-deck-container" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =========================================================
+           6. SIMULADOS & PAINEL DE DESEMPENHO
+      ========================================================= -->
+      <section id="tab-desempenho" class="tab-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-navy-900">Simulados & Painel de Desempenho</h2>
+            <p class="text-sm text-slate-500">Acompanhe sua evolução por matéria e realize simulados cronometrados estilo VUNESP.</p>
+          </div>
+          <button onclick="startSimulado()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-black text-xs shadow-md hover:brightness-105 transition flex items-center gap-2 self-start">
+            <i class="fa-solid fa-stopwatch-20 text-base"></i> Iniciar Mini-Simulado Rápido
+          </button>
+        </div>
+
+        <!-- Arena do Simulado (Oculta até iniciar) -->
+        <div id="simulado-arena" class="hidden bg-navy-900 text-white rounded-2xl p-5 sm:p-6 shadow-xl border border-gold-500/40 space-y-5">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Gráficos de Desempenho por Matéria -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+            <h3 class="font-extrabold text-navy-900 text-base flex items-center gap-2">
+              <i class="fa-solid fa-chart-column text-gold-600"></i> Percentual de Acertos por Matéria
+            </h3>
+            <div id="performance-bars" class="space-y-4">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+            <h3 class="font-extrabold text-navy-900 text-base flex items-center gap-2">
+              <i class="fa-solid fa-trophy text-gold-600"></i> Histórico de Simulados & Diagnóstico
+            </h3>
+            <div id="simulado-history-list" class="space-y-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION BAR -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-navy-900/95 backdrop-blur-md border-t border-navy-800 z-40 px-1 py-1.5 flex justify-around items-center shadow-2xl">
+    <button onclick="switchTab('dashboard')" data-nav="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-gold-400 transition">
+      <i class="fa-solid fa-gauge-high text-base"></i>
+      <span class="text-[10px] font-bold mt-1">Painel</span>
+    </button>
+    <button onclick="switchTab('cronograma')" data-nav="cronograma" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
+      <i class="fa-solid fa-rotate text-base"></i>
+      <span class="text-[10px] font-semibold mt-1">Ciclo</span>
+    </button>
+    <button onclick="switchTab('estudos')" data-nav="estudos" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
+      <i class="fa-solid fa-book-open-reader text-base"></i>
+      <span class="text-[10px] font-semibold mt-1">Estudos</span>
+    </button>
+    <button onclick="switchTab('questoes')" data-nav="questoes" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
+      <i class="fa-solid fa-list-check text-base"></i>
+      <span class="text-[10px] font-semibold mt-1">Questões</span>
+      <span id="mob-errors-dot" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-rose-500"></span>
+    </button>
+    <button onclick="switchTab('revisoes')" data-nav="revisoes" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
+      <i class="fa-solid fa-brain text-base"></i>
+      <span class="text-[10px] font-semibold mt-1">Revisões</span>
+      <span id="mob-rev-dot" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-gold-400"></span>
+    </button>
+    <button onclick="switchTab('desempenho')" data-nav="desempenho" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
+      <i class="fa-solid fa-chart-line text-base"></i>
+      <span class="text-[10px] font-semibold mt-1">Dados</span>
+    </button>
+  </nav>
+
+  <!-- =========================================================
+       MODAL: DETALHE DE ESTUDO / LEGISLAÇÃO
+  ========================================================= -->
+  <div id="study-modal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="sticky top-0 bg-navy-900 text-white px-5 py-4 flex items-center justify-between z-10">
+        <div>
+          <span id="modal-study-materia" class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Matéria</span>
+          <h3 id="modal-study-title" class="font-extrabold text-lg leading-tight">Assunto</h3>
+        </div>
+        <button onclick="closeStudyModal()" class="w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="modal-study-body" class="p-5 sm:p-6 space-y-4">
+        <!-- Populated dynamically -->
       </div>
     </div>
-
-    <!-- MAPA DE LOCALIZAÇÃO DAS MASMORRAS -->
-    <aside class="panel">
-      <div class="panel-title">🗺️ MAPA DAS MASMORRAS</div>
-      <canvas id="radarCanvas" class="radar-canvas" width="248" height="158"></canvas>
-      <div class="sub" style="margin-bottom:6px">
-        <span style="color:#f5b700">■</span> Herói &nbsp;
-        <span style="color:#ef4444">■</span> Masmorra &nbsp;
-        <span style="color:#22c55e">■</span> Vencida
-      </div>
-      <div id="dngList"></div>
-    </aside>
   </div>
 
+  <!-- =========================================================
+       MODAL: CONFIGURAÇÕES DO CONCURSO & BACKUP
+  ========================================================= -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-extrabold text-base flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-gold-400"></i> Configurações do Operação Aprova
+        </h3>
+        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg bg-navy-800 text-slate-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="saveSettings(event)" class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Concurso Alvo</label>
+          <input id="cfg-concurso" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Banca Examinadora</label>
+            <input id="cfg-banca" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Meta Diária (Horas)</label>
+            <input id="cfg-horas" type="number" min="1" max="12" step="0.5" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Escala de Trabalho</label>
+          <select id="cfg-escala" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-semibold">
+            <option value="12x36">Escala 12x36 (Plantão)</option>
+            <option value="24x72">Escala 24x72</option>
+            <option value="Comercial (Seg-Sex)">Comercial (Seg-Sex)</option>
+            <option value="Dedicação Exclusiva">Dedicação Exclusiva</option>
+          </select>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex gap-2">
+            <button type="button" onclick="exportBackupJSON()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+              <i class="fa-solid fa-download mr-1"></i> Exportar Backup
+            </button>
+            <button type="button" onclick="resetAllData()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">
+              <i class="fa-solid fa-trash mr-1"></i> Resetar Padrão
+            </button>
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs shadow">
+            Salvar Alterações
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: CORE ENGINE & LOCALSTORAGE PERSISTENCE
+  ========================================================= -->
   <script>
-    const SAVE_KEY = 'tz_rpg_32bit_v1';
-    const GRID_COLS = 10;
-    const GRID_ROWS = 10;
+    const STORAGE_KEY = 'operacao_aprova_v1_data';
 
-    // 0 = água/abismo, 1 = encosta/grama, 2 = ponte/calçada de pedra, 3 = muralha alta
-    const ELEV_MAP = [
-      [3,3,3,3,3,3,3,3,3,3],
-      [3,1,1,2,2,2,1,1,1,3],
-      [3,1,2,2,2,2,2,1,2,3],
-      [3,1,1,1,2,2,1,1,1,3],
-      [3,0,1,1,2,2,1,1,0,3],
-      [3,0,1,1,2,2,1,1,0,3],
-      [3,1,1,1,1,1,1,1,1,3],
-      [3,1,2,1,1,1,1,2,1,3],
-      [3,1,1,1,1,1,1,1,1,3],
-      [3,3,3,3,3,3,3,3,3,3]
-    ];
-
-    const DUNGEONS = [
-      {
-        id: 'd1', x: 2, y: 1, bgTheme: 'hall_fire', enemyType: 'dragon', enemyName: 'Dragão da Muralha',
-        attackName: 'Labareda Infernal', baseDmg: 1, heavyDmg: 2,
-        speaker: 'Gafgarion da Lei',
-        speech: 'A Lei 13.022/2014 e o SUSP protegem o bem comum! Avance e prove seu domínio.',
-        name: 'Masmorra 1: Guardas & SUSP',
-        laws: 'Lei 13.022/2014 & Lei 13.675/2018',
-        xp: 50, coins: 25,
-        questions: [
-          {
-            law: 'Lei 13.022/2014, Art. 4º',
-            tip: 'A competência geral das guardas municipais é a proteção de bens, serviços, logradouros públicos municipais e instalações do Município.',
-            prompt: 'Qual é a competência geral básica das guardas municipais segundo a Lei nº 13.022/2014?',
-            opts: [
-              'A proteção de bens, serviços, logradouros públicos municipais e instalações do Município',
-              'A investigação criminal exclusiva de crimes federais',
-              'O julgamento de infrações tributárias municipais',
-              'A presidência de inquéritos policiais'
-            ],
-            correct: 0,
-            exp: 'Art. 4º da Lei 13.022/2014: proteção de bens, serviços, logradouros e instalações municipais.'
-          },
-          {
-            law: 'Lei 13.675/2018 (SUSP)',
-            tip: 'A Lei 13.675/2018 institui o SUSP e a Política Nacional de Segurança Pública e Defesa Social (PNSPDS).',
-            prompt: 'A Lei nº 13.675/2018 instituiu o Sistema Único de Segurança Pública (SUSP) e criou qual política nacional?',
-            opts: [
-              'Política Nacional de Trânsito',
-              'Política Nacional de Segurança Pública e Defesa Social (PNSPDS)',
-              'Política Nacional Tributária',
-              'Política Nacional de Justiça Militar'
-            ],
-            correct: 1,
-            exp: 'A Lei 13.675/2018 cria o SUSP e a PNSPDS.'
-          }
-        ]
+    // Dados iniciais realistas focados na GCM Campinas 2027 (Banca VUNESP)
+    const DEFAULT_STATE = {
+      config: {
+        concurso: 'GCM Campinas 2027',
+        banca: 'VUNESP',
+        horasDia: 3,
+        escala: '12x36'
       },
-      {
-        id: 'd2', x: 8, y: 2, bgTheme: 'forest', enemyType: 'cavalry', enemyName: 'Cavaleiros da Floresta',
-        attackName: 'Carga de Lanças', baseDmg: 1, heavyDmg: 2,
-        speaker: 'Guardião do Bosque',
-        speech: 'Nas florestas do CTN (arts. 77–79), o tributo da taxa nasce do poder de polícia ou serviço público específico e divisível.',
-        name: 'Masmorra 2: CTN (Arts. 77–79)',
-        laws: 'CTN — Lei 5.172/1966',
-        xp: 55, coins: 25,
-        questions: [
-          {
-            law: 'CTN — Art. 77',
-            tip: 'Taxa tem como fato gerador o exercício regular do poder de polícia ou a utilização, efetiva ou potencial, de serviço público específico e divisível.',
-            prompt: 'Segundo o Código Tributário Nacional (arts. 77 a 79), as taxas têm como fato gerador:',
-            opts: [
-              'A propriedade de imóvel rural',
-              'O exercício regular do poder de polícia ou a utilização, efetiva ou potencial, de serviço público específico e divisível',
-              'A renda e proventos de qualquer natureza',
-              'Operações interestaduais de mercadorias'
-            ],
-            correct: 1,
-            exp: 'Art. 77 do CTN: exercício regular do poder de polícia ou serviço público específico e divisível.'
-          }
-        ]
+      totalMinutesStudied: 285,
+      cycle: [
+        {
+          id: 'c1',
+          materia: 'Legislação Específica (Lei 13.022/14)',
+          assunto: 'Princípios Mínimos e Competências Gerais',
+          minutos: 60,
+          prioridade: 'Alta',
+          completedCount: 1,
+          lastStudied: 'Ontem'
+        },
+        {
+          id: 'c2',
+          materia: 'Língua Portuguesa',
+          assunto: 'Interpretação de Texto e Reescrita (VUNESP)',
+          minutos: 50,
+          prioridade: 'Alta',
+          completedCount: 0,
+          lastStudied: 'Pendente'
+        },
+        {
+          id: 'c3',
+          materia: 'Direito Constitucional e Penal',
+          assunto: 'Art. 5º CF/88 e Art. 144 (Segurança Pública)',
+          minutos: 60,
+          prioridade: 'Alta',
+          completedCount: 0,
+          lastStudied: 'Pendente'
+        },
+        {
+          id: 'c4',
+          materia: 'Matemática e RLM',
+          assunto: 'Razão, Proporção e Regra de Três Simples',
+          minutos: 45,
+          prioridade: 'Média',
+          completedCount: 0,
+          lastStudied: 'Pendente'
+        },
+        {
+          id: 'c5',
+          materia: 'Conhecimentos Específicos GCM',
+          assunto: 'Código de Trânsito Brasileiro (CTB) - Competência Municipal',
+          minutos: 50,
+          prioridade: 'Alta',
+          completedCount: 0,
+          lastStudied: 'Pendente'
+        }
+      ],
+      studyContents: [
+        {
+          id: 's1',
+          materia: 'Legislação Específica (Lei 13.022/14)',
+          assunto: 'Princípios Mínimos de Atuação das Guardas',
+          subassunto: 'Art. 3º do Estatuto Geral das Guardas Municipais',
+          teoria: 'Art. 3º São princípios mínimos de atuação das guardas municipais: I - proteção dos direitos humanos fundamentais, do exercício da cidadania e das liberdades públicas; II - preservação da vida, redução do sofrimento e diminuição das perdas; III - patrulhamento preventivo; IV - compromisso com a evolução social da comunidade; e V - uso progressivo da força.',
+          resumo: 'A VUNESP adora trocar "patrulhamento preventivo" por "ostensivo/repressivo" ou "uso progressivo da força" por "uso irrestrito". A guarda atua preventivamente e respeitando os direitos humanos.',
+          bizu: 'Mnemônico "P-P-P-C-U": Proteção DH, Preservação da vida, Patrulhamento preventivo, Compromisso social, Uso progressivo da força.',
+          link: 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13022.htm'
+        },
+        {
+          id: 's2',
+          materia: 'Língua Portuguesa',
+          assunto: 'Conjunções e Sentido Lógico (VUNESP)',
+          subassunto: 'Conjunções Adversativas e Concessivas',
+          teoria: 'A banca VUNESP cobra frequentemente a substituição de conectivos sem alteração de sentido. Adversativas (mas, porém, contudo, todavia, entretanto) indicam oposição com ênfase na segunda oração. Concessivas (embora, conquanto, ainda que, posto que) indicam oposição sem anular a ideia principal.',
+          resumo: 'Nunca troque "mas" por "embora" diretamente sem ajustar o modo verbal (Indicativo -> Subjuntivo). "Posto que" na VUNESP tem valor CONCESSIVO (equivalente a "embora"), não causal!',
+          bizu: 'BIZU VUNESP: "POSTO QUE" = EMBORA (Concessão). Cai em 8 de cada 10 provas!',
+          link: ''
+        },
+        {
+          id: 's3',
+          materia: 'Direito Constitucional e Penal',
+          assunto: 'Segurança Pública na Constituição Federal',
+          subassunto: 'Art. 144, § 8º da CF/88',
+          teoria: 'Art. 144, § 8º: Os Municípios poderão constituir guardas municipais destinadas à proteção de seus bens, serviços e instalações, conforme dispuser a lei. O STF (RE 846.854 / ADPF 995) reconheceu que as Guardas Municipais integram o Sistema Único de Segurança Pública (SUSP) e exercem policiamento preventivo e comunitário.',
+          resumo: 'Literalidade da CF/88: proteção de bens, serviços e instalações. Jurisprudência STF: integram o SUSP e podem realizar busca pessoal quando houver fundada suspeita ligada às suas atribuições.',
+          bizu: 'CF/88 = B-S-I (Bens, Serviços e Instalações). Lei 13.022/14 = Proteção sistêmica da população!',
+          link: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
+        },
+        {
+          id: 's4',
+          materia: 'Matemática e RLM',
+          assunto: 'Porcentagem e Aumentos Sucessivos',
+          subassunto: 'Fator de Multiplicação VUNESP',
+          teoria: 'Para calcular aumentos ou descontos sucessivos rapidamente: multiplique os fatores. Aumento de 20% = x 1,20. Desconto de 15% = x 0,85. Dois aumentos seguidos de 10% NÃO somam 20%, mas sim 1,10 x 1,10 = 1,21 (21%).',
+          resumo: 'Sempre use valor base 100 quando a questão não der o valor inicial. Exemplo: produto custa R$ 100 -> sobe 20% (R$ 120) -> cai 20% (R$ 96). Prejuízo de 4%.',
+          bizu: 'Sobe 10% e cai 10% nunca volta ao zero: sempre dá perda de 1% (0,99)!',
+          link: ''
+        }
+      ],
+      questions: [
+        {
+          id: 'q1',
+          materia: 'Legislação Específica (Lei 13.022/14)',
+          assunto: 'Princípios Mínimos',
+          banca: 'VUNESP',
+          enunciado: 'De acordo com o Estatuto Geral das Guardas Municipais (Lei Federal nº 13.022/2014), assinale a alternativa que apresenta corretamente um dos princípios mínimos de atuação das guardas municipais.',
+          alternativas: [
+            'Policiamento ostensivo repressivo e investigação de infrações penais comuns.',
+            'Patrulhamento preventivo e uso progressivo da força.',
+            'Substituição das polícias militares no policiamento de fronteiras estaduais.',
+            'Uso irrestrito da força letal para contenção de distúrbios civis.'
+          ],
+          correta: 1,
+          comentario: 'Art. 3º da Lei 13.022/2014: São princípios mínimos o patrulhamento preventivo (inciso III) e o uso progressivo da força (inciso V). Investigação cabe à Polícia Civil/Federal.'
+        },
+        {
+          id: 'q2',
+          materia: 'Língua Portuguesa',
+          assunto: 'Conjunções (Semântica)',
+          banca: 'VUNESP',
+          enunciado: 'No trecho: "A viatura chegou rapidamente ao local da ocorrência, posto que o trânsito estivesse congestionado na avenida principal", a conjunção destacada ("posto que") estabelece relação de sentido de:',
+          alternativas: [
+            'Causa, podendo ser substituída por "já que".',
+            'Consequência, podendo ser substituída por "de modo que".',
+            'Concessão, podendo ser substituída por "embora".',
+            'Condição, podendo ser substituída por "caso".'
+          ],
+          correta: 2,
+          comentario: 'Clássica pegadinha da VUNESP! "Posto que" seguido de verbo no subjuntivo ("estivesse") tem valor CONCESSIVO, equivalendo a "embora", "ainda que" ou "conquanto".'
+        },
+        {
+          id: 'q3',
+          materia: 'Direito Constitucional e Penal',
+          assunto: 'Segurança Pública (Art. 144 CF/88)',
+          banca: 'VUNESP',
+          enunciado: 'Nos termos expressos do § 8º do artigo 144 da Constituição Federal de 1988, os Municípios poderão constituir guardas municipais destinadas à:',
+          alternativas: [
+            'Apuração de infrações penais contra a ordem política e social.',
+            'Execução de atividades de defesa civil e prevenção de incêndios.',
+            'Proteção de seus bens, serviços e instalações, conforme dispuser a lei.',
+            'Polícia judiciária municipal e cumprimento de mandados judiciais federais.'
+          ],
+          correta: 2,
+          comentario: 'Texto literal do Art. 144, § 8º da CF/88: "Os Municípios poderão constituir guardas municipais destinadas à proteção de seus bens, serviços e instalações, conforme dispuser a lei."'
+        },
+        {
+          id: 'q4',
+          materia: 'Matemática e RLM',
+          assunto: 'Porcentagem',
+          banca: 'VUNESP',
+          enunciado: 'Um equipamento tático custava R$ 200,00. No mês passado sofreu um aumento de 10% e, neste mês, teve um desconto de 10% sobre o novo valor. O preço atual desse equipamento é de:',
+          alternativas: [
+            'R$ 200,00',
+            'R$ 198,00',
+            'R$ 196,00',
+            'R$ 202,00'
+          ],
+          correta: 1,
+          comentario: 'R$ 200 + 10% (R$ 20) = R$ 220,00. Desconto de 10% sobre R$ 220 = R$ 22,00. Preço final: 220 - 22 = R$ 198,00.'
+        },
+        {
+          id: 'q5',
+          materia: 'Legislação Específica (Lei 13.022/14)',
+          assunto: 'Requisitos para Investidura',
+          banca: 'VUNESP',
+          enunciado: 'Conforme o art. 10 da Lei nº 13.022/2014, são requisitos básicos para investidura em cargo público na guarda municipal, EXCETO:',
+          alternativas: [
+            'Nacionalidade brasileira.',
+            'Nível médio completo de escolaridade.',
+            'Idade mínima de 21 (vinte e um) anos.',
+            'Aptidão física, mental e psicológica.'
+          ],
+          correta: 2,
+          comentario: 'Atenção! O art. 10, inciso IV da Lei 13.022/2014 exige idade mínima de 18 (dezoito) anos, e não 21 anos!'
+        }
+      ],
+      questionStats: {
+        totalAnswered: 12,
+        totalCorrect: 9,
+        bySubject: {
+          'Legislação Específica (Lei 13.022/14)': { answered: 4, correct: 3 },
+          'Língua Portuguesa': { answered: 3, correct: 2 },
+          'Direito Constitucional e Penal': { answered: 3, correct: 3 },
+          'Matemática e RLM': { answered: 2, correct: 1 }
+        }
       },
-      {
-        id: 'd3', x: 2, y: 7, bgTheme: 'marsh', enemyType: 'turtle', enemyName: 'Tartaruga & Ogros do Brejo',
-        attackName: 'Impacto Sísmico', baseDmg: 1, heavyDmg: 2,
-        speaker: 'Defensora dos Direitos',
-        speech: 'DUDH, Igualdade Racial, ECA, Estatuto do Idoso e Lei Maria da Penha protegem os mais vulneráveis.',
-        name: 'Masmorra 3: Direitos & Vulneráveis',
-        laws: 'DUDH, Lei Est. 14.187/10, ECA, Idoso & Maria da Penha',
-        xp: 60, coins: 30,
-        questions: [
-          {
-            law: 'Lei 11.340/2006 (Maria da Penha)',
-            tip: 'Aplica-se na unidade doméstica, família ou relação íntima de afeto, independentemente de coabitação.',
-            prompt: 'A Lei Maria da Penha (Lei nº 11.340/2006) coíbe a violência doméstica e familiar contra a mulher:',
-            opts: [
-              'Apenas com convivência acima de 5 anos',
-              'Independentemente de coabitação, na unidade doméstica, família ou relação íntima de afeto',
-              'Somente quando houver casamento civil',
-              'Apenas em caso de lesão grave'
-            ],
-            correct: 1,
-            exp: 'Art. 5º da Lei 11.340/2006: independe de coabitação.'
-          },
-          {
-            law: 'ECA — Lei 8.069/1990',
-            tip: 'Criança até 12 anos incompletos; adolescente entre 12 e 18 anos.',
-            prompt: 'Para o Estatuto da Criança e do Adolescente (ECA), considera-se criança a pessoa até:',
-            opts: [
-              '10 anos completos',
-              '12 anos de idade incompletos, e adolescente entre 12 e 18 anos',
-              '14 anos incompletos',
-              '16 anos incompletos'
-            ],
-            correct: 1,
-            exp: 'Art. 2º do ECA: criança até 12 anos incompletos; adolescente de 12 a 18 anos.'
-          }
-        ]
-      },
-      {
-        id: 'd4', x: 4, y: 5, bgTheme: 'hall_fire', enemyType: 'dragon', enemyName: 'Lorde das Chamas Penais',
-        attackName: 'Sopro Incendiário', baseDmg: 1, heavyDmg: 2,
-        speaker: 'Juiz da Cidadela',
-        speech: 'Cuidado com os tipos penais (arts. 121–154B, 155–183A e 312–327 do Código Penal).',
-        name: 'Masmorra 4: Cidadela Penal',
-        laws: 'Código Penal (Arts. 121–154B, 155–183A, 312–327)',
-        xp: 65, coins: 35,
-        questions: [
-          {
-            law: 'Código Penal — Art. 155',
-            tip: 'Furto é subtrair coisa alheia móvel para si ou outrem, sem violência ou grave ameaça.',
-            prompt: 'Subtrair, para si ou para outrem, coisa alheia móvel configura:',
-            opts: ['Roubo simples', 'Furto', 'Extorsão', 'Apropriação indébita'],
-            correct: 1,
-            exp: 'Art. 155 do Código Penal: furto.'
-          },
-          {
-            law: 'Código Penal — Art. 327',
-            tip: 'Funcionário público penal exerce cargo, emprego ou função pública, ainda que transitoriamente ou sem remuneração.',
-            prompt: 'Para efeitos penais, considera-se funcionário público quem, ainda que transitoriamente ou sem remuneração, exerce:',
-            opts: ['Apenas cargo efetivo estável', 'Cargo, emprego ou função pública', 'Somente cargo privado', 'Profissão liberal'],
-            correct: 1,
-            exp: 'Art. 327 do Código Penal: cargo, emprego ou função pública.'
-          }
-        ]
-      },
-      {
-        id: 'd5', x: 7, y: 7, bgTheme: 'waterfall', enemyType: 'plant', enemyName: 'Fera da Cachoeira',
-        attackName: 'Chicote Aquático', baseDmg: 1, heavyDmg: 2,
-        speaker: 'Mestre Processual',
-        speech: 'Menor potencial ofensivo, controle de armas, abuso de autoridade e flagrante no CPP exigem precisão!',
-        name: 'Masmorra 5: Força, Armas & CPP',
-        laws: 'Leis 13.060/14, 13.869/19, Decretos 12.341/24 & 11.615/23, CPP',
-        xp: 70, coins: 40,
-        questions: [
-          {
-            law: 'CPP — Art. 301',
-            tip: 'Qualquer do povo pode e as autoridades policiais e seus agentes devem prender quem quer que seja encontrado em flagrante delito.',
-            prompt: 'Segundo o art. 301 do Código de Processo Penal, na prisão em flagrante:',
-            opts: [
-              'Só delegado pode prender',
-              'Qualquer do povo poderá e autoridades policiais e seus agentes deverão prender quem quer que seja em flagrante delito',
-              'Exige mandado judicial prévio',
-              'Só o MP autoriza'
-            ],
-            correct: 1,
-            exp: 'Art. 301 do CPP: flagrante facultativo (povo) e obrigatório (autoridades/agentes).'
-          },
-          {
-            law: 'Lei 13.869/2019 (Abuso de Autoridade)',
-            tip: 'Divergência na interpretação de lei ou na avaliação de fatos e provas não configura abuso de autoridade.',
-            prompt: 'Conforme a Lei de Abuso de Autoridade, a divergência na interpretação de lei ou na avaliação de fatos e provas:',
-            opts: [
-              'Configura automaticamente abuso de autoridade',
-              'Não configura abuso de autoridade nos termos da lei',
-              'Gera culpa certa',
-              'Bloqueia apuração'
-            ],
-            correct: 1,
-            exp: 'A Lei 13.869/2019 afasta abuso por divergência na interpretação de lei.'
-          }
-        ]
-      },
-      {
-        id: 'd6', x: 5, y: 8, bgTheme: 'waterfall', enemyType: 'plant', enemyName: 'Guardião das Cataratas',
-        attackName: 'Onda das Águas', baseDmg: 1, heavyDmg: 2,
-        speaker: 'Patrulheiro das Fronteiras',
-        speech: 'Encerre a jornada dominando o Código de Trânsito Brasileiro e os Crimes Ambientais (arts. 29–69A).',
-        name: 'Masmorra 6: Trânsito & Ambiente',
-        laws: 'CTB (Lei 9.503/1997) & Crimes Ambientais (Lei 9.605/1998 Arts. 29–69A)',
-        xp: 75, coins: 45,
-        questions: [
-          {
-            law: 'Lei 9.605/1998 (Arts. 29 a 69-A)',
-            tip: 'Abrange crimes contra a fauna, a flora, a poluição e demais crimes ambientais.',
-            prompt: 'Os arts. 29 a 69-A da Lei de Crimes Ambientais (Lei nº 9.605/1998) tratam de crimes contra:',
-            opts: [
-              'Apenas infrações tributárias',
-              'A fauna, a flora, a poluição e outros crimes ambientais',
-              'Exclusivamente rodovias federais',
-              'Apenas crimes contra a honra'
-            ],
-            correct: 1,
-            exp: 'Lei 9.605/1998 (arts. 29-69A): fauna, flora, poluição e meio ambiente.'
-          }
-        ]
-      }
-    ];
-
-    let state = JSON.parse(localStorage.getItem(SAVE_KEY)) || {
-      name: 'Recruta',
-      level: 1,
-      xp: 0,
-      coins: 60,
-      hp: 3,
-      maxHp: 3,
-      scrolls: 2,
-      px: 5,
-      py: 2,
-      cleared: [],
-      customQs: {}
+      errorBank: [
+        {
+          id: 'err1',
+          questionId: 'q5',
+          materia: 'Legislação Específica (Lei 13.022/14)',
+          assunto: 'Requisitos para Investidura (Art. 10)',
+          enunciado: 'Conforme o art. 10 da Lei nº 13.022/2014, são requisitos básicos para investidura na guarda municipal, EXCETO:',
+          chosenText: 'Nível médio completo de escolaridade.',
+          correctText: 'Idade mínima de 21 (vinte e um) anos (O correto na lei é 18 anos).',
+          comentario: 'O art. 10, inciso IV da Lei 13.022/2014 exige idade mínima de 18 anos.',
+          motivo: 'Esqueci a letra da lei',
+          errorCount: 2
+        }
+      ],
+      revisions: [
+        {
+          id: 'rev1',
+          materia: 'Legislação Específica (Lei 13.022/14)',
+          assunto: 'Princípios Mínimos (Art. 3º)',
+          stage: 'D+1',
+          dueDate: new Date().toISOString().split('T')[0],
+          status: 'Pendente'
+        },
+        {
+          id: 'rev2',
+          materia: 'Língua Portuguesa',
+          assunto: 'Conjunções Concessivas (Posto que)',
+          stage: 'D+3',
+          dueDate: new Date().toISOString().split('T')[0],
+          status: 'Pendente'
+        }
+      ],
+      flashcards: [
+        {
+          id: 'fc1',
+          materia: 'Legislação Específica (Lei 13.022/14)',
+          front: 'Qual a idade mínima exigida pela Lei 13.022/2014 (Art. 10) para ingresso na Guarda Municipal?',
+          back: '18 (dezoito) anos completos! (Cuidado: a banca costuma trocar por 21 anos).',
+          level: 'Médio'
+        },
+        {
+          id: 'fc2',
+          materia: 'Língua Portuguesa',
+          front: 'Qual o valor semântico da conjunção "POSTO QUE" nas provas da VUNESP?',
+          back: 'Valor CONCESSIVO (equivale a "embora", "ainda que", "conquanto").',
+          level: 'Difícil'
+        },
+        {
+          id: 'fc3',
+          materia: 'Direito Constitucional',
+          front: 'Segundo o Art. 144, § 8º da CF/88, qual a destinação constitucional das Guardas Municipais?',
+          back: 'Proteção de seus BENS, SERVIÇOS e INSTALAÇÕES (B-S-I), conforme dispuser a lei.',
+          level: 'Fácil'
+        }
+      ],
+      simuladoHistory: [
+        {
+          id: 'sim1',
+          date: '05/12/2026',
+          title: 'Mini-Simulado Diagnóstico GCM',
+          score: '4 / 5 (80%)',
+          timeUsed: '06m 42s'
+        }
+      ]
     };
 
-    let battle = null;
-    let selectedOpt = null;
-    let fxTimer = 0;
-    let fxKind = null;
-    let floatingLabel = '';
-    let animFrame = 0;
+    // Estado Global
+    let appState = loadState();
+    let currentQuestionIndex = 0;
+    let selectedOptionIndex = null;
+    let selectedConfidence = 'Acerto Seguro';
+    let currentStudyFilter = 'TODAS';
+    let currentFlashcardIndex = 0;
+    let isFlashcardFlipped = false;
 
-    function save() {
-      localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    // Cronômetro
+    let timerSeconds = 0;
+    let timerInterval = null;
+
+    // Simulado
+    let simuladoInterval = null;
+    let simuladoSecondsLeft = 300;
+    let simuladoAnswers = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return JSON.parse(raw);
+      } catch (e) {
+        console.error('Erro ao carregar dados:', e);
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
     }
 
-    function xpNeed(lvl) {
-      return lvl * 100;
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        updateGlobalBadges();
+      } catch (e) {
+        console.error('Erro ao salvar dados:', e);
+      }
     }
 
-    function getDungeonAt(x, y) {
-      return DUNGEONS.find(d => d.x === x && d.y === y);
+    // Toast Notification
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-navy-900 border-gold-500 text-white',
+        warning: 'bg-amber-600 border-amber-300 text-white',
+        error: 'bg-rose-600 border-rose-300 text-white'
+      };
+      const icons = {
+        success: 'fa-circle-check text-gold-400',
+        warning: 'fa-triangle-exclamation text-white',
+        error: 'fa-circle-xmark text-white'
+      };
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl text-xs font-semibold transition-all duration-300 transform translate-y-0 ${colors[type] || colors.success}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.success} text-base"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
     }
 
-    function getQuestions(dng) {
-      return [...dng.questions, ...(state.customQs[dng.id] || [])];
+    // =========================================================
+    // NAVEGAÇÃO ENTRE MÓDULOS
+    // =========================================================
+    function switchTab(tabId, subtab = null) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      // Desktop Nav Styling
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === tabId) {
+          btn.className = 'nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-all bg-gold-500 text-navy-950 shadow-md';
+        } else {
+          btn.className = 'nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all';
+        }
+      });
+
+      // Mobile Nav Styling
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        if (btn.dataset.nav === tabId) {
+          btn.classList.remove('text-slate-400');
+          btn.classList.add('text-gold-400');
+        } else {
+          btn.classList.remove('text-gold-400');
+          btn.classList.add('text-slate-400');
+        }
+      });
+
+      if (tabId === 'dashboard') renderDashboard();
+      if (tabId === 'cronograma') renderCycle();
+      if (tabId === 'estudos') renderStudyRoom();
+      if (tabId === 'questoes') {
+        if (subtab) switchQuestionSubtab(subtab);
+        else {
+          renderCurrentQuestion(currentQuestionIndex);
+          renderErrorBank();
+        }
+      }
+      if (tabId === 'revisoes') {
+        renderRevisions();
+        renderFlashcardDeck();
+      }
+      if (tabId === 'desempenho') renderPerformance();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function currentEnemyDamage() {
-      if (!battle) return 1;
-      const isFinalQuestion = battle.qIdx === battle.qs.length - 1;
-      return isFinalQuestion ? battle.dng.heavyDmg : battle.dng.baseDmg;
+    function updateGlobalBadges() {
+      const pendingRevs = appState.revisions.filter(r => r.status === 'Pendente').length;
+      const errCount = appState.errorBank.length;
+
+      document.getElementById('nav-revisions-badge').textContent = pendingRevs;
+      document.getElementById('nav-errors-badge').textContent = errCount;
+      document.getElementById('subtab-error-count').textContent = errCount;
+
+      const mobErrDot = document.getElementById('mob-errors-dot');
+      const mobRevDot = document.getElementById('mob-rev-dot');
+      if (errCount > 0) mobErrDot.classList.remove('hidden'); else mobErrDot.classList.add('hidden');
+      if (pendingRevs > 0) mobRevDot.classList.remove('hidden'); else mobRevDot.classList.add('hidden');
+
+      // Exam info headers
+      const { concurso, banca, escala } = appState.config;
+      document.getElementById('sidebar-exam-name').textContent = concurso;
+      document.getElementById('sidebar-banca-name').textContent = `Banca: ${banca}`;
+      document.getElementById('sidebar-shift-badge').textContent = escala;
+      document.getElementById('mobile-exam-subtitle').textContent = `${concurso} • ${banca}`;
+      document.getElementById('mobile-shift-pill').textContent = escala;
+      document.getElementById('dash-exam-badge').textContent = `${concurso} • Banca ${banca}`;
+      document.getElementById('mission-shift-tip').textContent = `Escala: ${escala}`;
     }
 
-    function updateHud() {
-      const need = xpNeed(state.level);
-      const pct = Math.min(100, Math.round((state.xp / need) * 100));
-      const dng = getDungeonAt(state.px, state.py);
+    // =========================================================
+    // 1. PAINEL INICIAL & CRONÔMETRO
+    // =========================================================
+    function formatDuration(totalSecs) {
+      const hrs = Math.floor(totalSecs / 3600);
+      const mins = Math.floor((totalSecs % 3600) / 60);
+      const secs = totalSecs % 60;
+      return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
 
-      document.getElementById('hHero').textContent = `${state.name} Nv.${state.level}`;
-      document.getElementById('xpFill').style.width = `${pct}%`;
-      document.getElementById('hXp').textContent = `${state.xp} / ${need} XP`;
+    function toggleTimer() {
+      const btn = document.getElementById('btn-timer-toggle');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.innerHTML = '<i class="fa-solid fa-play"></i> Retomar';
+        btn.classList.replace('bg-amber-500', 'bg-gold-500');
+      } else {
+        timerInterval = setInterval(() => {
+          timerSeconds++;
+          document.getElementById('timer-display').textContent = formatDuration(timerSeconds);
+        }, 1000);
+        btn.innerHTML = '<i class="fa-solid fa-pause"></i> Pausar';
+        btn.classList.replace('bg-gold-500', 'bg-amber-500');
+      }
+    }
 
-      document.getElementById('hVitals').textContent = `❤️ ${state.hp}/${state.maxHp} • 🪙 ${state.coins}`;
-      document.getElementById('hScrolls').textContent = `📜 Pergaminhos: ${state.scrolls}`;
+    function saveTimerSession() {
+      const mins = Math.max(1, Math.round(timerSeconds / 60));
+      if (timerSeconds < 10) {
+        showToast('Estude pelo menos alguns segundos antes de salvar!', 'warning');
+        return;
+      }
+      appState.totalMinutesStudied += mins;
+      saveState();
+      resetTimer();
+      renderDashboard();
+      showToast(`+${mins} minutos registrados no seu tempo líquido!`);
+    }
 
-      document.getElementById('hCleared').textContent = `${state.cleared.length} / ${DUNGEONS.length}`;
-      document.getElementById('hCoord').textContent = `Grade: (${state.px}, ${state.py})`;
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 0;
+      document.getElementById('timer-display').textContent = '00:00:00';
+      const btn = document.getElementById('btn-timer-toggle');
+      btn.innerHTML = '<i class="fa-solid fa-play"></i> Iniciar';
+      btn.className = 'flex-1 py-2 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95';
+    }
 
-      document.getElementById('hPlace').textContent = dng ? dng.name.split(':')[0] : 'Reino 32-Bit';
-      document.getElementById('hLawFocus').textContent = dng ? dng.laws : '16 legislações';
+    function renderDashboard() {
+      updateGlobalBadges();
 
-      document.getElementById('btnEnter').disabled = !dng;
-      document.getElementById('worldHint').textContent = dng
-        ? `⚔️ Entrada de ${dng.name} alcançada! Clique em ENTRAR NA MASMORRA.`
-        : 'Ande com as setas até um portal de masmorra no mapa.';
+      // KPIs
+      const totalCycle = appState.cycle.length;
+      const studiedInCycle = appState.cycle.filter(c => c.completedCount > 0).length;
+      const cyclePct = totalCycle ? Math.round((studiedInCycle / totalCycle) * 100) : 0;
 
-      document.getElementById('dngList').innerHTML = DUNGEONS.map(d => {
-        const done = state.cleared.includes(d.id);
+      document.getElementById('kpi-cycle-progress').textContent = `${cyclePct}%`;
+      document.getElementById('kpi-cycle-bar').style.width = `${cyclePct}%`;
+
+      const hrs = Math.floor(appState.totalMinutesStudied / 60);
+      const mins = appState.totalMinutesStudied % 60;
+      document.getElementById('kpi-study-time').textContent = `${hrs}h ${String(mins).padStart(2, '0')}m`;
+      document.getElementById('kpi-daily-goal').textContent = `Meta diária: ${appState.config.horasDia}h`;
+
+      const pendingRevs = appState.revisions.filter(r => r.status === 'Pendente').length;
+      document.getElementById('kpi-pending-revisions').textContent = pendingRevs;
+
+      const { totalAnswered, totalCorrect } = appState.questionStats;
+      const acc = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+      document.getElementById('kpi-accuracy').textContent = `${acc}%`;
+      document.getElementById('kpi-questions-count').textContent = `${totalAnswered} questões resolvidas`;
+
+      // Missão Diária (Primeiro item do ciclo contínuo)
+      const missionCard = document.getElementById('daily-mission-card');
+      const nextBlock = appState.cycle[0];
+      if (nextBlock) {
+        missionCard.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold text-navy-900 bg-navy-900/10 px-2.5 py-1 rounded-lg">${nextBlock.materia}</span>
+            <span class="text-xs font-bold text-slate-600"><i class="fa-regular fa-clock text-gold-600 mr-1"></i> ${nextBlock.minutos} min • Prioridade ${nextBlock.prioridade}</span>
+          </div>
+          <h4 class="text-lg font-extrabold text-navy-950">${nextBlock.assunto}</h4>
+          <p class="text-xs text-slate-500 mt-1">
+            Ciclos concluídos neste bloco: <strong>${nextBlock.completedCount}x</strong> • Último estudo: ${nextBlock.lastStudied}
+          </p>
+        `;
+      } else {
+        missionCard.innerHTML = `<p class="text-sm text-slate-500">Nenhum bloco no cronograma. Adicione matérias na aba Cronograma.</p>`;
+      }
+
+      // Principais Dificuldades (Banco de Erros)
+      const diffList = document.getElementById('dashboard-difficulties-list');
+      if (appState.errorBank.length === 0) {
+        diffList.innerHTML = `
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+            <i class="fa-solid fa-circle-check mr-1"></i> Nenhum erro pendente registrado! Continue resolvendo questões.
+          </div>
+        `;
+      } else {
+        diffList.innerHTML = appState.errorBank.slice(0, 3).map(err => `
+          <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200/80">
+            <div class="flex items-center justify-between text-[11px] font-bold text-rose-700">
+              <span class="truncate">${err.materia}</span>
+              <span class="bg-rose-600 text-white px-2 py-0.5 rounded-full shrink-0">${err.errorCount}x erro</span>
+            </div>
+            <div class="text-xs font-bold text-navy-900 mt-1 truncate">${err.assunto}</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Motivo: ${err.motivo}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openStudyFromMission() {
+      const nextBlock = appState.cycle[0];
+      if (!nextBlock) return;
+      currentStudyFilter = nextBlock.materia;
+      switchTab('estudos');
+    }
+
+    function completeCurrentMission() {
+      if (appState.cycle.length === 0) return;
+      completeCycleBlock(appState.cycle[0].id);
+      renderDashboard();
+    }
+
+    // =========================================================
+    // 2. CRONOGRAMA INTELIGENTE (CICLO CONTÍNUO + REVISÕES AUTO)
+    // =========================================================
+    function toggleCycleForm() {
+      document.getElementById('form-add-cycle').classList.toggle('hidden');
+    }
+
+    function addCycleItem(e) {
+      e.preventDefault();
+      const materia = document.getElementById('cycle-materia').value;
+      const assunto = document.getElementById('cycle-assunto').value.trim();
+      const minutos = parseInt(document.getElementById('cycle-minutos').value, 10) || 60;
+      const prioridade = document.getElementById('cycle-prioridade').value;
+
+      appState.cycle.push({
+        id: 'c_' + Date.now(),
+        materia,
+        assunto,
+        minutos,
+        prioridade,
+        completedCount: 0,
+        lastStudied: 'Pendente'
+      });
+
+      saveState();
+      e.target.reset();
+      toggleCycleForm();
+      renderCycle();
+      showToast('Novo bloco adicionado ao ciclo contínuo!');
+    }
+
+    function completeCycleBlock(id) {
+      const idx = appState.cycle.findIndex(item => item.id === id);
+      if (idx === -1) return;
+
+      const block = appState.cycle[idx];
+      block.completedCount += 1;
+      block.lastStudied = new Date().toLocaleDateString('pt-BR');
+      appState.totalMinutesStudied += block.minutos;
+
+      // Rotaciona o bloco concluído para o final do ciclo contínuo
+      appState.cycle.splice(idx, 1);
+      appState.cycle.push(block);
+
+      // INTEGRAÇÃO AUTOMÁTICA: Agenda revisões D+1, D+3, D+7, D+15 e D+30
+      scheduleSpacedRevisions(block.materia, block.assunto);
+
+      saveState();
+      renderCycle();
+      showToast(`Bloco concluído! +${block.minutos}m registrados e 5 revisões (D+1 a D+30) agendadas!`);
+    }
+
+    function scheduleSpacedRevisions(materia, assunto) {
+      const intervals = [1, 3, 7, 15, 30];
+      const today = new Date();
+
+      intervals.forEach(days => {
+        const targetDate = new Date(today);
+        targetDate.setDate(today.getDate() + days);
+        const dateStr = targetDate.toISOString().split('T')[0];
+
+        appState.revisions.unshift({
+          id: `rev_${Date.now()}_${days}_${Math.random().toString(36).substr(2, 4)}`,
+          materia,
+          assunto,
+          stage: `D+${days}`,
+          dueDate: dateStr,
+          status: 'Pendente'
+        });
+      });
+    }
+
+    function reorganizeDelayedTasks() {
+      if (appState.cycle.length < 2) return;
+      // Move o primeiro item atrasado para o final da fila sem perder progresso
+      const postponed = appState.cycle.shift();
+      appState.cycle.push(postponed);
+      saveState();
+      renderCycle();
+      showToast(`"${postponed.assunto}" reorganizado para o próximo turno da escala!`, 'warning');
+    }
+
+    function removeCycleItem(id) {
+      appState.cycle = appState.cycle.filter(item => item.id !== id);
+      saveState();
+      renderCycle();
+      showToast('Bloco removido do ciclo.', 'warning');
+    }
+
+    function renderCycle() {
+      const container = document.getElementById('cycle-list');
+      if (appState.cycle.length === 0) {
+        container.innerHTML = `<div class="bg-white p-8 rounded-2xl text-center text-slate-500 text-sm">Seu ciclo está vazio. Clique em "Adicionar Bloco" acima.</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.cycle.map((item, index) => {
+        const isNext = index === 0;
         return `
-          <div class="dng-item">
-            ${done ? '✅' : '⚔️'} <b>${d.name}</b> (${getQuestions(d).length}q)<br>
-            Coord: (${d.x}, ${d.y}) • ${d.laws}
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border ${isNext ? 'border-gold-500 ring-2 ring-gold-500/20' : 'border-slate-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition">
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-xl ${isNext ? 'bg-gold-500 text-navy-950 font-black' : 'bg-navy-900 text-white font-bold'} flex items-center justify-center text-sm shrink-0">
+                ${index + 1}º
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  ${isNext ? '<span class="text-[10px] font-black uppercase bg-gold-100 text-gold-600 px-2 py-0.5 rounded-full border border-gold-500/30">Próximo da Fila</span>' : ''}
+                  <span class="text-xs font-bold text-navy-800">${item.materia}</span>
+                  <span class="text-[11px] text-slate-400">• ${item.minutos} min</span>
+                </div>
+                <h4 class="font-extrabold text-base text-slate-900 mt-0.5">${item.assunto}</h4>
+                <div class="text-xs text-slate-500 mt-1">
+                  Prioridade: <strong>${item.prioridade}</strong> • Ciclos concluídos: <strong>${item.completedCount}x</strong> • Último: ${item.lastStudied}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 self-end sm:self-center">
+              <button onclick="completeCycleBlock('${item.id}')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                <i class="fa-solid fa-check"></i> Concluir Estudo
+              </button>
+              <button onclick="removeCycleItem('${item.id}')" class="p-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition" title="Remover">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
           </div>
         `;
       }).join('');
     }
 
-    function drawPixelMatrix(ctx, matrix, palette, ox, oy, pxSize) {
-      for (let r = 0; r < matrix.length; r++) {
-        for (let c = 0; c < matrix[r].length; c++) {
-          const ch = matrix[r][c];
-          if (ch === '.' || !palette[ch]) continue;
-          ctx.fillStyle = palette[ch];
-          ctx.fillRect(ox + c * pxSize, oy + r * pxSize, pxSize, pxSize);
-        }
-      }
+    // =========================================================
+    // 3. SALA DE ESTUDOS & MÓDULO DE LEGISLAÇÃO
+    // =========================================================
+    function toggleStudyForm() {
+      document.getElementById('form-add-study').classList.toggle('hidden');
     }
 
-    // Sprites sombreados com destaque (estética 32-bit)
-    const KNIGHT_32 = [
-      '.....KKKKKK.....',
-      '....KHHYYYYK....',
-      '...KHHYYYYYYK...',
-      '...KYYKSSKYYK...',
-      '....KSSSSSSK....',
-      '...KSSLLLLSSK...',
-      '..KWWKRRRRKWWK..',
-      '.KWWKRRHHHRKWWK.',
-      '.KWK.KRRRRK.KWK.',
-      '.....KRRRRK.....',
-      '.....KDDDDK.....',
-      '....KDD..DDK....',
-      '....KDD..DDK....',
-      '...KKK....KKK...'
-    ];
-
-    const MAGE_32 = [
-      '......KKKK......',
-      '.....KHHMMK.....',
-      '....KHHMMMMK....',
-      '...KHHMMMMMMK...',
-      '..KKKKKKKKKKKK..',
-      '....KSSSSSSK....',
-      '...KMMKSSKMMK...',
-      '..KMMKMMHHMMK...',
-      '..KM.KMMMMK.MK..',
-      '.....KMMMMK.....',
-      '.....KDDDDK.....',
-      '....KDD..DDK....',
-      '...KKK....KKK...'
-    ];
-
-    const CLERIC_32 = [
-      '.....KKKKKK.....',
-      '....KHHHHHHK....',
-      '....KSSSSSSK....',
-      '...KWWWWWWWWK...',
-      '..KWWKYYYYKWWK..',
-      '..KWKYYHHYYKWK..',
-      '.....KWWWWK.....',
-      '.....KWWWWK.....',
-      '.....KDDDDK.....',
-      '....KDD..DDK....',
-      '...KKK....KKK...'
-    ];
-
-    const PORTRAIT_32 = [
-      '....KKKKKKKKKKKK....',
-      '..KKKHHBBBBBBHHKKK..',
-      '.KKHHBBBBBBBBBBHHKK.',
-      '.KKBBKKKSSSSKKKBBKK.',
-      '.KKSSSSSSSSSSSSSSKK.',
-      '..KSSSKKSSSSKKSSSK..',
-      '..KSSSSSSSSSSSSSSK..',
-      '..KSSSRRRRRRRRSSSK..',
-      '...SSSSSSSSSSSSSS...',
-      '..KBBBBBBBBBBBBBBK..',
-      '.KKHHYYYYYYYYYYHHKK.',
-      'KKKBBBBBBBBBBBBBBKKK'
-    ];
-
-    const PORTRAIT_PALETTE_32 = {
-      K: '#171009',
-      H: '#fde68a',
-      B: '#475569',
-      S: '#f1c294',
-      R: '#991b1b',
-      Y: '#f5b700'
-    };
-
-    const ISO_OX = 375;
-    const ISO_OY = 78;
-    const TILE_W = 56;
-    const TILE_H = 28;
-    const ELEV_H = 12;
-
-    function toIso(gx, gy, elev) {
-      return {
-        x: ISO_OX + (gx - gy) * (TILE_W / 2),
-        y: ISO_OY + (gx + gy) * (TILE_H / 2) - elev * ELEV_H
+    function addStudyContent(e) {
+      e.preventDefault();
+      const newContent = {
+        id: 's_' + Date.now(),
+        materia: document.getElementById('study-materia').value,
+        assunto: document.getElementById('study-assunto').value.trim(),
+        subassunto: document.getElementById('study-subassunto').value.trim(),
+        teoria: document.getElementById('study-teoria').value.trim(),
+        resumo: document.getElementById('study-resumo').value.trim(),
+        bizu: document.getElementById('study-bizu').value.trim(),
+        link: document.getElementById('study-link').value.trim()
       };
+
+      appState.studyContents.unshift(newContent);
+      saveState();
+      e.target.reset();
+      toggleStudyForm();
+      renderStudyRoom();
+      showToast('Conteúdo / Artigo cadastrado na Sala de Estudos!');
     }
 
-    function drawCastle32(ctx) {
-      // Gradiente atmosférico na muralha e torre 32-bit
-      const wallGrad = ctx.createLinearGradient(16, 12, 160, 200);
-      wallGrad.addColorStop(0, '#7c8ba6');
-      wallGrad.addColorStop(1, '#3b465c');
-      ctx.fillStyle = wallGrad;
-      ctx.fillRect(16, 22, 134, 178);
+    function renderStudyRoom() {
+      const materias = ['TODAS', ...new Set(appState.studyContents.map(s => s.materia))];
+      const filtersEl = document.getElementById('study-filters');
 
-      ctx.fillStyle = '#475569';
-      ctx.fillRect(114, 42, 46, 158);
+      filtersEl.innerHTML = materias.map(mat => {
+        const active = currentStudyFilter === mat;
+        return `
+          <button onclick="setStudyFilter('${mat}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${active ? 'bg-navy-900 text-gold-400 shadow' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
+            ${mat === 'TODAS' ? 'Todas as Disciplinas' : mat}
+          </button>
+        `;
+      }).join('');
 
-      // Facho de luz suave vindo do alto
-      const lightRay = ctx.createLinearGradient(120, 0, 340, 260);
-      lightRay.addColorStop(0, 'rgba(253, 224, 71, 0.14)');
-      lightRay.addColorStop(1, 'rgba(253, 224, 71, 0)');
-      ctx.fillStyle = lightRay;
-      ctx.beginPath();
-      ctx.moveTo(110, 0);
-      ctx.lineTo(250, 0);
-      ctx.lineTo(420, 270);
-      ctx.lineTo(140, 270);
-      ctx.closePath();
-      ctx.fill();
+      const filtered = currentStudyFilter === 'TODAS'
+        ? appState.studyContents
+        : appState.studyContents.filter(s => s.materia === currentStudyFilter);
 
-      // Ameias com destaque superior
-      for (let x = 16; x < 154; x += 22) {
-        ctx.fillStyle = '#9fb0cc';
-        ctx.fillRect(x, 12, 12, 5);
-        ctx.fillStyle = '#64748b';
-        ctx.fillRect(x, 17, 12, 7);
+      const grid = document.getElementById('study-cards-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-2 bg-white p-8 rounded-2xl text-center text-sm text-slate-500">Nenhum material encontrado para este filtro.</div>`;
+        return;
       }
 
-      // Janelas com profundidade
-      for (let row = 0; row < 2; row++) {
-        for (let col = 0; col < 2; col++) {
-          const jx = 42 + col * 36;
-          const jy = 56 + row * 48;
-          ctx.fillStyle = '#141c2b';
-          ctx.fillRect(jx, jy, 12, 22);
-          ctx.fillStyle = '#f59e0b';
-          ctx.fillRect(jx + 4, jy + 8, 4, 8);
-        }
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:border-gold-500 transition flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-extrabold text-navy-900 bg-slate-100 px-2.5 py-1 rounded-lg">${item.materia}</span>
+              <span class="text-[11px] font-semibold text-gold-600"><i class="fa-solid fa-scale-balanced mr-1"></i> ${item.subassunto}</span>
+            </div>
+            <h3 class="font-extrabold text-base text-navy-950">${item.assunto}</h3>
+            <p class="text-xs text-slate-600 mt-2 line-clamp-3 leading-relaxed">${item.resumo}</p>
+
+            <!-- Destaque Bizu -->
+            <div class="mt-3 p-3 rounded-xl bg-gold-100/70 border border-gold-500/30 text-xs text-navy-950">
+              <span class="font-extrabold text-gold-600 block mb-0.5"><i class="fa-solid fa-lightbulb mr-1"></i> BIZU DE PROVA:</span>
+              ${item.bizu}
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button onclick="openStudyModal('${item.id}')" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
+              Ler Completo
+            </button>
+            <button onclick="createFlashcardFromStudy('${item.id}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-gold-100 text-navy-900 text-xs font-bold transition" title="Gerar Flashcard deste assunto">
+              <i class="fa-solid fa-clone text-gold-600 mr-1"></i> + Flashcard
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setStudyFilter(mat) {
+      currentStudyFilter = mat;
+      renderStudyRoom();
+    }
+
+    function openStudyModal(id) {
+      const item = appState.studyContents.find(s => s.id === id);
+      if (!item) return;
+
+      document.getElementById('modal-study-materia').textContent = `${item.materia} • ${item.subassunto}`;
+      document.getElementById('modal-study-title').textContent = item.assunto;
+
+      document.getElementById('modal-study-body').innerHTML = `
+        <div class="space-y-4 text-sm">
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="font-extrabold text-navy-900 text-xs uppercase tracking-wider mb-1.5">
+              <i class="fa-solid fa-book text-gold-600 mr-1"></i> Teoria / Texto Legal
+            </h4>
+            <p class="text-slate-700 leading-relaxed whitespace-pre-line">${item.teoria}</p>
+          </div>
+
+          <div class="bg-blue-50/60 p-4 rounded-xl border border-blue-200">
+            <h4 class="font-extrabold text-navy-900 text-xs uppercase tracking-wider mb-1.5">
+              <i class="fa-solid fa-bullseye text-blue-600 mr-1"></i> Resumo & Informação Central
+            </h4>
+            <p class="text-slate-800 leading-relaxed">${item.resumo}</p>
+          </div>
+
+          <div class="bg-gold-100 p-4 rounded-xl border border-gold-500/40">
+            <h4 class="font-extrabold text-navy-950 text-xs uppercase tracking-wider mb-1">
+              <i class="fa-solid fa-bolt text-gold-600 mr-1"></i> Bizu para Decorar
+            </h4>
+            <p class="text-navy-950 font-semibold">${item.bizu}</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Abrir Lei Oficial (Planalto)</a>` : '<span></span>'}
+            <button onclick="createFlashcardFromStudy('${item.id}'); closeStudyModal();" class="px-4 py-2.5 rounded-xl bg-gold-500 text-navy-950 text-xs font-extrabold shadow">
+              <i class="fa-solid fa-plus mr-1"></i> Gerar Flashcard deste Conteúdo
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('study-modal').classList.remove('hidden');
+    }
+
+    function closeStudyModal() {
+      document.getElementById('study-modal').classList.add('hidden');
+    }
+
+    function createFlashcardFromStudy(id) {
+      const item = appState.studyContents.find(s => s.id === id);
+      if (!item) return;
+
+      appState.flashcards.unshift({
+        id: 'fc_' + Date.now(),
+        materia: item.materia,
+        front: `[${item.subassunto}] ${item.assunto}: Qual o ponto central e bizu?`,
+        back: `${item.resumo} | BIZU: ${item.bizu}`,
+        level: 'Médio'
+      });
+      saveState();
+      showToast('Flashcard gerado automaticamente a partir do material!');
+    }
+
+    // =========================================================
+    // 4. CENTRAL DE QUESTÕES & BANCO DE ERROS INTEGRADO
+    // =========================================================
+    function switchQuestionSubtab(sub) {
+      const btnPraticar = document.getElementById('subtab-btn-praticar');
+      const btnErros = document.getElementById('subtab-btn-erros');
+      const secPraticar = document.getElementById('subtab-praticar');
+      const secErros = document.getElementById('subtab-erros');
+
+      if (sub === 'praticar') {
+        btnPraticar.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-navy-900 text-white shadow transition';
+        btnErros.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-navy-900 transition flex items-center gap-1.5';
+        secPraticar.classList.remove('hidden');
+        secErros.classList.add('hidden');
+        renderCurrentQuestion(currentQuestionIndex);
+      } else {
+        btnErros.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-rose-600 text-white shadow transition flex items-center gap-1.5';
+        btnPraticar.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-navy-900 transition';
+        secErros.classList.remove('hidden');
+        secPraticar.classList.add('hidden');
+        renderErrorBank();
+      }
+    }
+
+    function toggleNewQuestionForm() {
+      document.getElementById('form-add-question').classList.toggle('hidden');
+    }
+
+    function addNewQuestion(e) {
+      e.preventDefault();
+      const newQ = {
+        id: 'q_' + Date.now(),
+        materia: document.getElementById('nq-materia').value,
+        assunto: document.getElementById('nq-assunto').value.trim(),
+        banca: document.getElementById('nq-banca').value.trim(),
+        enunciado: document.getElementById('nq-enunciado').value.trim(),
+        alternativas: [
+          document.getElementById('nq-alt-a').value.trim(),
+          document.getElementById('nq-alt-b').value.trim(),
+          document.getElementById('nq-alt-c').value.trim(),
+          document.getElementById('nq-alt-d').value.trim()
+        ],
+        correta: parseInt(document.getElementById('nq-correta').value, 10),
+        comentario: document.getElementById('nq-comentario').value.trim()
+      };
+
+      appState.questions.unshift(newQ);
+      saveState();
+      e.target.reset();
+      toggleNewQuestionForm();
+      renderCurrentQuestion(0);
+      showToast('Nova questão cadastrada no banco!');
+    }
+
+    function getFilteredQuestions() {
+      const mat = document.getElementById('filter-question-materia').value;
+      if (mat === 'TODAS') return appState.questions;
+      return appState.questions.filter(q => q.materia === mat);
+    }
+
+    function renderCurrentQuestion(index) {
+      const list = getFilteredQuestions();
+      const stage = document.getElementById('question-stage');
+      const badge = document.getElementById('question-counter-badge');
+
+      if (list.length === 0) {
+        badge.textContent = '0 questões';
+        stage.innerHTML = `<p class="text-center text-sm text-slate-500 py-8">Nenhuma questão cadastrada para esta matéria ainda.</p>`;
+        return;
       }
 
-      // Telhado azul sombreado
-      ctx.fillStyle = '#1e3a8a';
-      ctx.beginPath();
-      ctx.moveTo(108, 42);
-      ctx.lineTo(137, 13);
-      ctx.lineTo(166, 42);
-      ctx.closePath();
-      ctx.fill();
+      if (index >= list.length) index = 0;
+      if (index < 0) index = list.length - 1;
+      currentQuestionIndex = index;
+      selectedOptionIndex = null;
+
+      const q = list[index];
+      badge.textContent = `Questão ${index + 1} de ${list.length}`;
+
+      const letters = ['A', 'B', 'C', 'D'];
+
+      stage.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-gold-400 text-xs font-extrabold">${q.banca}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-navy-900 text-xs font-bold">${q.materia}</span>
+          </div>
+          <span class="text-xs font-semibold text-slate-500">${q.assunto}</span>
+        </div>
+
+        <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">${q.enunciado}</p>
+
+        <!-- Alternativas -->
+        <div id="question-options" class="space-y-2.5">
+          ${q.alternativas.map((alt, idx) => `
+            <button type="button" onclick="selectOption(${idx})" id="opt-btn-${idx}" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-navy-900 hover:bg-slate-50 transition flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-slate-100 text-navy-900 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[idx]}</span>
+              <span class="text-xs sm:text-sm text-slate-800">${alt}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Classificação de Confiança -->
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <span class="block text-[11px] font-extrabold uppercase text-slate-500 mb-2">Nível de Confiança na Resposta:</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            ${['Acerto Seguro', 'Dúvida', 'Chute', 'Erro'].map(conf => `
+              <button type="button" onclick="setConfidence('${conf}')" class="conf-btn py-2 px-3 rounded-lg text-xs font-bold border transition ${selectedConfidence === conf ? 'bg-navy-900 text-gold-400 border-navy-900' : 'bg-white text-slate-600 border-slate-200'}">
+                ${conf}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Ações -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div class="flex gap-2">
+            <button type="button" onclick="renderCurrentQuestion(${index - 1})" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+              <i class="fa-solid fa-chevron-left"></i> Anterior
+            </button>
+            <button type="button" onclick="renderCurrentQuestion(${index + 1})" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+              Próxima <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+          <button type="button" id="btn-submit-answer" onclick="submitAnswer('${q.id}')" class="px-6 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs shadow-md transition">
+            Responder & Corrigir
+          </button>
+        </div>
+
+        <!-- Box de Gabarito Comentado -->
+        <div id="answer-feedback-box" class="hidden rounded-2xl p-4 border"></div>
+      `;
     }
 
-    function drawIsoTile32(ctx, gx, gy, elev) {
-      const { x, y } = toIso(gx, gy, elev);
-      const hw = TILE_W / 2;
-      const hh = TILE_H / 2;
-      const depth = elev === 0 ? 9 : elev * ELEV_H + 14;
-
-      // Face esquerda sombreada
-      ctx.beginPath();
-      ctx.moveTo(x - hw, y);
-      ctx.lineTo(x, y + hh);
-      ctx.lineTo(x, y + hh + depth);
-      ctx.lineTo(x - hw, y + depth);
-      ctx.closePath();
-      ctx.fillStyle = elev === 0 ? '#112942' : elev === 2 ? '#64748b' : '#4a6d37';
-      ctx.fill();
-      ctx.strokeStyle = '#0a0e17';
-      ctx.stroke();
-
-      // Face direita ainda mais escura para volume 32-bit
-      ctx.beginPath();
-      ctx.moveTo(x + hw, y);
-      ctx.lineTo(x, y + hh);
-      ctx.lineTo(x, y + hh + depth);
-      ctx.lineTo(x + hw, y + depth);
-      ctx.closePath();
-      ctx.fillStyle = elev === 0 ? '#091829' : elev === 2 ? '#3b4456' : '#314b24';
-      ctx.fill();
-      ctx.strokeStyle = '#0a0e17';
-      ctx.stroke();
-
-      // Topo com gradiente de terreno
-      ctx.beginPath();
-      ctx.moveTo(x, y - hh);
-      ctx.lineTo(x + hw, y);
-      ctx.lineTo(x, y + hh);
-      ctx.lineTo(x - hw, y);
-      ctx.closePath();
-
-      if (elev === 0) ctx.fillStyle = '#1d4ed8';
-      else if (elev === 2) ctx.fillStyle = (gx + gy) % 2 === 0 ? '#9aa8bd' : '#8593a8';
-      else if (elev === 3) ctx.fillStyle = '#64748b';
-      else ctx.fillStyle = (gx + gy) % 2 === 0 ? '#5b9234' : '#4e802c';
-
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(0,0,0,0.35)';
-      ctx.stroke();
-    }
-
-    function drawSpeechScroll32(ctx, speaker, text) {
-      const bx = 178;
-      const by = 14;
-      const bw = 462;
-      const bh = 76;
-
-      ctx.fillStyle = 'rgba(0,0,0,0.6)';
-      ctx.fillRect(bx + 4, by + 4, bw, bh);
-
-      const pGrad = ctx.createLinearGradient(bx, by, bx, by + bh);
-      pGrad.addColorStop(0, '#f2e4b8');
-      pGrad.addColorStop(1, '#d8c28a');
-      ctx.fillStyle = pGrad;
-      ctx.fillRect(bx, by, bw, bh);
-      ctx.strokeStyle = '#4a351e';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(bx, by, bw, bh);
-      ctx.lineWidth = 1;
-
-      ctx.fillStyle = '#d8c28a';
-      ctx.beginPath();
-      ctx.moveTo(bx + 62, by + bh);
-      ctx.lineTo(bx + 78, by + bh);
-      ctx.lineTo(bx + 66, by + bh + 12);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = '#c2aa70';
-      ctx.fillRect(bx + bw - 72, by + 8, 62, 60);
-      ctx.strokeStyle = '#4a351e';
-      ctx.strokeRect(bx + bw - 72, by + 8, 62, 60);
-      drawPixelMatrix(ctx, PORTRAIT_32, PORTRAIT_PALETTE_32, bx + bw - 68, by + 12, 2.7);
-
-      ctx.fillStyle = '#9a3412';
-      ctx.font = 'bold 11px "Silkscreen", monospace';
-      ctx.fillText(speaker, bx + 12, by + 20);
-
-      ctx.fillStyle = '#22160a';
-      ctx.font = '11px "Silkscreen", monospace';
-      const words = text.split(' ');
-      let line = '';
-      let ly = by + 37;
-      for (const w of words) {
-        const test = line ? line + ' ' + w : w;
-        if (ctx.measureText(test).width > bw - 96) {
-          ctx.fillText(line, bx + 12, ly);
-          line = w;
-          ly += 14;
+    function selectOption(idx) {
+      selectedOptionIndex = idx;
+      document.querySelectorAll('#question-options button').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-navy-900 bg-navy-900/5 transition flex items-start gap-3';
         } else {
-          line = test;
+          btn.className = 'w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-navy-900 hover:bg-slate-50 transition flex items-start gap-3';
         }
-      }
-      if (line) ctx.fillText(line, bx + 12, ly);
+      });
     }
 
-    function renderWorld() {
-      const ctx = document.getElementById('isoCanvas').getContext('2d');
-      ctx.clearRect(0, 0, 660, 400);
-
-      const sky = ctx.createLinearGradient(0, 0, 0, 400);
-      sky.addColorStop(0, '#131d33');
-      sky.addColorStop(0.65, '#1d2b47');
-      sky.addColorStop(1, '#090e18');
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, 660, 400);
-
-      drawCastle32(ctx);
-
-      const drawList = [];
-      for (let y = 0; y < GRID_ROWS; y++) {
-        for (let x = 0; x < GRID_COLS; x++) {
-          drawList.push({ kind: 'tile', x, y, elev: ELEV_MAP[y][x], depth: x + y });
+    function setConfidence(conf) {
+      selectedConfidence = conf;
+      document.querySelectorAll('.conf-btn').forEach(btn => {
+        if (btn.textContent.trim() === conf) {
+          btn.className = 'conf-btn py-2 px-3 rounded-lg text-xs font-bold border transition bg-navy-900 text-gold-400 border-navy-900';
+        } else {
+          btn.className = 'conf-btn py-2 px-3 rounded-lg text-xs font-bold border transition bg-white text-slate-600 border-slate-200';
         }
+      });
+    }
+
+    function submitAnswer(questionId) {
+      if (selectedOptionIndex === null) {
+        showToast('Selecione uma alternativa (A, B, C ou D) primeiro!', 'warning');
+        return;
       }
 
-      DUNGEONS.forEach(d => {
-        const done = state.cleared.includes(d.id);
-        drawList.push({
-          kind: 'portal',
-          x: d.x,
-          y: d.y,
-          elev: ELEV_MAP[d.y][d.x],
-          color: done ? '#22c55e' : '#ef4444',
-          depth: d.x + d.y + 0.25
+      const q = appState.questions.find(item => item.id === questionId);
+      if (!q) return;
+
+      const isCorrect = selectedOptionIndex === q.correta;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      // Atualiza estatísticas gerais e por matéria
+      appState.questionStats.totalAnswered += 1;
+      if (isCorrect) appState.questionStats.totalCorrect += 1;
+
+      if (!appState.questionStats.bySubject[q.materia]) {
+        appState.questionStats.bySubject[q.materia] = { answered: 0, correct: 0 };
+      }
+      appState.questionStats.bySubject[q.materia].answered += 1;
+      if (isCorrect) appState.questionStats.bySubject[q.materia].correct += 1;
+
+      // Destaca alternativas
+      document.querySelectorAll('#question-options button').forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correta) {
+          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 flex items-start gap-3';
+        } else if (idx === selectedOptionIndex && !isCorrect) {
+          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-rose-600 bg-rose-50 flex items-start gap-3';
+        }
+      });
+
+      // INTEGRAÇÃO BANCO DE ERROS: Se errou OU marcou Chute/Dúvida
+      let sentToErrorBank = false;
+      if (!isCorrect || selectedConfidence === 'Chute' || selectedConfidence === 'Dúvida') {
+        sentToErrorBank = true;
+        registerInErrorBank(q, selectedOptionIndex, isCorrect ? `Acerto com ${selectedConfidence}` : 'Não sabia / Interpretação');
+      }
+
+      saveState();
+
+      const feedbackBox = document.getElementById('answer-feedback-box');
+      feedbackBox.classList.remove('hidden');
+      feedbackBox.className = `rounded-2xl p-4 border ${isCorrect ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-rose-50 border-rose-300 text-rose-950'}`;
+
+      feedbackBox.innerHTML = `
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="font-black text-sm">
+            ${isCorrect ? '<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Resposta Correta!' : `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> Resposta Incorreta! Gabarito: ${letters[q.correta]}`}
+          </span>
+          ${sentToErrorBank ? '<span class="text-[11px] font-bold bg-rose-600 text-white px-2.5 py-0.5 rounded-full">Enviada ao Banco de Erros</span>' : ''}
+        </div>
+        <p class="text-xs leading-relaxed mt-1"><strong>Comentário:</strong> ${q.comentario}</p>
+      `;
+
+      document.getElementById('btn-submit-answer').disabled = true;
+      document.getElementById('btn-submit-answer').classList.add('opacity-50');
+    }
+
+    function registerInErrorBank(question, chosenIdx, defaultMotivo) {
+      const existing = appState.errorBank.find(e => e.questionId === question.id);
+      if (existing) {
+        existing.errorCount += 1;
+        existing.chosenText = question.alternativas[chosenIdx];
+      } else {
+        appState.errorBank.unshift({
+          id: 'err_' + Date.now(),
+          questionId: question.id,
+          materia: question.materia,
+          assunto: question.assunto,
+          enunciado: question.enunciado,
+          chosenText: question.alternativas[chosenIdx],
+          correctText: question.alternativas[question.correta],
+          comentario: question.comentario,
+          motivo: defaultMotivo,
+          errorCount: 1
+        });
+      }
+    }
+
+    function updateErrorMotivo(errId, newMotivo) {
+      const item = appState.errorBank.find(e => e.id === errId);
+      if (item) {
+        item.motivo = newMotivo;
+        saveState();
+        showToast('Motivo do erro atualizado!');
+      }
+    }
+
+    function transformErrorToStudy(errId) {
+      const item = appState.errorBank.find(e => e.id === errId);
+      if (!item) return;
+
+      // Gera Flashcard + Revisão D+1
+      appState.flashcards.unshift({
+        id: 'fc_err_' + Date.now(),
+        materia: item.materia,
+        front: `[CADERNO DE ERROS] ${item.enunciado}`,
+        back: `CORRETO: ${item.correctText} | ${item.comentario}`,
+        level: 'Difícil'
+      });
+
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      appState.revisions.unshift({
+        id: 'rev_err_' + Date.now(),
+        materia: item.materia,
+        assunto: `Reforço de Erro: ${item.assunto}`,
+        stage: 'D+1',
+        dueDate: tomorrow.toISOString().split('T')[0],
+        status: 'Pendente'
+      });
+
+      saveState();
+      showToast('Erro transformado em Flashcard + Revisão D+1!');
+    }
+
+    function generateRevisionsFromAllErrors() {
+      if (appState.errorBank.length === 0) {
+        showToast('Seu Banco de Erros está limpo!', 'warning');
+        return;
+      }
+      const todayStr = new Date().toISOString().split('T')[0];
+      appState.errorBank.forEach(err => {
+        appState.revisions.unshift({
+          id: 'rev_bulk_' + Date.now() + Math.random().toString(36).substr(2, 3),
+          materia: err.materia,
+          assunto: `Treino de Erro: ${err.assunto}`,
+          stage: 'D+1',
+          dueDate: todayStr,
+          status: 'Pendente'
         });
       });
-
-      drawList.push({
-        kind: 'hero',
-        x: state.px,
-        y: state.py,
-        elev: ELEV_MAP[state.py][state.px],
-        depth: state.px + state.py + 0.45
-      });
-
-      drawList.sort((a, b) => a.depth - b.depth);
-
-      drawList.forEach(item => {
-        if (item.kind === 'tile') {
-          drawIsoTile32(ctx, item.x, item.y, item.elev);
-        } else if (item.kind === 'portal') {
-          const { x, y } = toIso(item.x, item.y, item.elev);
-          ctx.fillStyle = 'rgba(0,0,0,0.45)';
-          ctx.beginPath();
-          ctx.ellipse(x, y + 2, 11, 5, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = item.color;
-          ctx.fillRect(x - 7, y - 22, 14, 16);
-          ctx.fillStyle = '#fef08a';
-          ctx.fillRect(x - 3, y - 18, 6, 8);
-        } else {
-          const { x, y } = toIso(item.x, item.y, item.elev);
-          ctx.fillStyle = 'rgba(0,0,0,0.45)';
-          ctx.beginPath();
-          ctx.ellipse(x, y + 2, 12, 5, 0, 0, Math.PI * 2);
-          ctx.fill();
-          drawPixelMatrix(ctx, KNIGHT_32, {
-            K: '#0f172a', H: '#fde68a', Y: '#f5b700', S: '#f3c69f', L: '#d97706', W: '#e2e8f0', R: '#2563eb', D: '#1e293b'
-          }, x - 16, y - 28, 2);
-        }
-      });
-
-      // Chuva atmosférica 32-bit
-      ctx.strokeStyle = 'rgba(186, 230, 253, 0.26)';
-      for (let i = 0; i < 44; i++) {
-        const rx = ((i * 79 + animFrame * 13) % 650) + 5;
-        const ry = ((i * 53 + animFrame * 21) % 385) + 8;
-        ctx.beginPath();
-        ctx.moveTo(rx, ry);
-        ctx.lineTo(rx - 3, ry + 10);
-        ctx.stroke();
-      }
-
-      const curDng = getDungeonAt(state.px, state.py);
-      const speaker = curDng ? curDng.speaker : 'Comandante da Lei';
-      const speech = curDng
-        ? curDng.speech
-        : 'Ande pelas trilhas e degraus até um portal de masmorra para enfrentar os guardiões das 16 leis.';
-      drawSpeechScroll32(ctx, speaker, speech);
-
-      const rctx = document.getElementById('radarCanvas').getContext('2d');
-      rctx.clearRect(0, 0, 248, 158);
-      rctx.fillStyle = '#090e16';
-      rctx.fillRect(0, 0, 248, 158);
-      const sx = 248 / GRID_COLS;
-      const sy = 158 / GRID_ROWS;
-      for (let y = 0; y < GRID_ROWS; y++) {
-        for (let x = 0; x < GRID_COLS; x++) {
-          const el = ELEV_MAP[y][x];
-          rctx.fillStyle = el === 0 ? '#172554' : el === 2 ? '#475569' : '#1e3a29';
-          rctx.fillRect(x * sx + 1, y * sy + 1, sx - 2, sy - 2);
-        }
-      }
-      DUNGEONS.forEach(d => {
-        rctx.fillStyle = state.cleared.includes(d.id) ? '#22c55e' : '#ef4444';
-        rctx.fillRect(d.x * sx + 4, d.y * sy + 4, sx - 8, sy - 8);
-      });
-      rctx.fillStyle = '#f5b700';
-      rctx.fillRect(state.px * sx + 5, state.py * sy + 5, sx - 10, sy - 10);
+      saveState();
+      showToast(`${appState.errorBank.length} revisões de reforço agendadas para hoje!`);
     }
 
-    function moveHero(dx, dy) {
-      if (battle) return;
-      const nx = state.px + dx;
-      const ny = state.py + dy;
-      if (nx < 0 || nx >= GRID_COLS || ny < 0 || ny >= GRID_ROWS) return;
-      const targetElev = ELEV_MAP[ny][nx];
-      const curElev = ELEV_MAP[state.py][state.px];
-      if (targetElev === 0 || targetElev === 3 || Math.abs(targetElev - curElev) > 1) {
-        document.getElementById('worldHint').textContent = '⛔ Desnível alto ou área bloqueada. Siga pela trilha ou degraus.';
-        return;
-      }
-      state.px = nx;
-      state.py = ny;
-      animFrame += 1;
-      save();
-      updateHud();
-      renderWorld();
+    function removeErrorItem(errId) {
+      appState.errorBank = appState.errorBank.filter(e => e.id !== errId);
+      saveState();
+      renderErrorBank();
+      showToast('Erro marcado como superado e removido!', 'success');
     }
 
-    function drawParty32(ctx, lungeOffset) {
-      const ox = 488 + lungeOffset;
-      const oy = 120;
-
-      // Sombra sob o grupo
-      ctx.fillStyle = 'rgba(0,0,0,0.45)';
-      ctx.beginPath();
-      ctx.ellipse(ox + 38, oy + 82, 56, 14, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // 1. Cavaleiro
-      drawPixelMatrix(ctx, KNIGHT_32, {
-        K: '#0f172a', H: '#fde68a', Y: '#f5b700', S: '#f3c69f', L: '#d97706', W: '#e2e8f0', R: '#dc2626', D: '#1e293b'
-      }, ox, oy, 3);
-      ctx.fillStyle = '#7dd3fc';
-      ctx.fillRect(ox - 12, oy + 20, 12, 4);
-
-      // 2. Mago do Código
-      drawPixelMatrix(ctx, MAGE_32, {
-        K: '#0f172a', H: '#93c5fd', M: '#2563eb', S: '#f3c69f', D: '#1e293b'
-      }, ox + 48, oy + 18, 3);
-      ctx.fillStyle = '#f5b700';
-      ctx.fillRect(ox + 42, oy + 6, 3, 44);
-
-      // 3. Clérigo da Ordem
-      drawPixelMatrix(ctx, CLERIC_32, {
-        K: '#0f172a', H: '#facc15', S: '#f3c69f', W: '#f8fafc', Y: '#eab308', D: '#334155'
-      }, ox + 6, oy + 46, 3);
-
-      // 4. Sentinela
-      drawPixelMatrix(ctx, KNIGHT_32, {
-        K: '#0f172a', H: '#bae6fd', Y: '#38bdf8', S: '#f3c69f', L: '#0284c7', W: '#cbd5e1', R: '#16a34a', D: '#1e293b'
-      }, ox + 60, oy + 54, 3);
-    }
-
-    function drawEnemy32(ctx, type, x, y, lungeOffset) {
-      const ex = x + lungeOffset;
-      ctx.fillStyle = 'rgba(0,0,0,0.45)';
-      ctx.beginPath();
-      ctx.ellipse(ex + 4, y + 38, 28, 8, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      if (type === 'dragon') {
-        ctx.fillStyle = '#5b21b6';
-        ctx.fillRect(ex - 14, y - 16, 36, 44);
-        ctx.fillStyle = '#a855f7';
-        ctx.fillRect(ex - 24, y - 28, 24, 18);
-        ctx.fillStyle = '#facc15';
-        ctx.fillRect(ex - 18, y - 22, 6, 5);
-        const flameH = 28 + (animFrame % 3) * 7;
-        const fGrad = ctx.createLinearGradient(ex, y - 28 - flameH, ex, y - 24);
-        fGrad.addColorStop(0, '#fef08a');
-        fGrad.addColorStop(0.5, '#f97316');
-        fGrad.addColorStop(1, '#dc2626');
-        ctx.fillStyle = fGrad;
-        ctx.beginPath();
-        ctx.arc(ex + 4, y - 28 - flameH / 2, 16, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (type === 'cavalry') {
-        ctx.fillStyle = '#475569';
-        ctx.fillRect(ex - 18, y + 4, 42, 24);
-        ctx.fillStyle = '#94a3b8';
-        ctx.fillRect(ex - 8, y - 18, 22, 22);
-        ctx.fillStyle = '#e2e8f0';
-        ctx.fillRect(ex + 22, y + 10, 20, 3);
-      } else if (type === 'turtle') {
-        ctx.fillStyle = '#15803d';
-        ctx.fillRect(ex - 20, y - 4, 44, 30);
-        ctx.fillStyle = '#4ade80';
-        ctx.fillRect(ex - 32, y - 10, 16, 16);
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(ex - 27, y - 6, 4, 4);
-      } else {
-        ctx.fillStyle = '#6b21a8';
-        ctx.fillRect(ex - 18, y - 18, 40, 44);
-        ctx.fillStyle = '#e11d48';
-        ctx.fillRect(ex - 12, y - 10, 26, 14);
-        ctx.fillStyle = '#fef08a';
-        ctx.fillRect(ex - 6, y - 6, 4, 4);
-        ctx.fillRect(ex + 6, y - 6, 4, 4);
-      }
-    }
-
-    function renderBattleScene() {
-      if (!battle) return;
-      const ctx = document.getElementById('battleCanvas').getContext('2d');
-      const w = 660;
-      const h = 235;
-      ctx.clearRect(0, 0, w, h);
-
-      const theme = battle.dng.bgTheme;
-      if (theme === 'hall_fire') {
-        const bg = ctx.createLinearGradient(0, 0, 0, 156);
-        bg.addColorStop(0, '#141216');
-        bg.addColorStop(1, '#2d1e1c');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, w, 156);
-        ctx.fillStyle = '#292524';
-        for (let x = 20; x < w; x += 72) ctx.fillRect(x, 24, 26, 132);
-        ctx.fillStyle = '#57534e';
-        ctx.fillRect(0, 156, w, 79);
-        ctx.strokeStyle = '#292524';
-        for (let y = 156; y < h; y += 15) ctx.strokeRect(0, y, w, 15);
-      } else if (theme === 'forest') {
-        const bg = ctx.createLinearGradient(0, 0, 0, 156);
-        bg.addColorStop(0, '#091f16');
-        bg.addColorStop(1, '#194d33');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, w, 156);
-        ctx.fillStyle = '#14472f';
-        for (let x = 0; x < w; x += 44) ctx.fillRect(x, 26, 30, 130);
-        ctx.fillStyle = '#22c55e';
-        ctx.globalAlpha = 0.24;
-        ctx.fillRect(0, 156, w, 79);
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = '#1c4d32';
-        ctx.fillRect(0, 156, w, 79);
-      } else if (theme === 'marsh') {
-        const bg = ctx.createLinearGradient(0, 0, 0, 125);
-        bg.addColorStop(0, '#172e4d');
-        bg.addColorStop(1, '#3b6e8c');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, w, 125);
-        ctx.fillStyle = '#2d5a43';
-        ctx.fillRect(0, 125, w, 110);
-        ctx.fillStyle = '#1d4ed8';
-        ctx.fillRect(30, 158, 245, 24);
-        ctx.fillRect(345, 174, 220, 22);
-      } else {
-        const bg = ctx.createLinearGradient(0, 0, 0, 144);
-        bg.addColorStop(0, '#172e4d');
-        bg.addColorStop(1, '#2b6cb0');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, w, 144);
-        const wfall = ctx.createLinearGradient(200, 0, 200, 160);
-        wfall.addColorStop(0, '#7dd3fc');
-        wfall.addColorStop(1, '#0284c7');
-        ctx.fillStyle = wfall;
-        ctx.fillRect(200, 0, 108, 160);
-        ctx.fillStyle = '#e0f2fe';
-        for (let i = 0; i < 6; i++) ctx.fillRect(205 + i * 16, 146 + (i % 2) * 6, 10, 6);
-        ctx.fillStyle = '#1d4ed8';
-        ctx.fillRect(0, 144, 465, 91);
-        ctx.fillStyle = '#9ca3af';
-        ctx.fillRect(455, 138, 205, 97);
-      }
-
-      const enemyLunge = (fxTimer > 0 && fxKind === 'enemy_lunge') ? Math.min(190, (18 - fxTimer) * 15) : 0;
-      const partyRecoil = (fxTimer > 0 && fxKind === 'enemy_lunge') ? 10 : 0;
-
-      drawEnemy32(ctx, battle.dng.enemyType, 122, 152, enemyLunge);
-      drawEnemy32(ctx, battle.dng.enemyType, 210, 130, Math.floor(enemyLunge * 0.7));
-      drawParty32(ctx, partyRecoil);
-
-      if (fxTimer > 0) {
-        if (fxKind === 'slash') {
-          ctx.strokeStyle = '#ffe066';
-          ctx.lineWidth = 4;
-          ctx.beginPath();
-          ctx.moveTo(118, 98);
-          ctx.lineTo(168, 148);
-          ctx.stroke();
-        } else if (fxKind === 'enemy_lunge') {
-          ctx.strokeStyle = '#ef4444';
-          ctx.lineWidth = 4;
-          ctx.beginPath();
-          ctx.moveTo(485, 114);
-          ctx.lineTo(535, 164);
-          ctx.stroke();
-        }
-
-        ctx.font = 'bold 13px "Press Start 2P", monospace';
-        ctx.fillStyle = fxKind === 'enemy_lunge' ? '#fca5a5' : '#fef08a';
-        const lx = fxKind === 'enemy_lunge' ? 460 : 108;
-        const ly = fxKind === 'enemy_lunge' ? 88 : 80;
-        ctx.fillText(floatingLabel, lx, ly);
-      }
-    }
-
-    function triggerFx(kind, label) {
-      fxKind = kind;
-      floatingLabel = label;
-      fxTimer = 18;
-      animFrame += 1;
-      renderBattleScene();
-      const iv = setInterval(() => {
-        fxTimer -= 1;
-        animFrame += 1;
-        renderBattleScene();
-        if (fxTimer <= 0) clearInterval(iv);
-      }, 50);
-    }
-
-    function enterBattle() {
-      const dng = getDungeonAt(state.px, state.py);
-      if (!dng) return;
-      if (state.hp <= 0) state.hp = state.maxHp;
-
-      const qs = getQuestions(dng);
-      battle = {
-        dng,
-        qs,
-        qIdx: 0,
-        maxEnemyHp: qs.length * 50,
-        enemyHp: qs.length * 50,
-        turn: 'player',
-        usedScroll: false,
-        resolved: false
-      };
-      selectedOpt = null;
-
-      document.getElementById('worldPanel').classList.add('hidden');
-      document.getElementById('battlePanel').classList.remove('hidden');
-      document.getElementById('bScrollBox').classList.add('hidden');
-      renderBattleQuestion();
-      renderBattleScene();
-    }
-
-    function renderBattleQuestion() {
-      const q = battle.qs[battle.qIdx];
-      const dmgPreview = currentEnemyDamage();
-      selectedOpt = null;
-      battle.resolved = false;
-
-      document.getElementById('bTitle').textContent = `${battle.dng.name} — ${battle.dng.enemyName}`;
-      document.getElementById('bTurnInfo').textContent =
-        `Questão ${battle.qIdx + 1}/${battle.qs.length} • Ataque Inimigo: ${battle.dng.attackName} (-${dmgPreview} ❤️)`;
-      document.getElementById('bEnemyHpTxt').textContent = `${battle.dng.enemyName} HP: ${battle.enemyHp}/${battle.maxEnemyHp}`;
-
-      document.getElementById('qLaw').textContent = `📜 ${q.law}`;
-      document.getElementById('qPrompt').textContent = q.prompt;
-
-      const optsBox = document.getElementById('qOpts');
-      optsBox.innerHTML = '';
-      q.opts.forEach((txt, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'opt';
-        btn.textContent = `${'ABCD'[idx]}) ${txt}`;
-        btn.onclick = () => {
-          if (battle.resolved || battle.turn !== 'player') return;
-          selectedOpt = idx;
-          [...optsBox.children].forEach(c => c.classList.remove('selected'));
-          btn.classList.add('selected');
-        };
-        optsBox.appendChild(btn);
-      });
-
-      syncBattleButtons();
-    }
-
-    function syncBattleButtons() {
-      const active = battle && battle.turn === 'player' && !battle.resolved;
-      document.getElementById('btnAction1').disabled = !active;
-      document.getElementById('btnAction2').disabled = !active || state.scrolls <= 0;
-    }
-
-    function doAttack() {
-      if (!battle || battle.turn !== 'player' || battle.resolved) return;
-      if (selectedOpt === null) {
-        document.getElementById('bLogBox').innerHTML = '⚠️ Escolha uma alternativa (A, B, C ou D) antes de acionar <b>1. GOLPEAR</b>!';
+    function renderErrorBank() {
+      const container = document.getElementById('error-bank-list');
+      if (appState.errorBank.length === 0) {
+        container.innerHTML = `<div class="bg-white p-8 rounded-2xl text-center text-sm text-slate-500">Nenhuma questão no Banco de Erros ainda. Excelente!</div>`;
         return;
       }
 
-      battle.resolved = true;
-      battle.turn = 'enemy';
-      syncBattleButtons();
+      container.innerHTML = appState.errorBank.map(err => `
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-rose-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">${err.materia}</span>
+              <span class="text-xs font-bold text-slate-600">${err.assunto}</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-bold">Erros: ${err.errorCount}x</span>
+          </div>
 
-      const q = battle.qs[battle.qIdx];
-      const btns = [...document.querySelectorAll('#qOpts .opt')];
-      btns.forEach(b => (b.disabled = true));
-      btns[q.correct].classList.add('correct');
+          <p class="text-xs sm:text-sm font-semibold text-slate-900">${err.enunciado}</p>
 
-      const log = document.getElementById('bLogBox');
-      const bPanel = document.getElementById('battlePanel');
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
+              <strong class="block text-[11px] uppercase text-rose-700 mb-0.5">Sua Resposta:</strong>
+              ${err.chosenText}
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+              <strong class="block text-[11px] uppercase text-emerald-700 mb-0.5">Gabarito Correto:</strong>
+              ${err.correctText}
+            </div>
+          </div>
 
-      if (selectedOpt === q.correct) {
-        battle.enemyHp = Math.max(0, battle.enemyHp - 50);
-        triggerFx('slash', '-50 HIT');
-        log.innerHTML = `⚔️ <strong style="color:var(--ok)">GOLPE CERTEIRO!</strong> Seu grupo causou 50 de dano em ${battle.dng.enemyName}. ${q.exp}`;
-      } else {
-        const dmg = currentEnemyDamage();
-        btns[selectedOpt].classList.add('wrong');
-        state.hp = Math.max(0, state.hp - dmg);
-        triggerFx('enemy_lunge', `-${dmg} ❤️`);
-        bPanel.classList.remove('shake');
-        void bPanel.offsetWidth;
-        bPanel.classList.add('shake');
-        log.innerHTML = `💥 <strong style="color:var(--err)">${battle.dng.attackName.toUpperCase()}!</strong> ${battle.dng.enemyName} causou ${dmg} de dano ❤️. ${q.exp}`;
-      }
+          <div class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <strong>Explicação:</strong> ${err.comentario}
+          </div>
 
-      save();
-      updateHud();
-      document.getElementById('bEnemyHpTxt').textContent = `${battle.dng.enemyName} HP: ${battle.enemyHp}/${battle.maxEnemyHp}`;
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <label class="text-[11px] font-bold text-slate-500">Motivo:</label>
+              <select onchange="updateErrorMotivo('${err.id}', this.value)" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold">
+                <option value="Falta de atenção" ${err.motivo === 'Falta de atenção' ? 'selected' : ''}>Falta de atenção</option>
+                <option value="Não sabia a teoria" ${err.motivo === 'Não sabia a teoria' ? 'selected' : ''}>Não sabia a teoria</option>
+                <option value="Esqueci a letra da lei" ${err.motivo === 'Esqueci a letra da lei' ? 'selected' : ''}>Esqueci a letra da lei</option>
+                <option value="Interpretação" ${err.motivo === 'Interpretação' ? 'selected' : ''}>Interpretação</option>
+              </select>
+            </div>
 
-      if (state.hp <= 0) {
-        log.innerHTML += '<br><strong style="color:var(--err)">💀 O grupo perdeu todo o HP! Recuando ao mapa tático...</strong>';
-        setTimeout(exitBattle, 1450);
+            <div class="flex items-center gap-2">
+              <button onclick="transformErrorToStudy('${err.id}')" class="px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 text-xs font-bold transition">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Gerar Flashcard & D+1
+              </button>
+              <button onclick="removeErrorItem('${err.id}')" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition" title="Marcar como dominado">
+                <i class="fa-solid fa-check"></i> Superado
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // 5. REVISÕES ESPAÇADAS & FLASHCARDS (ANKI)
+    // =========================================================
+    function completeRevision(revId) {
+      const rev = appState.revisions.find(r => r.id === revId);
+      if (!rev) return;
+      rev.status = 'Concluída';
+      saveState();
+      renderRevisions();
+      showToast(`Revisão ${rev.stage} concluída! Memória consolidada.`);
+    }
+
+    function rescheduleRevision(revId) {
+      const rev = appState.revisions.find(r => r.id === revId);
+      if (!rev) return;
+      const nextDay = new Date();
+      nextDay.setDate(nextDay.getDate() + 1);
+      rev.dueDate = nextDay.toISOString().split('T')[0];
+      saveState();
+      renderRevisions();
+      showToast('Revisão reprogramada para amanhã!', 'warning');
+    }
+
+    function renderRevisions() {
+      const pending = appState.revisions.filter(r => r.status === 'Pendente');
+      document.getElementById('revisions-header-count').textContent = `${pending.length} pendentes`;
+
+      const container = document.getElementById('revisions-list');
+      if (pending.length === 0) {
+        container.innerHTML = `<div class="bg-white p-6 rounded-2xl text-center text-xs text-slate-500 border border-slate-200">Todas as revisões em dia! Conclua blocos no cronograma para gerar novas.</div>`;
         return;
       }
 
-      if (battle.enemyHp <= 0 || battle.qIdx + 1 >= battle.qs.length) {
-        const xpGain = battle.dng.xp * (battle.usedScroll ? 1 : 2);
-        if (!state.cleared.includes(battle.dng.id)) state.cleared.push(battle.dng.id);
-        state.coins += battle.dng.coins;
-        gainXp(xpGain);
-        log.innerHTML += `<br><strong style="color:var(--gold)">🏆 VITÓRIA! +${xpGain} XP e +${battle.dng.coins} 🪙!</strong>`;
-        save();
-        updateHud();
-        setTimeout(exitBattle, 1550);
-        return;
-      }
+      const todayStr = new Date().toISOString().split('T')[0];
 
-      setTimeout(() => {
-        if (!battle) return;
-        battle.qIdx += 1;
-        battle.turn = 'player';
-        document.getElementById('bScrollBox').classList.add('hidden');
-        document.getElementById('bLogBox').innerHTML = '🛡️ Próximo turno! Escolha uma opção e use <b>1. GOLPEAR</b> ou <b>2. PERGAMINHO</b>.';
-        renderBattleQuestion();
-        renderBattleScene();
-      }, 1350);
+      container.innerHTML = pending.map(rev => {
+        const isDueToday = rev.dueDate <= todayStr;
+        return `
+          <div class="bg-white rounded-2xl p-4 shadow-sm border ${isDueToday ? 'border-amber-400' : 'border-slate-200'} flex items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-navy-900 text-gold-400 text-[11px] font-black">${rev.stage}</span>
+                <span class="text-xs font-bold text-slate-700">${rev.materia}</span>
+              </div>
+              <div class="font-extrabold text-sm text-navy-950 mt-1">${rev.assunto}</div>
+              <div class="text-[11px] ${isDueToday ? 'text-amber-600 font-bold' : 'text-slate-400'} mt-0.5">
+                <i class="fa-regular fa-calendar mr-1"></i> Data: ${rev.dueDate.split('-').reverse().join('/')} ${isDueToday ? '(Hoje)' : ''}
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
+              <button onclick="completeRevision('${rev.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                <i class="fa-solid fa-check"></i> Revisar
+              </button>
+              <button onclick="rescheduleRevision('${rev.id}')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition" title="Adiar 1 dia">
+                +1d
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
-    function doScroll() {
-      if (!battle || battle.turn !== 'player' || battle.resolved || state.scrolls <= 0) return;
-      const q = battle.qs[battle.qIdx];
-      state.scrolls -= 1;
-      battle.usedScroll = true;
-      save();
-      updateHud();
-
-      const sBox = document.getElementById('bScrollBox');
-      sBox.textContent = `📜 Pergaminho (${q.law}): ${q.tip}`;
-      sBox.classList.remove('hidden');
-      document.getElementById('bLogBox').innerHTML = '📜 Pergaminho revelado! Agora escolha a alternativa e acione <b>1. GOLPEAR</b>.';
-      syncBattleButtons();
+    // Flashcards
+    function toggleFlashcardForm() {
+      document.getElementById('form-add-flashcard').classList.toggle('hidden');
     }
 
-    function gainXp(amount) {
-      state.xp += amount;
-      while (state.xp >= xpNeed(state.level)) {
-        state.xp -= xpNeed(state.level);
-        state.level += 1;
-        state.maxHp += 1;
-        state.hp = state.maxHp;
-        state.coins += 20;
-        state.scrolls += 1;
-      }
-    }
-
-    function exitBattle() {
-      battle = null;
-      document.getElementById('battlePanel').classList.add('hidden');
-      document.getElementById('worldPanel').classList.remove('hidden');
-      updateHud();
-      renderWorld();
-    }
-
-    function healCamp() {
-      if (state.hp >= state.maxHp) {
-        document.getElementById('worldHint').textContent = '❤️ Seu HP já está cheio!';
-        return;
-      }
-      if (state.coins < 15) {
-        document.getElementById('worldHint').textContent = '🪙 Você precisa de 15 moedas para descansar (+1 ❤️).';
-        return;
-      }
-      state.coins -= 15;
-      state.hp = Math.min(state.maxHp, state.hp + 1);
-      save();
-      updateHud();
-      document.getElementById('worldHint').textContent = '🏕️ Descanso concluído! +1 ❤️ recuperado.';
-    }
-
-    function toggleForge() {
-      const panel = document.getElementById('forgePanel');
-      panel.classList.toggle('hidden');
-      if (!panel.classList.contains('hidden')) {
-        document.getElementById('fDng').innerHTML = DUNGEONS.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
-      }
-    }
-
-    function addCustomQuestion(e) {
+    function addFlashcard(e) {
       e.preventDefault();
-      const dId = document.getElementById('fDng').value;
-      state.customQs[dId] = state.customQs[dId] || [];
-      state.customQs[dId].push({
-        law: document.getElementById('fLaw').value.trim(),
-        tip: document.getElementById('fTip').value.trim(),
-        prompt: document.getElementById('fPrompt').value.trim(),
-        opts: [
-          document.getElementById('fA').value.trim(),
-          document.getElementById('fB').value.trim(),
-          document.getElementById('fC').value.trim(),
-          document.getElementById('fD').value.trim()
-        ],
-        correct: Number(document.getElementById('fCorrect').value),
-        exp: document.getElementById('fExp').value.trim()
+      appState.flashcards.unshift({
+        id: 'fc_' + Date.now(),
+        materia: document.getElementById('fc-materia').value.trim(),
+        front: document.getElementById('fc-front').value.trim(),
+        back: document.getElementById('fc-back').value.trim(),
+        level: 'Médio'
       });
-      save();
+      saveState();
       e.target.reset();
-      updateHud();
-      document.getElementById('worldHint').textContent = '✅ Questão forjada na masmorra escolhida!';
+      toggleFlashcardForm();
+      currentFlashcardIndex = 0;
+      isFlashcardFlipped = false;
+      renderFlashcardDeck();
+      showToast('Flashcard criado com sucesso!');
     }
 
-    function renameHero() {
-      const n = prompt('Nome do herói:', state.name);
-      if (n && n.trim()) {
-        state.name = n.trim().slice(0, 16);
-        save();
-        updateHud();
+    function flipFlashcard() {
+      isFlashcardFlipped = !isFlashcardFlipped;
+      const inner = document.getElementById('fc-card-inner');
+      if (inner) {
+        if (isFlashcardFlipped) inner.classList.add('rotate-y-180');
+        else inner.classList.remove('rotate-y-180');
       }
     }
 
-    function resetGame() {
-      if (confirm('Zerar todo o progresso do RPG?')) {
-        localStorage.removeItem(SAVE_KEY);
-        location.reload();
-      }
+    function rateFlashcard(rating) {
+      if (appState.flashcards.length === 0) return;
+      appState.flashcards[currentFlashcardIndex].level = rating;
+      saveState();
+      isFlashcardFlipped = false;
+      currentFlashcardIndex = (currentFlashcardIndex + 1) % appState.flashcards.length;
+      renderFlashcardDeck();
     }
 
-    window.addEventListener('keydown', e => {
-      const dirs = {
-        ArrowUp: [0, -1],
-        ArrowDown: [0, 1],
-        ArrowLeft: [-1, 0],
-        ArrowRight: [1, 0]
-      };
-      if (dirs[e.key] && !battle) {
-        e.preventDefault();
-        moveHero(...dirs[e.key]);
+    function renderFlashcardDeck() {
+      const container = document.getElementById('flashcard-deck-container');
+      if (appState.flashcards.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs text-slate-500 py-8">Nenhum flashcard criado.</p>`;
+        return;
       }
+
+      if (currentFlashcardIndex >= appState.flashcards.length) currentFlashcardIndex = 0;
+      const card = appState.flashcards[currentFlashcardIndex];
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
+          <span class="font-bold text-navy-900">${card.materia}</span>
+          <span>Cartão ${currentFlashcardIndex + 1} de ${appState.flashcards.length}</span>
+        </div>
+
+        <!-- Cartão Interativo Flip -->
+        <div onclick="flipFlashcard()" class="perspective-1000 cursor-pointer select-none h-56 w-full">
+          <div id="fc-card-inner" class="transform-style-3d relative w-full h-full ${isFlashcardFlipped ? 'rotate-y-180' : ''}">
+            <!-- Frente -->
+            <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-800 text-white p-6 flex flex-col items-center justify-center text-center shadow-lg border border-navy-700">
+              <span class="text-[10px] uppercase tracking-widest text-gold-400 font-bold mb-2">PERGUNTA (TOQUE PARA VIRAR)</span>
+              <p class="text-sm sm:text-base font-bold leading-relaxed">${card.front}</p>
+            </div>
+            <!-- Verso -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-gold-100 text-navy-950 p-6 flex flex-col items-center justify-center text-center shadow-lg border-2 border-gold-500">
+              <span class="text-[10px] uppercase tracking-widest text-gold-600 font-extrabold mb-2">RESPOSTA & BIZU</span>
+              <p class="text-sm sm:text-base font-extrabold leading-relaxed">${card.back}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controles de Dificuldade -->
+        <div class="mt-4">
+          <span class="block text-center text-[11px] font-bold text-slate-400 mb-2">Como foi sua lembrança?</span>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="rateFlashcard('Difícil')" class="py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs border border-rose-200 transition">
+              Difícil
+            </button>
+            <button onclick="rateFlashcard('Médio')" class="py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold text-xs border border-amber-200 transition">
+              Médio
+            </button>
+            <button onclick="rateFlashcard('Fácil')" class="py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs border border-emerald-200 transition">
+              Fácil
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function exportAnkiCSV() {
+      if (appState.flashcards.length === 0) {
+        showToast('Crie ao menos 1 flashcard antes de exportar.', 'warning');
+        return;
+      }
+      // Formato compatível com importação direta no Anki (Frente;Verso;Tag)
+      const rows = appState.flashcards.map(fc => {
+        const front = `"${fc.front.replace(/"/g, '""')}"`;
+        const back = `"${fc.back.replace(/"/g, '""')}"`;
+        const tag = `"OperacaoAprova_${fc.materia.replace(/\s+/g, '_')}"`;
+        return `${front};${back};${tag}`;
+      });
+      const csvContent = '\uFEFF' + rows.join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Operacao_Aprova_Flashcards_Anki.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Arquivo CSV exportado! Pronto para importar no Anki.');
+    }
+
+    // =========================================================
+    // 6. SIMULADOS & PAINEL DE DESEMPENHO
+    // =========================================================
+    function startSimulado() {
+      const arena = document.getElementById('simulado-arena');
+      arena.classList.remove('hidden');
+      simuladoAnswers = {};
+      simuladoSecondsLeft = 300; // 5 minutos para mini-simulado
+
+      if (simuladoInterval) clearInterval(simuladoInterval);
+      simuladoInterval = setInterval(() => {
+        simuladoSecondsLeft--;
+        const timerEl = document.getElementById('simulado-countdown');
+        if (timerEl) {
+          const m = Math.floor(simuladoSecondsLeft / 60);
+          const s = simuladoSecondsLeft % 60;
+          timerEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+        if (simuladoSecondsLeft <= 0) {
+          finishSimulado();
+        }
+      }, 1000);
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const simQuestions = appState.questions.slice(0, 5);
+
+      arena.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-navy-700 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-gold-400">Modo Prova Real • ${appState.config.banca}</span>
+            <h3 class="text-lg font-black">Mini-Simulado ${appState.config.concurso}</h3>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="bg-navy-950 px-3.5 py-2 rounded-xl border border-gold-500/40 font-mono font-black text-gold-400 text-base">
+              <i class="fa-regular fa-clock mr-1"></i> <span id="simulado-countdown">05:00</span>
+            </div>
+            <button onclick="cancelSimulado()" class="text-xs text-slate-400 hover:text-white underline">Cancelar</button>
+          </div>
+        </div>
+
+        <div class="space-y-5 max-h-[60vh] overflow-y-auto pr-1">
+          ${simQuestions.map((q, qIdx) => `
+            <div class="bg-navy-800/80 p-4 rounded-xl border border-navy-700 space-y-2.5">
+              <div class="text-[11px] font-bold text-gold-400">${qIdx + 1}. [${q.materia}]</div>
+              <p class="text-xs sm:text-sm text-white font-medium">${q.enunciado}</p>
+              <div class="space-y-1.5 pt-1">
+                ${q.alternativas.map((alt, aIdx) => `
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-navy-900/70 hover:bg-navy-900 cursor-pointer text-xs text-slate-200">
+                    <input type="radio" name="sim_q_${q.id}" onchange="simuladoAnswers['${q.id}'] = ${aIdx}" class="accent-gold-500" />
+                    <span><strong>${letters[aIdx]})</strong> ${alt}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="finishSimulado()" class="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-xs shadow-lg">
+            Finalizar e Corrigir Simulado
+          </button>
+        </div>
+      `;
+    }
+
+    function cancelSimulado() {
+      if (simuladoInterval) clearInterval(simuladoInterval);
+      document.getElementById('simulado-arena').classList.add('hidden');
+    }
+
+    function finishSimulado() {
+      if (simuladoInterval) clearInterval(simuladoInterval);
+      const simQuestions = appState.questions.slice(0, 5);
+      let correct = 0;
+
+      simQuestions.forEach(q => {
+        const chosen = simuladoAnswers[q.id];
+        if (chosen === q.correta) {
+          correct++;
+        } else if (chosen !== undefined) {
+          registerInErrorBank(q, chosen, 'Erro em Simulado');
+        }
+      });
+
+      const pct = Math.round((correct / simQuestions.length) * 100);
+      const usedSecs = 300 - simuladoSecondsLeft;
+      const timeStr = `${String(Math.floor(usedSecs / 60)).padStart(2, '0')}m ${String(usedSecs % 60).padStart(2, '0')}s`;
+
+      appState.simuladoHistory.unshift({
+        id: 'sim_' + Date.now(),
+        date: new Date().toLocaleDateString('pt-BR'),
+        title: `Simulado ${appState.config.concurso}`,
+        score: `${correct} / ${simQuestions.length} (${pct}%)`,
+        timeUsed: timeStr
+      });
+
+      saveState();
+      document.getElementById('simulado-arena').classList.add('hidden');
+      renderPerformance();
+      showToast(`Simulado finalizado! Nota: ${correct}/${simQuestions.length} (${pct}%)`);
+    }
+
+    function renderPerformance() {
+      const barsContainer = document.getElementById('performance-bars');
+      const subjects = Object.entries(appState.questionStats.bySubject);
+
+      if (subjects.length === 0) {
+        barsContainer.innerHTML = `<p class="text-xs text-slate-500">Resolva questões para gerar os gráficos por matéria.</p>`;
+      } else {
+        barsContainer.innerHTML = subjects.map(([mat, data]) => {
+          const pct = data.answered > 0 ? Math.round((data.correct / data.answered) * 100) : 0;
+          const barColor = pct >= 75 ? 'bg-emerald-500' : pct >= 50 ? 'bg-gold-500' : 'bg-rose-500';
+          const statusLabel = pct >= 75 ? 'Dominado' : pct >= 50 ? 'Em evolução' : 'Precisa de reforço';
+
+          return `
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-bold text-navy-900 truncate pr-2">${mat}</span>
+                <span class="font-extrabold text-slate-700 shrink-0">${pct}% (${data.correct}/${data.answered}) • <span class="text-[11px] font-semibold text-slate-500">${statusLabel}</span></span>
+              </div>
+              <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const historyContainer = document.getElementById('simulado-history-list');
+      historyContainer.innerHTML = appState.simuladoHistory.map(sim => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+          <div>
+            <div class="font-extrabold text-xs text-navy-900">${sim.title}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5"><i class="fa-regular fa-calendar mr-1"></i> ${sim.date} • Tempo: ${sim.timeUsed}</div>
+          </div>
+          <span class="px-3 py-1 rounded-lg bg-navy-900 text-gold-400 font-black text-xs">${sim.score}</span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // CONFIGURAÇÕES & BACKUP
+    // =========================================================
+    function openSettingsModal() {
+      document.getElementById('cfg-concurso').value = appState.config.concurso;
+      document.getElementById('cfg-banca').value = appState.config.banca;
+      document.getElementById('cfg-horas').value = appState.config.horasDia;
+      document.getElementById('cfg-escala').value = appState.config.escala;
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
+    function saveSettings(e) {
+      e.preventDefault();
+      appState.config.concurso = document.getElementById('cfg-concurso').value.trim();
+      appState.config.banca = document.getElementById('cfg-banca').value.trim();
+      appState.config.horasDia = parseFloat(document.getElementById('cfg-horas').value) || 3;
+      appState.config.escala = document.getElementById('cfg-escala').value;
+      saveState();
+      closeSettingsModal();
+      renderDashboard();
+      showToast('Configurações atualizadas com sucesso!');
+    }
+
+    function exportBackupJSON() {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Backup_Operacao_Aprova_${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON baixado!');
+    }
+
+    function resetAllData() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      closeSettingsModal();
+      renderDashboard();
+      showToast('Dados restaurados para o padrão GCM Campinas 2027!', 'warning');
+    }
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDashboard();
     });
-
-    updateHud();
-    renderWorld();
   </script>
 </body>
 </html>
+```
