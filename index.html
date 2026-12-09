@@ -699,13 +699,13 @@
       </section>
 
       <!-- =========================================================
-           4B. CRIADOR DE RESUMOS BIZURADOS
+           4B. CRIADOR DE RESUMOS (REVISÃO BIZURADA + SOMA POR ASSUNTO)
       ========================================================= -->
       <section id="tab-resumos" class="tab-section hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
           <div>
             <h2 class="text-2xl font-black text-white">Criador de Resumos (Revisão Bizurada)</h2>
-            <p class="text-sm text-slate-400">Cole o conteúdo (lei, teoria de português etc.), gere o resumo bizurado com tópicos diretos, COMO LEMBRAR, PEGADINHA e tabela, e salve no site para ver ou baixar.</p>
+            <p class="text-sm text-slate-400">Cole o conteúdo (lei, teoria de português etc.), gere o resumo no padrão <strong>REVISÃO BIZURADA</strong> e <strong>some novos resumos do mesmo assunto com 1 clique</strong>.</p>
           </div>
         </div>
 
@@ -721,15 +721,21 @@
                 </button>
               </div>
 
-              <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1">Disciplina / Matéria</label>
-                <input id="sum-materia" type="text" required placeholder="Ex: Língua Portuguesa ou Legislação" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Disciplina / Matéria</label>
+                  <input id="sum-materia" type="text" required placeholder="Ex: Língua Portuguesa" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Assunto (Chave de Soma)</label>
+                  <input id="sum-assunto" type="text" required placeholder="Ex: Classes de Palavras" oninput="updateMergeTargetHint()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
+                </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-bold text-slate-300 mb-1">Título do Tema / Lei</label>
-                  <input id="sum-titulo" type="text" required placeholder="Ex: Crase / Lei 13.022/2014" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Título do Bloco / Subtema</label>
+                  <input id="sum-titulo" type="text" required placeholder="Ex: Numeral, Pronome e Conjunção" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-slate-300 mb-1">Banca / Observação</label>
@@ -739,17 +745,29 @@
 
               <div>
                 <label class="block text-xs font-bold text-slate-300 mb-1">Cole aqui o Conteúdo Bruto</label>
-                <textarea id="sum-raw-text" rows="8" required placeholder="Cole aqui artigos de lei, teoria gramatical ou anotações..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2.5 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
+                <textarea id="sum-raw-text" rows="7" required placeholder="Cole aqui artigos de lei, teoria de português ou anotações..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2.5 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1">Bizus / Como Lembrar (Opcional)</label>
-                <input id="sum-bizu-extra" type="text" placeholder="Ex: Se trocar por 'ao', vai crase!" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
+                <label class="block text-xs font-bold text-slate-300 mb-1">COMO LEMBRAR / PEGADINHA / BIZU (Opcional)</label>
+                <input id="sum-bizu-extra" type="text" placeholder="Ex: Cardinal = quantidade; ordinal = ordem..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
               </div>
 
-              <button type="submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:brightness-105 text-navy-950 font-black text-xs shadow-lg transition flex items-center justify-center gap-2">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> Gerar Resumo e Salvar no Site
-              </button>
+              <div id="merge-target-banner" class="hidden rounded-xl p-3 bg-emerald-500/10 border border-emerald-500/35 text-xs text-emerald-200 flex items-center justify-between gap-2">
+                <span id="merge-target-text">Assunto já existe na biblioteca!</span>
+                <button type="button" onclick="appendInputToExistingSubject()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] shrink-0 transition flex items-center gap-1">
+                  <i class="fa-solid fa-layer-group"></i> Somar neste Assunto
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="submit" class="py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:brightness-105 text-navy-950 font-black text-xs shadow-lg transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Gerar & Salvar Novo
+                </button>
+                <button type="button" onclick="appendInputToExistingSubject()" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs shadow-lg transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-plus-circle"></i> Somar no Mesmo Assunto
+                </button>
+              </div>
             </form>
           </div>
 
@@ -757,11 +775,11 @@
             <div id="active-summary-viewer" class="print-target bg-navy-850 rounded-2xl p-5 sm:p-6 shadow-xl border border-navy-800 space-y-4"></div>
 
             <div class="bg-navy-850 rounded-2xl p-5 shadow-xl border border-navy-800 space-y-3 no-print">
-              <div class="flex items-center justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="font-extrabold text-sm text-white flex items-center gap-2">
                   <i class="fa-solid fa-folder-open text-gold-400"></i> Resumos Salvos no Site (<span id="saved-summaries-count">0</span>)
                 </h3>
-                <span class="text-[11px] text-slate-400">Ver, baixar ou enviar para estudo</span>
+                <span class="text-[11px] text-slate-400">Clique em "Somar Assunto" para unificar resumos iguais com 1 clique</span>
               </div>
               <div id="saved-summaries-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
             </div>
@@ -1063,14 +1081,14 @@
        JAVASCRIPT: CORE ENGINE, PDF LOADER & STATE MANAGEMENT
   ========================================================= -->
   <script>
-    const STORAGE_KEY = 'operacao_aprova_clean_v3_data';
+    const STORAGE_KEY = 'operacao_aprova_clean_v4_data';
     const PDFJS_CDN_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
     const PDFJS_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
     let pdfjsLoadPromise = null;
 
     /**
-     * Carrega PDF.js sob demanda com try/catch e promessa única para evitar erros de carregamento global.
+     * Loads PDF.js safely on demand with a single shared promise and worker fallback.
      */
     function ensurePdfJsLoaded() {
       if (window.pdfjsLib && typeof window.pdfjsLib.getDocument === 'function') {
@@ -1317,23 +1335,30 @@
       summaries: [
         {
           id: 'sum_init_1',
-          materia: 'Legislação Específica',
-          titulo: 'Lei 13.022/2014 — Estatuto das Guardas (Resumo Bizurado)',
+          materia: 'Língua Portuguesa',
+          assunto: 'Classes de Palavras',
+          titulo: 'REVISÃO BIZURADA — Classes de Palavras (Parte 1)',
           banca: 'VUNESP • GCM Campinas',
           createdAt: 'Hoje',
-          bizu: 'COMO LEMBRAR: Princípios = P-P-P-C-U (Proteção DH, Preservação da vida, Patrulhamento preventivo, Compromisso social, Uso progressivo da força).',
-          pegadinha: 'PEGADINHA: A banca troca "patrulhamento preventivo" por "ostensivo/repressivo" ou muda a idade mínima de 18 anos para 21 anos.',
-          topics: [
-            '1. Natureza: Instituição de caráter civil, uniformizada e armada (conforme lei), de natureza preventiva.',
-            '2. Art. 3º: Princípios mínimos incluem preservação da vida, redução do sofrimento e uso progressivo da força.',
-            '3. Art. 10: Requisitos básicos exigem nacionalidade brasileira, nível médio completo e idade mínima de 18 anos.'
+          mergedCount: 1,
+          sections: [
+            {
+              heading: '1. NUMERAL E PRONOME',
+              bullets: [
+                '→ Numeral: palavra que indica a quantidade exata de seres ou a ordem de sucessão numa série (cardinal, ordinal, multiplicativo, fracionário).',
+                '→ Pronome: palavra variável que substitui ou acompanha um substantivo, indicando-o como pessoa do discurso.'
+              ]
+            }
           ],
+          bizu: 'COMO LEMBRAR: cardinal = quantidade; ordinal = ordem; multiplicativo = multiplicação; fracionário = parte de um todo.',
+          pegadinha: 'PEGADINHA: pronome substantivo substitui o substantivo; pronome adjetivo acompanha o substantivo.',
+          revisaoFinal: 'REVISÃO FINAL: numeral = quantidade/ordem; pronome = substitui ou acompanha nome; contexto define a classe.',
           tableRows: [
-            { col1: 'Idade mínima (Art. 10)', col2: '18 anos completos', col3: 'Banca costuma colocar 21 anos' },
-            { col1: 'Atuação principal', col2: 'Patrulhamento preventivo', col3: 'Respeito aos DH e uso progressivo da força' },
-            { col1: 'Escolaridade', col2: 'Nível médio completo', col3: 'Exigência expressa da Lei 13.022/14' }
+            { col1: 'Cardinal / Ordinal', col2: 'um, dois / primeiro, décimo', col3: 'Quantidade absoluta / ordem' },
+            { col1: 'Pronome Substantivo', col2: 'Substitui o nome ("eles")', col3: 'Não vem junto do substantivo' },
+            { col1: 'Pronome Adjetivo', col2: 'Acompanha o nome ("aqueles garotos")', col3: 'Determina o substantivo' }
           ],
-          rawText: 'Lei 13.022/2014 institui normas gerais para as guardas municipais. Princípios mínimos: proteção dos direitos humanos fundamentais, preservação da vida, patrulhamento preventivo, compromisso com a evolução social e uso progressivo da força. Requisitos: nacionalidade brasileira, nível médio completo, idade mínima de 18 anos.'
+          rawText: 'Numeral indica quantidade ou ordem. Pronome substitui ou acompanha substantivo.'
         }
       ],
       questions: [
@@ -1489,7 +1514,7 @@
       ]
     };
 
-    // Estado Global
+    // Global State
     let appState = loadState();
     let currentTabName = 'dashboard';
     let currentQuestionIndex = 0;
@@ -1500,11 +1525,11 @@
     let isFlashcardFlipped = false;
     let activeSummaryId = appState.summaries[0]?.id || null;
 
-    // Cronômetro
+    // Timer State
     let timerSeconds = 0;
     let timerInterval = null;
 
-    // Simulado
+    // Simulado State
     let simuladoInterval = null;
     let simuladoSecondsLeft = 300;
     let simuladoAnswers = {};
@@ -1530,6 +1555,16 @@
         }
         if (!Array.isArray(merged.summaries) || merged.summaries.length === 0) {
           merged.summaries = base.summaries;
+        } else {
+          merged.summaries = merged.summaries.map(s => ({
+            ...s,
+            assunto: s.assunto || s.titulo || 'Geral',
+            mergedCount: s.mergedCount || 1,
+            sections: Array.isArray(s.sections) ? s.sections : [
+              { heading: '1. CONTEÚDO PRINCIPAL', bullets: (s.topics || []).map(t => t.startsWith('→') ? t : `→ ${t}`) }
+            ],
+            revisaoFinal: s.revisaoFinal || `REVISÃO FINAL: Foque nos pontos centrais de ${s.assunto || s.titulo}.`
+          }));
         }
         return merged;
       } catch (e) {
@@ -1583,7 +1618,6 @@
         const targetSec = document.getElementById(`tab-${tabName}`);
         if (targetSec) targetSec.classList.remove('hidden');
 
-        // Atualiza botão ativo no menu lateral
         document.querySelectorAll('.nav-btn').forEach(btn => {
           const isActive = btn.dataset.nav === tabName;
           btn.className = isActive
@@ -1591,7 +1625,6 @@
             : 'nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all';
         });
 
-        // Atualiza barra inferior mobile
         document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
           const isActive = btn.dataset.nav === tabName;
           btn.className = isActive
@@ -2544,89 +2577,259 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
     }
 
     // =========================================================
-    // 4B. CRIADOR DE RESUMOS BIZURADOS
+    // 4B. CRIADOR DE RESUMOS (REVISÃO BIZURADA + SOMA POR ASSUNTO)
     // =========================================================
-    function fillSampleSummaryInput() {
-      document.getElementById('sum-materia').value = 'Língua Portuguesa';
-      document.getElementById('sum-titulo').value = 'Crase — Regras Essenciais e Casos Proibidos';
-      document.getElementById('sum-banca').value = 'VUNESP • GCM Campinas 2027';
-      document.getElementById('sum-bizu-extra').value = 'COMO LEMBRAR: Troque por palavra masculina: se virar AO, vai crase (à = ao); se virar A, não vai.';
-      document.getElementById('sum-raw-text').value = `A crase é a fusão de duas vogais idênticas: a preposição "a" com o artigo definido feminino "a" (ou pronome demonstrativo "a").
-Não ocorre crase antes de palavra masculina.
-Não ocorre crase antes de verbo no infinitivo.
-Ocorre crase em locuções adverbiais femininas, como: às vezes, às pressas, à noite, à tarde.
-A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminino (minha, sua, nossa) e antes de nomes próprios femininos.`;
-      showToast('Exemplo de teoria de Português preenchido! Clique em Gerar Resumo.');
+    function normalizeSubjectKey(materia, assunto) {
+      return `${String(materia || '').trim().toLowerCase()}||${String(assunto || '').trim().toLowerCase()}`;
     }
 
-    function buildStructuredSummaryFromRaw(materia, titulo, banca, rawText, customBizu) {
-      const sentences = String(rawText || '')
+    function findExistingSummaryForSubject(materia, assunto) {
+      const targetKey = normalizeSubjectKey(materia, assunto);
+      if (!targetKey || targetKey === '||') return null;
+      return appState.summaries.find(s => normalizeSubjectKey(s.materia, s.assunto) === targetKey) || null;
+    }
+
+    function updateMergeTargetHint() {
+      const materia = document.getElementById('sum-materia')?.value.trim() || '';
+      const assunto = document.getElementById('sum-assunto')?.value.trim() || '';
+      const banner = document.getElementById('merge-target-banner');
+      const textEl = document.getElementById('merge-target-text');
+      if (!banner || !textEl) return;
+
+      const match = findExistingSummaryForSubject(materia, assunto);
+      if (match && assunto.length > 1) {
+        banner.classList.remove('hidden');
+        textEl.innerHTML = `Já existe resumo de <strong>${match.assunto}</strong> (${match.mergedCount || 1} parte(s)). Clique para somar!`;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function fillSampleSummaryInput() {
+      document.getElementById('sum-materia').value = 'Língua Portuguesa';
+      document.getElementById('sum-assunto').value = 'Classes de Palavras';
+      document.getElementById('sum-titulo').value = 'Preposição, Conjunção e Interjeição';
+      document.getElementById('sum-banca').value = 'VUNESP • GCM Campinas 2027';
+      document.getElementById('sum-bizu-extra').value = 'COMO LEMBRAR: "pois" após o verbo = conclusivo; antes do verbo = explicativo.';
+      document.getElementById('sum-raw-text').value = `Preposição é palavra invariável que liga dois termos (regente e regido). Combinação une sem perda sonora (a + o = ao); contração ocorre com redução sonora (de + o = do).
+Conjunção liga orações ou termos de mesma função sintática. Coordenativas: aditivas, adversativas, alternativas, conclusivas, explicativas. Subordinativas: integrantes e adverbiais.
+Interjeição exprime emoção ou apelo e não varia em substantivos compostos (salve-rainhas, ave-marias).`;
+      updateMergeTargetHint();
+      showToast('Exemplo de Classes de Palavras preenchido! Clique em Somar no Mesmo Assunto.');
+    }
+
+    function buildSectionsAndCallouts(titulo, banca, rawText, customBizu, startSectionNumber = 1) {
+      const blocks = String(rawText || '')
+        .split(/\n+/)
+        .map(b => b.trim())
+        .filter(b => b.length > 3);
+
+      const sections = [];
+      let secNum = startSectionNumber;
+
+      blocks.forEach((blk) => {
+        const parts = blk
+          .split(/\.(?=\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9]|$)/)
+          .map(p => p.trim())
+          .filter(p => p.length > 4);
+
+        const bullets = parts.map(p => {
+          const clean = p.replace(/^→\s*/, '').trim();
+          const finalText = /[.!?]$/.test(clean) ? clean : `${clean}.`;
+          return `→ ${finalText}`;
+        });
+
+        sections.push({
+          heading: `${secNum}. ${titulo.toUpperCase()}${blocks.length > 1 ? ` (BLOCO ${secNum})` : ''}`,
+          bullets: bullets.length > 0 ? bullets : [`→ ${blk}`]
+        });
+        secNum++;
+      });
+
+      const allSentences = String(rawText || '')
         .split(/\n+|\.(?=\s|$)/)
         .map(s => s.trim())
         .filter(s => s.length > 8);
 
-      const topics = sentences.slice(0, 6).map((s, idx) => {
-        const clean = s.endsWith('.') ? s : s + '.';
-        return /^\d+[\.)]\s/.test(clean) ? clean : `${idx + 1}. ${clean}`;
-      });
-
-      const foundTrap = sentences.find(s => /não ocorre|proibid|facultativ|exceç|cuidado|troca|errad/i.test(s));
+      const foundTrap = allSentences.find(s => /pegadinha|não ocorre|proibid|facultativ|exceç|cuidado|troca|antes do verbo|após o verbo/i.test(s));
       const pegadinha = foundTrap
-        ? `PEGADINHA: ${foundTrap.endsWith('.') ? foundTrap : foundTrap + '.'}`
-        : `PEGADINHA: Atenção às exceções e inversões de ordem cobradas pela banca ${banca}.`;
+        ? (foundTrap.toUpperCase().startsWith('PEGADINHA') ? foundTrap : `PEGADINHA: ${foundTrap.endsWith('.') ? foundTrap : foundTrap + '.'}`)
+        : `PEGADINHA: Atenção às exceções de regência, concordância e sentido cobradas pela banca ${banca}.`;
 
       const bizu = customBizu && customBizu.trim().length > 0
         ? (/^(COMO LEMBRAR|BIZU)/i.test(customBizu.trim()) ? customBizu.trim() : `COMO LEMBRAR: ${customBizu.trim()}`)
-        : `COMO LEMBRAR: Foque nas palavras-chave de "${titulo}" e revise em D+1 e D+7.`;
+        : `COMO LEMBRAR: Destaque as palavras-chave de "${titulo}" e revise em D+1, D+7 e D+30.`;
 
-      const tableRows = [
-        {
-          col1: 'Ponto Central',
-          col2: topics[0] ? topics[0].replace(/^\d+\.\s*/, '').slice(0, 75) : titulo,
-          col3: 'Base obrigatória para prova'
-        },
-        {
-          col1: 'Atenção de Banca',
-          col2: pegadinha.replace(/^PEGADINHA:\s*/i, '').slice(0, 75),
-          col3: banca
-        },
-        {
-          col1: 'Revisão Rápida',
-          col2: bizu.replace(/^(COMO LEMBRAR:|BIZU:)\s*/i, '').slice(0, 75),
-          col3: 'Ciclo D+1 • D+7 • D+30'
-        }
-      ];
+      const tableRows = sections.slice(0, 3).map((sec, idx) => ({
+        col1: sec.heading.replace(/^\d+\.\s*/, '').slice(0, 34),
+        col2: (sec.bullets[0] || '').replace(/^→\s*/, '').slice(0, 72),
+        col3: idx === 0 ? 'Conceito & regra' : idx === 1 ? 'Aplicação / exceção' : banca
+      }));
 
-      return {
-        id: 'sum_' + Date.now(),
-        materia,
-        titulo,
-        banca,
-        createdAt: new Date().toLocaleDateString('pt-BR'),
-        bizu,
-        pegadinha,
-        topics: topics.length > 0 ? topics : [`1. ${rawText.trim()}`],
-        tableRows,
-        rawText: rawText.trim()
-      };
+      return { sections, bizu, pegadinha, tableRows };
     }
 
     function generateAndSaveSummary(e) {
       e.preventDefault();
       const materia = document.getElementById('sum-materia').value.trim();
+      const assunto = document.getElementById('sum-assunto').value.trim() || 'Geral';
       const titulo = document.getElementById('sum-titulo').value.trim();
       const banca = document.getElementById('sum-banca').value.trim() || `${appState.config.banca} • ${appState.config.concurso}`;
       const rawText = document.getElementById('sum-raw-text').value.trim();
       const customBizu = document.getElementById('sum-bizu-extra').value.trim();
 
-      const newSummary = buildStructuredSummaryFromRaw(materia, titulo, banca, rawText, customBizu);
+      const built = buildSectionsAndCallouts(titulo, banca, rawText, customBizu, 1);
+
+      const newSummary = {
+        id: 'sum_' + Date.now(),
+        materia,
+        assunto,
+        titulo: `REVISÃO BIZURADA — ${assunto}: ${titulo}`,
+        banca,
+        createdAt: new Date().toLocaleDateString('pt-BR'),
+        mergedCount: 1,
+        sections: built.sections,
+        bizu: built.bizu,
+        pegadinha: built.pegadinha,
+        revisaoFinal: `REVISÃO FINAL (${assunto}): Revise os tópicos numerados, os bizus de memorização e resolva questões da banca ${banca}.`,
+        tableRows: built.tableRows,
+        rawText
+      };
+
       appState.summaries.unshift(newSummary);
       activeSummaryId = newSummary.id;
       saveState();
-      e.target.reset();
-      document.getElementById('sum-banca').value = `${appState.config.banca} • ${appState.config.concurso}`;
+      clearSummaryFormInputs();
       renderSummariesSection();
       showToast('Resumo bizurado gerado e salvo no site!');
+    }
+
+    function appendInputToExistingSubject() {
+      const materia = document.getElementById('sum-materia')?.value.trim() || '';
+      const assunto = document.getElementById('sum-assunto')?.value.trim() || '';
+      const titulo = document.getElementById('sum-titulo')?.value.trim() || assunto || 'Novo Trecho';
+      const banca = document.getElementById('sum-banca')?.value.trim() || `${appState.config.banca} • ${appState.config.concurso}`;
+      const rawText = document.getElementById('sum-raw-text')?.value.trim() || '';
+      const customBizu = document.getElementById('sum-bizu-extra')?.value.trim() || '';
+
+      if (!materia || !assunto || !rawText) {
+        showToast('Preencha Disciplina, Assunto e cole o Conteúdo para somar!', 'warning');
+        return;
+      }
+
+      const existing = findExistingSummaryForSubject(materia, assunto);
+      if (!existing) {
+        const built = buildSectionsAndCallouts(titulo, banca, rawText, customBizu, 1);
+        const created = {
+          id: 'sum_' + Date.now(),
+          materia,
+          assunto,
+          titulo: `REVISÃO BIZURADA — ${assunto}`,
+          banca,
+          createdAt: new Date().toLocaleDateString('pt-BR'),
+          mergedCount: 1,
+          sections: built.sections,
+          bizu: built.bizu,
+          pegadinha: built.pegadinha,
+          revisaoFinal: `REVISÃO FINAL (${assunto}): Consolidado de ${materia} para ${banca}.`,
+          tableRows: built.tableRows,
+          rawText
+        };
+        appState.summaries.unshift(created);
+        activeSummaryId = created.id;
+        saveState();
+        clearSummaryFormInputs();
+        renderSummariesSection();
+        showToast(`Primeiro resumo de "${assunto}" criado e salvo!`);
+        return;
+      }
+
+      const nextSecNum = (existing.sections ? existing.sections.length : 0) + 1;
+      const built = buildSectionsAndCallouts(titulo, banca, rawText, customBizu, nextSecNum);
+
+      existing.sections = [...(existing.sections || []), ...built.sections];
+      existing.mergedCount = (existing.mergedCount || 1) + 1;
+      existing.createdAt = new Date().toLocaleDateString('pt-BR');
+      existing.titulo = `REVISÃO BIZURADA — ${assunto} (${existing.mergedCount} partes somadas)`;
+      existing.rawText = `${existing.rawText || ''}\n\n--- ${titulo} ---\n${rawText}`;
+
+      if (customBizu && customBizu.trim()) {
+        existing.bizu = `${existing.bizu} | ${built.bizu}`;
+      }
+      if (built.pegadinha && !existing.pegadinha.includes(built.pegadinha.slice(0, 25))) {
+        existing.pegadinha = `${existing.pegadinha} | ${built.pegadinha}`;
+      }
+
+      const newRows = built.tableRows.slice(0, 2);
+      existing.tableRows = [...(existing.tableRows || []), ...newRows].slice(-6);
+      existing.revisaoFinal = `REVISÃO FINAL (${assunto} • ${existing.mergedCount} blocos): Revise todas as seções somadas deste assunto antes da prova.`;
+
+      activeSummaryId = existing.id;
+      saveState();
+      clearSummaryFormInputs();
+      renderSummariesSection();
+      showToast(`Somado ao resumo de "${assunto}"! Agora com ${existing.mergedCount} partes.`);
+    }
+
+    function mergeAllSummariesOfSubject(subjectKey) {
+      const matching = appState.summaries.filter(s => normalizeSubjectKey(s.materia, s.assunto) === subjectKey);
+      if (matching.length < 2) {
+        showToast('Já existe apenas 1 resumo unificado para este assunto.', 'warning');
+        return;
+      }
+
+      const chronological = [...matching].reverse();
+      const master = chronological[0];
+      master.sections = [];
+      master.tableRows = [];
+      let secCounter = 1;
+      const bizus = [];
+      const traps = [];
+      const raws = [];
+
+      chronological.forEach((item) => {
+        (item.sections || []).forEach((sec) => {
+          const cleanHeading = String(sec.heading || 'CONTEÚDO').replace(/^\d+\.\s*/, '');
+          master.sections.push({
+            heading: `${secCounter}. ${cleanHeading}`,
+            bullets: sec.bullets || []
+          });
+          secCounter++;
+        });
+        if (item.bizu && !bizus.includes(item.bizu)) bizus.push(item.bizu);
+        if (item.pegadinha && !traps.includes(item.pegadinha)) traps.push(item.pegadinha);
+        if (item.rawText) raws.push(item.rawText);
+        if (Array.isArray(item.tableRows)) {
+          master.tableRows.push(...item.tableRows);
+        }
+      });
+
+      master.mergedCount = matching.length;
+      master.titulo = `REVISÃO BIZURADA — ${master.assunto} (${matching.length} resumos somados)`;
+      master.bizu = bizus.join(' | ');
+      master.pegadinha = traps.join(' | ');
+      master.tableRows = master.tableRows.slice(-6);
+      master.rawText = raws.join('\n\n');
+      master.revisaoFinal = `REVISÃO FINAL (${master.assunto}): Material completo unificando ${matching.length} resumos do assunto.`;
+
+      const masterId = master.id;
+      appState.summaries = appState.summaries.filter(s => {
+        if (normalizeSubjectKey(s.materia, s.assunto) !== subjectKey) return true;
+        return s.id === masterId;
+      });
+
+      activeSummaryId = masterId;
+      saveState();
+      renderSummariesSection();
+      showToast(`${matching.length} resumos de "${master.assunto}" somados em um único material!`);
+    }
+
+    function clearSummaryFormInputs() {
+      const f = document.getElementById('form-generate-summary');
+      if (f) f.reset();
+      const b = document.getElementById('sum-banca');
+      if (b) b.value = `${appState.config.banca} • ${appState.config.concurso}`;
+      updateMergeTargetHint();
     }
 
     function selectSummaryToView(id) {
@@ -2648,13 +2851,14 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
     function sendSummaryToStudyRoom(id) {
       const sum = appState.summaries.find(s => s.id === id);
       if (!sum) return;
+      const flatBullets = (sum.sections || []).flatMap(sec => sec.bullets || []).join(' ');
       appState.studyContents.unshift({
         id: 's_sum_' + Date.now(),
         materia: sum.materia,
-        assunto: sum.titulo,
+        assunto: sum.assunto || sum.titulo,
         subassunto: sum.banca,
         teoria: sum.rawText,
-        resumo: sum.topics.join(' '),
+        resumo: flatBullets,
         bizu: sum.bizu,
         pontos: sum.pegadinha,
         link: ''
@@ -2669,7 +2873,7 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
       appState.flashcards.unshift({
         id: 'fc_sum_' + Date.now(),
         materia: sum.materia,
-        front: `[${sum.titulo}] O que mais cai e qual o bizu principal?`,
+        front: `[${sum.assunto || sum.titulo}] O que mais cai e qual o bizu principal?`,
         back: `${sum.bizu} | ${sum.pegadinha}`,
         level: 'Médio'
       });
@@ -2680,26 +2884,28 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
     function downloadSummaryTXT(id) {
       const sum = appState.summaries.find(s => s.id === id);
       if (!sum) return;
-      const content = [
-        `OPERAÇÃO APROVA — ${sum.titulo.toUpperCase()}`,
-        `Disciplina: ${sum.materia} | Banca: ${sum.banca} | Data: ${sum.createdAt}`,
+      const lines = [
+        'REVISÃO BIZURADA — OPERAÇÃO APROVA',
+        `${sum.materia.toUpperCase()} | ASSUNTO: ${(sum.assunto || sum.titulo).toUpperCase()}`,
+        `${sum.titulo}`,
+        `Banca: ${sum.banca} | Data: ${sum.createdAt}`,
         '====================================================',
-        '',
-        'TÓPICOS DIRETOS:',
-        ...sum.topics,
-        '',
-        sum.bizu,
-        sum.pegadinha,
-        '',
-        'CONTEÚDO BASE:',
-        sum.rawText
-      ].join('\n');
+        ''
+      ];
+      (sum.sections || []).forEach(sec => {
+        lines.push(sec.heading);
+        (sec.bullets || []).forEach(b => lines.push(`  ${b}`));
+        lines.push('');
+      });
+      lines.push(sum.bizu || '');
+      lines.push(sum.pegadinha || '');
+      lines.push(sum.revisaoFinal || '');
 
-      const blob = new Blob([content], { type: 'text/plain;charset=utf-8;' });
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Resumo_${sum.titulo.replace(/[^a-zA-Z0-9_-]+/g, '_')}.txt`;
+      a.download = `Revisao_Bizurada_${(sum.assunto || sum.titulo).replace(/[^a-zA-Z0-9_-]+/g, '_')}.txt`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('Resumo baixado em formato .TXT!');
@@ -2708,12 +2914,18 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
     function downloadSummaryHTML(id) {
       const sum = appState.summaries.find(s => s.id === id);
       if (!sum) return;
-      const htmlDoc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${sum.titulo}</title><style>body{font-family:Inter,sans-serif;max-width:780px;margin:24px auto;padding:20px;background:#060D1A;color:#F8FAFC;}h1{color:#FBBF24;} .box{background:#0F1A2E;border:1px solid #1E3254;padding:14px;border-radius:12px;margin:12px 0;} .bizu{border-color:#D4AF37;background:#292211;}</style></head><body><h1>${sum.titulo}</h1><p><strong>${sum.materia}</strong> • ${sum.banca}</p><div class="box"><h3>Tópicos Diretos</h3><ul>${sum.topics.map(t => `<li>${t}</li>`).join('')}</ul></div><div class="box bizu"><strong>${sum.bizu}</strong><p>${sum.pegadinha}</p></div></body></html>`;
+      const sectionsHtml = (sum.sections || []).map(sec => `
+        <div class="box">
+          <h3>${sec.heading}</h3>
+          <ul>${(sec.bullets || []).map(b => `<li>${b}</li>`).join('')}</ul>
+        </div>
+      `).join('');
+      const htmlDoc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${sum.titulo}</title><style>body{font-family:Inter,sans-serif;max-width:780px;margin:24px auto;padding:20px;background:#060D1A;color:#F8FAFC;}h1,h3{color:#FBBF24;} .box{background:#0F1A2E;border:1px solid #1E3254;padding:14px;border-radius:12px;margin:12px 0;} .bizu{border-color:#D4AF37;background:#292211;} ul{list-style:none;padding-left:0;} li{margin:6px 0;}</style></head><body><div>REVISÃO BIZURADA • ${sum.materia}</div><h1>${sum.titulo}</h1>${sectionsHtml}<div class="box bizu"><strong>${sum.bizu}</strong><p>${sum.pegadinha}</p><p><strong>${sum.revisaoFinal || ''}</strong></p></div></body></html>`;
       const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Resumo_${sum.titulo.replace(/[^a-zA-Z0-9_-]+/g, '_')}.html`;
+      a.download = `Revisao_Bizurada_${(sum.assunto || sum.titulo).replace(/[^a-zA-Z0-9_-]+/g, '_')}.html`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('Resumo baixado em formato .HTML!');
@@ -2721,6 +2933,7 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
 
     function renderSummariesSection() {
       updateGlobalBadges();
+      updateMergeTargetHint();
       renderActiveSummaryViewer();
       renderSavedSummariesList();
     }
@@ -2734,16 +2947,25 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
         return;
       }
 
+      const subjectKey = normalizeSubjectKey(sum.materia, sum.assunto);
+      const sameSubjectCount = appState.summaries.filter(s => normalizeSubjectKey(s.materia, s.assunto) === subjectKey).length;
+
       viewer.innerHTML = `
         <div class="flex flex-wrap items-start justify-between gap-3 border-b border-navy-800 pb-4">
           <div>
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
-              <span class="px-2.5 py-0.5 rounded-lg bg-gold-500 text-navy-950 text-[11px] font-black">${sum.materia}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-gold-500 text-navy-950 text-[11px] font-black uppercase">REVISÃO BIZURADA</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-navy-950 border border-navy-700 text-gold-300 text-[11px] font-bold">${sum.materia} • ${sum.assunto || 'Geral'}</span>
               <span class="text-xs font-semibold text-slate-400">${sum.banca} • ${sum.createdAt}</span>
             </div>
             <h3 class="text-xl font-black text-white">${sum.titulo}</h3>
           </div>
           <div class="flex flex-wrap gap-1.5 no-print">
+            ${sameSubjectCount > 1 ? `
+              <button type="button" onclick="mergeAllSummariesOfSubject('${subjectKey.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
+                <i class="fa-solid fa-layer-group mr-1"></i> Somar ${sameSubjectCount} do Assunto
+              </button>
+            ` : ''}
             <button type="button" onclick="downloadSummaryTXT('${sum.id}')" class="px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
               <i class="fa-solid fa-file-lines text-gold-400 mr-1"></i> .TXT
             </button>
@@ -2756,41 +2978,51 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
           </div>
         </div>
 
-        <div class="space-y-2.5">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-gold-400">Tópicos Diretos para Revisão</h4>
-          <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
-            ${sum.topics.map(t => `<li class="p-3 rounded-xl bg-navy-900 border border-navy-800 leading-relaxed">${t}</li>`).join('')}
-          </ul>
+        <div class="space-y-4">
+          ${(sum.sections || []).map(sec => `
+            <div class="p-4 rounded-xl bg-navy-900 border border-navy-800 space-y-2">
+              <h4 class="text-xs sm:text-sm font-black uppercase tracking-wide text-gold-400">${sec.heading}</h4>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200">
+                ${(sec.bullets || []).map(b => `<li class="leading-relaxed">${b}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
         </div>
 
-        <div class="overflow-x-auto rounded-xl border border-navy-800">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead class="bg-navy-900 text-gold-400 uppercase text-[11px]">
-              <tr>
-                <th class="p-2.5 border-b border-navy-800">Eixo</th>
-                <th class="p-2.5 border-b border-navy-800">Síntese</th>
-                <th class="p-2.5 border-b border-navy-800">Observação</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-navy-800 text-slate-200 bg-navy-950/60">
-              ${sum.tableRows.map(r => `
+        ${Array.isArray(sum.tableRows) && sum.tableRows.length > 0 ? `
+          <div class="overflow-x-auto rounded-xl border border-navy-800">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-navy-900 text-gold-400 uppercase text-[11px]">
                 <tr>
-                  <td class="p-2.5 font-bold text-white">${r.col1}</td>
-                  <td class="p-2.5">${r.col2}</td>
-                  <td class="p-2.5 text-slate-400">${r.col3}</td>
+                  <th class="p-2.5 border-b border-navy-800">Ponto / Classificação</th>
+                  <th class="p-2.5 border-b border-navy-800">Síntese / Exemplos</th>
+                  <th class="p-2.5 border-b border-navy-800">Foco de Prova</th>
                 </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody class="divide-y divide-navy-800 text-slate-200 bg-navy-950/60">
+                ${sum.tableRows.map(r => `
+                  <tr>
+                    <td class="p-2.5 font-bold text-white">${r.col1}</td>
+                    <td class="p-2.5">${r.col2}</td>
+                    <td class="p-2.5 text-slate-400">${r.col3}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : ''}
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="p-3.5 rounded-xl bg-gold-500/15 border border-gold-500/40 text-xs text-white font-semibold">
+          <div class="p-3.5 rounded-xl bg-gold-500/15 border border-gold-500/40 text-xs text-white font-semibold leading-relaxed">
             ${sum.bizu}
           </div>
-          <div class="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-xs text-rose-100 font-semibold">
+          <div class="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-xs text-rose-100 font-semibold leading-relaxed">
             ${sum.pegadinha}
           </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-navy-950 border border-gold-500/30 text-xs text-gold-300 font-bold">
+          <i class="fa-solid fa-check-double text-gold-400 mr-1.5"></i> ${sum.revisaoFinal || `REVISÃO FINAL: ${sum.assunto || sum.titulo}`}
         </div>
 
         <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-navy-800 no-print">
@@ -2814,23 +3046,41 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
         return;
       }
 
+      const countsByKey = {};
+      appState.summaries.forEach(s => {
+        const k = normalizeSubjectKey(s.materia, s.assunto);
+        countsByKey[k] = (countsByKey[k] || 0) + 1;
+      });
+
       listEl.innerHTML = appState.summaries.map(s => {
         const isSelected = s.id === activeSummaryId;
+        const k = normalizeSubjectKey(s.materia, s.assunto);
+        const duplicateCount = countsByKey[k] || 1;
         return `
           <div class="p-3.5 rounded-xl border ${isSelected ? 'border-gold-500 bg-navy-900' : 'border-navy-800 bg-navy-950/70'} flex flex-col justify-between gap-2.5">
             <div>
-              <div class="text-[10px] font-extrabold uppercase text-gold-400">${s.materia} • ${s.createdAt}</div>
+              <div class="flex items-center justify-between gap-1 text-[10px] font-extrabold uppercase text-gold-400">
+                <span class="truncate">${s.materia} • ${s.assunto || 'Geral'}</span>
+                <span class="text-slate-400 shrink-0">${s.createdAt}</span>
+              </div>
               <div class="font-bold text-xs text-white mt-0.5 line-clamp-2">${s.titulo}</div>
             </div>
-            <div class="flex items-center justify-between gap-2 pt-1">
-              <button type="button" onclick="selectSummaryToView('${s.id}')" class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-[11px] font-extrabold">
-                <i class="fa-solid fa-eye mr-1"></i> Ver
-              </button>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1">
               <div class="flex items-center gap-1.5">
-                <button type="button" onclick="downloadSummaryTXT('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 text-[11px] font-bold" title="Baixar">
+                <button type="button" onclick="selectSummaryToView('${s.id}')" class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-[11px] font-extrabold">
+                  <i class="fa-solid fa-eye mr-1"></i> Ver
+                </button>
+                ${duplicateCount > 1 ? `
+                  <button type="button" onclick="mergeAllSummariesOfSubject('${k.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold" title="Somar todos os resumos deste assunto">
+                    <i class="fa-solid fa-layer-group mr-1"></i> Somar (${duplicateCount})
+                  </button>
+                ` : ''}
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="downloadSummaryTXT('${s.id}')" class="px-2 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 text-[11px] font-bold" title="Baixar .TXT">
                   <i class="fa-solid fa-download"></i>
                 </button>
-                <button type="button" onclick="deleteSummary('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-[11px] font-bold" title="Excluir">
+                <button type="button" onclick="deleteSummary('${s.id}')" class="px-2 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-[11px] font-bold" title="Excluir">
                   <i class="fa-solid fa-trash"></i>
                 </button>
               </div>
@@ -3565,7 +3815,7 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
       showToast('Dados restaurados para o padrão GCM Campinas 2027!', 'warning');
     }
 
-    // Inicialização Única
+    // Single Initialization Entry Point
     window.addEventListener('DOMContentLoaded', () => {
       try {
         const sumBancaEl = document.getElementById('sum-banca');
