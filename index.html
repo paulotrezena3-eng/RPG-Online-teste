@@ -581,7 +581,7 @@
                 <i class="fa-solid fa-magnifying-glass-chart"></i> Leitura Estruturada do Edital (PDF ou Texto)
               </div>
               <p class="text-xs text-slate-300">
-                O sistema filtra cabeçalhos repetitivos (como "EDITAL Nº...") e extrai os dados essenciais do concurso, a estrutura da prova objetiva e o conteúdo programático limpo.
+                O sistema lê o PDF completo (com leitor PDF.js + decodificador interno de emergência), ignora sumários com pontilhados e extrai banca, data, turno, taxa, remuneração, CNH, etapas, estrutura da prova objetiva e conteúdo programático.
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -667,7 +667,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Formulário com exatamente os 5 campos na ordem solicitada -->
           <div class="lg:col-span-5 space-y-4 no-print">
             <form id="form-generate-summary" onsubmit="generateAndSaveSummary(event)" class="bg-navy-850 rounded-2xl p-5 shadow-xl border border-gold-500/40 space-y-4">
               <div class="flex items-center justify-between border-b border-navy-800 pb-3">
@@ -679,37 +678,31 @@
                 </button>
               </div>
 
-              <!-- 1) Disciplina -->
               <div>
                 <label for="sum-disciplina" class="block text-xs font-extrabold text-white mb-1">1. Disciplina <span class="text-gold-400">*</span></label>
                 <input id="sum-disciplina" type="text" required placeholder="Ex: Lei Maria da Penha ou Língua Portuguesa" oninput="updateDisciplineMergeBanner()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2.5 text-xs font-semibold focus:outline-none focus:border-gold-500" />
               </div>
 
-              <!-- 2) Assunto (Opcional) -->
               <div>
                 <label for="sum-assunto" class="block text-xs font-extrabold text-slate-200 mb-1">2. Assunto <span class="text-slate-400 font-normal">(opcional — deixe vazio se não houver)</span></label>
                 <input id="sum-assunto" type="text" placeholder="Ex: Crase, Artigo 18-A... (se vazio, não aparece na revisão)" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2.5 text-xs font-semibold focus:outline-none focus:border-gold-500" />
               </div>
 
-              <!-- 3) Letra da Lei/Teoria da disciplina -->
               <div>
                 <label for="sum-letra-teoria" class="block text-xs font-extrabold text-white mb-1">3. Letra da Lei/Teoria da disciplina</label>
                 <textarea id="sum-letra-teoria" rows="4" placeholder="Ex: Artigo 18-A&#10;Tratamento Cruel ou degradante e castigo físico" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2.5 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
               </div>
 
-              <!-- 4) Observações do assunto -->
               <div>
                 <label for="sum-observacoes" class="block text-xs font-extrabold text-white mb-1">4. Observações do assunto</label>
                 <textarea id="sum-observacoes" rows="3" placeholder="Ex: §2 não é permitido agredir menor de idade." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2.5 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
               </div>
 
-              <!-- 5) Como lembrar/Bizu/Pegadinha -->
               <div>
                 <label for="sum-bizu-pegadinha" class="block text-xs font-extrabold text-white mb-1">5. Como lembrar/Bizu/Pegadinha</label>
                 <textarea id="sum-bizu-pegadinha" rows="3" placeholder="Ex: a banca costuma trocar com o artigo 24 do ECA" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2.5 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
               </div>
 
-              <!-- Banner dinâmico quando a Disciplina já existe salva -->
               <div id="merge-discipline-banner" class="hidden rounded-xl p-3 bg-emerald-500/15 border border-emerald-500/45 text-xs text-emerald-200 flex items-center justify-between gap-2">
                 <span id="merge-discipline-text" class="leading-snug">Disciplina já possui resumo salvo!</span>
                 <button type="button" onclick="appendInputToExistingDiscipline()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] shrink-0 transition flex items-center gap-1 shadow">
@@ -717,7 +710,6 @@
                 </button>
               </div>
 
-              <!-- Botões do Formulário (Botão de Somar sempre presente e funcional pela mesma Disciplina) -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                 <button type="submit" class="py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:brightness-105 text-navy-950 font-black text-xs shadow-lg transition flex items-center justify-center gap-2 active:scale-95">
                   <i class="fa-solid fa-wand-magic-sparkles"></i>
@@ -731,7 +723,6 @@
             </form>
           </div>
 
-          <!-- Visualizador da Revisão Gerada + Biblioteca por Disciplina -->
           <div class="lg:col-span-7 space-y-5">
             <div id="active-summary-viewer" class="print-target bg-navy-850 rounded-2xl p-5 sm:p-6 shadow-xl border border-navy-800 space-y-4"></div>
 
@@ -1114,10 +1105,10 @@
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT: CORE ENGINE, ANALISADOR DE EDITAL PDF & SUPABASE
+       JAVASCRIPT: CORE ENGINE, LEITOR PDF ROBUSTO, ANALISADOR & SUPABASE
   ========================================================= -->
   <script>
-    const STORAGE_KEY = 'operacao_aprova_gcm_campinas_v7_data';
+    const STORAGE_KEY = 'operacao_aprova_gcm_campinas_v8_data';
     const CLOUD_CFG_KEY = 'operacao_aprova_supabase_cfg_v2';
     const DEFAULT_SUPABASE_URL = 'https://xachtinasfekiqbajgv.supabase.co';
     const DEFAULT_SUPABASE_TABLE = 'operacao_aprova_sync';
@@ -1149,6 +1140,9 @@
         .toLowerCase();
     }
 
+    // =========================================================
+    // LEITOR DE PDF ROBUSTO (PDF.JS + FALLBACK BINÁRIO/TEXTO)
+    // =========================================================
     function ensurePdfJsLoaded() {
       if (window.pdfjsLib && typeof window.pdfjsLib.getDocument === 'function') {
         try {
@@ -1166,16 +1160,19 @@
           const existingScript = document.querySelector('script[data-pdfjs-loader="true"]');
           if (existingScript) {
             existingScript.addEventListener('load', () => {
-              if (window.pdfjsLib) {
+              if (window.pdfjsLib && typeof window.pdfjsLib.getDocument === 'function') {
                 try {
                   window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
                 } catch (_) {}
                 resolve(window.pdfjsLib);
               } else {
-                reject(new Error('PDF.js não inicializou após o carregamento.'));
+                reject(new Error('Leitor PDF.js indisponível.'));
               }
             }, { once: true });
-            existingScript.addEventListener('error', () => reject(new Error('Falha ao baixar PDF.js.')), { once: true });
+            existingScript.addEventListener('error', () => {
+              pdfjsLoadPromise = null;
+              reject(new Error('Falha ao carregar PDF.js da rede.'));
+            }, { once: true });
             return;
           }
 
@@ -1190,12 +1187,12 @@
               } catch (_) {}
               resolve(window.pdfjsLib);
             } else {
-              reject(new Error('Objeto pdfjsLib indisponível.'));
+              reject(new Error('Objeto pdfjsLib não encontrado.'));
             }
           };
           script.onerror = () => {
             pdfjsLoadPromise = null;
-            reject(new Error('Não foi possível carregar o leitor de PDF.'));
+            reject(new Error('Falha de rede ao carregar PDF.js.'));
           };
           document.head.appendChild(script);
         } catch (err) {
@@ -1205,6 +1202,126 @@
       });
 
       return pdfjsLoadPromise;
+    }
+
+    async function extractTextWithPdfJs(typedArray) {
+      const pdfjsLib = await ensurePdfJsLoaded();
+      const loadingTask = pdfjsLib.getDocument({
+        data: typedArray,
+        disableWorker: false,
+        stopAtErrors: false
+      });
+      const pdfDocument = await loadingTask.promise;
+      const totalPages = pdfDocument.numPages || 1;
+      const maxPages = Math.min(totalPages, 160);
+      let combinedText = '';
+
+      for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
+        try {
+          const pdfPage = await pdfDocument.getPage(pageNum);
+          const textContent = await pdfPage.getTextContent();
+          const rows = [];
+
+          for (const item of (textContent.items || [])) {
+            if (!item || typeof item.str !== 'string') continue;
+            const piece = item.str.replace(/\s+/g, ' ').trim();
+            if (!piece) continue;
+            const y = Array.isArray(item.transform) ? Math.round(item.transform[5] * 2) / 2 : 0;
+            const x = Array.isArray(item.transform) ? item.transform[4] : 0;
+
+            let targetRow = rows.find(r => Math.abs(r.y - y) <= 4.5);
+            if (!targetRow) {
+              targetRow = { y, items: [] };
+              rows.push(targetRow);
+            }
+            targetRow.items.push({ x, str: piece });
+          }
+
+          rows.sort((a, b) => b.y - a.y);
+          const pageLines = rows.map(r => {
+            r.items.sort((a, b) => a.x - b.x);
+            return r.items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
+          }).filter(Boolean);
+
+          combinedText += `\n--- PAGINA ${pageNum} ---\n` + pageLines.join('\n') + '\n';
+        } catch (pageErr) {
+          console.warn(`Falha na página ${pageNum}:`, pageErr);
+        }
+      }
+
+      return combinedText.trim();
+    }
+
+    function extractTextFallbackFromBytes(typedArray) {
+      try {
+        const latinDecoder = new TextDecoder('latin1');
+        const rawStr = latinDecoder.decode(typedArray);
+        const chunks = [];
+
+        // Extrai trechos entre parênteses em operadores PDF Tj / TJ
+        const parenRegex = /\(([^()\\]{2,220})\)/g;
+        let match;
+        while ((match = parenRegex.exec(rawStr)) !== null) {
+          const cleaned = match[1]
+            .replace(/\\[nrt]/g, ' ')
+            .replace(/\\\(/g, '(')
+            .replace(/\\\)/g, ')')
+            .replace(/[^\x20-\x7E\xA0-\xFF]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (cleaned.length >= 3 && /[A-Za-zÀ-ÿ]{2,}/.test(cleaned)) {
+            chunks.push(cleaned);
+          }
+        }
+
+        // Caso o arquivo seja texto simples salvo com extensão .pdf
+        if (chunks.length < 5) {
+          const utf8Str = new TextDecoder('utf-8', { fatal: false }).decode(typedArray);
+          const plainLines = utf8Str
+            .split(/\r?\n/)
+            .map(l => l.replace(/[^\x20-\x7E\xA0-\xFF]/g, ' ').replace(/\s+/g, ' ').trim())
+            .filter(l => l.length >= 4 && /[A-Za-zÀ-ÿ]{3,}/.test(l));
+          if (plainLines.length >= 4) {
+            return plainLines.join('\n');
+          }
+        }
+
+        return chunks.join('\n').trim();
+      } catch (_) {
+        return '';
+      }
+    }
+
+    async function extractTextFromPdfFile(file) {
+      const arrayBuffer = await file.arrayBuffer();
+      const typedArray = new Uint8Array(arrayBuffer);
+
+      let extracted = '';
+      let pdfJsError = null;
+
+      try {
+        extracted = await extractTextWithPdfJs(typedArray);
+      } catch (err) {
+        pdfJsError = err;
+        console.warn('PDF.js falhou, tentando leitor alternativo:', err);
+      }
+
+      if (!extracted || extracted.replace(/---\s*PAGINA\s*\d+\s*---/gi, '').trim().length < 35) {
+        const fallbackText = extractTextFallbackFromBytes(typedArray);
+        if (fallbackText && fallbackText.trim().length >= 35) {
+          return fallbackText;
+        }
+      }
+
+      if (extracted && extracted.replace(/---\s*PAGINA\s*\d+\s*---/gi, '').trim().length >= 25) {
+        return extracted;
+      }
+
+      if (pdfJsError) {
+        throw new Error(pdfJsError.message || 'Não foi possível extrair texto do PDF.');
+      }
+
+      return '';
     }
 
     // 4 status colors for Edital Verticalizado
@@ -2523,49 +2640,12 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
           return;
         }
 
-        setVerticalPdfStatus(`Lendo todas as páginas de <strong>${escapeHtml(file.name)}</strong> e extraindo informações do concurso + conteúdo programático...`, 'info');
+        setVerticalPdfStatus(`Lendo o PDF <strong>${escapeHtml(file.name)}</strong> e extraindo informações do concurso + conteúdo programático...`, 'info');
 
-        const pdfjsLib = await ensurePdfJsLoaded();
-        const arrayBuffer = await file.arrayBuffer();
-        const typedArray = new Uint8Array(arrayBuffer);
-        const loadingTask = pdfjsLib.getDocument({ data: typedArray, stopAtErrors: false });
-        const pdfDoc = await loadingTask.promise;
-
-        const maxPages = Math.min(pdfDoc.numPages || 1, 70);
-        let fullText = '';
-
-        for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
-          try {
-            const page = await pdfDoc.getPage(pageNum);
-            const textContent = await page.getPage ? await page.getTextContent() : await page.getTextContent();
-            const pageLines = [];
-            let currentY = null;
-            let lineBuf = '';
-
-            for (const item of (textContent.items || [])) {
-              if (!item || typeof item.str !== 'string') continue;
-              const piece = item.str.trim();
-              if (!piece) continue;
-              const y = Array.isArray(item.transform) ? Math.round(item.transform[5]) : null;
-              if (currentY !== null && y !== null && Math.abs(y - currentY) > 6) {
-                if (lineBuf.trim()) pageLines.push(lineBuf.trim());
-                lineBuf = piece;
-              } else {
-                lineBuf += (lineBuf ? ' ' : '') + piece;
-              }
-              currentY = y;
-            }
-            if (lineBuf.trim()) pageLines.push(lineBuf.trim());
-            fullText += pageLines.join('\n') + '\n';
-          } catch (pageErr) {
-            console.warn(`Aviso na página ${pageNum} do PDF:`, pageErr);
-          }
-        }
-
-        const cleanText = fullText.replace(/\r\n/g, '\n').trim();
-        if (!cleanText || cleanText.length < 30) {
+        const cleanText = await extractTextFromPdfFile(file);
+        if (!cleanText || cleanText.replace(/---\s*PAGINA\s*\d+\s*---/gi, '').trim().length < 25) {
           setVerticalPdfStatus(
-            `O PDF <strong>${escapeHtml(file.name)}</strong> parece ser digitalizado (imagem sem texto selecionável). Cole o texto em <strong>Colar Texto do Edital</strong> abaixo!`,
+            `O PDF <strong>${escapeHtml(file.name)}</strong> parece ser imagem escaneada sem camada de texto. Cole o texto em <strong>Colar Texto do Edital</strong> abaixo!`,
             'warning'
           );
           document.getElementById('vert-pdf-fallback-panel').classList.remove('hidden');
@@ -2595,12 +2675,21 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
     }
 
     // =========================================================
-    // MOTOR DE INTELIGÊNCIA DO EDITAL (EXTRAÇÃO SEM LIXO)
+    // MOTOR DE INTELIGÊNCIA DO EDITAL (EXTRAÇÃO SEM LIXO / SUMÁRIO)
     // =========================================================
+    function isSumarioOrDotLeaderLine(line) {
+      const clean = line.trim();
+      if (!clean) return true;
+      if (/(\.{2,}|·{2,}|…|\s{3,})\s*\d{1,4}\s*$/.test(clean)) return true;
+      if ((clean.match(/\./g) || []).length >= 6 && /\d{1,4}$/.test(clean)) return true;
+      if (/^SUM[ÁA]RIO$/i.test(clean)) return true;
+      return false;
+    }
+
     function isRunningHeaderNoise(line) {
       const clean = line.trim();
       if (!clean) return true;
-      // Filtra cabeçalhos repetidos de página como "EDITAL Nº 02/2026", "Página 12 de 45", URLs e códigos de rodapé
+      if (/^---\s*P[ÁA]GINA\s*\d+\s*---$/i.test(clean)) return true;
       if (/^EDITAL\s*(N[º°o\.]*)?\s*\d+\/\d{4}$/i.test(clean)) return true;
       if (/^(P[ÁA]GINA|PAG\.?)\s*\d+(\s*(DE|\/)\s*\d+)?$/i.test(clean)) return true;
       if (/^(CONCURSO\s+P[ÚU]BLICO|PROCESSO\s+SELETIVO)\s*[-–]?\s*(EDITAL.*)?$/i.test(clean)) return true;
@@ -2611,7 +2700,7 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
 
     function detectBancaFromText(text) {
       const map = [
-        { regex: /\bVUNESP\b/i, label: 'VUNESP' },
+        { regex: /\bVUNESP\b|FUNDA[ÇC][ÃA]O\s+VUNESP/i, label: 'VUNESP' },
         { regex: /\bFGV\b|FUNDA[ÇC][ÃA]O\s+GETULIO\s+VARGAS/i, label: 'FGV' },
         { regex: /\bCEBRASPE\b|\bCESPE\b/i, label: 'CEBRASPE' },
         { regex: /\bFCC\b|FUNDA[ÇC][ÃA]O\s+CARLOS\s+CHAGAS/i, label: 'FCC' },
@@ -2639,18 +2728,16 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
       const cleanLines = String(rawText || '')
         .split('\n')
         .map(l => l.replace(/\s+/g, ' ').trim())
-        .filter(l => l.length > 1 && !isRunningHeaderNoise(l));
+        .filter(l => l.length > 1 && !isRunningHeaderNoise(l) && !isSumarioOrDotLeaderLine(l));
 
       const fullJoined = cleanLines.join('\n');
 
-      // 1. Edital nº
       const editalMatch = rawText.match(/EDITAL\s*(?:DE\s+ABERTURA\s*)?(?:N[º°o\.]*\s*)?(\d+\s*\/\s*\d{4})/i);
       const editalNumero = editalMatch ? `Edital nº ${editalMatch[1].replace(/\s+/g, '')}` : sourceName.replace(/\.pdf$/i, '');
 
-      // 2. Órgão / Cargo / Escolaridade
-      const orgaoLine = cleanLines.find(l => /(PREFEITURA\s+MUNICIPAL|C[ÂA]MARA\s+MUNICIPAL|POL[ÍI]CIA\s+CIVIL|POL[ÍI]CIA\s+MILITAR|SECRETARIA\s+DE|GUARDA\s+CIVIL|ESTADO\s+DE)/i.test(l) && l.length < 110);
-      const cargoMatch = fullJoined.match(/(?:CARGO|EMPREGO|FUN[ÇC][ÃA]O)\s*[:\-–]\s*([^\n]{3,90})/i);
-      const escolaridadeMatch = fullJoined.match(/(?:ESCOLARIDADE|REQUISITO\s+DE\s+ESCOLARIDADE|FORMA[ÇC][ÃA]O)\s*[:\-–]\s*([^\n]{4,80})/i)
+      const orgaoLine = cleanLines.find(l => /(PREFEITURA\s+MUNICIPAL|C[ÂA]MARA\s+MUNICIPAL|POL[ÍI]CIA\s+CIVIL|POL[ÍI]CIA\s+MILITAR|SECRETARIA\s+DE|GUARDA\s+CIVIL|ESTADO\s+DE)/i.test(l) && l.length < 115);
+      const cargoMatch = fullJoined.match(/(?:CARGO|EMPREGO|FUN[ÇC][ÃA]O)\s*[:\-–]\s*([^\n]{3,95})/i);
+      const escolaridadeMatch = fullJoined.match(/(?:ESCOLARIDADE|REQUISITO\s+DE\s+ESCOLARIDADE|FORMA[ÇC][ÃA]O)\s*[:\-–]\s*([^\n]{4,85})/i)
         || fullJoined.match(/(ENSINO\s+M[ÉE]DIO\s+COMPLETO|ENSINO\s+SUPERIOR\s+COMPLETO|N[ÍI]VEL\s+M[ÉE]DIO|N[ÍI]VEL\s+SUPERIOR)/i);
 
       const orgaoCargo = [
@@ -2660,15 +2747,13 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
 
       const escolaridade = escolaridadeMatch ? escolaridadeMatch[1].trim() : 'Verificar no edital (Nível Médio/Superior)';
 
-      // 3. Banca
       const detectedBanca = detectBancaFromText(fullJoined);
       const banca = detectedBanca || 'Verificar no edital (ex: VUNESP)';
 
-      // 4. Data da Prova
       const dataProvaRegexes = [
         /(?:DATA\s+(?:PREVISTA\s+)?DA\s+PROVA(?:\s+OBJETIVA)?|APLICA[ÇC][ÃA]O\s+DA\s+PROVA(?:\s+OBJETIVA)?|PROVA\s+OBJETIVA\s+(?:SER[ÁA]\s+REALIZADA\s+EM|NO\s+DIA|DATA))\s*[:\-–]?\s*(\d{2}\/\d{2}\/\d{4})/i,
-        /(?:PROVA\s+OBJETIVA)[^\n]{0,60}(\d{2}\/\d{2}\/\d{4})/i,
-        /(\d{2}\/\d{2}\/202[5-9])[^\n]{0,50}(?:PROVA\s+OBJETIVA|APLICA[ÇC][ÃA]O)/i
+        /(?:PROVA\s+OBJETIVA)[^\n]{0,70}(\d{2}\/\d{2}\/\d{4})/i,
+        /(\d{2}\/\d{2}\/202[5-9])[^\n]{0,60}(?:PROVA\s+OBJETIVA|APLICA[ÇC][ÃA]O)/i
       ];
       let dataProva = '';
       for (const rx of dataProvaRegexes) {
@@ -2680,39 +2765,35 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
       }
       if (!dataProva) {
         const anyFutureDate = fullJoined.match(/\b(\d{2}\/\d{2}\/202[6-9])\b/);
-        dataProva = anyFutureDate ? `${anyFutureDate[1]} (conferir cronograma)` : 'Não localizada automaticamente';
+        dataProva = anyFutureDate ? `${anyFutureDate[1]} (conferir no edital)` : 'Não informada no texto extraído';
       }
 
-      // 5. Turno da Prova
-      let turnoProva = 'Não especificado no trecho';
+      let turnoProva = 'Não especificado no texto extraído';
       const turnoLine = cleanLines.find(l => /(TURNO|PER[ÍI]ODO)\s*[:\-–]?\s*(MANH[ÃA]|TARDE|NOITE|MATUTINO|VESPERTINO)/i.test(l))
-        || cleanLines.find(l => /(PROVA\s+OBJETIVA|APLICA[ÇC][ÃA]O).{0,65}(MANH[ÃA]|TARDE|MATUTINO|VESPERTINO)/i.test(l));
+        || cleanLines.find(l => /(PROVA\s+OBJETIVA|APLICA[ÇC][ÃA]O).{0,70}(MANH[ÃA]|TARDE|MATUTINO|VESPERTINO)/i.test(l));
       if (turnoLine) {
         const tm = turnoLine.match(/(MANH[ÃA]|TARDE|NOITE|MATUTINO|VESPERTINO)(?:\s*\(\d{1,2}h\d{0,2}\))?/i);
-        turnoProva = tm ? tm[0].toUpperCase() : turnoLine.slice(0, 55);
+        turnoProva = tm ? tm[0].toUpperCase() : turnoLine.slice(0, 60);
       }
 
-      // 6. Taxa de Inscrição
-      let taxaInscricao = 'Não localizada automaticamente';
-      const taxaMatch = fullJoined.match(/(?:TAXA\s+DE\s+INSCRI[ÇC][ÃA]O|VALOR\s+DA\s+INSCRI[ÇC][ÃA]O)[^\nR$]{0,45}R\$\s*(\d{1,3}(?:\.\d{3})*,\d{2})/i)
-        || fullJoined.match(/R\$\s*(\d{2,3},\d{2})[^\n]{0,40}(?:INSCRI[ÇC][ÃA]O)/i);
+      let taxaInscricao = 'Não localizada no texto extraído';
+      const taxaMatch = fullJoined.match(/(?:TAXA\s+DE\s+INSCRI[ÇC][ÃA]O|VALOR\s+DA\s+INSCRI[ÇC][ÃA]O)[^\nR$]{0,55}R\$\s*(\d{1,3}(?:\.\d{3})*,\d{2})/i)
+        || fullJoined.match(/R\$\s*(\d{2,3},\d{2})[^\n]{0,45}(?:INSCRI[ÇC][ÃA]O)/i);
       if (taxaMatch) {
         taxaInscricao = `R$ ${taxaMatch[1]}`;
       }
 
-      // 7. Remuneração Inicial
-      let remuneracaoInicial = 'Não localizada automaticamente';
+      let remuneracaoInicial = 'Não localizada no texto extraído';
       const remLine = cleanLines.find(l => /(REMUNERA[ÇC][ÃA]O|VENCIMENTO|SAL[ÁA]RIO\s+BASE|SUBS[ÍI]DIO).*R\$\s*\d/i.test(l));
       if (remLine) {
-        const rm = remLine.match(/R\$\s*\d{1,3}(?:\.\d{3})*,\d{2}.{0,55}/i);
-        remuneracaoInicial = rm ? rm[0].trim() : remLine.slice(0, 85);
+        const rm = remLine.match(/R\$\s*\d{1,3}(?:\.\d{3})*,\d{2}.{0,65}/i);
+        remuneracaoInicial = rm ? rm[0].trim() : remLine.slice(0, 90);
       } else {
-        const remMatch = fullJoined.match(/(?:REMUNERA[ÇC][ÃA]O|VENCIMENTO|SAL[ÁA]RIO)[^\nR$]{0,45}R\$\s*(\d{1,3}(?:\.\d{3})*,\d{2})/i);
+        const remMatch = fullJoined.match(/(?:REMUNERA[ÇC][ÃA]O|VENCIMENTO|SAL[ÁA]RIO)[^\nR$]{0,55}R\$\s*(\d{1,3}(?:\.\d{3})*,\d{2})/i);
         if (remMatch) remuneracaoInicial = `R$ ${remMatch[1]}`;
       }
 
-      // 8. Exigência de CNH e Categoria (A, B, A+B, C, D, E)
-      let cnhRequisito = 'Não exige CNH (ou não mencionado no edital)';
+      let cnhRequisito = 'Não exige CNH (ou não mencionado no texto)';
       const cnhLine = cleanLines.find(l => /\b(CNH|CARTEIRA\s+NACIONAL\s+DE\s+HABILITA[ÇC][ÃA]O)\b/i.test(l));
       if (cnhLine) {
         const hasAB = /CATEGORIA[S]?\s*["']?A["']?\s*(?:E|OU|\+|\/)\s*["']?B["']?|\bA\s*\+\s*B\b|\bAB\b/i.test(cnhLine);
@@ -2722,11 +2803,10 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
         } else if (catMatch) {
           cnhRequisito = `SIM — Categoria ${catMatch[1].toUpperCase().replace(/\s+/g, ' ')}`;
         } else {
-          cnhRequisito = `SIM — ${cnhLine.slice(0, 75)}`;
+          cnhRequisito = `SIM — ${cnhLine.slice(0, 80)}`;
         }
       }
 
-      // 9. Etapas do Concurso
       const etapasDetectadas = [];
       const etapasCatalog = [
         { rx: /PROVA\s+OBJETIVA/i, label: 'Prova Objetiva' },
@@ -2739,7 +2819,7 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
         { rx: /CURSO\s+DE\s+FORMA[ÇC][ÃA]O/i, label: 'Curso de Formação Profissional' },
         { rx: /PROVA\s+DE\s+T[ÍI]TULOS/i, label: 'Prova de Títulos' }
       ];
-      etapasCatalog.forEach((et, i) => {
+      etapasCatalog.forEach(et => {
         if (et.rx.test(fullJoined)) {
           etapasDetectadas.push(`${etapasDetectadas.length + 1}ª Etapa: ${et.label}`);
         }
@@ -2748,36 +2828,16 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
         etapasDetectadas.push('1ª Etapa: Prova Objetiva (conferir demais etapas no edital)');
       }
 
-      // 10. Estrutura da Prova Objetiva (Disciplina + Questões)
       const estruturaProvaObjetiva = [];
-      const knownDisciplines = [
-        'Língua Portuguesa',
-        'Matemática e Raciocínio Lógico',
-        'Matemática',
-        'Raciocínio Lógico',
-        'Noções de Informática',
-        'Informática',
-        'Conhecimentos Gerais',
-        'Atualidades',
-        'Legislação Específica',
-        'Legislação',
-        'Direito Constitucional',
-        'Direito Administrativo',
-        'Direito Penal',
-        'Direito Processual Penal',
-        'Conhecimentos Específicos'
-      ];
-
       cleanLines.forEach(line => {
-        if (line.length > 95) return;
-        // Padrões como: "Língua Portuguesa - 15 questões" ou "Língua Portuguesa 15 2,0" ou "Matemática: 10 questões"
+        if (line.length > 100) return;
         const qMatch = line.match(/^([A-Za-zÀ-ÿ\s\/,&()-]{4,55}?)[\s\-–:\.]+(\d{1,2})\s*(?:quest[õo]es|itens|q\.?\b)/i)
           || line.match(/^([A-Za-zÀ-ÿ\s\/,&()-]{4,55}?)\s+(\d{1,2})\s+(?:\d+(?:[,\.]\d+)?)\s*(?:pontos|pts)?$/i);
 
         if (qMatch) {
           const rawDisc = qMatch[1].replace(/[\-–:\.]+$/, '').trim();
           const qtd = parseInt(qMatch[2], 10);
-          if (qtd >= 2 && qtd <= 60 && !/^(item|artigo|p[áa]gina|edital|anexo|cap[íi]tulo|se[çc][ãa]o|total)/i.test(rawDisc)) {
+          if (qtd >= 2 && qtd <= 80 && !/^(item|artigo|p[áa]gina|edital|anexo|cap[íi]tulo|se[çc][ãa]o|total|minuto|hora)/i.test(rawDisc)) {
             const exists = estruturaProvaObjetiva.some(e => normalizeDisciplineKey(e.disciplina) === normalizeDisciplineKey(rawDisc));
             if (!exists) {
               estruturaProvaObjetiva.push({
@@ -2809,16 +2869,22 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
       const allLines = String(rawText || '')
         .split('\n')
         .map(l => l.replace(/\s+/g, ' ').trim())
-        .filter(l => l.length > 2 && !isRunningHeaderNoise(l));
+        .filter(l => l.length > 2 && !isRunningHeaderNoise(l) && !isSumarioOrDotLeaderLine(l));
 
-      // Tenta isolar a partir da seção "CONTEÚDO PROGRAMÁTICO" / "CONHECIMENTOS GERAIS" / "PROGRAMA DE PROVAS"
-      let startIdx = allLines.findIndex(l =>
-        /^(ANEXO\s+[IVX0-9]+\s*[-–:]?\s*)?(CONTE[ÚU]DO\s+PROGRAM[ÁA]TICO|PROGRAMA\s+(?:DA\s+PROVA|DE\s+PROVAS)|CONHECIMENTOS\s+B[ÁA]SICOS\s+E\s+ESPEC[ÍI]FICOS)/i.test(l)
-      );
+      const candidates = [];
+      allLines.forEach((line, idx) => {
+        if (/^(ANEXO\s+[IVX0-9]+\s*[-–:]?\s*)?(CONTE[ÚU]DO\s+PROGRAM[ÁA]TICO|PROGRAMA\s+(?:DA\s+PROVA|DE\s+PROVAS)|CONHECIMENTOS\s+B[ÁA]SICOS\s+E\s+ESPEC[ÍI]FICOS)/i.test(line)) {
+          candidates.push(idx);
+        }
+      });
 
-      if (startIdx === -1) {
-        // Procura a primeira ocorrência de disciplina típica de conteúdo programático próxima do fim do edital
-        for (let i = Math.floor(allLines.length * 0.35); i < allLines.length; i++) {
+      let startIdx = candidates.find(idx => idx > 25);
+      if (startIdx === undefined && candidates.length > 0) {
+        startIdx = candidates[candidates.length - 1];
+      }
+
+      if (startIdx === undefined) {
+        for (let i = Math.floor(allLines.length * 0.25); i < allLines.length; i++) {
           if (/^(L[ÍI]NGUA\s+PORTUGUESA|PORTUGU[ÊE]S|MATEM[ÁA]TICA|RACIOC[ÍI]NIO\s+L[ÓO]GICO|NO[ÇC][ÕO]ES\s+DE\s+INFORM[ÁA]TICA|CONHECIMENTOS\s+ESPEC[ÍI]FICOS)\b/i.test(allLines[i])) {
             startIdx = i;
             break;
@@ -2826,12 +2892,11 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
         }
       }
 
-      const workingLines = startIdx >= 0 ? allLines.slice(startIdx) : allLines;
+      const workingLines = startIdx !== undefined ? allLines.slice(startIdx) : allLines;
 
-      // Encerra se encontrar outro anexo não programático (ex: Cronograma, Formulário de Recurso, Atribuições)
       let endIdx = workingLines.length;
-      for (let i = 4; i < workingLines.length; i++) {
-        if (/^ANEXO\s+[IVX0-9]+\s*[-–:]?\s*(CRONOGRAMA|FORMUL[ÁA]RIO|ATRIBUI[ÇC][ÕO]ES|TESTE\s+DE\s+APTID[ÃA]O|DECLARA[ÇC][ÃA]O)/i.test(workingLines[i])) {
+      for (let i = 5; i < workingLines.length; i++) {
+        if (/^ANEXO\s+[IVX0-9]+\s*[-–:]?\s*(CRONOGRAMA|FORMUL[ÁA]RIO|ATRIBUI[ÇC][ÕO]ES|TESTE\s+DE\s+APTID[ÃA]O|TAF\b|MODELO\s+DE|DECLARA[ÇC][ÃA]O|REQUERIMENTO)/i.test(workingLines[i])) {
           endIdx = i;
           break;
         }
@@ -2839,24 +2904,24 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
 
       const syllabusLines = workingLines.slice(0, endIdx);
 
-      const subjectHeadingRegex = /^(?:[IVX0-9]+[\.\-\)]\s*)?(L[ÍI]NGUA\s+PORTUGUESA|PORTUGU[ÊE]S|MATEM[ÁA]TICA(?:\s+E\s+RACIOC[ÍI]NIO\s+L[ÓO]GICO)?|RACIOC[ÍI]NIO\s+L[ÓO]GICO(?:\s+E\s+MATEM[ÁA]TICO)?|NO[ÇC][ÕO]ES\s+DE\s+INFORM[ÁA]TICA|INFORM[ÁA]TICA|CONHECIMENTOS\s+GERAIS|ATUALIDADES|CONHECIMENTOS\s+ESPEC[ÍI]FICOS(?:\s+E\s+LEGISLA[ÇC][ÃA]O)?|LEGISLA[ÇC][ÃA]O(?:\s+ESPEC[ÍI]FICA|\s+MUNICIPAL)?|DIREITO\s+CONSTITUCIONAL|DIREITO\s+ADMINISTRATIVO|DIREITO\s+PENAL|DIREITO\s+PROCESSUAL\s+PENAL|DIREITOS\s+HUMANOS|CRIMINOLOGIA|NO[ÇC][ÕO]ES\s+DE\s+DIREITO|HIST[ÓO]RIA|GEOGRAFIA)\b/i;
+      const subjectHeadingRegex = /^(?:[IVX0-9]+[\.\-\)]\s*)?(L[ÍI]NGUA\s+PORTUGUESA|PORTUGU[ÊE]S|MATEM[ÁA]TICA(?:\s+E\s+RACIOC[ÍI]NIO\s+L[ÓO]GICO)?|RACIOC[ÍI]NIO\s+L[ÓO]GICO(?:\s+E\s+MATEM[ÁA]TICO)?|NO[ÇC][ÕO]ES\s+DE\s+INFORM[ÁA]TICA|INFORM[ÁA]TICA|CONHECIMENTOS\s+GERAIS|ATUALIDADES|CONHECIMENTOS\s+ESPEC[ÍI]FICOS(?:\s+E\s+LEGISLA[ÇC][ÃA]O)?|LEGISLA[ÇC][ÃA]O(?:\s+ESPEC[ÍI]FICA|\s+MUNICIPAL|\s+PENAL|\s+EXTRAVAGANTE)?|DIREITO\s+CONSTITUCIONAL|DIREITO\s+ADMINISTRATIVO|DIREITO\s+PENAL|DIREITO\s+PROCESSUAL\s+PENAL|DIREITOS\s+HUMANOS|CRIMINOLOGIA|MEDICINA\s+LEGAL|NO[ÇC][ÕO]ES\s+DE\s+DIREITO|HIST[ÓO]RIA|GEOGRAFIA)\b/i;
 
-      const ignoreSectionLines = /^(ANEXO\s+[IVX0-9]+|CONTE[ÚU]DO\s+PROGRAM[ÁA]TICO|CONHECIMENTOS\s+B[ÁA]SICOS|CONHECIMENTOS\s+GERAIS\s+E\s+ESPEC[ÍI]FICOS|PARA\s+O\s+CARGO|NÍVEL\s+MÉDIO|NÍVEL\s+SUPERIOR|ENSINO\s+MÉDIO|ENSINO\s+SUPERIOR)$/i;
+      const ignoreSectionLines = /^(ANEXO\s+[IVX0-9]+|CONTE[ÚU]DO\s+PROGRAM[ÁA]TICO|CONHECIMENTOS\s+B[ÁA]SICOS|CONHECIMENTOS\s+GERAIS\s+E\s+ESPEC[ÍI]FICOS|PARA\s+O\s+CARGO|N[ÍI]VEL\s+M[ÉE]DIO|N[ÍI]VEL\s+SUPERIOR|ENSINO\s+M[ÉE]DIO|ENSINO\s+SUPERIOR)$/i;
 
       const subjects = [];
       let currentSubject = null;
 
       syllabusLines.forEach((line, idx) => {
-        if (ignoreSectionLines.test(line)) return;
+        if (ignoreSectionLines.test(line) || isSumarioOrDotLeaderLine(line)) return;
 
-        const isKnownSubjectHeading = subjectHeadingRegex.test(line) && line.length <= 90 && !/[\.;]$/.test(line);
+        const isKnownSubjectHeading = subjectHeadingRegex.test(line) && line.length <= 95 && !/[\.;]$/.test(line);
         const isShortUppercaseHeading =
           line.length >= 5 &&
-          line.length <= 70 &&
+          line.length <= 75 &&
           line === line.toUpperCase() &&
           /[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{4,}/.test(line) &&
           !/^\d+[\.\)\-]/.test(line) &&
-          !/^(ART\.|LEI\s+N|DECRETO|CONSTITUI[ÇC][ÃA]O)/i.test(line);
+          !/^(ART\.|LEI\s+N|DECRETO|CONSTITUI[ÇC][ÃA]O)/.test(line);
 
         if (isKnownSubjectHeading || isShortUppercaseHeading) {
           const cleanSubName = line.replace(/[:\-–]+$/, '').trim().toUpperCase();
@@ -2877,17 +2942,16 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
         if (!currentSubject) {
           currentSubject = {
             id: `vs_ed_base_${Date.now()}`,
-            name: 'CONTEÚDO PROGRAMÁTICO GERAL',
+            name: 'CONTEÚDO PROGRAMÁTICO DA PROVA OBJETIVA',
             topics: []
           };
           subjects.push(currentSubject);
         }
 
-        // Junta continuação de frase quebrada em duas linhas no PDF
         if (currentSubject.topics.length > 0) {
           const lastTopic = currentSubject.topics[currentSubject.topics.length - 1];
           const startsNewTopic = /^(\d{1,2}[\.\)\-]|•|–|[a-z]\))\s+/i.test(line) || /[\.;:]$/.test(lastTopic.text);
-          if (!startsNewTopic && lastTopic.text.length < 340) {
+          if (!startsNewTopic && lastTopic.text.length < 360) {
             lastTopic.text = `${lastTopic.text} ${line}`;
             return;
           }
@@ -2902,7 +2966,6 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
 
       const validSubjects = subjects.filter(s => s.topics.length > 0);
       if (validSubjects.length > 0) {
-        // Se estruturaProvaObjetiva ficou vazia, preenche a partir das disciplinas extraídas do conteúdo programático
         if (!analysis.estruturaProvaObjetiva || analysis.estruturaProvaObjetiva.length === 0) {
           analysis.estruturaProvaObjetiva = validSubjects.map(s => ({
             disciplina: s.name,
@@ -2926,7 +2989,6 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
       appState.verticalGuide.analysis = analysis;
       appState.verticalGuide.subjects = subjects;
 
-      // Atualiza automaticamente configuração do concurso/banca se detectado
       if (analysis.banca && !analysis.banca.startsWith('Verificar')) {
         appState.config.banca = analysis.banca;
       }
@@ -2940,10 +3002,10 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
 
       const totalTopics = subjects.reduce((acc, s) => acc + s.topics.length, 0);
       setVerticalPdfStatus(
-        `Análise concluída! Extraídas <strong>${subjects.length} disciplinas</strong>, <strong>${totalTopics} tópicos programáticos</strong>, banca <strong>${escapeHtml(analysis.banca)}</strong>, CNH e estrutura da prova objetiva.`,
+        `PDF lido e analisado! Extraídas <strong>${subjects.length} disciplinas</strong>, <strong>${totalTopics} tópicos programáticos</strong>, banca <strong>${escapeHtml(analysis.banca)}</strong>, data, turno, taxa, remuneração, CNH, etapas e estrutura da prova objetiva.`,
         'success'
       );
-      showToast('Edital analisado! Confira o Raio-X e leve para o Ciclo de Estudos.');
+      showToast('Edital analisado com sucesso! Confira o Raio-X e leve para o Ciclo de Estudos.');
     }
 
     // =========================================================
@@ -2958,7 +3020,6 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
         return;
       }
 
-      // Cria blocos intercalados entre as disciplinas (ex: 1 tópico de Português, 1 de Matemática, 1 de Específicos...)
       const maxTopics = Math.max(...subjects.map(s => s.topics.length));
       const newBlocks = [];
       const defaultMinutes = Math.max(40, Math.min(90, Math.round((Number(appState.config.horasDia) || 3) * 60 / Math.min(subjects.length, 4))));
@@ -2968,7 +3029,6 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
           const topic = subj.topics[tIdx];
           if (!topic) return;
 
-          // Verifica peso/quantidade de questões na estrutura da prova objetiva para definir prioridade
           const structMatch = (vg.analysis?.estruturaProvaObjetiva || []).find(
             st => normalizeDisciplineKey(st.disciplina) === normalizeDisciplineKey(subj.name)
           );
@@ -3139,7 +3199,6 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
           </div>
         </div>
 
-        <!-- Grade de Informações Gerais do Concurso -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div class="p-3.5 rounded-xl bg-navy-900 border border-navy-800">
             <div class="text-[11px] font-bold uppercase text-gold-400"><i class="fa-solid fa-building-columns mr-1"></i> Banca</div>
@@ -3167,7 +3226,6 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
           </div>
         </div>
 
-        <!-- Etapas + Estrutura da Prova Objetiva -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div class="lg:col-span-5 p-4 rounded-2xl bg-navy-900 border border-navy-800 space-y-2.5">
             <h4 class="text-xs font-black uppercase tracking-wider text-gold-400 flex items-center gap-1.5">
@@ -3219,7 +3277,6 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
           </div>
         </div>
 
-        <!-- Ação Principal: Levar Conteúdo Programático para o Ciclo de Estudos -->
         <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/80 via-navy-900 to-navy-900 border border-emerald-500/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
           <div>
             <div class="text-xs font-black text-emerald-300 uppercase tracking-wide">
@@ -3999,139 +4056,141 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
       currentQuestionIndex = index;
       selectedOptionIndex = null;
 
-      const q = list[index];
-      badge.textContent = `Questão ${index + 1} de ${list.length}`;
-
+      const q = list[currentQuestionIndex];
       const letters = ['A', 'B', 'C', 'D'];
+      badge.textContent = `Questão ${currentQuestionIndex + 1} de ${list.length}`;
 
       stage.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-navy-800">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-black">${escapeHtml(q.banca)}</span>
-            <span class="px-2.5 py-1 rounded-lg bg-navy-950 border border-navy-700 text-slate-200 text-xs font-bold">${escapeHtml(q.materia)}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-navy-950 border border-navy-700 text-gold-400 text-xs font-extrabold">${escapeHtml(q.materia)}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-navy-900 border border-navy-800 text-slate-300 text-xs font-bold">${escapeHtml(q.assunto)}</span>
           </div>
-          <span class="text-xs font-semibold text-slate-400">${escapeHtml(q.assunto)}</span>
+          <span class="text-xs font-extrabold text-gold-400 bg-gold-500/15 border border-gold-500/30 px-2.5 py-1 rounded-lg">${escapeHtml(q.banca)}</span>
         </div>
 
-        <p class="text-sm sm:text-base font-semibold text-white leading-relaxed">${escapeHtml(q.enunciado)}</p>
+        <p class="text-sm sm:text-base font-bold text-white leading-relaxed">${escapeHtml(q.enunciado)}</p>
 
-        <div id="question-options" class="space-y-2.5">
-          ${q.alternativas.map((alt, idx) => `
-            <button type="button" onclick="selectOption(${idx})" id="opt-btn-${idx}" class="w-full text-left p-3.5 rounded-xl border border-navy-700 bg-navy-900/70 hover:border-gold-500/70 hover:bg-navy-800 transition flex items-start gap-3">
-              <span class="w-7 h-7 rounded-lg bg-navy-800 border border-navy-700 text-gold-400 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[idx]}</span>
-              <span class="text-xs sm:text-sm text-slate-200 font-medium leading-snug">${escapeHtml(alt)}</span>
+        <div id="question-options-list" class="space-y-2.5">
+          ${q.alternativas.map((alt, i) => `
+            <button type="button" onclick="selectQuestionOption(${i})" id="q-opt-${i}" class="q-option-btn w-full text-left p-3.5 rounded-xl border border-navy-700 bg-navy-900/80 hover:border-gold-500/70 transition flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-navy-800 border border-navy-700 text-gold-400 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[i]}</span>
+              <span class="text-xs sm:text-sm font-medium text-slate-200">${escapeHtml(alt)}</span>
             </button>
           `).join('')}
         </div>
 
-        <div class="pt-3 border-t border-navy-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-bold text-slate-400">Grau de certeza:</span>
-            ${['Acerto Seguro', 'Fiquei em Dúvida', 'Chutei'].map(conf => `
-              <button type="button" onclick="setConfidence('${conf}', this)" class="conf-pill px-3 py-1.5 rounded-lg text-[11px] font-bold border transition ${conf === selectedConfidence ? 'bg-gold-500 text-navy-950 border-gold-500' : 'bg-navy-900 text-slate-300 border-navy-700'}">
-                ${conf}
-              </button>
-            `).join('')}
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-navy-800">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-slate-400">Confiança:</span>
+            <button type="button" onclick="setConfidence('Acerto Seguro')" id="conf-seguro" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm">Segura</button>
+            <button type="button" onclick="setConfidence('Chute Consciente')" id="conf-chute" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 border border-navy-700 text-slate-300">Chute</button>
           </div>
 
           <div class="flex items-center gap-2">
-            <button type="button" onclick="renderCurrentQuestion(${index + 1})" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold transition">
-              Pular <i class="fa-solid fa-forward ml-1"></i>
+            <button type="button" onclick="renderCurrentQuestion(currentQuestionIndex - 1)" class="px-3.5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
+              <i class="fa-solid fa-chevron-left"></i> Anterior
             </button>
-            <button type="button" id="btn-submit-answer" onclick="submitQuestionAnswer()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow transition">
-              Responder Questão
+            <button type="button" id="btn-confirm-answer" onclick="confirmQuestionAnswer('${q.id}')" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow-md transition">
+              Responder
+            </button>
+            <button type="button" onclick="renderCurrentQuestion(currentQuestionIndex + 1)" class="px-3.5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
+              Próxima <i class="fa-solid fa-chevron-right"></i>
             </button>
           </div>
         </div>
 
-        <div id="question-feedback" class="hidden rounded-2xl p-4 space-y-2 border"></div>
+        <div id="question-feedback-box" class="hidden rounded-2xl p-4 border"></div>
       `;
     }
 
-    function selectOption(idx) {
+    function selectQuestionOption(idx) {
       selectedOptionIndex = idx;
-      document.querySelectorAll('[id^="opt-btn-"]').forEach((btn, i) => {
-        if (i === idx) {
-          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-gold-500 bg-gold-500/15 transition flex items-start gap-3';
-        } else {
-          btn.className = 'w-full text-left p-3.5 rounded-xl border border-navy-700 bg-navy-900/70 hover:border-gold-500/70 transition flex items-start gap-3';
-        }
+      document.querySelectorAll('.q-option-btn').forEach((btn, i) => {
+        btn.className = i === idx
+          ? 'q-option-btn w-full text-left p-3.5 rounded-xl border-2 border-gold-500 bg-gold-500/10 transition flex items-start gap-3'
+          : 'q-option-btn w-full text-left p-3.5 rounded-xl border border-navy-700 bg-navy-900/80 hover:border-gold-500/70 transition flex items-start gap-3';
       });
     }
 
-    function setConfidence(conf, el) {
-      selectedConfidence = conf;
-      document.querySelectorAll('.conf-pill').forEach(pill => {
-        pill.className = 'conf-pill px-3 py-1.5 rounded-lg text-[11px] font-bold border transition bg-navy-900 text-slate-300 border-navy-700';
-      });
-      el.className = 'conf-pill px-3 py-1.5 rounded-lg text-[11px] font-bold border transition bg-gold-500 text-navy-950 border-gold-500';
+    function setConfidence(level) {
+      selectedConfidence = level;
+      const bSeg = document.getElementById('conf-seguro');
+      const bChu = document.getElementById('conf-chute');
+      if (level === 'Acerto Seguro') {
+        bSeg.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm';
+        bChu.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 border border-navy-700 text-slate-300';
+      } else {
+        bChu.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-navy-950 shadow-sm';
+        bSeg.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 border border-navy-700 text-slate-300';
+      }
     }
 
-    function submitQuestionAnswer() {
+    function confirmQuestionAnswer(questionId) {
       if (selectedOptionIndex === null) {
-        showToast('Selecione uma alternativa (A, B, C ou D) primeiro!', 'warning');
+        showToast('Selecione uma alternativa antes de responder.', 'warning');
         return;
       }
 
-      const list = getFilteredQuestions();
-      const q = list[currentQuestionIndex];
+      const q = appState.questions.find(item => item.id === questionId);
+      if (!q) return;
+
       const isCorrect = selectedOptionIndex === q.correta;
+      const letters = ['A', 'B', 'C', 'D'];
+      const feedbackBox = document.getElementById('question-feedback-box');
 
       appState.questionStats.totalAnswered += 1;
+      if (isCorrect) appState.questionStats.totalCorrect += 1;
+
       if (!appState.questionStats.bySubject[q.materia]) {
         appState.questionStats.bySubject[q.materia] = { answered: 0, correct: 0 };
       }
       appState.questionStats.bySubject[q.materia].answered += 1;
-      if (isCorrect) {
-        appState.questionStats.totalCorrect += 1;
-        appState.questionStats.bySubject[q.materia].correct += 1;
-      }
+      if (isCorrect) appState.questionStats.bySubject[q.materia].correct += 1;
 
-      document.querySelectorAll('[id^="opt-btn-"]').forEach((btn, i) => {
-        btn.disabled = true;
+      q.alternativas.forEach((_, i) => {
+        const optBtn = document.getElementById(`q-opt-${i}`);
+        if (!optBtn) return;
+        optBtn.disabled = true;
         if (i === q.correta) {
-          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-500/15 flex items-start gap-3';
+          optBtn.className = 'q-option-btn w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-500/15 flex items-start gap-3';
         } else if (i === selectedOptionIndex && !isCorrect) {
-          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-500/15 flex items-start gap-3';
+          optBtn.className = 'q-option-btn w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-500/15 flex items-start gap-3';
         }
       });
 
-      const sendToErrorBank = !isCorrect || selectedConfidence === 'Chutei';
-      if (sendToErrorBank) {
-        registerErrorInBank(q, selectedOptionIndex, isCorrect ? 'Acerto no Chute (Revisar)' : 'Erro de Conteúdo / Interpretação');
+      document.getElementById('btn-confirm-answer').disabled = true;
+
+      if (isCorrect) {
+        feedbackBox.className = 'rounded-2xl p-4 border border-emerald-500/40 bg-emerald-500/10 text-emerald-100 space-y-1.5';
+        feedbackBox.innerHTML = `
+          <div class="font-extrabold text-sm text-emerald-300"><i class="fa-solid fa-circle-check mr-1"></i> Resposta Correta! (${letters[q.correta]}) • ${escapeHtml(selectedConfidence)}</div>
+          <p class="text-xs leading-relaxed text-slate-200">${escapeHtml(q.comentario)}</p>
+        `;
+        if (selectedConfidence === 'Chute Consciente') {
+          scheduleSpacedRevisions(q.materia, `${q.assunto} (Revisar Chute)`);
+          showToast('Acerto no chute! Agendamos revisão espaçada para consolidar.', 'warning');
+        }
+      } else {
+        registerQuestionError(q, selectedOptionIndex);
+        feedbackBox.className = 'rounded-2xl p-4 border border-rose-500/40 bg-rose-500/10 text-rose-100 space-y-1.5';
+        feedbackBox.innerHTML = `
+          <div class="font-extrabold text-sm text-rose-300"><i class="fa-solid fa-circle-xmark mr-1"></i> Você marcou ${letters[selectedOptionIndex]} • Gabarito: ${letters[q.correta]}</div>
+          <p class="text-xs leading-relaxed text-slate-200">${escapeHtml(q.comentario)}</p>
+          <p class="text-[11px] font-bold text-amber-300 pt-1"><i class="fa-solid fa-arrow-right mr-1"></i> Enviado automaticamente para o Banco de Erros e Revisão D+1!</p>
+        `;
       }
 
+      feedbackBox.classList.remove('hidden');
       saveState();
-
-      const fb = document.getElementById('question-feedback');
-      fb.classList.remove('hidden');
-      fb.className = isCorrect
-        ? 'rounded-2xl p-4 space-y-2 border border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
-        : 'rounded-2xl p-4 space-y-2 border border-rose-500/40 bg-rose-500/10 text-rose-200';
-
-      fb.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="font-black text-sm">
-            ${isCorrect
-              ? '<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> Resposta Correta!'
-              : '<i class="fa-solid fa-circle-xmark text-rose-400 mr-1"></i> Resposta Incorreta — Enviada ao Banco de Erros!'}
-          </span>
-          <button type="button" onclick="renderCurrentQuestion(${currentQuestionIndex + 1})" class="px-4 py-1.5 rounded-xl bg-gold-500 text-navy-950 text-xs font-extrabold">
-            Próxima Questão <i class="fa-solid fa-arrow-right ml-1"></i>
-          </button>
-        </div>
-        <p class="text-xs leading-relaxed text-slate-200"><strong>Gabarito Comentado:</strong> ${escapeHtml(q.comentario)}</p>
-      `;
-
-      const submitBtn = document.getElementById('btn-submit-answer');
-      if (submitBtn) submitBtn.classList.add('hidden');
     }
 
-    function registerErrorInBank(q, chosenIdx, motivoDefault) {
+    function registerQuestionError(q, chosenIdx) {
       const existing = appState.errorBank.find(e => e.questionId === q.id);
+      const letters = ['A', 'B', 'C', 'D'];
       if (existing) {
         existing.errorCount += 1;
-        existing.chosenText = q.alternativas[chosenIdx];
+        existing.chosenText = `${letters[chosenIdx]}) ${q.alternativas[chosenIdx]}`;
       } else {
         appState.errorBank.unshift({
           id: 'err_' + Date.now(),
@@ -4139,128 +4198,76 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
           materia: q.materia,
           assunto: q.assunto,
           enunciado: q.enunciado,
-          chosenText: q.alternativas[chosenIdx],
-          correctText: q.alternativas[q.correta],
+          chosenText: `${letters[chosenIdx]}) ${q.alternativas[chosenIdx]}`,
+          correctText: `${letters[q.correta]}) ${q.alternativas[q.correta]}`,
           comentario: q.comentario,
-          motivo: motivoDefault,
+          motivo: 'Pegadinha da banca',
           errorCount: 1
         });
       }
-    }
-
-    function updateErrorMotivo(errorId, newMotivo) {
-      const err = appState.errorBank.find(e => e.id === errorId);
-      if (err) {
-        err.motivo = newMotivo;
-        saveState();
-        showToast('Motivo do erro atualizado!');
-      }
-    }
-
-    function convertErrorToFlashcard(errorId) {
-      const err = appState.errorBank.find(e => e.id === errorId);
-      if (!err) return;
-
-      appState.flashcards.unshift({
-        id: 'fc_err_' + Date.now(),
-        materia: err.materia,
-        front: `[REFORÇO DE ERRO - ${err.assunto}] ${err.enunciado}`,
-        back: `Correta: ${err.correctText} | Comentário: ${err.comentario}`,
-        level: 'Difícil'
-      });
 
       const tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 1);
       appState.revisions.unshift({
         id: 'rev_err_' + Date.now(),
-        materia: err.materia,
-        assunto: `[Erro] ${err.assunto}`,
-        stage: 'D+1 (Reforço)',
+        materia: q.materia,
+        assunto: `Erro: ${q.assunto}`,
+        stage: 'D+1',
         dueDate: tomorrow.toISOString().split('T')[0],
         status: 'Pendente'
       });
-
-      saveState();
-      showToast('Erro convertido em Flashcard e Revisão D+1!');
-    }
-
-    function removeErrorFromBank(errorId) {
-      appState.errorBank = appState.errorBank.filter(e => e.id !== errorId);
-      saveState();
-      renderErrorBank();
-      showToast('Questão dominada e removida do Banco de Erros!');
-    }
-
-    function generateRevisionsFromAllErrors() {
-      if (appState.errorBank.length === 0) {
-        showToast('Seu Banco de Erros está limpo!', 'warning');
-        return;
-      }
-      const today = new Date().toISOString().split('T')[0];
-      appState.errorBank.forEach((err, i) => {
-        appState.revisions.unshift({
-          id: 'rev_bulk_' + Date.now() + '_' + i,
-          materia: err.materia,
-          assunto: `[Reforço Erro] ${err.assunto}`,
-          stage: 'Revisão Crítica',
-          dueDate: today,
-          status: 'Pendente'
-        });
-      });
-      saveState();
-      showToast(`${appState.errorBank.length} revisões críticas agendadas para hoje!`);
     }
 
     function renderErrorBank() {
       const container = document.getElementById('error-bank-list');
       if (appState.errorBank.length === 0) {
-        container.innerHTML = `<div class="bg-navy-850 border border-navy-800 p-8 rounded-2xl text-center text-sm text-slate-400">Parabéns! Nenhum erro pendente no seu caderno.</div>`;
+        container.innerHTML = `<div class="bg-navy-850 border border-navy-800 p-8 rounded-2xl text-center text-sm text-slate-400">Parabéns! Nenhum erro registado no momento.</div>`;
         return;
       }
 
-      const motivos = [
-        'Falta de atenção / Leitura rápida',
-        'Esqueci a letra da lei',
-        'Pegadinha da banca VUNESP',
-        'Não estudei o assunto ainda',
-        'Acerto no Chute (Revisar)'
-      ];
+      const motivos = ['Pegadinha da banca', 'Falta de atenção', 'Esqueci a letra da lei', 'Não sabia o conteúdo'];
 
       container.innerHTML = appState.errorBank.map(err => `
-        <div class="bg-navy-850 rounded-2xl p-5 shadow-lg border border-rose-500/35 space-y-3">
+        <div class="bg-navy-850 rounded-2xl p-5 shadow-lg border border-rose-500/30 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-extrabold">${escapeHtml(err.materia)}</span>
-              <span class="text-xs font-bold text-slate-300">${escapeHtml(err.assunto)}</span>
+              <span class="text-xs font-bold text-white">${escapeHtml(err.assunto)}</span>
             </div>
-            <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold">Errou ${err.errorCount}×</span>
+            <span class="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-black">${err.errorCount}× erro</span>
           </div>
 
-          <p class="text-xs sm:text-sm font-semibold text-white">${escapeHtml(err.enunciado)}</p>
+          <p class="text-xs sm:text-sm font-semibold text-slate-200">${escapeHtml(err.enunciado)}</p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300">
-              <strong>Sua marcação:</strong> ${escapeHtml(err.chosenText)}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-200">
+              <span class="font-extrabold block text-[10px] uppercase text-rose-400">Sua resposta errada:</span>
+              ${escapeHtml(err.chosenText)}
             </div>
-            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
-              <strong>Alternativa Correta:</strong> ${escapeHtml(err.correctText)}
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-200">
+              <span class="font-extrabold block text-[10px] uppercase text-emerald-400">Gabarito correto:</span>
+              ${escapeHtml(err.correctText)}
             </div>
           </div>
 
-          <div class="pt-2 border-t border-navy-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+          <div class="p-3 rounded-xl bg-navy-900 border border-navy-800 text-xs text-slate-300">
+            <strong class="text-gold-400">Comentário:</strong> ${escapeHtml(err.comentario)}
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-navy-800">
             <div class="flex items-center gap-2">
-              <label class="text-[11px] font-bold text-slate-400">Motivo:</label>
-              <select onchange="updateErrorMotivo('${err.id}', this.value)" class="rounded-lg bg-navy-950 border border-navy-700 text-white px-2.5 py-1.5 text-xs font-semibold">
-                ${motivos.map(m => `<option value="${escapeHtml(m)}" ${err.motivo === m ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('')}
+              <label class="text-xs font-bold text-slate-400">Motivo:</label>
+              <select onchange="updateErrorReason('${err.id}', this.value)" class="rounded-lg bg-navy-950 border border-navy-700 px-2.5 py-1.5 text-xs font-semibold text-white">
+                ${motivos.map(m => `<option value="${m}" ${err.motivo === m ? 'selected' : ''}>${m}</option>`).join('')}
               </select>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="convertErrorToFlashcard('${err.id}')" class="px-3 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold transition">
-                <i class="fa-solid fa-clone mr-1"></i> Virar Flashcard + D+1
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="convertErrorToFlashcard('${err.id}')" class="px-3 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold transition">
+                <i class="fa-solid fa-clone mr-1"></i> Virar Flashcard
               </button>
-              <button type="button" onclick="removeErrorFromBank('${err.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
-                <i class="fa-solid fa-check mr-1"></i> Já Dominei
+              <button type="button" onclick="resolveErrorItem('${err.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                <i class="fa-solid fa-check mr-1"></i> Dominado
               </button>
             </div>
           </div>
@@ -4268,25 +4275,58 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
       `).join('');
     }
 
+    function updateErrorReason(errId, motivo) {
+      const item = appState.errorBank.find(e => e.id === errId);
+      if (item) {
+        item.motivo = motivo;
+        saveState();
+        showToast('Motivo do erro atualizado!');
+      }
+    }
+
+    function convertErrorToFlashcard(errId) {
+      const item = appState.errorBank.find(e => e.id === errId);
+      if (!item) return;
+      appState.flashcards.unshift({
+        id: 'fc_err_' + Date.now(),
+        materia: item.materia,
+        front: `[ERRO RECORRENTE - ${item.assunto}] ${item.enunciado}`,
+        back: `Correto: ${item.correctText} | ${item.comentario}`,
+        level: 'Difícil'
+      });
+      saveState();
+      showToast('Erro transformado em Flashcard de reforço!');
+    }
+
+    function resolveErrorItem(errId) {
+      appState.errorBank = appState.errorBank.filter(e => e.id !== errId);
+      saveState();
+      renderErrorBank();
+      showToast('Erro marcado como superado!');
+    }
+
+    function generateRevisionsFromAllErrors() {
+      if (appState.errorBank.length === 0) {
+        showToast('Não há erros pendentes para agendar.', 'warning');
+        return;
+      }
+      appState.errorBank.forEach(err => {
+        scheduleSpacedRevisions(err.materia, `Reforço Erro: ${err.assunto}`);
+      });
+      saveState();
+      showToast(`Revisões espaçadas agendadas para ${appState.errorBank.length} erro(s)!`);
+    }
+
     // =========================================================
     // 6. REVISÕES PROGRAMADAS & FLASHCARDS
     // =========================================================
-    function markRevisionDone(revId) {
-      const rev = appState.revisions.find(r => r.id === revId);
-      if (!rev) return;
-      rev.status = 'Concluída';
-      saveState();
-      renderRevisions();
-      showToast(`Revisão ${rev.stage} concluída com sucesso!`);
-    }
-
     function renderRevisions() {
+      const container = document.getElementById('revisions-list');
       const pending = appState.revisions.filter(r => r.status === 'Pendente');
       document.getElementById('revisions-header-count').textContent = `${pending.length} pendentes`;
-      const container = document.getElementById('revisions-list');
 
       if (pending.length === 0) {
-        container.innerHTML = `<div class="bg-navy-850 border border-navy-800 p-8 rounded-2xl text-center text-sm text-slate-400">Todas as revisões programadas estão em dia!</div>`;
+        container.innerHTML = `<div class="bg-navy-850 border border-navy-800 p-6 rounded-2xl text-center text-xs text-slate-400">Nenhuma revisão pendente no momento. Conclua blocos no Ciclo para agendar novas revisões!</div>`;
         return;
       }
 
@@ -4294,18 +4334,27 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
         <div class="bg-navy-850 rounded-2xl p-4 shadow-lg border border-navy-800 flex items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-gold-500 text-navy-950 text-[11px] font-black">${escapeHtml(rev.stage)}</span>
-              <span class="text-xs font-bold text-gold-400">${escapeHtml(rev.materia)}</span>
+              <span class="px-2 py-0.5 rounded-md bg-gold-500 text-navy-950 text-[10px] font-black">${escapeHtml(rev.stage)}</span>
+              <span class="text-xs font-extrabold text-gold-400">${escapeHtml(rev.materia)}</span>
             </div>
-            <h4 class="text-sm font-extrabold text-white mt-1">${escapeHtml(rev.assunto)}</h4>
-            <span class="text-[11px] text-slate-400"><i class="fa-regular fa-calendar mr-1"></i> Data prevista: ${escapeHtml(rev.dueDate)}</span>
+            <h4 class="text-sm font-bold text-white mt-1">${escapeHtml(rev.assunto)}</h4>
+            <span class="text-[11px] text-slate-400"><i class="fa-regular fa-calendar mr-1"></i> Prevista para: ${escapeHtml(rev.dueDate)}</span>
           </div>
-
-          <button type="button" onclick="markRevisionDone('${rev.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition shrink-0 no-print">
-            <i class="fa-solid fa-check mr-1"></i> Revisar
+          <button type="button" onclick="completeRevision('${rev.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shrink-0 transition">
+            <i class="fa-solid fa-check mr-1"></i> Revisado
           </button>
         </div>
       `).join('');
+    }
+
+    function completeRevision(revId) {
+      const rev = appState.revisions.find(r => r.id === revId);
+      if (rev) {
+        rev.status = 'Concluída';
+        saveState();
+        renderRevisions();
+        showToast(`Revisão ${rev.stage} concluída! Memória reforçada.`);
+      }
     }
 
     function toggleFlashcardForm() {
@@ -4319,7 +4368,7 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
         materia: document.getElementById('fc-materia').value.trim(),
         front: document.getElementById('fc-front').value.trim(),
         back: document.getElementById('fc-back').value.trim(),
-        level: 'Novo'
+        level: 'Médio'
       });
       saveState();
       e.target.reset();
@@ -4330,122 +4379,114 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
       showToast('Flashcard adicionado ao baralho!');
     }
 
+    function renderFlashcardDeck() {
+      const container = document.getElementById('flashcard-deck-container');
+      const cards = appState.flashcards;
+
+      if (!cards || cards.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs text-slate-400 py-8">Nenhum flashcard criado ainda.</p>`;
+        return;
+      }
+
+      if (currentFlashcardIndex >= cards.length) currentFlashcardIndex = 0;
+      if (currentFlashcardIndex < 0) currentFlashcardIndex = cards.length - 1;
+      const card = cards[currentFlashcardIndex];
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+          <span class="font-extrabold text-gold-400">${escapeHtml(card.materia)}</span>
+          <span class="font-bold">Cartão ${currentFlashcardIndex + 1} de ${cards.length}</span>
+        </div>
+
+        <div onclick="flipFlashcard()" class="cursor-pointer perspective-1000 h-52 w-full">
+          <div id="flashcard-inner" class="relative w-full h-full transform-style-3d ${isFlashcardFlipped ? 'rotate-y-180' : ''}">
+            <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-950 border border-gold-500/40 text-white p-5 flex flex-col justify-between shadow-xl">
+              <span class="text-[10px] uppercase tracking-widest text-gold-400 font-bold">Frente • Toque para virar</span>
+              <p class="text-sm sm:text-base font-bold text-center leading-relaxed my-auto">${escapeHtml(card.front)}</p>
+              <span class="text-[11px] text-slate-400 text-center">Clique no cartão para ver a resposta</span>
+            </div>
+
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-navy-900 border-2 border-emerald-500/60 p-5 flex flex-col justify-between shadow-xl">
+              <span class="text-[10px] uppercase tracking-widest text-emerald-400 font-extrabold">Verso • Resposta & Bizu</span>
+              <p class="text-xs sm:text-sm font-semibold text-slate-100 text-center leading-relaxed my-auto whitespace-pre-line">${escapeHtml(card.back)}</p>
+              <span class="text-[11px] text-slate-400 text-center">Avalie sua memorização abaixo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center justify-between gap-2">
+          <button type="button" onclick="prevFlashcard()" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-xs font-bold text-slate-200">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Anterior
+          </button>
+          <button type="button" onclick="flipFlashcard()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black">
+            Virar Cartão
+          </button>
+          <button type="button" onclick="nextFlashcard()" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-xs font-bold text-slate-200">
+            Próximo <i class="fa-solid fa-arrow-right mr-1"></i>
+          </button>
+        </div>
+      `;
+    }
+
     function flipFlashcard() {
       isFlashcardFlipped = !isFlashcardFlipped;
       const inner = document.getElementById('flashcard-inner');
       if (inner) inner.classList.toggle('rotate-y-180', isFlashcardFlipped);
     }
 
-    function rateFlashcard(rating) {
-      const card = appState.flashcards[currentFlashcardIndex];
-      if (!card) return;
-      card.level = rating;
-
-      if (rating === 'Difícil') {
-        const tomorrow = new Date();
-        tomorrow.setDate(tomorrow.getDate() + 1);
-        appState.revisions.unshift({
-          id: 'rev_fc_' + Date.now(),
-          materia: card.materia,
-          assunto: `[Flashcard Difícil] ${card.front.substring(0, 45)}...`,
-          stage: 'D+1',
-          dueDate: tomorrow.toISOString().split('T')[0],
-          status: 'Pendente'
-        });
-      }
-
-      saveState();
+    function nextFlashcard() {
       isFlashcardFlipped = false;
-      currentFlashcardIndex = (currentFlashcardIndex + 1) % appState.flashcards.length;
+      currentFlashcardIndex++;
       renderFlashcardDeck();
-      showToast(`Cartão marcado como "${rating}".`);
     }
 
-    function renderFlashcardDeck() {
-      const container = document.getElementById('flashcard-deck-container');
-      if (appState.flashcards.length === 0) {
-        container.innerHTML = `<p class="text-sm text-slate-400 text-center py-6">Nenhum flashcard criado ainda.</p>`;
-        return;
-      }
-
-      if (currentFlashcardIndex >= appState.flashcards.length) currentFlashcardIndex = 0;
-      const card = appState.flashcards[currentFlashcardIndex];
-
-      container.innerHTML = `
-        <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
-          <span class="font-bold text-gold-400">${escapeHtml(card.materia)}</span>
-          <span>Cartão ${currentFlashcardIndex + 1} de ${appState.flashcards.length} • Nível: <strong class="text-white">${escapeHtml(card.level)}</strong></span>
-        </div>
-
-        <div onclick="flipFlashcard()" class="cursor-pointer perspective-1000 w-full h-56 sm:h-60 select-none">
-          <div id="flashcard-inner" class="relative w-full h-full transform-style-3d ${isFlashcardFlipped ? 'rotate-y-180' : ''}">
-            <div class="absolute inset-0 backface-hidden rounded-2xl bg-gradient-to-br from-navy-900 to-navy-950 border border-navy-700 text-white p-6 flex flex-col justify-between shadow-lg">
-              <span class="text-[10px] uppercase tracking-widest text-gold-400 font-bold">Frente • Toque para virar</span>
-              <p class="text-sm sm:text-base font-bold text-center leading-relaxed">${escapeHtml(card.front)}</p>
-              <span class="text-[11px] text-slate-400 text-center"><i class="fa-solid fa-hand-pointer mr-1"></i> Ver resposta</span>
-            </div>
-
-            <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl bg-gold-500/15 border-2 border-gold-500 text-white p-6 flex flex-col justify-between shadow-lg">
-              <span class="text-[10px] uppercase tracking-widest text-gold-400 font-extrabold">Verso • Resposta & Bizu</span>
-              <p class="text-xs sm:text-sm font-bold text-center leading-relaxed text-white">${escapeHtml(card.back)}</p>
-              <span class="text-[11px] text-gold-300 text-center font-semibold">Avalie seu domínio abaixo</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2 mt-4 no-print">
-          <button type="button" onclick="rateFlashcard('Difícil')" class="py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/30 text-rose-300 font-extrabold text-xs transition">
-            Difícil (D+1)
-          </button>
-          <button type="button" onclick="rateFlashcard('Médio')" class="py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/30 text-amber-300 font-extrabold text-xs transition">
-            Médio
-          </button>
-          <button type="button" onclick="rateFlashcard('Fácil')" class="py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 font-extrabold text-xs transition">
-            Fácil
-          </button>
-        </div>
-      `;
+    function prevFlashcard() {
+      isFlashcardFlipped = false;
+      currentFlashcardIndex--;
+      renderFlashcardDeck();
     }
 
     function exportAnkiCSV() {
-      if (appState.flashcards.length === 0) {
-        showToast('Crie pelo menos 1 flashcard antes de exportar.', 'warning');
+      if (!appState.flashcards || appState.flashcards.length === 0) {
+        showToast('Nenhum flashcard para exportar.', 'warning');
         return;
       }
-      const lines = appState.flashcards.map(fc => {
-        const cleanFront = fc.front.replace(/;/g, ',').replace(/\n/g, ' ');
-        const cleanBack = fc.back.replace(/;/g, ',').replace(/\n/g, ' ');
-        const cleanTag = fc.materia.replace(/\s+/g, '_');
-        return `${cleanFront};${cleanBack};${cleanTag}`;
+      const rows = appState.flashcards.map(fc => {
+        const frontClean = `"${(fc.front || '').replace(/"/g, '""')}"`;
+        const backClean = `"${(fc.back || '').replace(/"/g, '""')}"`;
+        const tagClean = `"${(fc.materia || 'OperacaoAprova').replace(/[^a-zA-Z0-9_]/g, '_')}"`;
+        return `${frontClean};${backClean};${tagClean}`;
       });
-      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const csvContent = rows.join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Anki_Operacao_Aprova_${appState.config.concurso.replace(/\s+/g, '_')}.csv`;
+      a.download = 'operacao_aprova_anki_flashcards.csv';
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Arquivo CSV compatível com Anki exportado!');
+      showToast('Ficheiro CSV exportado pronto para importar no Anki!');
     }
 
     // =========================================================
     // 7. SIMULADOS & DESEMPENHO
     // =========================================================
     function renderPerformance() {
-      const barsContainer = document.getElementById('performance-bars');
-      const subjects = Object.entries(appState.questionStats.bySubject);
+      const barsEl = document.getElementById('performance-bars');
+      const bySub = appState.questionStats.bySubject || {};
+      const entries = Object.entries(bySub);
 
-      if (subjects.length === 0) {
-        barsContainer.innerHTML = `<p class="text-xs text-slate-400">Responda questões para gerar o gráfico de desempenho.</p>`;
+      if (entries.length === 0) {
+        barsEl.innerHTML = `<p class="text-xs text-slate-400">Responda questões para visualizar seu desempenho por disciplina.</p>`;
       } else {
-        barsContainer.innerHTML = subjects.map(([mat, data]) => {
-          const pct = data.answered > 0 ? Math.round((data.correct / data.answered) * 100) : 0;
+        barsEl.innerHTML = entries.map(([subj, st]) => {
+          const pct = st.answered > 0 ? Math.round((st.correct / st.answered) * 100) : 0;
           const barColor = pct >= 75 ? 'bg-emerald-500' : pct >= 50 ? 'bg-gold-500' : 'bg-rose-500';
           return `
             <div>
               <div class="flex justify-between text-xs font-bold mb-1">
-                <span class="text-slate-200">${escapeHtml(mat)}</span>
-                <span class="text-white">${pct}% (${data.correct}/${data.answered})</span>
+                <span class="text-slate-200">${escapeHtml(subj)}</span>
+                <span class="text-gold-400">${pct}% <span class="text-slate-400 font-normal">(${st.correct}/${st.answered})</span></span>
               </div>
               <div class="w-full h-2.5 bg-navy-950 border border-navy-800 rounded-full overflow-hidden">
                 <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
@@ -4455,17 +4496,17 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
         }).join('');
       }
 
-      const histContainer = document.getElementById('simulado-history-list');
-      if (appState.simuladoHistory.length === 0) {
-        histContainer.innerHTML = `<p class="text-xs text-slate-400">Nenhum simulado concluído ainda.</p>`;
+      const histEl = document.getElementById('simulado-history-list');
+      if (!appState.simuladoHistory || appState.simuladoHistory.length === 0) {
+        histEl.innerHTML = `<p class="text-xs text-slate-400">Nenhum simulado realizado ainda.</p>`;
       } else {
-        histContainer.innerHTML = appState.simuladoHistory.map(sim => `
-          <div class="p-3.5 rounded-xl bg-navy-900 border border-navy-800 flex items-center justify-between gap-2">
+        histEl.innerHTML = appState.simuladoHistory.map(sim => `
+          <div class="p-3.5 rounded-xl bg-navy-900 border border-navy-800 flex items-center justify-between">
             <div>
               <div class="text-xs font-extrabold text-white">${escapeHtml(sim.title)}</div>
               <div class="text-[11px] text-slate-400">${escapeHtml(sim.date)} • Tempo: ${escapeHtml(sim.timeUsed)}</div>
             </div>
-            <span class="px-3 py-1 rounded-lg bg-gold-500 text-navy-950 font-black text-xs">${escapeHtml(sim.score)}</span>
+            <span class="px-3 py-1 rounded-lg bg-gold-500/15 border border-gold-500/40 text-gold-400 font-black text-xs">${escapeHtml(sim.score)}</span>
           </div>
         `).join('');
       }
@@ -4477,40 +4518,29 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
       simuladoAnswers = {};
       simuladoSecondsLeft = 300;
 
-      if (simuladoInterval) clearInterval(simuladoInterval);
-      simuladoInterval = setInterval(() => {
-        simuladoSecondsLeft--;
-        const timerEl = document.getElementById('simulado-clock');
-        if (timerEl) {
-          const m = Math.floor(Math.max(0, simuladoSecondsLeft) / 60);
-          const s = Math.max(0, simuladoSecondsLeft) % 60;
-          timerEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-        }
-        if (simuladoSecondsLeft <= 0) finishSimulado();
-      }, 1000);
-
-      const pool = appState.questions.slice(0, 5);
+      const sampleQs = appState.questions.slice(0, 5);
       const letters = ['A', 'B', 'C', 'D'];
 
       arena.innerHTML = `
-        <div class="flex items-center justify-between border-b border-navy-700 pb-4">
+        <div class="flex items-center justify-between border-b border-navy-700 pb-3">
           <div>
-            <span class="text-xs uppercase font-bold text-gold-400">Modo Simulado VUNESP</span>
-            <h3 class="text-lg font-black text-white">Mini-Simulado (${pool.length} Questões)</h3>
+            <span class="text-[10px] uppercase tracking-widest text-gold-400 font-extrabold">Modo Prova Cronometrado</span>
+            <h3 class="text-lg font-black text-white">Mini-Simulado ${escapeHtml(appState.config.banca)}</h3>
           </div>
-          <div class="px-4 py-2 rounded-xl bg-navy-950 border border-gold-500/40 font-mono text-lg font-black text-gold-400" id="simulado-clock">05:00</div>
+          <div id="simulado-clock" class="px-3.5 py-1.5 rounded-xl bg-rose-600 text-white font-mono font-black text-sm">05:00</div>
         </div>
 
-        <div class="space-y-5 max-h-[60vh] overflow-y-auto pr-1">
-          ${pool.map((q, qIdx) => `
-            <div class="p-4 rounded-xl bg-navy-900 border border-navy-700 space-y-2.5">
+        <div class="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+          ${sampleQs.map((q, qIdx) => `
+            <div class="p-4 rounded-xl bg-navy-900/90 border border-navy-800 space-y-2.5">
               <div class="text-xs font-bold text-gold-400">${qIdx + 1}. [${escapeHtml(q.materia)}]</div>
-              <p class="text-xs sm:text-sm font-medium text-white">${escapeHtml(q.enunciado)}</p>
-              <div class="space-y-1.5">
+              <p class="text-xs sm:text-sm font-semibold text-white">${escapeHtml(q.enunciado)}</p>
+              <div class="grid grid-cols-1 gap-1.5">
                 ${q.alternativas.map((alt, aIdx) => `
-                  <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-navy-950/80 hover:bg-navy-800 border border-navy-800 cursor-pointer text-xs text-slate-200">
-                    <input type="radio" name="sim_q_${q.id}" onchange="simuladoAnswers['${q.id}'] = ${aIdx}" class="accent-amber-500" />
-                    <span><strong>${letters[aIdx]})</strong> ${escapeHtml(alt)}</span>
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-navy-950 border border-navy-800 hover:border-gold-500/50 cursor-pointer text-xs text-slate-200">
+                    <input type="radio" name="sim_q_${q.id}" onchange="simuladoAnswers['${q.id}'] = ${aIdx}" class="accent-gold-500" />
+                    <span class="font-bold text-gold-400">${letters[aIdx]})</span>
+                    <span>${escapeHtml(alt)}</span>
                   </label>
                 `).join('')}
               </div>
@@ -4518,11 +4548,25 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
           `).join('')}
         </div>
 
-        <div class="flex justify-end gap-3 pt-2">
-          <button type="button" onclick="cancelSimulado()" class="px-4 py-2.5 rounded-xl bg-navy-800 border border-navy-700 text-xs font-bold text-slate-300">Cancelar</button>
-          <button type="button" onclick="finishSimulado()" class="px-5 py-2.5 rounded-xl bg-gold-500 text-navy-950 text-xs font-black shadow">Entregar Simulado</button>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="cancelSimulado()" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 text-xs font-bold">Cancelar</button>
+          <button type="button" onclick="finishSimulado()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow-lg">
+            Finalizar e Corrigir Simulado
+          </button>
         </div>
       `;
+
+      if (simuladoInterval) clearInterval(simuladoInterval);
+      simuladoInterval = setInterval(() => {
+        simuladoSecondsLeft--;
+        const m = Math.floor(simuladoSecondsLeft / 60);
+        const s = simuladoSecondsLeft % 60;
+        const clockEl = document.getElementById('simulado-clock');
+        if (clockEl) clockEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        if (simuladoSecondsLeft <= 0) {
+          finishSimulado();
+        }
+      }, 1000);
     }
 
     function cancelSimulado() {
@@ -4532,38 +4576,45 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
 
     function finishSimulado() {
       if (simuladoInterval) clearInterval(simuladoInterval);
-      const pool = appState.questions.slice(0, 5);
-      let hits = 0;
+      const sampleQs = appState.questions.slice(0, 5);
+      let correct = 0;
 
-      pool.forEach(q => {
-        const chosen = simuladoAnswers[q.id];
-        if (chosen === q.correta) {
-          hits++;
-        } else if (chosen !== undefined) {
-          registerErrorInBank(q, chosen, 'Erro em Simulado Cronometrado');
+      sampleQs.forEach(q => {
+        appState.questionStats.totalAnswered += 1;
+        if (!appState.questionStats.bySubject[q.materia]) {
+          appState.questionStats.bySubject[q.materia] = { answered: 0, correct: 0 };
+        }
+        appState.questionStats.bySubject[q.materia].answered += 1;
+
+        if (simuladoAnswers[q.id] === q.correta) {
+          correct++;
+          appState.questionStats.totalCorrect += 1;
+          appState.questionStats.bySubject[q.materia].correct += 1;
+        } else if (simuladoAnswers[q.id] !== undefined) {
+          registerQuestionError(q, simuladoAnswers[q.id]);
         }
       });
 
-      const pct = Math.round((hits / pool.length) * 100);
-      const elapsed = 300 - Math.max(0, simuladoSecondsLeft);
-      const timeStr = `${String(Math.floor(elapsed / 60)).padStart(2, '0')}m ${String(elapsed % 60).padStart(2, '0')}s`;
+      const pct = Math.round((correct / sampleQs.length) * 100);
+      const usedSec = 300 - simuladoSecondsLeft;
+      const timeFormatted = `${String(Math.floor(usedSec / 60)).padStart(2, '0')}m ${String(usedSec % 60).padStart(2, '0')}s`;
 
       appState.simuladoHistory.unshift({
         id: 'sim_' + Date.now(),
         date: new Date().toLocaleDateString('pt-BR'),
-        title: `Simulado Rápido (${appState.config.banca})`,
-        score: `${hits} / ${pool.length} (${pct}%)`,
-        timeUsed: timeStr
+        title: `Mini-Simulado ${appState.config.banca}`,
+        score: `${correct} / ${sampleQs.length} (${pct}%)`,
+        timeUsed: timeFormatted
       });
 
       saveState();
       document.getElementById('simulado-arena').classList.add('hidden');
       renderPerformance();
-      showToast(`Simulado finalizado: ${hits}/${pool.length} acertos (${pct}%)!`);
+      showToast(`Simulado finalizado: ${correct}/${sampleQs.length} (${pct}%)!`);
     }
 
     // =========================================================
-    // CONFIGURAÇÕES & BACKUP
+    // 8. CONFIGURAÇÕES, EXPORTAR/IMPORTAR JSON & RESET
     // =========================================================
     function openSettingsModal() {
       document.getElementById('cfg-concurso').value = appState.config.concurso;
@@ -4579,12 +4630,10 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
 
     function saveSettings(e) {
       e.preventDefault();
-      appState.config = {
-        concurso: document.getElementById('cfg-concurso').value.trim(),
-        banca: document.getElementById('cfg-banca').value.trim(),
-        horasDia: parseFloat(document.getElementById('cfg-horas').value) || 3,
-        escala: document.getElementById('cfg-escala').value
-      };
+      appState.config.concurso = document.getElementById('cfg-concurso').value.trim();
+      appState.config.banca = document.getElementById('cfg-banca').value.trim();
+      appState.config.horasDia = parseFloat(document.getElementById('cfg-horas').value) || 3;
+      appState.config.escala = document.getElementById('cfg-escala').value;
       saveState();
       closeSettingsModal();
       renderDashboard();
@@ -4592,52 +4641,61 @@ CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO
     }
 
     function exportBackupJSON() {
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Backup_Operacao_Aprova_${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `backup_operacao_aprova_${new Date().toISOString().split('T')[0]}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Backup JSON baixado!');
+      showToast('Backup JSON exportado!');
     }
 
     function importBackupJSON(event) {
-      const file = event.target.files?.[0];
-      event.target.value = '';
+      const inputEl = event && event.target ? event.target : document.getElementById('import-backup-json-input');
+      const file = inputEl && inputEl.files ? inputEl.files[0] : null;
+      if (inputEl) inputEl.value = '';
       if (!file) return;
+
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = function (ev) {
         try {
-          const parsed = JSON.parse(String(reader.result || '{}'));
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || typeof parsed !== 'object') {
+            showToast('Ficheiro JSON inválido.', 'error');
+            return;
+          }
           appState = normalizeLoadedState(parsed);
           activeSummaryId = appState.summaries[0]?.id || null;
           saveState();
-          closeSettingsModal();
           refreshActiveView();
-          showToast('Backup JSON restaurado com sucesso!');
+          closeSettingsModal();
+          showToast('Backup JSON importado com sucesso!');
         } catch (err) {
-          showToast('Arquivo JSON inválido.', 'error');
+          console.error('Erro ao importar JSON:', err);
+          showToast('Erro ao ler ficheiro JSON.', 'error');
         }
       };
       reader.readAsText(file);
     }
 
     function resetAllData() {
-      localStorage.removeItem(STORAGE_KEY);
       appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
       activeSummaryId = appState.summaries[0]?.id || null;
       saveState();
       closeSettingsModal();
-      renderDashboard();
-      showToast('Dados restaurados para o padrão GCM Campinas 2027.', 'warning');
+      switchTab('dashboard');
+      showToast('Dados restaurados para o padrão GCM Campinas 2027 (VUNESP).', 'warning');
     }
 
     // =========================================================
-    // INICIALIZAÇÃO
+    // INICIALIZAÇÃO DA APLICAÇÃO
     // =========================================================
-    window.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', () => {
       try {
+        ensurePdfJsLoaded().catch(() => {});
+        updateGlobalBadges();
         updateCloudUI();
         renderDashboard();
         if (cloudConfig.enabled && cloudConfig.anonKey && cloudConfig.profileId) {
