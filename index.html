@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- PDF.js for in-browser PDF text extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -552,21 +554,74 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
           <div>
             <h2 class="text-2xl font-black text-white">Edital Verticalizado</h2>
-            <p class="text-sm text-slate-400">Monte seu edital verticalizado com cores personalizadas, caixas de Teoria, Revisão e Questões, e salve ou baixe em PDF.</p>
+            <p class="text-sm text-slate-400">Monte seu edital verticalizado a partir de um PDF do edital ou manualmente, com cores personalizadas, caixas de Teoria, Revisão e Questões, e salve ou baixe em PDF.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="loadVerticalPreset('gcm')" class="px-3.5 py-2 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-gold-400 text-xs font-bold transition">
+            <label for="vert-pdf-file-input" class="cursor-pointer px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow-lg transition flex items-center gap-1.5 active:scale-95">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span>Adicionar PDF</span>
+            </label>
+            <input id="vert-pdf-file-input" type="file" accept="application/pdf,.pdf" onchange="handleVerticalPdfUpload(event)" class="hidden" />
+            <button type="button" onclick="loadVerticalPreset('gcm')" class="px-3.5 py-2 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-gold-400 text-xs font-bold transition">
               <i class="fa-solid fa-shield mr-1"></i> Modelo GCM Campinas
             </button>
-            <button onclick="loadVerticalPreset('pcpr')" class="px-3.5 py-2 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold transition">
+            <button type="button" onclick="loadVerticalPreset('pcpr')" class="px-3.5 py-2 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold transition">
               <i class="fa-solid fa-file-lines mr-1"></i> Modelo PCPR (FGV)
             </button>
-            <button onclick="saveVerticalGuide(true)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition">
+            <button type="button" onclick="saveVerticalGuide(true)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition">
               <i class="fa-solid fa-floppy-disk mr-1"></i> Salvar no Site
             </button>
-            <button onclick="printTargetElement('vertical-sheet-preview')" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow transition">
-              <i class="fa-solid fa-file-pdf mr-1"></i> Baixar / Imprimir PDF
+            <button type="button" onclick="printTargetElement('vertical-sheet-preview')" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-300 text-xs font-extrabold shadow transition">
+              <i class="fa-solid fa-print mr-1"></i> Baixar / Imprimir PDF
             </button>
+          </div>
+        </div>
+
+        <!-- Cartão Destacado: Importar Edital via PDF + Fallback Colar Texto -->
+        <div id="vert-pdf-importer-box" class="bg-gradient-to-br from-navy-850 to-navy-900 rounded-2xl p-5 shadow-xl border border-gold-500/40 space-y-4 no-print">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-navy-800 pb-3.5">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-gold-400">
+                <i class="fa-solid fa-file-import"></i> Montar Edital Verticalizado a partir de PDF
+              </div>
+              <p class="text-xs text-slate-300">
+                Selecione o arquivo <strong>.PDF</strong> do edital: o site extrai o texto, separa as disciplinas e tópicos no modelo verticalizado com suas cores e já salva no site.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <label for="vert-pdf-file-input" class="cursor-pointer px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-xs shadow transition flex items-center gap-2">
+                <i class="fa-solid fa-upload"></i>
+                <span>Escolher Arquivo PDF</span>
+              </label>
+              <button type="button" onclick="toggleVerticalPdfFallbackText()" class="px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 font-bold text-xs transition flex items-center gap-1.5">
+                <i class="fa-solid fa-paste text-gold-400"></i>
+                <span>Colar Texto do PDF (Scanned)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Status da Leitura do PDF -->
+          <div id="vert-pdf-status" class="hidden rounded-xl p-3.5 text-xs border bg-navy-950/90 border-navy-700 text-slate-200 flex items-start gap-3">
+            <i id="vert-pdf-status-icon" class="fa-solid fa-circle-info text-gold-400 text-base mt-0.5"></i>
+            <div id="vert-pdf-status-text" class="leading-relaxed"></div>
+          </div>
+
+          <!-- Fallback: Colar Texto Manualmente caso PDF seja imagem/escaneado -->
+          <div id="vert-pdf-fallback-panel" class="hidden bg-navy-950/90 rounded-xl p-4 border border-navy-700 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-gold-400">
+                <i class="fa-solid fa-keyboard mr-1"></i> Fallback: Cole o texto copiado do PDF do Edital
+              </span>
+              <button type="button" onclick="fillSamplePdfEditalText()" class="text-[11px] font-bold text-gold-300 hover:underline">
+                Preencher exemplo de edital
+              </button>
+            </div>
+            <textarea id="vert-pdf-raw-paste" rows="6" placeholder="Cole aqui o conteúdo programático do edital em PDF (ex: LÍNGUA PORTUGUESA - 1. Interpretação de texto... CONHECIMENTOS ESPECÍFICOS - 1. Estatuto das Guardas Municipais Lei 13.022/2014...)" class="w-full rounded-xl bg-navy-900 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
+            <div class="flex flex-wrap items-center justify-end gap-2">
+              <button type="button" onclick="parseRawEditalTextIntoVertical()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-xs shadow transition flex items-center gap-1.5">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Montar Edital Verticalizado & Salvar
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1502,492 +1557,272 @@
     }
 
     // =========================================================
-    // NAVEGAÇÃO ENTRE MÓDULOS
+    // 4A. EDITAL VERTICALIZADO (CORES LIVRES + PDF + SALVAR + PDF)
     // =========================================================
-    function switchTab(tabId, subtab = null) {
-      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
-      const target = document.getElementById(`tab-${tabId}`);
-      if (target) target.classList.remove('hidden');
-
-      // Desktop Nav Styling
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        if (btn.dataset.nav === tabId) {
-          btn.className = 'nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-all bg-gold-500 text-navy-950 shadow-md';
-        } else {
-          btn.className = 'nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all';
-        }
-      });
-
-      // Mobile Nav Styling
-      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-        if (btn.dataset.nav === tabId) {
-          btn.classList.remove('text-slate-400');
-          btn.classList.add('text-gold-400');
-        } else {
-          btn.classList.remove('text-gold-400');
-          btn.classList.add('text-slate-400');
-        }
-      });
-
-      if (tabId === 'dashboard') renderDashboard();
-      if (tabId === 'cronograma') renderCycle();
-      if (tabId === 'estudos') renderStudyRoom();
-      if (tabId === 'verticalizado') renderVerticalEditorAndSheet();
-      if (tabId === 'resumos') renderSummariesSection();
-      if (tabId === 'questoes') {
-        if (subtab) switchQuestionSubtab(subtab);
-        else {
-          renderCurrentQuestion(currentQuestionIndex);
-          renderErrorBank();
-        }
-      }
-      if (tabId === 'revisoes') {
-        renderRevisions();
-        renderFlashcardDeck();
-      }
-      if (tabId === 'desempenho') renderPerformance();
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (window.pdfjsLib && pdfjsLib.GlobalWorkerOptions) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    function updateGlobalBadges() {
-      const pendingRevs = appState.revisions.filter(r => r.status === 'Pendente').length;
-      const errCount = appState.errorBank.length;
-      const sumCount = appState.summaries.length;
+    function setVerticalPdfStatus(message, tone = 'info') {
+      const box = document.getElementById('vert-pdf-status');
+      const icon = document.getElementById('vert-pdf-status-icon');
+      const text = document.getElementById('vert-pdf-status-text');
+      if (!box || !icon || !text) return;
 
-      document.getElementById('nav-revisions-badge').textContent = pendingRevs;
-      document.getElementById('nav-errors-badge').textContent = errCount;
-      document.getElementById('nav-summaries-badge').textContent = sumCount;
-      document.getElementById('subtab-error-count').textContent = errCount;
+      box.classList.remove('hidden', 'border-navy-700', 'border-emerald-500/40', 'border-amber-500/40', 'border-rose-500/40');
+      icon.className = 'text-base mt-0.5 fa-solid ';
 
-      const mobErrDot = document.getElementById('mob-errors-dot');
-      const mobRevDot = document.getElementById('mob-rev-dot');
-      if (errCount > 0) mobErrDot.classList.remove('hidden'); else mobErrDot.classList.add('hidden');
-      if (pendingRevs > 0) mobRevDot.classList.remove('hidden'); else mobRevDot.classList.add('hidden');
-
-      const { concurso, banca, escala } = appState.config;
-      document.getElementById('sidebar-exam-name').textContent = concurso;
-      document.getElementById('sidebar-banca-name').textContent = `Banca: ${banca}`;
-      document.getElementById('sidebar-shift-badge').textContent = escala;
-      document.getElementById('mobile-exam-subtitle').textContent = `${concurso} • ${banca}`;
-      document.getElementById('mobile-shift-pill').textContent = escala;
-      document.getElementById('dash-exam-badge').textContent = `${concurso} • Banca ${banca}`;
-      document.getElementById('dash-shift-badge').innerHTML = `<i class="fa-solid fa-calendar-check text-gold-400"></i> Escala ${escala}`;
-      document.getElementById('mission-shift-tip').textContent = `Escala: ${escala}`;
-      const cycleShiftEl = document.getElementById('cycle-shift-label');
-      if (cycleShiftEl) cycleShiftEl.textContent = escala;
-    }
-
-    // =========================================================
-    // 1. PAINEL INICIAL & CRONÔMETRO
-    // =========================================================
-    function formatDuration(totalSecs) {
-      const hrs = Math.floor(totalSecs / 3600);
-      const mins = Math.floor((totalSecs % 3600) / 60);
-      const secs = totalSecs % 60;
-      return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    }
-
-    function toggleTimer() {
-      const btn = document.getElementById('btn-timer-toggle');
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-        btn.innerHTML = '<i class="fa-solid fa-play"></i> Retomar';
-        btn.classList.replace('bg-amber-400', 'bg-gold-500');
+      if (tone === 'success') {
+        box.classList.add('border-emerald-500/40');
+        icon.className += 'fa-circle-check text-emerald-400';
+      } else if (tone === 'warning') {
+        box.classList.add('border-amber-500/40');
+        icon.className += 'fa-triangle-exclamation text-amber-400';
+      } else if (tone === 'error') {
+        box.classList.add('border-rose-500/40');
+        icon.className += 'fa-circle-xmark text-rose-400';
       } else {
-        timerInterval = setInterval(() => {
-          timerSeconds++;
-          document.getElementById('timer-display').textContent = formatDuration(timerSeconds);
-        }, 1000);
-        btn.innerHTML = '<i class="fa-solid fa-pause"></i> Pausar';
-        btn.classList.replace('bg-gold-500', 'bg-amber-400');
+        box.classList.add('border-navy-700');
+        icon.className += 'fa-spinner fa-spin text-gold-400';
       }
+
+      text.innerHTML = message;
     }
 
-    function saveTimerSession() {
-      const mins = Math.max(1, Math.round(timerSeconds / 60));
-      if (timerSeconds < 10) {
-        showToast('Estude pelo menos alguns segundos antes de salvar!', 'warning');
+    function toggleVerticalPdfFallbackText() {
+      const panel = document.getElementById('vert-pdf-fallback-panel');
+      if (panel) panel.classList.toggle('hidden');
+    }
+
+    function fillSamplePdfEditalText() {
+      const ta = document.getElementById('vert-pdf-raw-paste');
+      if (!ta) return;
+      ta.value = `CONCURSO PÚBLICO GCM CAMPINAS 2027 - BANCA VUNESP
+LÍNGUA PORTUGUESA
+1. Leitura e interpretação de textos variados.
+2. Ortografia oficial, acentuação gráfica, pontuação e crase.
+3. Concordância verbal e nominal, regência verbal e nominal e colocação pronominal.
+LEGISLAÇÃO ESPECÍFICA
+1. Lei Federal nº 13.022/2014 (Estatuto Geral das Guardas Municipais).
+2. Art. 144 da Constituição Federal de 1988 - Segurança Pública.
+MATEMÁTICA E RACIOCÍNIO LÓGICO
+1. Números inteiros, racionais, porcentagem, regra de três simples e composta.
+2. Estruturas lógicas, lógica de argumentação e resolução de problemas.`;
+      showToast('Exemplo de texto de edital preenchido!');
+    }
+
+    async function handleVerticalPdfUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      if (!isPdf) {
+        setVerticalPdfStatus('Selecione um arquivo válido no formato <strong>.PDF</strong> ou use a opção <strong>Colar Texto do PDF</strong>.', 'error');
+        document.getElementById('vert-pdf-fallback-panel').classList.remove('hidden');
         return;
       }
-      appState.totalMinutesStudied += mins;
-      saveState();
-      resetTimer();
-      renderDashboard();
-      showToast(`+${mins} minutos registrados no seu tempo líquido!`);
-    }
 
-    function resetTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-      timerSeconds = 0;
-      document.getElementById('timer-display').textContent = '00:00:00';
-      const btn = document.getElementById('btn-timer-toggle');
-      btn.innerHTML = '<i class="fa-solid fa-play"></i> Iniciar';
-      btn.className = 'flex-1 py-2.5 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 shadow';
-    }
+      setVerticalPdfStatus(`Lendo o arquivo <strong>${file.name}</strong> e extraindo o conteúdo programático...`, 'info');
 
-    function renderDashboard() {
-      updateGlobalBadges();
+      try {
+        if (!window.pdfjsLib) {
+          throw new Error('Biblioteca PDF.js indisponível neste navegador.');
+        }
 
-      const totalCycle = appState.cycle.length;
-      const studiedInCycle = appState.cycle.filter(c => c.completedCount > 0).length;
-      const cyclePct = totalCycle ? Math.round((studiedInCycle / totalCycle) * 100) : 0;
+        const arrayBuffer = await file.arrayBuffer();
+        const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+        const pdfDoc = await loadingTask.promise;
+        const maxPages = Math.min(pdfDoc.numPages, 40);
+        let fullText = '';
 
-      document.getElementById('kpi-cycle-progress').textContent = `${cyclePct}%`;
-      document.getElementById('kpi-cycle-bar').style.width = `${cyclePct}%`;
+        for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
+          const page = await pdfDoc.getPage(pageNum);
+          const textContent = await page.getTextContent();
+          const pageLines = [];
+          let currentY = null;
+          let lineBuf = '';
 
-      const hrs = Math.floor(appState.totalMinutesStudied / 60);
-      const mins = appState.totalMinutesStudied % 60;
-      document.getElementById('kpi-study-time').textContent = `${hrs}h ${String(mins).padStart(2, '0')}m`;
-      document.getElementById('kpi-daily-goal').textContent = `Meta diária: ${appState.config.horasDia}h`;
+          textContent.items.forEach(item => {
+            if (!item.str || !item.str.trim()) return;
+            const y = item.transform ? Math.round(item.transform[5]) : null;
+            if (currentY !== null && y !== null && Math.abs(y - currentY) > 6) {
+              pageLines.push(lineBuf.trim());
+              lineBuf = item.str.trim();
+            } else {
+              lineBuf += (lineBuf ? ' ' : '') + item.str.trim();
+            }
+            currentY = y;
+          });
+          if (lineBuf.trim()) pageLines.push(lineBuf.trim());
+          fullText += pageLines.join('\n') + '\n';
+        }
 
-      const pendingRevs = appState.revisions.filter(r => r.status === 'Pendente').length;
-      document.getElementById('kpi-pending-revisions').textContent = pendingRevs;
+        const cleanText = fullText.replace(/\r\n/g, '\n').trim();
+        if (!cleanText || cleanText.length < 25) {
+          setVerticalPdfStatus(
+            `Não foi possível extrair texto selecionável de <strong>${file.name}</strong> (o PDF pode ser escaneado/imagem). Cole o texto do edital abaixo para montar automaticamente!`,
+            'warning'
+          );
+          document.getElementById('vert-pdf-fallback-panel').classList.remove('hidden');
+          document.getElementById('vert-pdf-raw-paste').focus();
+          return;
+        }
 
-      const { totalAnswered, totalCorrect } = appState.questionStats;
-      const acc = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
-      document.getElementById('kpi-accuracy').textContent = `${acc}%`;
-      document.getElementById('kpi-questions-count').textContent = `${totalAnswered} questões resolvidas`;
+        const parsedSubjects = parseEditalTextToSubjects(cleanText, file.name);
+        const cleanFileTitle = file.name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').trim().toUpperCase();
+        const detectedBanca = detectBancaFromText(cleanText);
 
-      const missionCard = document.getElementById('daily-mission-card');
-      const nextBlock = appState.cycle[0];
-      if (nextBlock) {
-        missionCard.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-extrabold text-gold-400 bg-navy-950 border border-navy-700 px-2.5 py-1 rounded-lg">${nextBlock.materia}</span>
-            <span class="text-xs font-bold text-slate-300"><i class="fa-regular fa-clock text-gold-400 mr-1"></i> ${nextBlock.minutos} min • Prioridade ${nextBlock.prioridade}</span>
-          </div>
-          <h4 class="text-lg font-extrabold text-white">${nextBlock.assunto}</h4>
-          <p class="text-xs text-slate-400 mt-1">
-            Ciclos concluídos neste bloco: <strong class="text-slate-200">${nextBlock.completedCount}x</strong> • Último estudo: ${nextBlock.lastStudied}
-          </p>
-        `;
-      } else {
-        missionCard.innerHTML = `<p class="text-sm text-slate-400">Nenhum bloco no cronograma. Adicione matérias na aba Cronograma.</p>`;
-      }
+        appState.verticalGuide.title = `EDITAL VERTICALIZADO — ${cleanFileTitle}`;
+        if (detectedBanca) {
+          appState.verticalGuide.banca = `Banca ${detectedBanca} • Extraído de PDF`;
+        } else {
+          appState.verticalGuide.banca = `Extraído de: ${file.name}`;
+        }
+        appState.verticalGuide.subjects = parsedSubjects;
 
-      const diffList = document.getElementById('dashboard-difficulties-list');
-      if (appState.errorBank.length === 0) {
-        diffList.innerHTML = `
-          <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
-            <i class="fa-solid fa-circle-check mr-1"></i> Nenhum erro pendente registrado! Continue resolvendo questões.
-          </div>
-        `;
-      } else {
-        diffList.innerHTML = appState.errorBank.slice(0, 3).map(err => `
-          <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25">
-            <div class="flex items-center justify-between text-[11px] font-bold text-rose-300">
-              <span class="truncate">${err.materia}</span>
-              <span class="bg-rose-600 text-white px-2 py-0.5 rounded-full shrink-0">${err.errorCount}x erro</span>
-            </div>
-            <div class="text-xs font-bold text-white mt-1 truncate">${err.assunto}</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Motivo: ${err.motivo}</div>
-          </div>
-        `).join('');
+        saveState();
+        renderVerticalEditorAndSheet();
+
+        const totalTopics = parsedSubjects.reduce((acc, s) => acc + s.topics.length, 0);
+        setVerticalPdfStatus(
+          `PDF <strong>${file.name}</strong> processado com sucesso! Foram montadas <strong>${parsedSubjects.length} disciplinas</strong> e <strong>${totalTopics} tópicos</strong> no modelo verticalizado com suas cores e já salvos no site.`,
+          'success'
+        );
+        showToast('Edital Verticalizado montado a partir do PDF e salvo no site!');
+      } catch (err) {
+        console.error('Erro ao processar PDF:', err);
+        setVerticalPdfStatus(
+          `Erro ao ler o PDF diretamente no navegador (${err.message || 'arquivo protegido ou sem texto'}). Cole o texto do edital no campo abaixo para gerar o verticalizado!`,
+          'error'
+        );
+        document.getElementById('vert-pdf-fallback-panel').classList.remove('hidden');
       }
     }
 
-    function openStudyFromMission() {
-      const nextBlock = appState.cycle[0];
-      if (!nextBlock) return;
-      currentStudyFilter = nextBlock.materia;
-      switchTab('estudos');
+    function detectBancaFromText(text) {
+      const bancas = ['VUNESP', 'FGV', 'CEBRASPE', 'CESPE', 'FCC', 'IBFC', 'QUADRIX', 'AOCP', 'CONSULPLAN', 'VUNESP'];
+      const upper = text.toUpperCase();
+      return bancas.find(b => new RegExp(`\\b${b}\\b`).test(upper)) || '';
     }
 
-    function completeCurrentMission() {
-      if (appState.cycle.length === 0) return;
-      completeCycleBlock(appState.cycle[0].id);
-      renderDashboard();
-    }
+    function parseEditalTextToSubjects(rawText, sourceLabel = 'PDF') {
+      const lines = rawText
+        .split('\n')
+        .map(l => l.replace(/\s+/g, ' ').trim())
+        .filter(l => l.length > 2);
 
-    // =========================================================
-    // 2. CRONOGRAMA INTELIGENTE (CICLO CONTÍNUO + REVISÕES AUTO)
-    // =========================================================
-    function toggleCycleForm() {
-      document.getElementById('form-add-cycle').classList.toggle('hidden');
-    }
+      const subjects = [];
+      let currentSubject = null;
 
-    function addCycleItem(e) {
-      e.preventDefault();
-      const materia = document.getElementById('cycle-materia').value;
-      const assunto = document.getElementById('cycle-assunto').value.trim();
-      const minutos = parseInt(document.getElementById('cycle-minutos').value, 10) || 60;
-      const prioridade = document.getElementById('cycle-prioridade').value;
+      const subjectKeywords = /^(LÍNGUA PORTUGUESA|PORTUGUÊS|MATEMÁTICA|RACIOCÍNIO LÓGICO|DIREITO CONSTITUCIONAL|DIREITO ADMINISTRATIVO|DIREITO PENAL|DIREITO PROCESSUAL PENAL|LEGISLAÇÃO|CONHECIMENTOS GERAIS|CONHECIMENTOS ESPECÍFICOS|INFORMÁTICA|NOÇÕES DE INFORMÁTICA|HISTÓRIA|GEOGRAFIA|ATUALIDADES|CRIMINOLOGIA|LEGISLAÇÃO MUNICIPAL|CONHECIMENTOS LOCAIS)/i;
 
-      appState.cycle.push({
-        id: 'c_' + Date.now(),
-        materia,
-        assunto,
-        minutos,
-        prioridade,
-        completedCount: 0,
-        lastStudied: 'Pendente'
-      });
+      lines.forEach((line, idx) => {
+        const isAllCapsHeading =
+          line.length >= 4 &&
+          line.length <= 95 &&
+          line === line.toUpperCase() &&
+          /[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/.test(line) &&
+          !/^\d+[\.)\-]\s/.test(line);
 
-      saveState();
-      e.target.reset();
-      toggleCycleForm();
-      renderCycle();
-      showToast('Novo bloco adicionado ao ciclo contínuo!');
-    }
+        const matchesSubjectKeyword = subjectKeywords.test(line) && line.length <= 105;
 
-    function completeCycleBlock(id) {
-      const idx = appState.cycle.findIndex(item => item.id === id);
-      if (idx === -1) return;
+        if (isAllCapsHeading || matchesSubjectKeyword) {
+          if (currentSubject && currentSubject.topics.length === 0) {
+            currentSubject.name = line;
+          } else {
+            currentSubject = {
+              id: 'vs_pdf_' + Date.now() + '_' + idx,
+              name: line.toUpperCase(),
+              weight: 'PDF',
+              topics: []
+            };
+            subjects.push(currentSubject);
+          }
+          return;
+        }
 
-      const block = appState.cycle[idx];
-      block.completedCount += 1;
-      block.lastStudied = new Date().toLocaleDateString('pt-BR');
-      appState.totalMinutesStudied += block.minutos;
+        if (!currentSubject) {
+          currentSubject = {
+            id: 'vs_pdf_base_' + Date.now(),
+            name: `CONTEÚDO PROGRAMÁTICO (${sourceLabel.toUpperCase()})`,
+            weight: 'PDF',
+            topics: []
+          };
+          subjects.push(currentSubject);
+        }
 
-      appState.cycle.splice(idx, 1);
-      appState.cycle.push(block);
+        const isNumberedTopic = /^(\d{1,2}[\.)]|•|-|–)\s+/.test(line);
+        if (isNumberedTopic && currentSubject.topics.length > 0) {
+          const prev = currentSubject.topics[currentSubject.topics.length - 1];
+          if (prev.text.length < 45 && !/[.!?]$/.test(prev.text)) {
+            prev.text = `${prev.text} ${line}`;
+            return;
+          }
+        }
 
-      scheduleSpacedRevisions(block.materia, block.assunto);
+        if (currentSubject.topics.length > 0) {
+          const lastTopic = currentSubject.topics[currentSubject.topics.length - 1];
+          const startsNewItem = /^(\d{1,2}[\.)]|•|–)\s+/.test(line) || /^[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/.test(line);
+          if (!startsNewItem && lastTopic.text.length < 280) {
+            lastTopic.text = `${lastTopic.text} ${line}`;
+            return;
+          }
+        }
 
-      saveState();
-      renderCycle();
-      showToast(`Bloco concluído! +${block.minutos}m registrados e 5 revisões (D+1 a D+30) agendadas!`);
-    }
-
-    function scheduleSpacedRevisions(materia, assunto) {
-      const intervals = [1, 3, 7, 15, 30];
-      const today = new Date();
-
-      intervals.forEach(days => {
-        const targetDate = new Date(today);
-        targetDate.setDate(today.getDate() + days);
-        const dateStr = targetDate.toISOString().split('T')[0];
-
-        appState.revisions.unshift({
-          id: `rev_${Date.now()}_${days}_${Math.random().toString(36).substr(2, 4)}`,
-          materia,
-          assunto,
-          stage: `D+${days}`,
-          dueDate: dateStr,
-          status: 'Pendente'
+        currentSubject.topics.push({
+          id: 'vt_pdf_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 5),
+          text: line,
+          theory: false,
+          review: false,
+          questions: false
         });
       });
+
+      const nonEmpty = subjects.filter(s => s.topics.length > 0);
+      if (nonEmpty.length > 0) return nonEmpty;
+
+      const fallbackTopics = lines.slice(0, 25).map((line, i) => ({
+        id: 'vt_fb_' + Date.now() + '_' + i,
+        text: line,
+        theory: false,
+        review: false,
+        questions: false
+      }));
+
+      return [{
+        id: 'vs_fb_' + Date.now(),
+        name: 'CONTEÚDO EXTRAÍDO DO EDITAL (PDF)',
+        weight: 'PDF',
+        topics: fallbackTopics
+      }];
     }
 
-    function reorganizeDelayedTasks() {
-      if (appState.cycle.length < 2) return;
-      const postponed = appState.cycle.shift();
-      appState.cycle.push(postponed);
-      saveState();
-      renderCycle();
-      showToast(`"${postponed.assunto}" reorganizado para o próximo turno da escala!`, 'warning');
-    }
-
-    function removeCycleItem(id) {
-      appState.cycle = appState.cycle.filter(item => item.id !== id);
-      saveState();
-      renderCycle();
-      showToast('Bloco removido do ciclo.', 'warning');
-    }
-
-    function renderCycle() {
-      updateGlobalBadges();
-      const container = document.getElementById('cycle-list');
-      if (appState.cycle.length === 0) {
-        container.innerHTML = `<div class="bg-navy-850 border border-navy-800 p-8 rounded-2xl text-center text-slate-400 text-sm">Seu ciclo está vazio. Clique em "Adicionar Bloco" acima.</div>`;
+    function parseRawEditalTextIntoVertical() {
+      const ta = document.getElementById('vert-pdf-raw-paste');
+      const rawText = ta ? ta.value.trim() : '';
+      if (!rawText || rawText.length < 10) {
+        setVerticalPdfStatus('Cole o texto do edital antes de clicar em <strong>Montar Edital Verticalizado & Salvar</strong>.', 'warning');
         return;
       }
 
-      container.innerHTML = appState.cycle.map((item, index) => {
-        const isNext = index === 0;
-        return `
-          <div class="bg-navy-850 rounded-2xl p-4 sm:p-5 shadow-lg border ${isNext ? 'border-gold-500 ring-2 ring-gold-500/20' : 'border-navy-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition">
-            <div class="flex items-start gap-3.5">
-              <div class="w-9 h-9 rounded-xl ${isNext ? 'bg-gold-500 text-navy-950 font-black' : 'bg-navy-800 border border-navy-700 text-slate-200 font-bold'} flex items-center justify-center text-sm shrink-0">
-                ${index + 1}º
-              </div>
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  ${isNext ? '<span class="text-[10px] font-black uppercase bg-gold-500/20 text-gold-400 px-2 py-0.5 rounded-full border border-gold-500/30">Próximo da Fila</span>' : ''}
-                  <span class="text-xs font-bold text-slate-300">${item.materia}</span>
-                  <span class="text-[11px] text-slate-400">• ${item.minutos} min</span>
-                </div>
-                <h4 class="font-extrabold text-base text-white mt-0.5">${item.assunto}</h4>
-                <div class="text-xs text-slate-400 mt-1">
-                  Prioridade: <strong class="text-slate-200">${item.prioridade}</strong> • Ciclos concluídos: <strong class="text-slate-200">${item.completedCount}x</strong> • Último: ${item.lastStudied}
-                </div>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2 self-end sm:self-center no-print">
-              <button onclick="completeCycleBlock('${item.id}')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
-                <i class="fa-solid fa-check"></i> Concluir Estudo
-              </button>
-              <button onclick="removeCycleItem('${item.id}')" class="p-2.5 rounded-xl bg-navy-800 hover:bg-rose-500/20 border border-navy-700 text-slate-400 hover:text-rose-400 transition" title="Remover">
-                <i class="fa-solid fa-trash-can text-xs"></i>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // =========================================================
-    // 3. SALA DE ESTUDOS & MÓDULO DE LEGISLAÇÃO
-    // =========================================================
-    function toggleStudyForm() {
-      document.getElementById('form-add-study').classList.toggle('hidden');
-    }
-
-    function addStudyContent(e) {
-      e.preventDefault();
-      const newContent = {
-        id: 's_' + Date.now(),
-        materia: document.getElementById('study-materia').value,
-        assunto: document.getElementById('study-assunto').value.trim(),
-        subassunto: document.getElementById('study-subassunto').value.trim(),
-        teoria: document.getElementById('study-teoria').value.trim(),
-        resumo: document.getElementById('study-resumo').value.trim(),
-        bizu: document.getElementById('study-bizu').value.trim(),
-        pontos: document.getElementById('study-pontos').value.trim() || 'Atenção à literalidade da lei e às pegadinhas da banca.',
-        link: document.getElementById('study-link').value.trim()
-      };
-
-      appState.studyContents.unshift(newContent);
-      saveState();
-      e.target.reset();
-      toggleStudyForm();
-      renderStudyRoom();
-      showToast('Conteúdo / Artigo cadastrado na Sala de Estudos!');
-    }
-
-    function renderStudyRoom() {
-      const materias = ['TODAS', ...new Set(appState.studyContents.map(s => s.materia))];
-      const filtersEl = document.getElementById('study-filters');
-
-      filtersEl.innerHTML = materias.map(mat => {
-        const active = currentStudyFilter === mat;
-        return `
-          <button onclick="setStudyFilter('${mat.replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${active ? 'bg-gold-500 text-navy-950 shadow' : 'bg-navy-850 text-slate-300 border border-navy-800 hover:bg-navy-800'}">
-            ${mat === 'TODAS' ? 'Todas as Disciplinas' : mat}
-          </button>
-        `;
-      }).join('');
-
-      const filtered = currentStudyFilter === 'TODAS'
-        ? appState.studyContents
-        : appState.studyContents.filter(s => s.materia === currentStudyFilter);
-
-      const grid = document.getElementById('study-cards-grid');
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-2 bg-navy-850 border border-navy-800 p-8 rounded-2xl text-center text-sm text-slate-400">Nenhum material encontrado para este filtro.</div>`;
-        return;
+      const parsedSubjects = parseEditalTextToSubjects(rawText, 'Texto do Edital');
+      const detectedBanca = detectBancaFromText(rawText);
+      if (detectedBanca) {
+        appState.verticalGuide.banca = `Banca ${detectedBanca} • Edital Importado`;
       }
-
-      grid.innerHTML = filtered.map(item => `
-        <div class="bg-navy-850 rounded-2xl p-5 shadow-lg border border-navy-800 hover:border-gold-500/60 transition flex flex-col justify-between space-y-4">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-extrabold text-slate-200 bg-navy-950 border border-navy-700 px-2.5 py-1 rounded-lg">${item.materia}</span>
-              <span class="text-[11px] font-semibold text-gold-400"><i class="fa-solid fa-scale-balanced mr-1"></i> ${item.subassunto}</span>
-            </div>
-            <h3 class="font-extrabold text-base text-white">${item.assunto}</h3>
-            <p class="text-xs text-slate-300 mt-2 line-clamp-3 leading-relaxed">${item.resumo}</p>
-
-            <div class="mt-3 p-3 rounded-xl bg-gold-500/10 border border-gold-500/30 text-xs text-slate-200">
-              <span class="font-extrabold text-gold-400 block mb-0.5"><i class="fa-solid fa-lightbulb mr-1"></i> BIZU DE PROVA:</span>
-              ${item.bizu}
-            </div>
-          </div>
-
-          <div class="pt-3 border-t border-navy-800 flex items-center justify-between gap-2 no-print">
-            <button onclick="openStudyModal('${item.id}')" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold transition">
-              Ler Completo
-            </button>
-            <button onclick="createFlashcardFromStudy('${item.id}')" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold transition" title="Gerar Flashcard deste assunto">
-              <i class="fa-solid fa-clone text-gold-400 mr-1"></i> + Flashcard
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function setStudyFilter(mat) {
-      currentStudyFilter = mat;
-      renderStudyRoom();
-    }
-
-    function openStudyModal(id) {
-      const item = appState.studyContents.find(s => s.id === id);
-      if (!item) return;
-
-      document.getElementById('modal-study-materia').textContent = `${item.materia} • ${item.subassunto}`;
-      document.getElementById('modal-study-title').textContent = item.assunto;
-
-      document.getElementById('modal-study-body').innerHTML = `
-        <div class="space-y-4 text-sm">
-          <div class="bg-navy-900 p-4 rounded-xl border border-navy-800">
-            <h4 class="font-extrabold text-gold-400 text-xs uppercase tracking-wider mb-1.5">
-              <i class="fa-solid fa-book mr-1"></i> Teoria / Artigo e Conteúdo
-            </h4>
-            <p class="text-slate-300 leading-relaxed whitespace-pre-line">${item.teoria}</p>
-          </div>
-
-          <div class="bg-blue-500/10 p-4 rounded-xl border border-blue-500/30">
-            <h4 class="font-extrabold text-blue-300 text-xs uppercase tracking-wider mb-1.5">
-              <i class="fa-solid fa-bullseye mr-1"></i> Resumo Simplificado & Informação Central
-            </h4>
-            <p class="text-slate-200 leading-relaxed">${item.resumo}</p>
-          </div>
-
-          <div class="bg-rose-500/10 p-4 rounded-xl border border-rose-500/30">
-            <h4 class="font-extrabold text-rose-300 text-xs uppercase tracking-wider mb-1">
-              <i class="fa-solid fa-triangle-exclamation mr-1"></i> Pontos Importantes / Pegadinhas
-            </h4>
-            <p class="text-slate-200 text-xs leading-relaxed">${item.pontos || 'Atenção às palavras-chave e exceções cobradas pela banca.'}</p>
-          </div>
-
-          <div class="bg-gold-500/15 p-4 rounded-xl border border-gold-500/40">
-            <h4 class="font-extrabold text-gold-400 text-xs uppercase tracking-wider mb-1">
-              <i class="fa-solid fa-bolt mr-1"></i> Bizu para Decorar
-            </h4>
-            <p class="text-white font-semibold">${item.bizu}</p>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-            ${item.link ? `<a href="${item.link}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold"><i class="fa-solid fa-arrow-up-right-from-square mr-1 text-gold-400"></i> Legislação Oficial</a>` : '<span></span>'}
-            <button onclick="createFlashcardFromStudy('${item.id}'); closeStudyModal();" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow">
-              <i class="fa-solid fa-plus mr-1"></i> Gerar Flashcard deste Conteúdo
-            </button>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('study-modal').classList.remove('hidden');
-    }
-
-    function closeStudyModal() {
-      document.getElementById('study-modal').classList.add('hidden');
-    }
-
-    function createFlashcardFromStudy(id) {
-      const item = appState.studyContents.find(s => s.id === id);
-      if (!item) return;
-
-      appState.flashcards.unshift({
-        id: 'fc_' + Date.now(),
-        materia: item.materia,
-        front: `[${item.subassunto}] ${item.assunto}: Qual o ponto central e bizu?`,
-        back: `${item.resumo} | BIZU: ${item.bizu}`,
-        level: 'Médio'
-      });
+      appState.verticalGuide.subjects = parsedSubjects;
       saveState();
-      showToast('Flashcard gerado automaticamente a partir do material!');
+      renderVerticalEditorAndSheet();
+
+      const totalTopics = parsedSubjects.reduce((acc, s) => acc + s.topics.length, 0);
+      setVerticalPdfStatus(
+        `Edital verticalizado montado com <strong>${parsedSubjects.length} disciplinas</strong> e <strong>${totalTopics} tópicos</strong> usando suas cores escolhidas e salvo no site!`,
+        'success'
+      );
+      showToast('Edital Verticalizado gerado e salvo no site!');
     }
 
-    // =========================================================
-    // 4A. EDITAL VERTICALIZADO (CORES LIVRES + SALVAR + PDF)
-    // =========================================================
     function loadVerticalPreset(presetKey) {
       appState.verticalGuide = presetKey === 'pcpr' ? getPCPRVerticalPreset() : getGCMVerticalPreset();
       saveState();
