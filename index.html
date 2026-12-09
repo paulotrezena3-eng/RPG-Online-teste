@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark">
 <head>
@@ -190,8 +191,8 @@
       </button>
       <button type="button" onclick="switchTab('questoes')" data-nav="questoes" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
         <div class="flex items-center gap-3">
-          <i class="fa-solid fa-list-check w-5 text-center"></i>
-          <span>Questões & Erros</span>
+          <i class="fa-solid fa-skull-crossbones w-5 text-center"></i>
+          <span>Questões & Caveira</span>
         </div>
         <span id="nav-errors-badge" class="bg-rose-600 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
       </button>
@@ -280,7 +281,7 @@
               </div>
               <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Disciplina, estratégia e aprovação.</h2>
               <p class="text-slate-300 text-sm max-w-xl">
-                Seu ecossistema integrado para a GCM Campinas 2027 (VUNESP): analise editais em PDF, leve o conteúdo programático para o ciclo contínuo e revise com resumos bizurados.
+                Seu ecossistema integrado para a GCM Campinas 2027 (VUNESP): analise editais em PDF, leve o conteúdo programático para o ciclo contínuo, revise com resumos bizurados e treine no Projeto Caveira.
               </p>
 
               <div class="flex flex-wrap items-center gap-2.5 pt-1 no-print">
@@ -291,6 +292,10 @@
                 <button type="button" onclick="switchTab('resumos')" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-gold-300 border border-gold-500/40 font-extrabold text-xs shadow-md transition flex items-center gap-2 active:scale-95">
                   <i class="fa-solid fa-wand-magic-sparkles text-gold-400"></i>
                   <span>Criador de Resumos</span>
+                </button>
+                <button type="button" onclick="switchTab('questoes', 'caveira')" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/45 font-extrabold text-xs shadow-md transition flex items-center gap-2 active:scale-95">
+                  <i class="fa-solid fa-skull-crossbones text-gold-400"></i>
+                  <span>Projeto Caveira</span>
                 </button>
                 <button type="button" onclick="openCloudModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/45 font-extrabold text-xs shadow-md transition flex items-center gap-2 active:scale-95">
                   <i class="fa-solid fa-cloud-arrow-up"></i>
@@ -740,25 +745,141 @@
       </section>
 
       <!-- =========================================================
-           7. QUESTÕES & BANCO DE ERROS
+           7. QUESTÕES, PROJETO CAVEIRA & BANCO DE ERROS
       ========================================================= -->
       <section id="tab-questoes" class="tab-section hidden space-y-6">
         <div class="bg-navy-850 rounded-2xl p-5 sm:p-6 border border-navy-800 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span class="text-[11px] font-black uppercase tracking-wider text-gold-400">Treino Focado na Banca</span>
-            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Central de Questões & Banco de Erros</h2>
+            <span class="text-[11px] font-black uppercase tracking-wider text-gold-400">Treino Focado na Banca & Memorização Ativa</span>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Questões, Projeto Caveira & Banco de Erros</h2>
           </div>
-          <div class="flex items-center gap-2 bg-navy-950 p-1 rounded-xl border border-navy-800 no-print">
-            <button type="button" id="subtab-btn-praticar" onclick="switchQuestionSubtab('praticar')" class="px-4 py-2 rounded-lg text-xs font-bold bg-gold-500 text-navy-950 shadow transition">
+          <div class="flex flex-wrap items-center gap-1.5 bg-navy-950 p-1 rounded-xl border border-navy-800 no-print">
+            <button type="button" id="subtab-btn-caveira" onclick="switchQuestionSubtab('caveira')" class="px-3.5 py-2 rounded-lg text-xs font-black bg-gold-500 text-navy-950 shadow transition flex items-center gap-1.5">
+              <i class="fa-solid fa-skull-crossbones"></i> Projeto Caveira
+            </button>
+            <button type="button" id="subtab-btn-praticar" onclick="switchQuestionSubtab('praticar')" class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
               Praticar Questões
             </button>
-            <button type="button" id="subtab-btn-erros" onclick="switchQuestionSubtab('erros')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+            <button type="button" id="subtab-btn-erros" onclick="switchQuestionSubtab('erros')" class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
               Banco de Erros <span id="subtab-error-count" class="bg-rose-600 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
             </button>
           </div>
         </div>
 
-        <div id="subtab-praticar" class="space-y-4">
+        <!-- SUBABA: PROJETO CAVEIRA (BANCO PRONTO + CRIAR PRÓPRIOS + GERADOR RÁPIDO) -->
+        <div id="subtab-caveira" class="space-y-5">
+          <div class="bg-gradient-to-br from-navy-850 via-navy-900 to-navy-950 rounded-2xl p-5 border border-gold-500/40 shadow-xl space-y-4 no-print">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 text-[10px] font-black uppercase tracking-wider">
+                  <i class="fa-solid fa-skull-crossbones"></i> Memorização Ativa • Certo/Errado, Caça-Pegadinha, Lacuna & Duelo
+                </span>
+                <h3 class="text-lg font-black text-white mt-1">Bateria Caveira + Criação de Exercícios Próprios</h3>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  Treine com o banco inicial pronto ou crie seus próprios exercícios por <strong>Disciplina</strong> e <strong>Assunto</strong>. Erros alimentam automaticamente o Banco de Erros e revisões.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" onclick="toggleCaveiraCreateForm()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-plus"></i> Criar Exercício Caveira
+                </button>
+                <button type="button" onclick="generateCaveiraDraftsFromApp()" class="px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-wand-magic-sparkles text-emerald-400"></i> Gerar dos Meus Resumos/Edital
+                </button>
+              </div>
+            </div>
+
+            <!-- FORMULÁRIO PARA CRIAR EXERCÍCIO CAVEIRA PRÓPRIO -->
+            <form id="form-add-caveira" onsubmit="addCaveiraExercise(event)" class="hidden p-4 sm:p-5 rounded-2xl bg-navy-950/90 border border-gold-500/40 space-y-3.5 text-xs">
+              <div class="flex items-center justify-between border-b border-navy-800 pb-2">
+                <span class="font-black uppercase tracking-wider text-gold-400">Novo Exercício Caveira (Disciplina & Assunto)</span>
+                <button type="button" onclick="toggleCaveiraCreateForm()" class="text-slate-400 hover:text-white text-xs font-bold">Fechar</button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label for="cav-disciplina" class="block font-extrabold text-white mb-1">Disciplina *</label>
+                  <input id="cav-disciplina" type="text" required list="caveira-disciplinas-datalist" placeholder="Ex: Lei Maria da Penha" class="w-full rounded-xl bg-navy-900 border border-navy-700 text-white px-3 py-2 font-semibold focus:border-gold-500 focus:outline-none" />
+                  <datalist id="caveira-disciplinas-datalist"></datalist>
+                </div>
+                <div>
+                  <label for="cav-assunto" class="block font-bold text-slate-300 mb-1">Assunto <span class="text-slate-500 font-normal">(opcional)</span></label>
+                  <input id="cav-assunto" type="text" placeholder="Ex: Artigo 18-A / Estatuto da Guarda" class="w-full rounded-xl bg-navy-900 border border-navy-700 text-white px-3 py-2 font-medium focus:border-gold-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label for="cav-tipo" class="block font-bold text-slate-300 mb-1">Formato Caveira</label>
+                  <select id="cav-tipo" onchange="handleCaveiraTypeChange()" class="w-full rounded-xl bg-navy-900 border border-navy-700 text-white px-3 py-2 font-bold focus:border-gold-500 focus:outline-none">
+                    <option value="Certo ou Errado">Certo ou Errado</option>
+                    <option value="Caça-Pegadinha">Caça-Pegadinha</option>
+                    <option value="Complete a Lacuna">Complete a Lacuna</option>
+                    <option value="Duelo de Conceitos/Artigos">Duelo de Conceitos/Artigos</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="cav-enunciado" class="block font-extrabold text-white mb-1">Afirmação / Pergunta Caveira *</label>
+                <textarea id="cav-enunciado" rows="3" required placeholder="Ex: O art. 18-A da Lei Maria da Penha trata do tratamento cruel ou degradante e do castigo físico, não sendo permitido agredir menor de idade." class="w-full rounded-xl bg-navy-900 border border-navy-700 text-white px-3 py-2 font-medium focus:border-gold-500 focus:outline-none"></textarea>
+              </div>
+
+              <div id="cav-options-wrapper" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="cav-gabarito-ce" class="block font-bold text-slate-300 mb-1">Gabarito</label>
+                  <select id="cav-gabarito-ce" class="w-full rounded-xl bg-navy-900 border border-navy-700 text-white px-3 py-2 font-bold focus:border-gold-500 focus:outline-none">
+                    <option value="CERTO">CERTO</option>
+                    <option value="ERRADO">ERRADO</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="cav-bizu" class="block font-extrabold text-gold-400 mb-1">Bizu / Pegadinha / Justificativa *</label>
+                  <input id="cav-bizu" type="text" required placeholder="Ex: A banca costuma trocar com o art. 24 do ECA." class="w-full rounded-xl bg-navy-900 border border-navy-700 text-white px-3 py-2 font-medium focus:border-gold-500 focus:outline-none" />
+                </div>
+              </div>
+
+              <div id="cav-custom-choices-box" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input id="cav-alt-1" type="text" placeholder="Opção / Resposta 1" class="rounded-xl bg-navy-900 border border-navy-700 text-white px-3 py-2 focus:border-gold-500 focus:outline-none" />
+                <input id="cav-alt-2" type="text" placeholder="Opção / Resposta 2" class="rounded-xl bg-navy-900 border border-navy-700 text-white px-3 py-2 focus:border-gold-500 focus:outline-none" />
+                <select id="cav-correct-idx" class="rounded-xl bg-navy-900 border border-navy-700 text-white px-3 py-2 font-bold focus:border-gold-500 focus:outline-none">
+                  <option value="0">Correta: Opção 1</option>
+                  <option value="1">Correta: Opção 2</option>
+                </select>
+              </div>
+
+              <div class="flex justify-end gap-2 pt-1">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black shadow">
+                  <i class="fa-solid fa-check mr-1"></i> Salvar Exercício Caveira
+                </button>
+              </div>
+            </form>
+
+            <!-- FILTROS DO PROJETO CAVEIRA -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              <div>
+                <label for="filter-caveira-disciplina" class="block text-[10px] font-black uppercase text-slate-400 mb-1">Filtrar por Disciplina</label>
+                <select id="filter-caveira-disciplina" onchange="currentCaveiraIndex = 0; renderCaveiraStage();" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-bold focus:border-gold-500 focus:outline-none"></select>
+              </div>
+              <div>
+                <label for="filter-caveira-assunto" class="block text-[10px] font-black uppercase text-slate-400 mb-1">Filtrar por Assunto</label>
+                <input id="filter-caveira-assunto" type="text" oninput="currentCaveiraIndex = 0; renderCaveiraStage();" placeholder="Ex: Art. 18-A, Estatuto, Crase..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold focus:border-gold-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="filter-caveira-tipo" class="block text-[10px] font-black uppercase text-slate-400 mb-1">Formato</label>
+                <select id="filter-caveira-tipo" onchange="currentCaveiraIndex = 0; renderCaveiraStage();" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-bold focus:border-gold-500 focus:outline-none">
+                  <option value="TODOS">Todos os Formatos</option>
+                  <option value="Certo ou Errado">Certo ou Errado</option>
+                  <option value="Caça-Pegadinha">Caça-Pegadinha</option>
+                  <option value="Complete a Lacuna">Complete a Lacuna</option>
+                  <option value="Duelo de Conceitos/Artigos">Duelo de Conceitos/Artigos</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="caveira-stage" class="bg-navy-850 rounded-2xl p-5 sm:p-6 border border-navy-800 shadow-xl space-y-5"></div>
+        </div>
+
+        <!-- SUBABA: PRATICAR QUESTÕES OBJETIVAS -->
+        <div id="subtab-praticar" class="hidden space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 no-print">
             <div class="flex items-center gap-2">
               <select id="filter-question-materia" onchange="renderCurrentQuestion(0)" class="rounded-xl bg-navy-850 border border-navy-700 text-white px-3 py-2 text-xs font-bold focus:border-gold-500 focus:outline-none">
@@ -807,9 +928,10 @@
           <div id="question-stage" class="bg-navy-850 rounded-2xl p-5 sm:p-6 border border-navy-800 shadow-xl space-y-5"></div>
         </div>
 
+        <!-- SUBABA: BANCO DE ERROS -->
         <div id="subtab-erros" class="hidden space-y-4">
           <div class="flex items-center justify-between gap-2 no-print">
-            <p class="text-xs text-slate-400">Revise seus erros e agende reforço espaçado para zerar reincidências.</p>
+            <p class="text-xs text-slate-400">Revise seus erros (das questões e do Projeto Caveira) e agende reforço espaçado.</p>
             <button type="button" onclick="generateRevisionsFromAllErrors()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black">
               <i class="fa-solid fa-calendar-plus mr-1"></i> Agendar Revisões dos Erros
             </button>
@@ -920,8 +1042,8 @@
       <span>Estudos</span>
     </button>
     <button type="button" onclick="switchTab('questoes')" data-nav="questoes" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 transition">
-      <i class="fa-solid fa-list-check text-xs mb-0.5"></i>
-      <span>Questões</span>
+      <i class="fa-solid fa-skull-crossbones text-xs mb-0.5"></i>
+      <span>Caveira</span>
       <span id="mob-errors-dot" class="hidden absolute top-1 right-1.5 w-2 h-2 rounded-full bg-rose-500"></span>
     </button>
     <button type="button" onclick="switchTab('revisoes')" data-nav="revisoes" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 transition">
@@ -1131,7 +1253,7 @@
       <form onsubmit="saveCloudConfig(event)" class="p-5 space-y-4">
         <div class="p-3.5 rounded-xl bg-navy-900 border border-navy-800 text-xs text-slate-300 space-y-1">
           <div class="font-extrabold text-gold-400">Tabela: <code class="text-white">public.operacao_aprova_sync</code></div>
-          <div>Use o <strong>mesmo ID de Perfil</strong> no celular e no computador para sincronizar seus estudos, edital verticalizado, resumos e questões.</div>
+          <div>Use o <strong>mesmo ID de Perfil</strong> no celular e no computador para sincronizar seus estudos, edital verticalizado, resumos, Caveira e questões.</div>
           <div id="cloud-modal-status-line" class="text-[11px] font-bold text-emerald-300 pt-1">Status: Aguardando configuração da chave pública</div>
         </div>
 
@@ -1181,10 +1303,10 @@
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT: CORE ENGINE, PDF PARSER, BIZURADA & SUPABASE
+       JAVASCRIPT: CORE ENGINE, PDF PARSER, BIZURADA, CAVEIRA & SUPABASE
   ========================================================= -->
   <script>
-    const STORAGE_KEY = 'operacao_aprova_gcm_campinas_v9_data';
+    const STORAGE_KEY = 'operacao_aprova_gcm_campinas_v10_data';
     const CLOUD_CFG_KEY = 'operacao_aprova_supabase_cfg_v2';
     const DEFAULT_SUPABASE_URL = 'https://xachtinasfekiqbajgv.supabase.co';
     const DEFAULT_SUPABASE_TABLE = 'operacao_aprova_sync';
@@ -1398,7 +1520,6 @@
       return '';
     }
 
-    // 4 status colors for Edital Verticalizado
     const VERTICAL_STATUS_META = [
       { code: 0, label: 'Não iniciado', badgeClass: 'bg-slate-800 text-slate-300 border-slate-600', dotClass: 'bg-slate-500' },
       { code: 1, label: 'Teoria lida', badgeClass: 'bg-blue-500/20 text-blue-300 border-blue-400/50', dotClass: 'bg-blue-400' },
@@ -1472,6 +1593,60 @@
           }
         ]
       };
+    }
+
+    function getInitialCaveiraPreset() {
+      return [
+        {
+          id: 'cav_1',
+          disciplina: 'Lei Maria da Penha',
+          assunto: 'Artigo 18-A • Criança e Adolescente',
+          tipo: 'Certo ou Errado',
+          enunciado: 'O art. 18-A da Lei Maria da Penha trata do tratamento cruel ou degradante e do castigo físico, não sendo permitido agredir menor de idade.',
+          options: ['CERTO', 'ERRADO'],
+          correctIndex: 0,
+          bizu: 'A banca costuma trocar com o artigo 24 do ECA — atenção à regra expressa no §2º.'
+        },
+        {
+          id: 'cav_2',
+          disciplina: 'Legislação Específica (Lei 13.022/14)',
+          assunto: 'Requisitos para Investidura (Art. 10)',
+          tipo: 'Caça-Pegadinha',
+          enunciado: 'Pegadinha de prova: "A Lei nº 13.022/2014 exige idade mínima de 21 anos para investidura em cargo público de guarda municipal." O que está errado nessa afirmação?',
+          options: [
+            'A idade mínima exigida na lei é 18 anos (e não 21 anos).',
+            'A lei não exige ensino médio completo, apenas ensino fundamental.'
+          ],
+          correctIndex: 0,
+          bizu: 'Art. 10, IV da Lei 13.022/14 = idade mínima de 18 anos e ensino médio completo.'
+        },
+        {
+          id: 'cav_3',
+          disciplina: 'Legislação Específica (Lei 13.022/14)',
+          assunto: 'Princípios Mínimos (Art. 3º)',
+          tipo: 'Complete a Lacuna',
+          enunciado: 'Segundo o art. 3º da Lei nº 13.022/2014, são princípios mínimos de atuação das guardas municipais o patrulhamento _______________ e o uso _______________ da força.',
+          options: [
+            'preventivo | progressivo',
+            'ostensivo repressivo | irrestrito'
+          ],
+          correctIndex: 0,
+          bizu: 'Mnemônico P-P-P-C-U: Proteção DH, Preservação da vida, Patrulhamento preventivo, Compromisso social, Uso progressivo da força.'
+        },
+        {
+          id: 'cav_4',
+          disciplina: 'Língua Portuguesa',
+          assunto: 'Conjunções (VUNESP)',
+          tipo: 'Duelo de Conceitos/Artigos',
+          enunciado: 'Na frase "A equipe avançou, posto que chovesse forte", qual é o valor da locução "posto que" e sua equivalência direta?',
+          options: [
+            'Concessão (equivale a "embora" / "ainda que").',
+            'Causa (equivale a "porque" / "já que").'
+          ],
+          correctIndex: 0,
+          bizu: 'VUNESP ama "posto que" com verbo no subjuntivo = CONCESSÃO (embora).'
+        }
+      ];
     }
 
     const DEFAULT_STATE = {
@@ -1618,6 +1793,7 @@
           ]
         }
       ],
+      caveiraExercises: getInitialCaveiraPreset(),
       questions: [
         {
           id: 'q1',
@@ -1774,6 +1950,9 @@
     let appState = loadState();
     let cloudConfig = loadCloudConfig();
     let currentTabName = 'dashboard';
+    let currentQuestionSubtab = 'caveira';
+    let currentCaveiraIndex = 0;
+    let selectedCaveiraOption = null;
     let currentQuestionIndex = 0;
     let selectedOptionIndex = null;
     let selectedConfidence = 'Acerto Seguro';
@@ -2052,6 +2231,10 @@
         merged.studyMinutesBySubject[fallbackDisc] = Number(merged.totalMinutesStudied) || 0;
       }
 
+      if (!Array.isArray(merged.caveiraExercises) || merged.caveiraExercises.length === 0) {
+        merged.caveiraExercises = getInitialCaveiraPreset();
+      }
+
       if (!merged.verticalGuide || !Array.isArray(merged.verticalGuide.subjects)) {
         merged.verticalGuide = getGCMVerticalPreset();
       } else {
@@ -2150,6 +2333,8 @@
       if (currentTabName === 'verticalizado') renderVerticalEditorAndSheet();
       if (currentTabName === 'resumos') renderSummariesSection();
       if (currentTabName === 'questoes') {
+        populateCaveiraFilters();
+        renderCaveiraStage();
         renderCurrentQuestion(currentQuestionIndex);
         renderErrorBank();
       }
@@ -2220,7 +2405,7 @@
         if (tabName === 'verticalizado') renderVerticalEditorAndSheet();
         if (tabName === 'resumos') renderSummariesSection();
         if (tabName === 'questoes') {
-          switchQuestionSubtab(subtab === 'erros' ? 'erros' : 'praticar');
+          switchQuestionSubtab(subtab || currentQuestionSubtab || 'caveira');
         }
         if (tabName === 'revisoes') {
           renderRevisions();
@@ -2441,6 +2626,9 @@
       });
       (appState.summaries || []).forEach(sm => {
         if (sm && sm.disciplina) set.add(sm.disciplina.trim());
+      });
+      (appState.caveiraExercises || []).forEach(ex => {
+        if (ex && ex.disciplina) set.add(ex.disciplina.trim());
       });
       Object.keys(appState.questionStats?.bySubject || {}).forEach(k => {
         if (k) set.add(k.trim());
@@ -3765,6 +3953,8 @@
       }
 
       saveState();
+      renderCycle();
+      renderDashboard();
       showToast(`${importedBlocks.length} tópico(s) do conteúdo programático levados para o Ciclo de Estudos!`);
       switchTab('cronograma');
     }
@@ -3774,157 +3964,82 @@
 
       const selectEl = document.getElementById('new-v-topic-subject');
       if (selectEl) {
-        selectEl.innerHTML = appState.verticalGuide.subjects
-          .map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`)
-          .join('');
+        selectEl.innerHTML = appState.verticalGuide.subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('');
       }
 
       const sheet = document.getElementById('vertical-sheet-container');
       const subjects = appState.verticalGuide.subjects || [];
-      let totalTopics = 0;
-      let masteredOrDoneWeight = 0;
-
-      subjects.forEach(s => {
-        (s.topics || []).forEach(t => {
-          totalTopics++;
-          if (t.status === 3) masteredOrDoneWeight += 1;
-          else if (t.status === 2) masteredOrDoneWeight += 0.75;
-          else if (t.status === 1) masteredOrDoneWeight += 0.4;
-        });
-      });
-
-      const overallPct = totalTopics > 0 ? Math.round((masteredOrDoneWeight / totalTopics) * 100) : 0;
+      const totalTopics = subjects.reduce((acc, s) => acc + (s.topics ? s.topics.length : 0), 0);
+      const completedOrDominated = subjects.reduce(
+        (acc, s) => acc + (s.topics ? s.topics.filter(t => t.status >= 2).length : 0),
+        0
+      );
+      const pct = totalTopics > 0 ? Math.round((completedOrDominated / totalTopics) * 100) : 0;
 
       sheet.innerHTML = `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-navy-800 pb-4">
+        <div class="border-b-2 border-gold-500 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span class="px-2.5 py-0.5 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-[10px] font-black uppercase tracking-wider">
-              Conteúdo Programático da Prova Objetiva
-            </span>
-            <h3 class="text-xl font-black text-white mt-1.5">${escapeHtml(appState.verticalGuide.title)}</h3>
-            <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(appState.verticalGuide.banca)} • ${escapeHtml(appState.verticalGuide.date)}</p>
+            <span class="text-[11px] font-black uppercase tracking-widest text-gold-400">Conteúdo Programático Verticalizado</span>
+            <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight mt-0.5">${escapeHtml(appState.verticalGuide.title)}</h3>
+            <p class="text-xs font-semibold text-slate-400 mt-1">${escapeHtml(appState.verticalGuide.banca)} • ${escapeHtml(appState.verticalGuide.date)}</p>
           </div>
-          <div class="flex flex-col items-start sm:items-end gap-1.5 shrink-0">
-            <span class="px-3 py-1 rounded-full bg-navy-900 border border-gold-500/40 text-gold-400 text-xs font-black">
-              Domínio do Edital: ${overallPct}%
-            </span>
-            <span class="text-[11px] text-slate-400">${totalTopics} tópico(s) em ${subjects.length} disciplina(s)</span>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 bg-navy-900/90 border border-navy-800 p-3.5 rounded-xl no-print">
-          <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-            <span class="px-2.5 py-1 rounded-full border ${VERTICAL_STATUS_META[0].badgeClass}">● Não iniciado</span>
-            <span class="px-2.5 py-1 rounded-full border ${VERTICAL_STATUS_META[1].badgeClass}">● Teoria lida</span>
-            <span class="px-2.5 py-1 rounded-full border ${VERTICAL_STATUS_META[2].badgeClass}">● Questões feitas</span>
-            <span class="px-2.5 py-1 rounded-full border ${VERTICAL_STATUS_META[3].badgeClass}">● Dominado</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="importSyllabusIntoCycle('append')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow transition flex items-center gap-1.5">
-              <i class="fa-solid fa-rotate"></i> Levar Conteúdo Programático para o Ciclo de Estudos
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" onclick="importSyllabusIntoCycle('append')" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-xs shadow transition flex items-center gap-1.5">
+              <i class="fa-solid fa-rotate"></i> Levar Conteúdo para o Ciclo de Estudos
             </button>
-            <button type="button" onclick="importSyllabusIntoCycle('replace')" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold transition">
-              Substituir Ciclo Atual
-            </button>
+            <div class="bg-navy-900 border border-navy-700 px-3.5 py-2 rounded-xl text-left">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Avanço</div>
+              <div class="text-lg font-black text-gold-400 leading-tight">${pct}%</div>
+            </div>
           </div>
         </div>
 
         <div class="space-y-5">
-          ${subjects.map(subj => {
-            const sTopics = subj.topics || [];
-            let sWeight = 0;
-            sTopics.forEach(t => {
-              if (t.status === 3) sWeight += 1;
-              else if (t.status === 2) sWeight += 0.75;
-              else if (t.status === 1) sWeight += 0.4;
-            });
-            const sPct = sTopics.length > 0 ? Math.round((sWeight / sTopics.length) * 100) : 0;
-
-            return `
-              <div class="rounded-2xl bg-navy-900/80 border border-navy-800 p-4 sm:p-5 space-y-3">
-                <div class="flex items-center justify-between gap-2 border-b border-navy-800 pb-2.5">
-                  <h4 class="text-sm font-black uppercase tracking-wider text-gold-400">${escapeHtml(subj.name)}</h4>
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-black text-emerald-400">${sPct}%</span>
-                    <button type="button" onclick="deleteVerticalSubject('${subj.id}')" class="no-print text-slate-500 hover:text-rose-400 text-xs px-1.5 py-0.5" title="Excluir disciplina">
-                      <i class="fa-solid fa-trash"></i>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="space-y-2.5">
-                  ${sTopics.length === 0
-                    ? `<p class="text-xs text-slate-500 italic">Nenhum tópico cadastrado nesta disciplina.</p>`
-                    : sTopics.map(tp => {
-                      const stMeta = VERTICAL_STATUS_META[tp.status] || VERTICAL_STATUS_META[0];
-                      return `
-                        <div class="p-3 rounded-xl bg-navy-950/90 border border-navy-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                          <div class="flex items-start gap-2.5">
-                            <span class="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 ${stMeta.dotClass}"></span>
-                            <span class="text-xs sm:text-sm text-slate-200 font-medium leading-relaxed">${escapeHtml(tp.text)}</span>
-                          </div>
-                          <div class="flex flex-wrap items-center gap-1.5 shrink-0 no-print">
-                            ${VERTICAL_STATUS_META.map(m => {
-                              const active = tp.status === m.code;
-                              return `
-                                <button type="button" onclick="setVerticalTopicStatus('${subj.id}', '${tp.id}', ${m.code})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${active ? m.badgeClass + ' ring-1 ring-white/25' : 'bg-navy-900 text-slate-400 border-navy-800 hover:text-white'}">
-                                  ${m.label}
-                                </button>
-                              `;
-                            }).join('')}
-                            <button type="button" onclick="deleteVerticalTopic('${subj.id}', '${tp.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 transition" title="Remover tópico">
-                              <i class="fa-solid fa-xmark text-xs"></i>
-                            </button>
-                          </div>
-                        </div>
-                      `;
-                    }).join('')
-                  }
-                </div>
+          ${subjects.length === 0 ? `<div class="p-8 text-center text-sm text-slate-400">Nenhuma disciplina cadastrada no edital verticalizado.</div>` : ''}
+          ${subjects.map(subj => `
+            <div class="border border-navy-700/80 rounded-2xl overflow-hidden bg-navy-900/60">
+              <div class="bg-navy-900 text-white px-4 py-3 flex items-center justify-between gap-2 border-b border-navy-800">
+                <span class="font-black text-xs sm:text-sm tracking-wide uppercase text-gold-400">${escapeHtml(subj.name)}</span>
+                <button type="button" onclick="deleteVerticalSubject('${subj.id}')" class="no-print text-slate-400 hover:text-rose-400 text-xs px-2 py-1 rounded transition" title="Excluir disciplina">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
               </div>
-            `;
-          }).join('')}
+              <div class="divide-y divide-navy-800">
+                ${(subj.topics || []).length === 0 ? `<div class="p-4 text-xs text-slate-400">Nenhum tópico nesta disciplina.</div>` : ''}
+                ${(subj.topics || []).map(tp => {
+                  const meta = VERTICAL_STATUS_META[tp.status] || VERTICAL_STATUS_META[0];
+                  return `
+                    <div class="p-3.5 sm:px-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 hover:bg-navy-900/90 transition">
+                      <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-100 font-medium leading-snug">
+                        <span class="w-2.5 h-2.5 rounded-full ${meta.dotClass} mt-1.5 shrink-0"></span>
+                        <span>${escapeHtml(tp.text)}</span>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-1.5 shrink-0 no-print">
+                        ${VERTICAL_STATUS_META.map(st => {
+                          const active = tp.status === st.code;
+                          return `
+                            <button type="button" onclick="setVerticalTopicStatus('${subj.id}', '${tp.id}', ${st.code})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${active ? st.badgeClass + ' ring-1 ring-white/25' : 'bg-navy-950 text-slate-400 border-navy-800 hover:text-white'}">
+                              ${st.label}
+                            </button>
+                          `;
+                        }).join('')}
+                        <button type="button" onclick="deleteVerticalTopic('${subj.id}', '${tp.id}')" class="p-1.5 text-slate-500 hover:text-rose-400 text-xs" title="Remover tópico">
+                          <i class="fa-solid fa-xmark"></i>
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
         </div>
       `;
     }
 
     // =========================================================
-    // 6. CRIADOR DE RESUMOS (REVISÃO BIZURADA — SOMA POR DISCIPLINA)
+    // 6. CRIADOR DE RESUMOS (REVISÃO BIZURADA)
     // =========================================================
-    function findSummaryByDiscipline(disciplina) {
-      const targetKey = normalizeDisciplineKey(disciplina);
-      if (!targetKey) return null;
-      return appState.summaries.find(s => normalizeDisciplineKey(s.disciplina) === targetKey) || null;
-    }
-
-    function updateDisciplineMergeBanner() {
-      const discInput = document.getElementById('sum-disciplina');
-      const banner = document.getElementById('merge-discipline-banner');
-      const textEl = document.getElementById('merge-discipline-text');
-      if (!discInput || !banner || !textEl) return;
-
-      const typedDisc = discInput.value.trim();
-      const existing = findSummaryByDiscipline(typedDisc);
-
-      if (existing) {
-        const count = existing.blocks.length;
-        textEl.innerHTML = `Já existe resumo de <strong>${escapeHtml(existing.disciplina)}</strong> (${count} bloco${count > 1 ? 's' : ''}). Clique em <strong>Somar Agora</strong> ou em <strong>Somar na Mesma Disciplina</strong> para juntar aqui.`;
-        banner.classList.remove('hidden');
-      } else {
-        banner.classList.add('hidden');
-      }
-    }
-
-    function buildBlockFromInputs() {
-      return {
-        id: 'blk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-        assunto: (document.getElementById('sum-assunto').value || '').trim(),
-        letraTeoria: (document.getElementById('sum-letra-teoria').value || '').trim(),
-        observacoes: (document.getElementById('sum-observacoes').value || '').trim(),
-        bizuPegadinha: (document.getElementById('sum-bizu-pegadinha').value || '').trim()
-      };
-    }
-
     function clearSummaryForm() {
       document.getElementById('sum-disciplina').value = '';
       document.getElementById('sum-assunto').value = '';
@@ -3934,61 +4049,117 @@
       updateDisciplineMergeBanner();
     }
 
+    function findExistingSummaryByDiscipline(disciplina) {
+      const targetKey = normalizeDisciplineKey(disciplina);
+      if (!targetKey) return null;
+      return appState.summaries.find(s => normalizeDisciplineKey(s.disciplina) === targetKey) || null;
+    }
+
+    function updateDisciplineMergeBanner() {
+      const discInput = document.getElementById('sum-disciplina');
+      const banner = document.getElementById('merge-discipline-banner');
+      const bannerText = document.getElementById('merge-discipline-text');
+      if (!discInput || !banner || !bannerText) return;
+
+      const discValue = discInput.value.trim();
+      const existing = findExistingSummaryByDiscipline(discValue);
+      if (existing) {
+        bannerText.innerHTML = `Já existe resumo de <strong>${escapeHtml(existing.disciplina)}</strong>. Clique em <strong>Somar Agora</strong> ou <strong>Somar na Mesma Disciplina</strong> para somar neste card.`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function readSummaryInputs() {
+      const disciplina = (document.getElementById('sum-disciplina').value || '').trim();
+      const assunto = (document.getElementById('sum-assunto').value || '').trim();
+      const letraTeoria = (document.getElementById('sum-letra-teoria').value || '').trim();
+      const observacoes = (document.getElementById('sum-observacoes').value || '').trim();
+      const bizuPegadinha = (document.getElementById('sum-bizu-pegadinha').value || '').trim();
+      return { disciplina, assunto, letraTeoria, observacoes, bizuPegadinha };
+    }
+
     function generateAndSaveSummary(e) {
       e.preventDefault();
-      const disciplina = (document.getElementById('sum-disciplina').value || '').trim();
+      const { disciplina, assunto, letraTeoria, observacoes, bizuPegadinha } = readSummaryInputs();
       if (!disciplina) {
-        showToast('Preencha o campo Disciplina.', 'warning');
+        showToast('Preencha a Disciplina.', 'warning');
         return;
       }
 
-      const block = buildBlockFromInputs();
-      if (!block.letraTeoria && !block.observacoes && !block.bizuPegadinha && !block.assunto) {
-        showToast('Preencha ao menos o conteúdo da revisão.', 'warning');
-        return;
-      }
-
-      const newSummary = {
-        id: 'sum_' + Date.now(),
-        disciplina,
-        createdAt: new Date().toLocaleDateString('pt-BR'),
-        blocks: [block]
+      const newBlock = {
+        id: 'blk_' + Date.now(),
+        assunto,
+        letraTeoria,
+        observacoes,
+        bizuPegadinha
       };
 
-      appState.summaries.unshift(newSummary);
-      activeSummaryId = newSummary.id;
+      const existing = findExistingSummaryByDiscipline(disciplina);
+      if (existing) {
+        existing.blocks.push(newBlock);
+        existing.createdAt = 'Atualizado hoje';
+        activeSummaryId = existing.id;
+        saveState();
+        clearSummaryForm();
+        renderSummariesSection();
+        showToast(`Novo conteúdo somado na mesma disciplina: ${existing.disciplina}!`);
+        return;
+      }
+
+      const created = {
+        id: 'sum_' + Date.now(),
+        disciplina,
+        createdAt: 'Hoje',
+        blocks: [newBlock]
+      };
+      appState.summaries.unshift(created);
+      activeSummaryId = created.id;
       saveState();
       clearSummaryForm();
       renderSummariesSection();
-      showToast(`Revisão de "${disciplina}" gerada e guardada!`);
+      showToast(`Resumo REVISÃO BIZURADA criado para ${disciplina}!`);
     }
 
     function appendInputToExistingDiscipline() {
-      const disciplina = (document.getElementById('sum-disciplina').value || '').trim();
+      const { disciplina, assunto, letraTeoria, observacoes, bizuPegadinha } = readSummaryInputs();
       if (!disciplina) {
-        showToast('Digite a mesma Disciplina para somar.', 'warning');
+        showToast('Digite primeiro a Disciplina para somar na mesma disciplina.', 'warning');
+        return;
+      }
+      if (!assunto && !letraTeoria && !observacoes && !bizuPegadinha) {
+        showToast('Preencha pelo menos um campo do conteúdo para somar.', 'warning');
         return;
       }
 
-      const existing = findSummaryByDiscipline(disciplina);
-      if (!existing) {
-        showToast(`Nenhuma revisão encontrada para a disciplina "${disciplina}". Use "Gerar & Guardar Revisão" primeiro.`, 'warning');
-        return;
+      const newBlock = {
+        id: 'blk_' + Date.now(),
+        assunto,
+        letraTeoria,
+        observacoes,
+        bizuPegadinha
+      };
+
+      let targetSummary = findExistingSummaryByDiscipline(disciplina);
+      if (targetSummary) {
+        targetSummary.blocks.push(newBlock);
+        targetSummary.createdAt = 'Atualizado hoje';
+      } else {
+        targetSummary = {
+          id: 'sum_' + Date.now(),
+          disciplina,
+          createdAt: 'Hoje',
+          blocks: [newBlock]
+        };
+        appState.summaries.unshift(targetSummary);
       }
 
-      const block = buildBlockFromInputs();
-      if (!block.letraTeoria && !block.observacoes && !block.bizuPegadinha && !block.assunto) {
-        showToast('Preencha o novo conteúdo para somar na disciplina.', 'warning');
-        return;
-      }
-
-      existing.blocks.push(block);
-      existing.createdAt = new Date().toLocaleDateString('pt-BR');
-      activeSummaryId = existing.id;
+      activeSummaryId = targetSummary.id;
       saveState();
       clearSummaryForm();
       renderSummariesSection();
-      showToast(`Somado na disciplina "${existing.disciplina}"!`);
+      showToast(`Somado na mesma disciplina: ${targetSummary.disciplina}!`);
     }
 
     function selectSummary(id) {
@@ -4006,205 +4177,473 @@
       showToast('Resumo removido.', 'warning');
     }
 
-    function formatSummaryPlainText(summary) {
-      const lines = [summary.disciplina, ''];
+    function copySummaryToClipboard(id) {
+      const summary = appState.summaries.find(s => s.id === id) || appState.summaries[0];
+      if (!summary) return;
+
+      const lines = [`REVISÃO BIZURADA`, `Disciplina: ${summary.disciplina}`];
       (summary.blocks || []).forEach((blk, idx) => {
         if ((summary.blocks || []).length > 1) {
           lines.push(`--- Parte ${idx + 1} ---`);
         }
         if (blk.assunto && blk.assunto.trim()) {
-          lines.push(`Assunto: ${blk.assunto.trim()}`, '');
+          lines.push(`Assunto: ${blk.assunto.trim()}`);
         }
         if (blk.letraTeoria && blk.letraTeoria.trim()) {
-          lines.push('(Letra da Lei/Teoria)', blk.letraTeoria.trim(), '');
+          lines.push(`Letra da Lei/Teoria:\n${blk.letraTeoria.trim()}`);
         }
         if (blk.observacoes && blk.observacoes.trim()) {
-          lines.push('(Observações do assunto)', blk.observacoes.trim(), '');
+          lines.push(`Observações: ${blk.observacoes.trim()}`);
         }
         if (blk.bizuPegadinha && blk.bizuPegadinha.trim()) {
-          lines.push('(Como lembrar/pegadinha/bizu)', blk.bizuPegadinha.trim(), '');
+          lines.push(`Como lembrar/Bizu/Pegadinha: ${blk.bizuPegadinha.trim()}`);
         }
       });
-      return lines.join('\n').trim();
-    }
 
-    function exportSummaryTXT(id) {
-      const summary = appState.summaries.find(s => s.id === id);
-      if (!summary) return;
-      const blob = new Blob([formatSummaryPlainText(summary)], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `revisao_${normalizeDisciplineKey(summary.disciplina).replace(/\s+/g, '_') || 'resumo'}.txt`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Resumo exportado em .TXT!');
-    }
-
-    function exportSummaryHTML(id) {
-      const summary = appState.summaries.find(s => s.id === id);
-      if (!summary) return;
-      const htmlDoc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${escapeHtml(summary.disciplina)}</title><style>body{font-family:Inter,sans-serif;background:#060D1A;color:#F8FAFC;padding:28px;max-width:780px;margin:auto;line-height:1.55}.box{background:#0F1A2E;border:1px solid #1E3254;border-radius:14px;padding:16px;margin-bottom:14px}.lbl{font-size:11px;font-weight:800;text-transform:uppercase;color:#FBBF24;margin-bottom:4px}</style></head><body><h1 style="color:#FBBF24">REVISÃO BIZURADA — ${escapeHtml(summary.disciplina)}</h1>${(summary.blocks || []).map(b => `<div class="box">${b.assunto ? `<div class="lbl">Assunto</div><p><strong>${escapeHtml(b.assunto)}</strong></p>` : ''}${b.letraTeoria ? `<div class="lbl">(Letra da Lei/Teoria)</div><p style="white-space:pre-line">${escapeHtml(b.letraTeoria)}</p>` : ''}${b.observacoes ? `<div class="lbl">(Observações do assunto)</div><p style="white-space:pre-line">${escapeHtml(b.observacoes)}</p>` : ''}${b.bizuPegadinha ? `<div class="lbl">(Como lembrar/pegadinha/bizu)</div><p style="white-space:pre-line">${escapeHtml(b.bizuPegadinha)}</p>` : ''}</div>`).join('')}</body></html>`;
-      const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `revisao_${normalizeDisciplineKey(summary.disciplina).replace(/\s+/g, '_') || 'resumo'}.html`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Resumo exportado em .HTML!');
-    }
-
-    function copySummaryText(id) {
-      const summary = appState.summaries.find(s => s.id === id);
-      if (!summary) return;
-      const text = formatSummaryPlainText(summary);
+      const plainText = lines.join('\n');
+      const temp = document.createElement('textarea');
+      temp.value = plainText;
+      document.body.appendChild(temp);
+      temp.select();
       try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
         document.execCommand('copy');
-        document.body.removeChild(ta);
         showToast('Resumo copiado para a área de transferência!');
       } catch (_) {
-        showToast('Não foi possível copiar automaticamente.', 'warning');
+        showToast('Não foi possível copiar automaticamente.', 'error');
       }
+      temp.remove();
+    }
+
+    function convertSummaryToFlashcard(id) {
+      const summary = appState.summaries.find(s => s.id === id) || appState.summaries[0];
+      if (!summary) return;
+      const firstBlock = (summary.blocks && summary.blocks[0]) || {};
+      const frontLabel = firstBlock.assunto && firstBlock.assunto.trim()
+        ? `${summary.disciplina} — ${firstBlock.assunto.trim()}`
+        : `${summary.disciplina} — Revisão Bizurada`;
+
+      const backParts = [];
+      if (firstBlock.letraTeoria) backParts.push(firstBlock.letraTeoria.trim());
+      if (firstBlock.observacoes) backParts.push(`Obs: ${firstBlock.observacoes.trim()}`);
+      if (firstBlock.bizuPegadinha) backParts.push(`Bizu/Pegadinha: ${firstBlock.bizuPegadinha.trim()}`);
+
+      appState.flashcards.unshift({
+        id: 'fc_' + Date.now(),
+        materia: summary.disciplina,
+        front: frontLabel,
+        back: backParts.join(' | ') || 'Revisar resumo bizurado',
+        level: 'Médio'
+      });
+      saveState();
+      showToast('Flashcard criado a partir do resumo!');
     }
 
     function renderSummariesSection() {
-      const countEl = document.getElementById('saved-summaries-count');
+      updateDisciplineMergeBanner();
+      const viewer = document.getElementById('active-summary-viewer');
       const listEl = document.getElementById('saved-summaries-list');
-      const viewerEl = document.getElementById('active-summary-viewer');
+      const countEl = document.getElementById('saved-summaries-count');
 
       countEl.textContent = appState.summaries.length;
 
+      const current = appState.summaries.find(s => s.id === activeSummaryId) || appState.summaries[0];
+      if (!current) {
+        viewer.innerHTML = `<div class="text-center py-8 text-sm text-slate-400">Preencha os campos ao lado para gerar seu primeiro resumo REVISÃO BIZURADA.</div>`;
+      } else {
+        activeSummaryId = current.id;
+        const blocksHtml = (current.blocks || []).map((blk, idx) => {
+          const hasAssunto = Boolean(blk.assunto && blk.assunto.trim());
+          const hasLetra = Boolean(blk.letraTeoria && blk.letraTeoria.trim());
+          const hasObs = Boolean(blk.observacoes && blk.observacoes.trim());
+          const hasBizu = Boolean(blk.bizuPegadinha && blk.bizuPegadinha.trim());
+
+          return `
+            <div class="${idx > 0 ? 'pt-4 mt-4 border-t border-navy-800' : ''} space-y-2.5">
+              ${hasAssunto ? `
+                <div class="text-sm font-extrabold text-white">
+                  <span class="text-gold-400">Assunto:</span> ${escapeHtml(blk.assunto.trim())}
+                </div>
+              ` : ''}
+
+              ${hasLetra ? `
+                <div class="p-3.5 rounded-xl bg-navy-900 border border-navy-800 space-y-1">
+                  <div class="text-[11px] font-black uppercase tracking-wider text-gold-400">Letra da Lei/Teoria</div>
+                  <div class="text-xs sm:text-sm text-slate-100 leading-relaxed whitespace-pre-line font-medium">${escapeHtml(blk.letraTeoria.trim())}</div>
+                </div>
+              ` : ''}
+
+              ${hasObs ? `
+                <div class="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/30 space-y-1">
+                  <div class="text-[11px] font-black uppercase tracking-wider text-blue-300">Observações</div>
+                  <div class="text-xs sm:text-sm text-blue-100 leading-relaxed whitespace-pre-line font-semibold">${escapeHtml(blk.observacoes.trim())}</div>
+                </div>
+              ` : ''}
+
+              ${hasBizu ? `
+                <div class="p-3.5 rounded-xl bg-gold-500/15 border border-gold-500/45 space-y-1">
+                  <div class="text-[11px] font-black uppercase tracking-wider text-gold-400"><i class="fa-solid fa-bolt mr-1"></i> Como lembrar/Bizu/Pegadinha</div>
+                  <div class="text-xs sm:text-sm text-gold-200 leading-relaxed whitespace-pre-line font-bold">${escapeHtml(blk.bizuPegadinha.trim())}</div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        viewer.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-navy-800 pb-3.5">
+            <div>
+              <div class="text-xs font-black uppercase tracking-wider text-gold-400">REVISÃO BIZURADA</div>
+              <div class="text-lg sm:text-xl font-black text-white mt-0.5">
+                <span class="text-gold-400">Disciplina:</span> ${escapeHtml(current.disciplina)}
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 no-print">
+              <button type="button" onclick="copySummaryToClipboard('${current.id}')" class="px-3 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
+                <i class="fa-regular fa-copy mr-1 text-gold-400"></i> Copiar
+              </button>
+              <button type="button" onclick="convertSummaryToFlashcard('${current.id}')" class="px-3 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-gold-500/35 text-gold-300 text-xs font-bold">
+                <i class="fa-solid fa-layer-group mr-1 text-gold-400"></i> Virar Flashcard
+              </button>
+              <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
+                <i class="fa-solid fa-print mr-1"></i> Imprimir
+              </button>
+              <button type="button" onclick="deleteSummary('${current.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold" title="Excluir resumo">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+
+          <div>${blocksHtml}</div>
+        `;
+      }
+
       if (appState.summaries.length === 0) {
-        listEl.innerHTML = `<p class="text-xs text-slate-400 col-span-full py-4 text-center">Nenhum resumo salvo ainda.</p>`;
-        viewerEl.innerHTML = `<p class="text-sm text-slate-400 text-center py-10">Preencha o formulário ao lado e clique em <strong>Gerar & Guardar Revisão</strong>.</p>`;
+        listEl.innerHTML = `<div class="col-span-full text-xs text-slate-400 py-4 text-center">Nenhum resumo salvo ainda.</div>`;
+      } else {
+        listEl.innerHTML = appState.summaries.map(s => {
+          const isSel = current && s.id === current.id;
+          const totalBlocks = (s.blocks || []).length;
+          const firstTopic = ((s.blocks || []).find(b => b.assunto && b.assunto.trim())?.assunto || '').trim();
+          return `
+            <div onclick="selectSummary('${s.id}')" class="cursor-pointer p-3.5 rounded-xl border transition ${isSel ? 'bg-navy-900 border-gold-500 ring-1 ring-gold-500/30' : 'bg-navy-900/60 border-navy-800 hover:border-gold-500/40'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black text-gold-400 truncate">${escapeHtml(s.disciplina)}</span>
+                <span class="text-[10px] font-bold text-slate-400 shrink-0">${totalBlocks} ${totalBlocks === 1 ? 'bloco' : 'blocos'}</span>
+              </div>
+              <div class="text-xs font-bold text-white mt-1 truncate">${escapeHtml(firstTopic || 'Resumo Bizurado')}</div>
+              <div class="text-[10px] text-slate-400 mt-1">${escapeHtml(s.createdAt)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // =========================================================
+    // 7. QUESTÕES, PROJETO CAVEIRA & BANCO DE ERROS
+    // =========================================================
+    function switchQuestionSubtab(subtab) {
+      currentQuestionSubtab = subtab;
+      ['caveira', 'praticar', 'erros'].forEach(st => {
+        const panel = document.getElementById(`subtab-${st}`);
+        const btn = document.getElementById(`subtab-btn-${st}`);
+        if (panel) panel.classList.toggle('hidden', st !== subtab);
+        if (btn) {
+          btn.className = st === subtab
+            ? 'px-3.5 py-2 rounded-lg text-xs font-black bg-gold-500 text-navy-950 shadow transition flex items-center gap-1.5'
+            : 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5';
+        }
+      });
+
+      if (subtab === 'caveira') {
+        populateCaveiraFilters();
+        renderCaveiraStage();
+      }
+      if (subtab === 'praticar') renderCurrentQuestion(currentQuestionIndex);
+      if (subtab === 'erros') renderErrorBank();
+    }
+
+    function toggleCaveiraCreateForm() {
+      const form = document.getElementById('form-add-caveira');
+      if (!form) return;
+      form.classList.toggle('hidden');
+      const datalist = document.getElementById('caveira-disciplinas-datalist');
+      if (datalist) {
+        const known = collectKnownDisciplines();
+        datalist.innerHTML = known.map(d => `<option value="${escapeHtml(d)}"></option>`).join('');
+      }
+    }
+
+    function handleCaveiraTypeChange() {
+      const tipo = document.getElementById('cav-tipo')?.value || 'Certo ou Errado';
+      const ceBox = document.getElementById('cav-options-wrapper');
+      const customBox = document.getElementById('cav-custom-choices-box');
+      if (!ceBox || !customBox) return;
+
+      const isCertoErrado = tipo === 'Certo ou Errado';
+      const gabSelect = document.getElementById('cav-gabarito-ce');
+      if (gabSelect) gabSelect.parentElement.classList.toggle('hidden', !isCertoErrado);
+      customBox.classList.toggle('hidden', isCertoErrado);
+    }
+
+    function addCaveiraExercise(e) {
+      e.preventDefault();
+      const disciplina = (document.getElementById('cav-disciplina').value || '').trim();
+      const assunto = (document.getElementById('cav-assunto').value || '').trim() || 'Memorização Ativa';
+      const tipo = document.getElementById('cav-tipo').value || 'Certo ou Errado';
+      const enunciado = (document.getElementById('cav-enunciado').value || '').trim();
+      const bizu = (document.getElementById('cav-bizu').value || '').trim();
+
+      if (!disciplina || !enunciado || !bizu) {
+        showToast('Preencha Disciplina, Afirmação/Pergunta e Bizu/Pegadinha.', 'warning');
         return;
       }
 
-      if (!activeSummaryId || !appState.summaries.some(s => s.id === activeSummaryId)) {
-        activeSummaryId = appState.summaries[0].id;
+      let options = ['CERTO', 'ERRADO'];
+      let correctIndex = 0;
+
+      if (tipo === 'Certo ou Errado') {
+        const gab = document.getElementById('cav-gabarito-ce').value;
+        correctIndex = gab === 'ERRADO' ? 1 : 0;
+      } else {
+        const alt1 = (document.getElementById('cav-alt-1').value || '').trim();
+        const alt2 = (document.getElementById('cav-alt-2').value || '').trim();
+        if (!alt1 || !alt2) {
+          showToast('Preencha as 2 opções de resposta para esse formato Caveira.', 'warning');
+          return;
+        }
+        options = [alt1, alt2];
+        correctIndex = parseInt(document.getElementById('cav-correct-idx').value, 10) || 0;
       }
 
-      listEl.innerHTML = appState.summaries.map(s => {
-        const isSel = s.id === activeSummaryId;
-        const firstBlock = (s.blocks && s.blocks[0]) || {};
-        const totalBlocks = (s.blocks || []).length;
-        const previewTitle = firstBlock.assunto && firstBlock.assunto.trim()
-          ? firstBlock.assunto.trim()
-          : (firstBlock.letraTeoria || firstBlock.bizuPegadinha || 'Revisão da Disciplina').split('\n')[0];
+      const newEx = {
+        id: 'cav_' + Date.now(),
+        disciplina,
+        assunto,
+        tipo,
+        enunciado,
+        options,
+        correctIndex,
+        bizu
+      };
 
-        return `
-          <div onclick="selectSummary('${s.id}')" class="cursor-pointer p-3.5 rounded-xl border transition ${isSel ? 'bg-navy-900 border-gold-500 ring-1 ring-gold-500/30' : 'bg-navy-900/70 border-navy-800 hover:border-gold-500/40'}">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-black uppercase text-gold-400 truncate">${escapeHtml(s.disciplina)}</span>
-              <span class="text-[10px] font-bold text-slate-400 shrink-0">${totalBlocks} bloco${totalBlocks > 1 ? 's' : ''}</span>
-            </div>
-            <div class="text-xs font-extrabold text-white mt-1 truncate">${escapeHtml(previewTitle)}</div>
-            <div class="flex items-center justify-between mt-2 pt-2 border-t border-navy-800/80 text-[10px] text-slate-400">
-              <span>${escapeHtml(s.createdAt)}</span>
-              <button type="button" onclick="event.stopPropagation(); deleteSummary('${s.id}')" class="text-rose-400 hover:underline font-bold">Excluir</button>
-            </div>
+      appState.caveiraExercises.unshift(newEx);
+      saveState();
+      e.target.reset();
+      handleCaveiraTypeChange();
+      toggleCaveiraCreateForm();
+      currentCaveiraIndex = 0;
+      selectedCaveiraOption = null;
+      populateCaveiraFilters();
+      renderCaveiraStage();
+      showToast(`Exercício Caveira criado em "${disciplina}"!`);
+    }
+
+    function generateCaveiraDraftsFromApp() {
+      const created = [];
+      (appState.summaries || []).slice(0, 3).forEach((sum, idx) => {
+        const blk = (sum.blocks && sum.blocks[0]) || {};
+        const topicLabel = (blk.assunto || '').trim() || sum.disciplina;
+        const statement = (blk.letraTeoria || blk.observacoes || '').trim();
+        const bizuText = (blk.bizuPegadinha || blk.observacoes || 'Atenção à letra seca da lei e trocas comuns de banca.').trim();
+        if (statement) {
+          created.push({
+            id: 'cav_gen_' + Date.now() + '_' + idx,
+            disciplina: sum.disciplina,
+            assunto: topicLabel,
+            tipo: 'Certo ou Errado',
+            enunciado: `Afirmação do resumo (${topicLabel}): "${statement.split('\n')[0].slice(0, 190)}" — Está de acordo com a regra/bizu cadastrado?`,
+            options: ['CERTO', 'ERRADO'],
+            correctIndex: 0,
+            bizu: bizuText
+          });
+        }
+      });
+
+      if (created.length === 0) {
+        showToast('Crie um resumo na aba "Criador de Resumos" para gerar rascunhos Caveira.', 'warning');
+        return;
+      }
+
+      appState.caveiraExercises = [...created, ...appState.caveiraExercises];
+      saveState();
+      currentCaveiraIndex = 0;
+      selectedCaveiraOption = null;
+      populateCaveiraFilters();
+      renderCaveiraStage();
+      showToast(`${created.length} exercício(s) Caveira gerado(s) a partir dos seus resumos!`);
+    }
+
+    function populateCaveiraFilters() {
+      const discSelect = document.getElementById('filter-caveira-disciplina');
+      if (!discSelect) return;
+      const prevVal = discSelect.value || 'TODAS';
+      const discs = ['TODAS', ...new Set((appState.caveiraExercises || []).map(ex => ex.disciplina).filter(Boolean))];
+      discSelect.innerHTML = discs.map(d => `<option value="${escapeHtml(d)}">${d === 'TODAS' ? 'Todas as Disciplinas' : escapeHtml(d)}</option>`).join('');
+      if (discs.includes(prevVal)) {
+        discSelect.value = prevVal;
+      }
+    }
+
+    function getFilteredCaveiraExercises() {
+      const list = appState.caveiraExercises || [];
+      const discFilter = document.getElementById('filter-caveira-disciplina')?.value || 'TODAS';
+      const assuntoFilter = (document.getElementById('filter-caveira-assunto')?.value || '').trim().toLowerCase();
+      const tipoFilter = document.getElementById('filter-caveira-tipo')?.value || 'TODOS';
+
+      return list.filter(ex => {
+        if (discFilter !== 'TODAS' && ex.disciplina !== discFilter) return false;
+        if (tipoFilter !== 'TODOS' && ex.tipo !== tipoFilter) return false;
+        if (assuntoFilter) {
+          const hay = `${ex.assunto || ''} ${ex.enunciado || ''} ${ex.bizu || ''}`.toLowerCase();
+          if (!hay.includes(assuntoFilter)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderCaveiraStage() {
+      const stage = document.getElementById('caveira-stage');
+      if (!stage) return;
+
+      const filtered = getFilteredCaveiraExercises();
+      if (filtered.length === 0) {
+        stage.innerHTML = `
+          <div class="text-center py-8 space-y-3">
+            <p class="text-sm text-slate-400">Nenhum exercício Caveira encontrado com esse filtro.</p>
+            <button type="button" onclick="document.getElementById('filter-caveira-disciplina').value='TODAS'; document.getElementById('filter-caveira-assunto').value=''; document.getElementById('filter-caveira-tipo').value='TODOS'; currentCaveiraIndex=0; renderCaveiraStage();" class="px-4 py-2 rounded-xl bg-navy-900 border border-navy-700 text-gold-400 text-xs font-extrabold">
+              Limpar Filtros
+            </button>
           </div>
         `;
-      }).join('');
+        return;
+      }
 
-      const active = appState.summaries.find(s => s.id === activeSummaryId) || appState.summaries[0];
-      viewerEl.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-navy-800 pb-3.5">
-          <div>
-            <span class="text-[10px] font-black uppercase tracking-widest text-gold-400">REVISÃO BIZURADA • ${(active.blocks || []).length} BLOCO(S)</span>
-            <h3 class="text-xl font-black text-white mt-0.5">${escapeHtml(active.disciplina)}</h3>
+      if (currentCaveiraIndex >= filtered.length) currentCaveiraIndex = 0;
+      const ex = filtered[currentCaveiraIndex];
+      const answered = selectedCaveiraOption !== null;
+      const isCorrect = answered && selectedCaveiraOption === ex.correctIndex;
+
+      stage.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-black">${escapeHtml(ex.disciplina)}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-navy-900 border border-gold-500/30 text-gold-300 text-xs font-bold">${escapeHtml(ex.tipo || 'Projeto Caveira')}</span>
+            ${ex.assunto ? `<span class="text-xs font-semibold text-slate-400">• ${escapeHtml(ex.assunto)}</span>` : ''}
           </div>
-          <div class="flex flex-wrap items-center gap-1.5 no-print">
-            <button type="button" onclick="copySummaryText('${active.id}')" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
-              <i class="fa-regular fa-copy mr-1 text-gold-400"></i> Copiar
-            </button>
-            <button type="button" onclick="exportSummaryTXT('${active.id}')" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
-              <i class="fa-solid fa-file-lines mr-1 text-gold-400"></i> .TXT
-            </button>
-            <button type="button" onclick="exportSummaryHTML('${active.id}')" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
-              <i class="fa-solid fa-code mr-1 text-emerald-400"></i> .HTML
-            </button>
-          </div>
+          <span class="text-xs font-black text-gold-400">${currentCaveiraIndex + 1} de ${filtered.length}</span>
         </div>
 
-        <div class="space-y-4">
-          ${(active.blocks || []).map((blk, bIdx) => {
-            const hasAssunto = Boolean(blk.assunto && blk.assunto.trim());
-            const hasLetra = Boolean(blk.letraTeoria && blk.letraTeoria.trim());
-            const hasObs = Boolean(blk.observacoes && blk.observacoes.trim());
-            const hasBizu = Boolean(blk.bizuPegadinha && blk.bizuPegadinha.trim());
+        <p class="text-sm sm:text-base font-bold text-white leading-relaxed">${escapeHtml(ex.enunciado)}</p>
 
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${(ex.options || []).map((opt, idx) => {
+            let cls = 'bg-navy-900 border-navy-800 text-slate-200 hover:border-gold-500/50';
+            if (answered) {
+              if (idx === ex.correctIndex) {
+                cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-200 ring-1 ring-emerald-400/40';
+              } else if (idx === selectedCaveiraOption) {
+                cls = 'bg-rose-500/20 border-rose-400 text-rose-200 ring-1 ring-rose-400/40';
+              } else {
+                cls = 'bg-navy-900/50 border-navy-800 text-slate-500';
+              }
+            }
             return `
-              <div class="p-4 rounded-2xl bg-navy-900 border border-navy-800 space-y-3">
-                ${(active.blocks || []).length > 1
-                  ? `<div class="text-[10px] font-black uppercase tracking-wider text-slate-400">Bloco ${bIdx + 1} somado em ${escapeHtml(active.disciplina)}</div>`
-                  : ''
-                }
-
-                ${hasAssunto ? `
-                  <div class="pb-2 border-b border-navy-800/80">
-                    <div class="text-[10px] font-black uppercase tracking-wider text-gold-400">Assunto</div>
-                    <div class="text-base font-extrabold text-white mt-0.5">${escapeHtml(blk.assunto)}</div>
-                  </div>
-                ` : ''}
-
-                ${hasLetra ? `
-                  <div>
-                    <div class="text-xs font-extrabold text-gold-400 mb-1">(Letra da Lei/Teoria)</div>
-                    <div class="p-3 rounded-xl bg-navy-950/90 border border-navy-800 text-sm text-slate-100 whitespace-pre-line leading-relaxed">${escapeHtml(blk.letraTeoria)}</div>
-                  </div>
-                ` : ''}
-
-                ${hasObs ? `
-                  <div>
-                    <div class="text-xs font-extrabold text-blue-300 mb-1">(Observações do assunto)</div>
-                    <div class="p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 text-sm text-blue-100 whitespace-pre-line leading-relaxed">${escapeHtml(blk.observacoes)}</div>
-                  </div>
-                ` : ''}
-
-                ${hasBizu ? `
-                  <div>
-                    <div class="text-xs font-extrabold text-amber-300 mb-1">(Como lembrar/pegadinha/bizu)</div>
-                    <div class="p-3 rounded-xl bg-gold-500/10 border border-gold-500/35 text-sm text-gold-200 font-semibold whitespace-pre-line leading-relaxed">${escapeHtml(blk.bizuPegadinha)}</div>
-                  </div>
-                ` : ''}
-              </div>
+              <button type="button" ${answered ? 'disabled' : `onclick="answerCaveiraExercise('${ex.id}', ${idx})"`} class="w-full text-left p-4 rounded-xl border transition flex items-center gap-3 ${cls}">
+                <span class="w-7 h-7 rounded-lg bg-navy-950 border border-navy-700 text-gold-400 font-black text-xs flex items-center justify-center shrink-0">
+                  ${String.fromCharCode(65 + idx)}
+                </span>
+                <span class="text-xs sm:text-sm font-bold leading-snug">${escapeHtml(opt)}</span>
+              </button>
             `;
           }).join('')}
+        </div>
+
+        ${answered ? `
+          <div class="p-4 rounded-xl ${isCorrect ? 'bg-emerald-500/15 border border-emerald-500/40' : 'bg-rose-500/15 border border-rose-500/40'} space-y-2">
+            <div class="text-xs font-black uppercase ${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">
+              ${isCorrect ? '<i class="fa-solid fa-check-circle mr-1"></i> Acertou no estilo Caveira!' : '<i class="fa-solid fa-skull-crossbones mr-1"></i> Pegadinha! Enviado para Banco de Erros e Revisões'}
+            </div>
+            <p class="text-xs sm:text-sm text-gold-200 font-semibold leading-relaxed">
+              <strong class="text-gold-400">Bizu / Gabarito:</strong> ${escapeHtml(ex.bizu)}
+            </p>
+          </div>
+        ` : ''}
+
+        <div class="flex items-center justify-between pt-2 border-t border-navy-800 no-print">
+          <button type="button" onclick="prevCaveiraExercise()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Anterior
+          </button>
+          <button type="button" onclick="nextCaveiraExercise()" class="px-5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow">
+            Próximo Exercício <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
         </div>
       `;
     }
 
-    // =========================================================
-    // 7. QUESTÕES & BANCO DE ERROS
-    // =========================================================
-    function switchQuestionSubtab(sub) {
-      const pSec = document.getElementById('subtab-praticar');
-      const eSec = document.getElementById('subtab-erros');
-      const pBtn = document.getElementById('subtab-btn-praticar');
-      const eBtn = document.getElementById('subtab-btn-erros');
+    function answerCaveiraExercise(exId, optIdx) {
+      if (selectedCaveiraOption !== null) return;
+      const ex = (appState.caveiraExercises || []).find(item => item.id === exId);
+      if (!ex) return;
 
-      if (sub === 'erros') {
-        pSec.classList.add('hidden');
-        eSec.classList.remove('hidden');
-        eBtn.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-gold-500 text-navy-950 shadow transition flex items-center gap-1.5';
-        pBtn.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
-        renderErrorBank();
-      } else {
-        eSec.classList.add('hidden');
-        pSec.classList.remove('hidden');
-        pBtn.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-gold-500 text-navy-950 shadow transition';
-        eBtn.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5';
-        renderCurrentQuestion(currentQuestionIndex);
+      selectedCaveiraOption = optIdx;
+      const isCorrect = optIdx === ex.correctIndex;
+
+      appState.questionStats.totalAnswered += 1;
+      if (isCorrect) appState.questionStats.totalCorrect += 1;
+
+      const existingKey = Object.keys(appState.questionStats.bySubject || {}).find(
+        k => normalizeDisciplineKey(k) === normalizeDisciplineKey(ex.disciplina)
+      );
+      const statKey = existingKey || ex.disciplina;
+      if (!appState.questionStats.bySubject[statKey]) {
+        appState.questionStats.bySubject[statKey] = { answered: 0, correct: 0 };
       }
+      appState.questionStats.bySubject[statKey].answered += 1;
+      if (isCorrect) appState.questionStats.bySubject[statKey].correct += 1;
+
+      if (!isCorrect) {
+        const chosenText = (ex.options && ex.options[optIdx]) || 'Opção escolhida';
+        const correctText = (ex.options && ex.options[ex.correctIndex]) || 'Gabarito correto';
+        const existingErr = appState.errorBank.find(e => e.questionId === ex.id);
+        if (existingErr) {
+          existingErr.errorCount += 1;
+          existingErr.chosenText = chosenText;
+        } else {
+          appState.errorBank.unshift({
+            id: 'err_' + Date.now(),
+            questionId: ex.id,
+            materia: ex.disciplina,
+            assunto: ex.assunto || ex.tipo || 'Projeto Caveira',
+            enunciado: ex.enunciado,
+            chosenText,
+            correctText,
+            comentario: ex.bizu,
+            motivo: `Pegadinha (${ex.tipo || 'Caveira'})`,
+            errorCount: 1
+          });
+        }
+        scheduleSpacedRevisions(ex.disciplina, ex.assunto || ex.tipo || 'Revisão Caveira');
+      }
+
+      saveState();
+      renderDashboard();
+      renderCaveiraStage();
+    }
+
+    function nextCaveiraExercise() {
+      const filtered = getFilteredCaveiraExercises();
+      if (filtered.length === 0) return;
+      selectedCaveiraOption = null;
+      currentCaveiraIndex = (currentCaveiraIndex + 1) % filtered.length;
+      renderCaveiraStage();
+    }
+
+    function prevCaveiraExercise() {
+      const filtered = getFilteredCaveiraExercises();
+      if (filtered.length === 0) return;
+      selectedCaveiraOption = null;
+      currentCaveiraIndex = (currentCaveiraIndex - 1 + filtered.length) % filtered.length;
+      renderCaveiraStage();
     }
 
     function getFilteredQuestions() {
@@ -4213,106 +4652,120 @@
       return appState.questions.filter(q => q.materia === filter);
     }
 
-    function renderCurrentQuestion(idx = 0) {
+    function renderCurrentQuestion(index = 0) {
       const list = getFilteredQuestions();
       const stage = document.getElementById('question-stage');
       const badge = document.getElementById('question-counter-badge');
 
       if (list.length === 0) {
         badge.textContent = '0 questões';
-        stage.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Nenhuma questão encontrada para este filtro.</p>`;
+        stage.innerHTML = `<p class="text-sm text-slate-400 text-center py-6">Nenhuma questão encontrada para este filtro.</p>`;
         return;
       }
 
-      currentQuestionIndex = ((idx % list.length) + list.length) % list.length;
-      selectedOptionIndex = null;
+      currentQuestionIndex = ((index % list.length) + list.length) % list.length;
       const q = list[currentQuestionIndex];
+      selectedOptionIndex = null;
       badge.textContent = `Questão ${currentQuestionIndex + 1} de ${list.length}`;
 
-      const letters = ['A', 'B', 'C', 'D'];
       stage.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-2">
             <span class="px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-black">${escapeHtml(q.materia)}</span>
             <span class="text-xs font-bold text-slate-400">${escapeHtml(q.assunto)}</span>
           </div>
-          <span class="px-2.5 py-1 rounded-md bg-navy-900 border border-navy-700 text-slate-300 text-xs font-bold">${escapeHtml(q.banca || appState.config.banca)}</span>
+          <span class="px-2.5 py-1 rounded-md bg-navy-900 border border-navy-700 text-gold-300 text-[11px] font-extrabold">${escapeHtml(q.banca)}</span>
         </div>
 
         <p class="text-sm sm:text-base font-bold text-white leading-relaxed">${escapeHtml(q.enunciado)}</p>
 
-        <div class="space-y-2.5">
-          ${q.alternativas.map((alt, i) => `
-            <button type="button" id="q-opt-${i}" onclick="selectQuestionOption(${i})" class="w-full text-left p-3.5 rounded-xl border border-navy-700 bg-navy-900 hover:border-gold-500/60 transition flex items-start gap-3">
-              <span class="w-6 h-6 rounded-lg bg-navy-800 text-gold-400 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[i]}</span>
-              <span class="text-xs sm:text-sm text-slate-200 font-medium leading-snug">${escapeHtml(alt)}</span>
+        <div id="q-options-list" class="space-y-2.5">
+          ${q.alternativas.map((alt, idx) => `
+            <button type="button" onclick="selectQuestionOption(${idx})" id="q-opt-${idx}" class="w-full text-left p-3.5 rounded-xl border border-navy-800 bg-navy-900 hover:border-gold-500/50 transition flex items-start gap-3">
+              <span class="w-6 h-6 rounded-lg bg-navy-950 border border-navy-700 text-gold-400 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">${String.fromCharCode(65 + idx)}</span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-200 leading-snug">${escapeHtml(alt)}</span>
             </button>
           `).join('')}
         </div>
 
-        <div class="p-3.5 rounded-xl bg-navy-900 border border-navy-800 space-y-2">
-          <div class="text-xs font-extrabold text-gold-400">Nível de confiança nesta resposta:</div>
-          <div class="flex flex-wrap gap-2">
-            ${['Acerto Seguro', 'Chute Consciente', 'Dúvida'].map(conf => `
-              <button type="button" onclick="setConfidence('${conf}')" id="conf-btn-${conf.replace(/\s+/g, '-')}" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${selectedConfidence === conf ? 'bg-gold-500 text-navy-950 border-gold-500' : 'bg-navy-950 text-slate-300 border-navy-700'}">
+        <div class="p-3.5 rounded-xl bg-navy-900 border border-navy-800 flex flex-wrap items-center justify-between gap-3 no-print">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-bold text-slate-400">Como você respondeu?</span>
+            ${['Acerto Seguro', 'Chute', 'Faltou Base'].map(conf => `
+              <button type="button" onclick="setConfidence('${conf}')" id="conf-btn-${conf.replace(/\s+/g, '-')}" class="px-2.5 py-1 rounded-lg font-bold border transition ${selectedConfidence === conf ? 'bg-gold-500 text-navy-950 border-gold-500' : 'bg-navy-950 text-slate-300 border-navy-700'}">
                 ${conf}
               </button>
             `).join('')}
           </div>
+
+          <button type="button" onclick="confirmQuestionAnswer('${q.id}')" id="btn-confirm-answer" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-xs shadow transition">
+            Responder Questão
+          </button>
         </div>
 
-        <div id="question-feedback" class="hidden p-4 rounded-xl border text-xs sm:text-sm space-y-2"></div>
+        <div id="q-feedback-box" class="hidden p-4 rounded-xl border text-xs sm:text-sm space-y-2"></div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-navy-800">
-          <button type="button" onclick="renderCurrentQuestion(currentQuestionIndex - 1)" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
+        <div class="flex items-center justify-between pt-2 border-t border-navy-800 no-print">
+          <button type="button" onclick="renderCurrentQuestion(currentQuestionIndex - 1)" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
             <i class="fa-solid fa-arrow-left mr-1"></i> Anterior
           </button>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="submitQuestionAnswer('${q.id}')" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow">
-              Responder Questão
-            </button>
-            <button type="button" onclick="renderCurrentQuestion(currentQuestionIndex + 1)" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-gold-300 text-xs font-extrabold">
-              Próxima <i class="fa-solid fa-arrow-right ml-1"></i>
-            </button>
-          </div>
+          <button type="button" onclick="renderCurrentQuestion(currentQuestionIndex + 1)" class="px-5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow">
+            Próxima Questão <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
         </div>
       `;
     }
 
-    function selectQuestionOption(idx) {
-      selectedOptionIndex = idx;
-      for (let i = 0; i < 4; i++) {
-        const btn = document.getElementById(`q-opt-${i}`);
-        if (!btn) continue;
-        if (i === idx) {
-          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-gold-500 bg-gold-500/10 transition flex items-start gap-3';
-        } else {
-          btn.className = 'w-full text-left p-3.5 rounded-xl border border-navy-700 bg-navy-900 hover:border-gold-500/60 transition flex items-start gap-3';
-        }
-      }
-    }
-
     function setConfidence(conf) {
       selectedConfidence = conf;
-      ['Acerto Seguro', 'Chute Consciente', 'Dúvida'].forEach(c => {
-        const el = document.getElementById(`conf-btn-${c.replace(/\s+/g, '-')}`);
-        if (!el) return;
-        el.className = c === conf
-          ? 'px-3 py-1.5 rounded-lg text-xs font-bold border bg-gold-500 text-navy-950 border-gold-500'
-          : 'px-3 py-1.5 rounded-lg text-xs font-bold border bg-navy-950 text-slate-300 border-navy-700';
+      ['Acerto Seguro', 'Chute', 'Faltou Base'].forEach(c => {
+        const btn = document.getElementById(`conf-btn-${c.replace(/\s+/g, '-')}`);
+        if (!btn) return;
+        btn.className = selectedConfidence === c
+          ? 'px-2.5 py-1 rounded-lg font-bold border transition bg-gold-500 text-navy-950 border-gold-500'
+          : 'px-2.5 py-1 rounded-lg font-bold border transition bg-navy-950 text-slate-300 border-navy-700';
       });
     }
 
-    function submitQuestionAnswer(qId) {
+    function selectQuestionOption(idx) {
+      if (selectedOptionIndex !== null && !document.getElementById('q-feedback-box').classList.contains('hidden')) return;
+      selectedOptionIndex = idx;
+      const q = getFilteredQuestions()[currentQuestionIndex];
+      if (!q) return;
+      q.alternativas.forEach((_, i) => {
+        const el = document.getElementById(`q-opt-${i}`);
+        if (!el) return;
+        el.className = i === idx
+          ? 'w-full text-left p-3.5 rounded-xl border-2 border-gold-500 bg-gold-500/10 transition flex items-start gap-3'
+          : 'w-full text-left p-3.5 rounded-xl border border-navy-800 bg-navy-900 hover:border-gold-500/50 transition flex items-start gap-3';
+      });
+    }
+
+    function confirmQuestionAnswer(questionId) {
+      const q = appState.questions.find(item => item.id === questionId);
+      if (!q) return;
       if (selectedOptionIndex === null) {
         showToast('Selecione uma alternativa antes de responder.', 'warning');
         return;
       }
 
-      const q = appState.questions.find(item => item.id === qId);
-      if (!q) return;
-
       const isCorrect = selectedOptionIndex === q.correta;
+      const feedbackBox = document.getElementById('q-feedback-box');
+      const confirmBtn = document.getElementById('btn-confirm-answer');
+      confirmBtn.disabled = true;
+      confirmBtn.classList.add('opacity-50');
+
+      q.alternativas.forEach((_, idx) => {
+        const el = document.getElementById(`q-opt-${idx}`);
+        if (!el) return;
+        el.disabled = true;
+        if (idx === q.correta) {
+          el.className = 'w-full text-left p-3.5 rounded-xl border-2 border-emerald-400 bg-emerald-500/15 flex items-start gap-3';
+        } else if (idx === selectedOptionIndex && !isCorrect) {
+          el.className = 'w-full text-left p-3.5 rounded-xl border-2 border-rose-400 bg-rose-500/15 flex items-start gap-3';
+        }
+      });
+
       appState.questionStats.totalAnswered += 1;
       if (isCorrect) appState.questionStats.totalCorrect += 1;
 
@@ -4322,27 +4775,12 @@
       appState.questionStats.bySubject[q.materia].answered += 1;
       if (isCorrect) appState.questionStats.bySubject[q.materia].correct += 1;
 
-      const fb = document.getElementById('question-feedback');
-      fb.classList.remove('hidden');
-
-      if (isCorrect) {
-        fb.className = 'p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-emerald-100 text-xs sm:text-sm space-y-2';
-        fb.innerHTML = `
-          <div class="font-black text-emerald-300 flex items-center gap-2">
-            <i class="fa-solid fa-circle-check text-base"></i> Resposta Correta! (${escapeHtml(selectedConfidence)})
-          </div>
-          <p class="leading-relaxed">${escapeHtml(q.comentario)}</p>
-        `;
-        showToast('Resposta correta! Estatísticas atualizadas.');
-      } else {
-        const letters = ['A', 'B', 'C', 'D'];
-        const chosenText = `${letters[selectedOptionIndex]}) ${q.alternativas[selectedOptionIndex]}`;
-        const correctText = `${letters[q.correta]}) ${q.alternativas[q.correta]}`;
-
+      if (!isCorrect) {
         const existingErr = appState.errorBank.find(e => e.questionId === q.id);
         if (existingErr) {
           existingErr.errorCount += 1;
-          existingErr.chosenText = chosenText;
+          existingErr.chosenText = q.alternativas[selectedOptionIndex];
+          existingErr.motivo = selectedConfidence;
         } else {
           appState.errorBank.unshift({
             id: 'err_' + Date.now(),
@@ -4350,41 +4788,33 @@
             materia: q.materia,
             assunto: q.assunto,
             enunciado: q.enunciado,
-            chosenText,
-            correctText,
+            chosenText: q.alternativas[selectedOptionIndex],
+            correctText: q.alternativas[q.correta],
             comentario: q.comentario,
-            motivo: selectedConfidence === 'Chute Consciente' ? 'Chute / Falta de base' : 'Atenção / Pegadinha da banca',
+            motivo: selectedConfidence === 'Acerto Seguro' ? 'Pegadinha da banca' : selectedConfidence,
             errorCount: 1
           });
         }
-
-        fb.className = 'p-4 rounded-xl border border-rose-500/40 bg-rose-500/15 text-rose-100 text-xs sm:text-sm space-y-2';
-        fb.innerHTML = `
-          <div class="font-black text-rose-300 flex items-center gap-2">
-            <i class="fa-solid fa-circle-xmark text-base"></i> Você errou — Enviado automaticamente ao Banco de Erros
-          </div>
-          <p class="leading-relaxed">${escapeHtml(q.comentario)}</p>
-          <div class="pt-2 flex flex-wrap items-center gap-2">
-            <span class="text-xs font-bold text-rose-200">Motivo do erro:</span>
-            ${['Falta de teoria/lei', 'Pegadinha da banca', 'Falta de atenção', 'Falta de tempo'].map(m => `
-              <button type="button" onclick="tagErrorReason('${q.id}', '${m}')" class="px-2.5 py-1 rounded-lg bg-navy-900 border border-rose-500/40 text-xs font-bold text-rose-200 hover:bg-rose-500/20">
-                ${m}
-              </button>
-            `).join('')}
-          </div>
-        `;
-        showToast('Questão salva no Banco de Erros para revisão focada!', 'warning');
+        scheduleSpacedRevisions(q.materia, q.assunto);
+      } else if (selectedConfidence === 'Chute') {
+        scheduleSpacedRevisions(q.materia, `${q.assunto} (Revisar chute)`);
       }
 
       saveState();
-    }
 
-    function tagErrorReason(qId, motivo) {
-      const err = appState.errorBank.find(e => e.questionId === qId);
-      if (err) {
-        err.motivo = motivo;
-        saveState();
-        showToast(`Motivo marcado: "${motivo}"`);
+      feedbackBox.classList.remove('hidden');
+      if (isCorrect) {
+        feedbackBox.className = 'p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-emerald-100 space-y-1.5';
+        feedbackBox.innerHTML = `
+          <div class="font-black text-emerald-300 flex items-center gap-1.5"><i class="fa-solid fa-circle-check"></i> Resposta Correta! (${escapeHtml(selectedConfidence)})</div>
+          <p class="text-xs leading-relaxed text-slate-200">${escapeHtml(q.comentario)}</p>
+        `;
+      } else {
+        feedbackBox.className = 'p-4 rounded-xl border border-rose-500/40 bg-rose-500/15 text-rose-100 space-y-1.5';
+        feedbackBox.innerHTML = `
+          <div class="font-black text-rose-300 flex items-center gap-1.5"><i class="fa-solid fa-circle-xmark"></i> Você errou! Enviado para o Banco de Erros e Revisões.</div>
+          <p class="text-xs leading-relaxed text-slate-200"><strong>Gabarito (${String.fromCharCode(65 + q.correta)}):</strong> ${escapeHtml(q.comentario)}</p>
+        `;
       }
     }
 
@@ -4394,11 +4824,11 @@
 
     function addNewQuestion(e) {
       e.preventDefault();
-      const q = {
+      const newQ = {
         id: 'q_' + Date.now(),
         materia: document.getElementById('nq-materia').value.trim(),
         assunto: document.getElementById('nq-assunto').value.trim(),
-        banca: document.getElementById('nq-banca').value.trim() || appState.config.banca,
+        banca: document.getElementById('nq-banca').value.trim() || 'VUNESP',
         enunciado: document.getElementById('nq-enunciado').value.trim(),
         alternativas: [
           document.getElementById('nq-alt-a').value.trim(),
@@ -4409,53 +4839,50 @@
         correta: parseInt(document.getElementById('nq-correta').value, 10),
         comentario: document.getElementById('nq-comentario').value.trim()
       };
-      appState.questions.unshift(q);
+      appState.questions.unshift(newQ);
       saveState();
       e.target.reset();
       toggleNewQuestionForm();
       renderCurrentQuestion(0);
-      showToast('Nova questão cadastrada no banco!');
+      showToast('Nova questão cadastrada!');
     }
 
     function renderErrorBank() {
       const container = document.getElementById('error-bank-list');
       if (appState.errorBank.length === 0) {
-        container.innerHTML = `<div class="bg-navy-850 border border-navy-800 p-8 rounded-2xl text-center text-sm text-slate-400">Seu Banco de Erros está vazio. Continue praticando questões!</div>`;
+        container.innerHTML = `<div class="bg-navy-850 border border-navy-800 p-8 rounded-2xl text-center text-sm text-slate-400">Nenhum erro registrado no Banco de Erros.</div>`;
         return;
       }
 
       container.innerHTML = appState.errorBank.map(err => `
-        <div class="bg-navy-850 rounded-2xl p-5 border border-rose-500/35 shadow-lg space-y-3">
+        <div class="bg-navy-850 rounded-2xl p-5 border border-rose-500/30 shadow-lg space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-extrabold">${escapeHtml(err.materia)}</span>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-black">${escapeHtml(err.materia)}</span>
               <span class="text-xs font-bold text-slate-300">${escapeHtml(err.assunto)}</span>
             </div>
-            <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-xs font-bold">${err.errorCount}× erro • ${escapeHtml(err.motivo)}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold">${err.errorCount}× erro • ${escapeHtml(err.motivo)}</span>
           </div>
 
-          <p class="text-sm font-bold text-white">${escapeHtml(err.enunciado)}</p>
+          <p class="text-xs sm:text-sm font-bold text-white leading-relaxed">${escapeHtml(err.enunciado)}</p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            <div class="p-3 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-200">
-              <div class="font-extrabold uppercase text-[10px] mb-0.5">Sua resposta</div>
+            <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-200">
+              <div class="font-black text-[10px] uppercase mb-0.5 text-rose-300">Sua resposta / erro</div>
               ${escapeHtml(err.chosenText)}
             </div>
-            <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-200">
-              <div class="font-extrabold uppercase text-[10px] mb-0.5">Gabarito correto</div>
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-200">
+              <div class="font-black text-[10px] uppercase mb-0.5 text-emerald-300">Gabarito / regra correta</div>
               ${escapeHtml(err.correctText)}
             </div>
           </div>
 
-          <div class="p-3 rounded-xl bg-navy-900 border border-navy-800 text-xs text-slate-300">
-            <strong class="text-gold-400">Comentário:</strong> ${escapeHtml(err.comentario)}
+          <div class="p-3 rounded-xl bg-gold-500/10 border border-gold-500/30 text-xs text-gold-200">
+            <strong class="text-gold-400">Bizu / Comentário:</strong> ${escapeHtml(err.comentario)}
           </div>
 
-          <div class="flex flex-wrap items-center justify-end gap-2 pt-1 no-print">
-            <button type="button" onclick="scheduleSpacedRevisions('${escapeHtml(err.materia.replace(/'/g, "\\'"))}', '${escapeHtml(err.assunto.replace(/'/g, "\\'"))}'); saveState(); showToast('Revisões espaçadas agendadas para este erro!');" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black">
-              <i class="fa-solid fa-calendar-plus mr-1"></i> Agendar Revisão
-            </button>
-            <button type="button" onclick="resolveErrorItem('${err.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
+          <div class="flex items-center justify-end gap-2 pt-1 no-print">
+            <button type="button" onclick="resolveErrorItem('${err.id}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
               <i class="fa-solid fa-check mr-1"></i> Marcar como Dominado
             </button>
           </div>
@@ -4467,19 +4894,20 @@
       appState.errorBank = appState.errorBank.filter(e => e.id !== errId);
       saveState();
       renderErrorBank();
-      showToast('Ponto crítico marcado como dominado e removido do banco de erros!');
+      renderDashboard();
+      showToast('Erro marcado como dominado e removido do banco!');
     }
 
     function generateRevisionsFromAllErrors() {
       if (appState.errorBank.length === 0) {
-        showToast('Nenhum erro pendente para agendar.', 'warning');
+        showToast('Não há erros pendentes no banco.', 'warning');
         return;
       }
       appState.errorBank.forEach(err => {
-        scheduleSpacedRevisions(err.materia, `REFORÇO ERRO: ${err.assunto}`);
+        scheduleSpacedRevisions(err.materia, `Reforço: ${err.assunto}`);
       });
       saveState();
-      showToast(`Revisões agendadas para ${appState.errorBank.length} erro(s)!`);
+      showToast('Revisões espaçadas agendadas para todos os itens do Banco de Erros!');
     }
 
     // =========================================================
@@ -4491,21 +4919,21 @@
       document.getElementById('revisions-header-count').textContent = `${pending.length} pendentes`;
 
       if (pending.length === 0) {
-        container.innerHTML = `<div class="bg-navy-850 border border-navy-800 p-6 rounded-2xl text-center text-xs text-slate-400">Parabéns! Nenhuma revisão pendente na fila de hoje.</div>`;
+        container.innerHTML = `<div class="bg-navy-850 border border-navy-800 p-6 rounded-2xl text-center text-xs text-slate-400">Nenhuma revisão pendente no momento. Conclua blocos no Ciclo Contínuo ou responda questões!</div>`;
         return;
       }
 
-      container.innerHTML = pending.slice(0, 12).map(rev => `
-        <div class="bg-navy-850 rounded-2xl p-4 border border-navy-800 shadow flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      container.innerHTML = pending.map(rev => `
+        <div class="bg-navy-850 rounded-2xl p-4 border border-navy-800 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
               <span class="px-2 py-0.5 rounded-md bg-gold-500 text-navy-950 text-[10px] font-black">${escapeHtml(rev.stage)}</span>
               <span class="text-xs font-extrabold text-gold-400">${escapeHtml(rev.materia)}</span>
+              <span class="text-[11px] text-slate-400">• ${escapeHtml(rev.dueDate)}</span>
             </div>
-            <h4 class="text-sm font-extrabold text-white mt-1">${escapeHtml(rev.assunto)}</h4>
-            <div class="text-[11px] text-slate-400 mt-0.5">Prevista para: ${escapeHtml(rev.dueDate)}</div>
+            <div class="text-sm font-bold text-white mt-1">${escapeHtml(rev.assunto)}</div>
           </div>
-          <button type="button" onclick="completeRevision('${rev.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shrink-0">
+          <button type="button" onclick="completeRevision('${rev.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shrink-0 no-print">
             <i class="fa-solid fa-check mr-1"></i> Concluir
           </button>
         </div>
@@ -4518,6 +4946,7 @@
       rev.status = 'Concluída';
       saveState();
       renderRevisions();
+      renderDashboard();
       showToast(`Revisão (${rev.stage}) concluída!`);
     }
 
@@ -4540,15 +4969,15 @@
       currentFlashcardIndex = 0;
       isFlashcardFlipped = false;
       renderFlashcardDeck();
-      showToast('Novo flashcard adicionado ao baralho!');
+      showToast('Flashcard adicionado ao baralho!');
     }
 
     function renderFlashcardDeck() {
       const container = document.getElementById('flashcard-deck-container');
       const cards = appState.flashcards;
 
-      if (!cards || cards.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Nenhum flashcard cadastrado.</p>`;
+      if (cards.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Nenhum flashcard criado ainda.</p>`;
         return;
       }
 
@@ -4556,31 +4985,36 @@
       const card = cards[currentFlashcardIndex];
 
       container.innerHTML = `
-        <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
-          <span class="font-bold text-gold-400">${escapeHtml(card.materia)}</span>
-          <span>Card ${currentFlashcardIndex + 1} de ${cards.length}</span>
-        </div>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between text-xs text-slate-400 font-bold">
+            <span>Card ${currentFlashcardIndex + 1} de ${cards.length}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-gold-500/15 text-gold-400 border border-gold-500/30 font-extrabold">${escapeHtml(card.materia)}</span>
+          </div>
 
-        <div onclick="flipFlashcard()" class="cursor-pointer perspective-1000 h-52 w-full select-none">
-          <div id="flashcard-inner" class="relative w-full h-full transform-style-3d ${isFlashcardFlipped ? 'rotate-y-180' : ''}">
-            <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-950 border border-gold-500/40 text-white p-5 flex flex-col justify-between shadow-lg">
-              <span class="text-[10px] uppercase tracking-widest text-gold-400 font-bold">Frente • Toque para virar</span>
-              <p class="text-sm sm:text-base font-extrabold text-center leading-snug">${escapeHtml(card.front)}</p>
-              <span class="text-[11px] text-slate-400 text-center">Clique no cartão para ver a resposta</span>
-            </div>
-
-            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-navy-900 border-2 border-gold-500 p-5 flex flex-col justify-between shadow-lg">
-              <span class="text-[10px] uppercase tracking-widest text-gold-400 font-black">Verso • Gabarito & Bizu</span>
-              <p class="text-xs sm:text-sm font-bold text-slate-100 text-center leading-relaxed whitespace-pre-line">${escapeHtml(card.back)}</p>
-              <span class="text-[11px] text-slate-400 text-center">Avalie sua memória abaixo</span>
+          <div onclick="flipFlashcard()" class="cursor-pointer perspective-1000 h-56">
+            <div id="flashcard-inner" class="relative w-full h-full transform-style-3d ${isFlashcardFlipped ? 'rotate-y-180' : ''}">
+              <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-950 border border-gold-500/40 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
+                <span class="text-[10px] uppercase tracking-widest text-gold-400 font-bold mb-2">Frente • Toque para virar</span>
+                <p class="text-sm sm:text-base font-extrabold leading-relaxed">${escapeHtml(card.front)}</p>
+              </div>
+              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-navy-900 border-2 border-gold-500 p-6 flex flex-col items-center justify-center text-center shadow-xl">
+                <span class="text-[10px] uppercase tracking-widest text-gold-400 font-black mb-2">Verso • Gabarito & Bizu</span>
+                <p class="text-xs sm:text-sm font-bold text-slate-100 leading-relaxed">${escapeHtml(card.back)}</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="grid grid-cols-3 gap-2 mt-4 no-print">
-          <button type="button" onclick="rateFlashcard('Errei')" class="py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-extrabold">Errei</button>
-          <button type="button" onclick="rateFlashcard('Difícil')" class="py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-extrabold">Difícil</button>
-          <button type="button" onclick="rateFlashcard('Acertei')" class="py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold">Acertei</button>
+          <div class="flex items-center justify-between gap-2 no-print">
+            <button type="button" onclick="prevFlashcard()" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Anterior
+            </button>
+            <button type="button" onclick="flipFlashcard()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black">
+              <i class="fa-solid fa-rotate mr-1"></i> Virar Card
+            </button>
+            <button type="button" onclick="nextFlashcard()" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
+              Próximo <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
         </div>
       `;
     }
@@ -4591,32 +5025,37 @@
       if (inner) inner.classList.toggle('rotate-y-180', isFlashcardFlipped);
     }
 
-    function rateFlashcard(rating) {
+    function nextFlashcard() {
       isFlashcardFlipped = false;
-      currentFlashcardIndex += 1;
+      currentFlashcardIndex++;
       renderFlashcardDeck();
-      showToast(`Flashcard avaliado como "${rating}".`);
+    }
+
+    function prevFlashcard() {
+      isFlashcardFlipped = false;
+      currentFlashcardIndex--;
+      renderFlashcardDeck();
     }
 
     function exportAnkiCSV() {
-      if (!appState.flashcards.length) {
-        showToast('Nenhum flashcard para exportar.', 'warning');
+      if (appState.flashcards.length === 0) {
+        showToast('Sem flashcards para exportar.', 'warning');
         return;
       }
-      const csvRows = appState.flashcards.map(c => {
-        const f = `"${String(c.front).replace(/"/g, '""')}"`;
-        const b = `"${String(c.back).replace(/"/g, '""')}"`;
-        const t = `"${String(c.materia).replace(/"/g, '""')}"`;
+      const csvRows = appState.flashcards.map(fc => {
+        const f = `"${String(fc.front).replace(/"/g, '""')}"`;
+        const b = `"${String(fc.back).replace(/"/g, '""')}"`;
+        const t = `"${String(fc.materia).replace(/"/g, '""')}"`;
         return `${f};${b};${t}`;
       });
       const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'operacao_aprova_anki_flashcards.csv';
+      a.download = 'operacao_aprova_flashcards_anki.csv';
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Arquivo CSV compatível com o Anki exportado!');
+      showToast('CSV exportado para o Anki!');
     }
 
     // =========================================================
@@ -4624,23 +5063,23 @@
     // =========================================================
     function renderPerformance() {
       const barsContainer = document.getElementById('performance-bars');
-      const bySubj = appState.questionStats.bySubject || {};
-      const entries = Object.entries(bySubj);
+      const bySub = appState.questionStats.bySubject || {};
+      const entries = Object.entries(bySub);
 
       if (entries.length === 0) {
-        barsContainer.innerHTML = `<p class="text-xs text-slate-400">Responda questões para visualizar o aproveitamento por disciplina.</p>`;
+        barsContainer.innerHTML = `<p class="text-xs text-slate-400">Responda questões para gerar o diagnóstico por disciplina.</p>`;
       } else {
         barsContainer.innerHTML = entries.map(([materia, st]) => {
           const pct = st.answered > 0 ? Math.round((st.correct / st.answered) * 100) : 0;
-          const barColor = pct >= 75 ? 'bg-emerald-500' : pct >= 50 ? 'bg-gold-500' : 'bg-rose-500';
+          const color = pct >= 75 ? 'bg-emerald-500' : pct >= 50 ? 'bg-gold-500' : 'bg-rose-500';
           return `
             <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-xs font-bold">
-                <span class="text-white">${escapeHtml(materia)}</span>
-                <span class="text-slate-300">${st.correct}/${st.answered} (${pct}%)</span>
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-extrabold text-white">${escapeHtml(materia)}</span>
+                <span class="font-bold text-slate-300">${st.correct}/${st.answered} (${pct}%)</span>
               </div>
               <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden">
-                <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                <div class="${color} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
               </div>
             </div>
           `;
@@ -4648,8 +5087,8 @@
       }
 
       const histContainer = document.getElementById('simulado-history-list');
-      if (!appState.simuladoHistory || appState.simuladoHistory.length === 0) {
-        histContainer.innerHTML = `<p class="text-xs text-slate-400">Nenhum simulado realizado ainda.</p>`;
+      if (appState.simuladoHistory.length === 0) {
+        histContainer.innerHTML = `<p class="text-xs text-slate-400">Nenhum mini-simulado concluído ainda.</p>`;
       } else {
         histContainer.innerHTML = appState.simuladoHistory.map(h => `
           <div class="p-3.5 rounded-xl bg-navy-900 border border-navy-800 flex items-center justify-between">
@@ -4657,7 +5096,7 @@
               <div class="text-xs font-extrabold text-white">${escapeHtml(h.title)}</div>
               <div class="text-[11px] text-slate-400">${escapeHtml(h.date)} • Tempo: ${escapeHtml(h.timeUsed)}</div>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-black">${escapeHtml(h.score)}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-gold-500/15 border border-gold-500/35 text-gold-400 text-xs font-black">${escapeHtml(h.score)}</span>
           </div>
         `).join('');
       }
@@ -4666,29 +5105,29 @@
     function startSimulado() {
       const arena = document.getElementById('simulado-arena');
       arena.classList.remove('hidden');
-      simuladoSecondsLeft = 300;
       simuladoAnswers = {};
+      simuladoSecondsLeft = 300;
 
-      const sampleQs = appState.questions.slice(0, 5);
+      const sampleQuestions = appState.questions.slice(0, 5);
       arena.innerHTML = `
         <div class="flex items-center justify-between border-b border-navy-800 pb-3">
           <div>
-            <span class="text-[10px] font-black uppercase text-gold-400">Modo Prova Ativo</span>
-            <h3 class="text-base font-black text-white">Mini-Simulado ${escapeHtml(appState.config.banca)}</h3>
+            <span class="text-[10px] font-black uppercase tracking-wider text-gold-400">Modo Prova • VUNESP</span>
+            <h3 class="text-base font-black text-white">Mini-Simulado Relâmpago (${sampleQuestions.length} questões)</h3>
           </div>
-          <div id="simulado-clock" class="px-3 py-1.5 rounded-xl bg-gold-500 text-navy-950 font-mono font-black text-sm">05:00</div>
+          <div id="simulado-timer" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-mono font-black text-sm">05:00</div>
         </div>
 
         <div class="space-y-4">
-          ${sampleQs.map((q, qIdx) => `
-            <div class="p-4 rounded-xl bg-navy-900 border border-navy-800 space-y-2">
-              <div class="text-xs font-extrabold text-gold-400">Questão ${qIdx + 1} • ${escapeHtml(q.materia)}</div>
+          ${sampleQuestions.map((q, qIdx) => `
+            <div class="p-4 rounded-xl bg-navy-900 border border-navy-800 space-y-2.5">
+              <div class="text-xs font-extrabold text-gold-400">${qIdx + 1}. [${escapeHtml(q.materia)}] ${escapeHtml(q.assunto)}</div>
               <p class="text-xs sm:text-sm font-bold text-white">${escapeHtml(q.enunciado)}</p>
-              <div class="space-y-1.5 pt-1">
+              <div class="space-y-1.5">
                 ${q.alternativas.map((alt, aIdx) => `
-                  <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer p-2 rounded-lg hover:bg-navy-800">
+                  <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-navy-950 border border-navy-800 hover:border-gold-500/40 cursor-pointer text-xs text-slate-200">
                     <input type="radio" name="sim_q_${q.id}" onchange="simuladoAnswers['${q.id}'] = ${aIdx}" class="accent-gold-500" />
-                    <span>${escapeHtml(alt)}</span>
+                    <span><strong>${String.fromCharCode(65 + aIdx)})</strong> ${escapeHtml(alt)}</span>
                   </label>
                 `).join('')}
               </div>
@@ -4696,54 +5135,86 @@
           `).join('')}
         </div>
 
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="cancelSimulado()" class="px-4 py-2 rounded-xl bg-navy-900 border border-navy-700 text-slate-300 text-xs font-bold">Cancelar</button>
-          <button type="button" onclick="finishSimulado()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow">Finalizar e Corrigir</button>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="cancelSimulado()" class="px-4 py-2.5 rounded-xl bg-navy-900 text-slate-300 text-xs font-bold">Cancelar</button>
+          <button type="button" onclick="finishSimulado()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow">
+            Finalizar e Corrigir Simulado
+          </button>
         </div>
       `;
 
       if (simuladoInterval) clearInterval(simuladoInterval);
       simuladoInterval = setInterval(() => {
         simuladoSecondsLeft--;
-        const m = Math.floor(Math.max(0, simuladoSecondsLeft) / 60);
-        const s = Math.max(0, simuladoSecondsLeft) % 60;
-        const clk = document.getElementById('simulado-clock');
-        if (clk) clk.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-        if (simuladoSecondsLeft <= 0) finishSimulado();
+        const tEl = document.getElementById('simulado-timer');
+        if (tEl) {
+          const m = Math.floor(Math.max(0, simuladoSecondsLeft) / 60);
+          const s = Math.max(0, simuladoSecondsLeft) % 60;
+          tEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+        if (simuladoSecondsLeft <= 0) {
+          finishSimulado();
+        }
       }, 1000);
     }
 
     function cancelSimulado() {
       if (simuladoInterval) clearInterval(simuladoInterval);
-      document.getElementById('simulado-arena').classList.add('hidden');
+      const arena = document.getElementById('simulado-arena');
+      arena.classList.add('hidden');
+      arena.innerHTML = '';
     }
 
     function finishSimulado() {
       if (simuladoInterval) clearInterval(simuladoInterval);
-      const sampleQs = appState.questions.slice(0, 5);
+      const sampleQuestions = appState.questions.slice(0, 5);
       let correct = 0;
-      sampleQs.forEach(q => {
-        if (simuladoAnswers[q.id] === q.correta) correct++;
+
+      sampleQuestions.forEach(q => {
+        const chosen = simuladoAnswers[q.id];
+        appState.questionStats.totalAnswered += 1;
+        if (!appState.questionStats.bySubject[q.materia]) {
+          appState.questionStats.bySubject[q.materia] = { answered: 0, correct: 0 };
+        }
+        appState.questionStats.bySubject[q.materia].answered += 1;
+
+        if (chosen === q.correta) {
+          correct++;
+          appState.questionStats.totalCorrect += 1;
+          appState.questionStats.bySubject[q.materia].correct += 1;
+        } else {
+          appState.errorBank.unshift({
+            id: 'err_sim_' + Date.now() + '_' + q.id,
+            questionId: q.id,
+            materia: q.materia,
+            assunto: q.assunto,
+            enunciado: q.enunciado,
+            chosenText: typeof chosen === 'number' ? q.alternativas[chosen] : 'Não respondida',
+            correctText: q.alternativas[q.correta],
+            comentario: q.comentario,
+            motivo: 'Mini-Simulado',
+            errorCount: 1
+          });
+        }
       });
-      const pct = Math.round((correct / Math.max(1, sampleQs.length)) * 100);
-      const elapsed = 300 - simuladoSecondsLeft;
-      const timeStr = `${String(Math.floor(elapsed / 60)).padStart(2, '0')}m ${String(elapsed % 60).padStart(2, '0')}s`;
+
+      const pct = Math.round((correct / sampleQuestions.length) * 100);
+      const usedSecs = 300 - Math.max(0, simuladoSecondsLeft);
+      const timeUsedStr = `${String(Math.floor(usedSecs / 60)).padStart(2, '0')}m ${String(usedSecs % 60).padStart(2, '0')}s`;
 
       appState.simuladoHistory.unshift({
         id: 'sim_' + Date.now(),
         date: new Date().toLocaleDateString('pt-BR'),
         title: `Mini-Simulado (${appState.config.banca})`,
-        score: `${correct} / ${sampleQs.length} (${pct}%)`,
-        timeUsed: timeStr
+        score: `${correct} / ${sampleQuestions.length} (${pct}%)`,
+        timeUsed: timeUsedStr
       });
 
-      appState.questionStats.totalAnswered += sampleQs.length;
-      appState.questionStats.totalCorrect += correct;
-
       saveState();
-      document.getElementById('simulado-arena').classList.add('hidden');
+      cancelSimulado();
       renderPerformance();
-      showToast(`Simulado finalizado: ${correct}/${sampleQs.length} acertos (${pct}%)!`);
+      renderDashboard();
+      showToast(`Simulado finalizado: ${correct}/${sampleQuestions.length} (${pct}%)!`);
     }
 
     // =========================================================
@@ -4770,40 +5241,46 @@
       saveState();
       closeSettingsModal();
       renderDashboard();
-      showToast('Configurações do concurso atualizadas!');
+      showToast('Configurações atualizadas!');
     }
 
     function exportBackupJSON() {
-      const dataStr = JSON.stringify(appState, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `backup_operacao_aprova_${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `operacao_aprova_backup_${new Date().toISOString().split('T')[0]}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Backup JSON exportado com sucesso!');
+      showToast('Backup JSON exportado!');
     }
 
-    async function importBackupJSON(event) {
+    function importBackupJSON(event) {
       const inputEl = event && event.target ? event.target : null;
       const file = inputEl && inputEl.files ? inputEl.files[0] : null;
       if (inputEl) inputEl.value = '';
       if (!file) return;
 
-      try {
-        const text = await file.text();
-        const parsed = JSON.parse(text);
-        appState = normalizeLoadedState(parsed);
-        activeSummaryId = appState.summaries[0]?.id || null;
-        saveState();
-        closeSettingsModal();
-        refreshActiveView();
-        showToast('Backup JSON importado e restaurado!');
-      } catch (err) {
-        console.error('Erro ao importar JSON:', err);
-        showToast('Arquivo JSON inválido ou corrompido.', 'error');
-      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object') {
+            showToast('Arquivo JSON inválido.', 'error');
+            return;
+          }
+          appState = normalizeLoadedState(parsed);
+          activeSummaryId = appState.summaries[0]?.id || null;
+          saveState();
+          closeSettingsModal();
+          refreshActiveView();
+          showToast('Backup JSON restaurado com sucesso!');
+        } catch (err) {
+          console.error('Erro ao importar JSON:', err);
+          showToast('Falha ao ler o arquivo JSON.', 'error');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
     }
 
     function resetAllData() {
@@ -4813,16 +5290,16 @@
       saveState();
       closeSettingsModal();
       switchTab('dashboard');
-      showToast('Dados restaurados para o padrão GCM Campinas 2027 (VUNESP).', 'warning');
+      showToast('Dados restaurados para o padrão GCM Campinas 2027 (VUNESP)!', 'warning');
     }
 
     // =========================================================
-    // INICIALIZAÇÃO DA APLICAÇÃO
+    // INICIALIZAÇÃO
     // =========================================================
-    document.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', () => {
       try {
+        switchTab('dashboard');
         updateCloudUI();
-        renderDashboard();
         if (cloudConfig.enabled && cloudConfig.anonKey && cloudConfig.profileId) {
           pullFromSupabase(false);
         }
