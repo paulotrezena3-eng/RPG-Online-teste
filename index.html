@@ -1343,766 +1343,7 @@
     function ensurePdfJsLoaded() {
       if (window.pdfjsLib && typeof window.pdfjsLib.getDocument === 'function') {
         try {
-          if (window.pdfjsLib.GlobalWorkerOptions) {
-            window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
-          }
-        } catch (_) {}
-        return Promise.resolve(window.pdfjsLib);
-      }
-
-      if (pdfjsLoadPromise) return pdfjsLoadPromise;
-
-      pdfjsLoadPromise = new Promise((resolve, reject) => {
-        try {
-          const existingScript = document.querySelector('script[data-pdfjs-loader="true"]');
-          if (existingScript) {
-            existingScript.addEventListener('load', () => {
-              if (window.pdfjsLib && typeof window.pdfjsLib.getDocument === 'function') {
-                try {
-                  window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
-                } catch (_) {}
-                resolve(window.pdfjsLib);
-              } else {
-                reject(new Error('Leitor PDF.js indisponível.'));
-              }
-            }, { once: true });
-            existingScript.addEventListener('error', () => {
-              pdfjsLoadPromise = null;
-              reject(new Error('Falha ao carregar PDF.js da rede.'));
-            }, { once: true });
-            return;
-          }
-
-          const script = document.createElement('script');
-          script.src = PDFJS_CDN_URL;
-          script.async = true;
-          script.dataset.pdfjsLoader = 'true';
-          script.onload = () => {
-            if (window.pdfjsLib && typeof window.pdfjsLib.getDocument === 'function') {
-              try {
-                window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
-              } catch (_) {}
-              resolve(window.pdfjsLib);
-            } else {
-              reject(new Error('Objeto pdfjsLib não encontrado.'));
-            }
-          };
-          script.onerror = () => {
-            pdfjsLoadPromise = null;
-            reject(new Error('Falha de rede ao carregar PDF.js.'));
-          };
-          document.head.appendChild(script);
-        } catch (err) {
-          pdfjsLoadPromise = null;
-          reject(err);
-        }
-      });
-
-      return pdfjsLoadPromise;
-    }
-
-    async function extractTextWithPdfJs(typedArray) {
-      const pdfjsLib = await ensurePdfJsLoaded();
-      const loadingTask = pdfjsLib.getDocument({
-        data: typedArray,
-        disableWorker: false,
-        stopAtErrors: false
-      });
-      const pdfDocument = await loadingTask.promise;
-      const totalPages = pdfDocument.numPages || 1;
-      const maxPages = Math.min(totalPages, 160);
-      let combinedText = '';
-
-      for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
-        try {
-          const pdfPage = await pdfDocument.getPage(pageNum);
-          const textContent = await pdfPage.getTextContent();
-          const rows = [];
-
-          for (const item of (textContent.items || [])) {
-            if (!item || typeof item.str !== 'string') continue;
-            const piece = item.str.replace(/\s+/g, ' ').trim();
-            if (!piece) continue;
-            const y = Array.isArray(item.transform) ? Math.round(item.transform[5] * 2) / 2 : 0;
-            const x = Array.isArray(item.transform) ? item.transform[4] : 0;
-
-            let targetRow = rows.find(r => Math.abs(r.y - y) <= 4.5);
-            if (!targetRow) {
-              targetRow = { y, items: [] };
-              rows.push(targetRow);
-            }
-            targetRow.items.push({ x, str: piece });
-          }
-
-          rows.sort((a, b) => b.y - a.y);
-          const pageLines = rows.map(r => {
-            r.items.sort((a, b) => a.x - b.x);
-            return r.items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
-          }).filter(Boolean);
-
-          combinedText += `\n--- PAGINA ${pageNum} ---\n` + pageLines.join('\n') + '\n';
-        } catch (pageErr) {
-          console.warn(`Falha na página ${pageNum}:`, pageErr);
-        }
-      }
-
-      return combinedText.trim();
-    }
-
-    function extractTextFallbackFromBytes(typedArray) {
-      try {
-        const latinDecoder = new TextDecoder('latin1');
-        const rawStr = latinDecoder.decode(typedArray);
-        const chunks = [];
-
-        const parenRegex = /\(([^()\\]{2,220})\)/g;
-        let match;
-        while ((match = parenRegex.exec(rawStr)) !== null) {
-          const cleaned = match[1]
-            .replace(/\\[nrt]/g, ' ')
-            .replace(/\\\(/g, '(')
-            .replace(/\\\)/g, ')')
-            .replace(/[^\x20-\x7E\xA0-\xFF]/g, ' ')
-            .replace(/\s+/g, ' ')
-            .trim();
-          if (cleaned.length >= 3 && /[A-Za-zÀ-ÿ]{2,}/.test(cleaned)) {
-            chunks.push(cleaned);
-          }
-        }
-
-        if (chunks.length < 5) {
-          const utf8Str = new TextDecoder('utf-8', { fatal: false }).decode(typedArray);
-          const plainLines = utf8Str
-            .split(/\r?\n/)
-            .map(l => l.replace(/[^\x20-\x7E\xA0-\xFF]/g, ' ').replace(/\s+/g, ' ').trim())
-            .filter(l => l.length >= 4 && /[A-Za-zÀ-ÿ]{3,}/.test(l));
-          if (plainLines.length >= 4) {
-            return plainLines.join('\n');
-          }
-        }
-
-        return chunks.join('\n').trim();
-      } catch (_) {
-        return '';
-      }
-    }
-
-    async function extractTextFromPdfFile(file) {
-      const arrayBuffer = await file.arrayBuffer();
-      const typedArray = new Uint8Array(arrayBuffer);
-
-      let extracted = '';
-      let pdfJsError = null;
-
-      try {
-        extracted = await extractTextWithPdfJs(typedArray);
-      } catch (err) {
-        pdfJsError = err;
-        console.warn('PDF.js falhou, tentando leitor alternativo:', err);
-      }
-
-      if (!extracted || extracted.replace(/---\s*PAGINA\s*\d+\s*---/gi, '').trim().length < 35) {
-        const fallbackText = extractTextFallbackFromBytes(typedArray);
-        if (fallbackText && fallbackText.trim().length >= 35) {
-          return fallbackText;
-        }
-      }
-
-      if (extracted && extracted.replace(/---\s*PAGINA\s*\d+\s*---/gi, '').trim().length >= 25) {
-        return extracted;
-      }
-
-      if (pdfJsError) {
-        throw new Error(pdfJsError.message || 'Não foi possível extrair texto do PDF.');
-      }
-
-      return '';
-    }
-
-    const VERTICAL_STATUS_META = [
-      { code: 0, label: 'Não iniciado', badgeClass: 'bg-slate-800 text-slate-300 border-slate-600', dotClass: 'bg-slate-500' },
-      { code: 1, label: 'Teoria lida', badgeClass: 'bg-blue-500/20 text-blue-300 border-blue-400/50', dotClass: 'bg-blue-400' },
-      { code: 2, label: 'Questões feitas', badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-400/50', dotClass: 'bg-amber-400' },
-      { code: 3, label: 'Dominado', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50', dotClass: 'bg-emerald-400' }
-    ];
-
-    function getGCMVerticalPreset() {
-      return {
-        title: 'EDITAL VERTICALIZADO — GCM CAMPINAS 2027',
-        banca: 'Banca VUNESP • Guarda Civil Municipal',
-        date: 'Preparação Estratégica 2027 • Escala 12×36',
-        analysis: {
-          orgaoCargo: 'Prefeitura Municipal de Campinas — Guarda Civil Municipal (GCM)',
-          editalNumero: 'Edital GCM Campinas 2027 (Previsão)',
-          escolaridade: 'Ensino Médio Completo',
-          banca: 'VUNESP',
-          dataProva: 'A definir no Edital 2027',
-          turnoProva: 'Manhã / Tarde (conforme convocação)',
-          taxaInscricao: 'R$ 67,90 (Referência VUNESP)',
-          remuneracaoInicial: 'R$ 3.650,00 + Adicional de Risco de Vida (30%) + Auxílio Refeição',
-          cnhRequisito: 'Sim — Categoria A + B (ou B definitiva conforme edital)',
-          etapas: [
-            '1ª Etapa: Prova Objetiva (Caráter Eliminatório e Classificatório)',
-            '2ª Etapa: Prova de Aptidão Física (TAF)',
-            '3ª Etapa: Avaliação Psicológica Específica',
-            '4ª Etapa: Exame Médico e Toxicológico',
-            '5ª Etapa: Investigação Social e Curso de Formação'
-          ],
-          estruturaProvaObjetiva: [
-            { disciplina: 'Língua Portuguesa', questoes: 15, peso: '1,0' },
-            { disciplina: 'Matemática e Raciocínio Lógico', questoes: 10, peso: '1,0' },
-            { disciplina: 'Noções de Informática', questoes: 5, peso: '1,0' },
-            { disciplina: 'Conhecimentos Específicos / Legislação GCM', questoes: 20, peso: '2,0' }
-          ]
-        },
-        subjects: [
-          {
-            id: 'vs_gcm_1',
-            name: 'LÍNGUA PORTUGUESA',
-            topics: [
-              { id: 'vt1', text: '1. Leitura e interpretação de diversos tipos de textos (literários e não literários).', status: 1 },
-              { id: 'vt2', text: '2. Sinônimos e antônimos. Sentido próprio e figurado das palavras.', status: 0 },
-              { id: 'vt3', text: '3. Pontuação, classes de palavras, conjunções (adversativas/concessivas), concordância e crase.', status: 1 }
-            ]
-          },
-          {
-            id: 'vs_gcm_2',
-            name: 'MATEMÁTICA E RACIOCÍNIO LÓGICO',
-            topics: [
-              { id: 'vt4', text: '1. Resolução de situações-problema envolvendo adição, subtração, multiplicação, divisão, potenciação ou radiciação.', status: 0 },
-              { id: 'vt5', text: '2. Porcentagem, razão e proporção, regra de três simples e composta.', status: 0 }
-            ]
-          },
-          {
-            id: 'vs_gcm_3',
-            name: 'NOÇÕES DE INFORMÁTICA',
-            topics: [
-              { id: 'vt6', text: '1. MS-Windows 10/11, MS-Word, MS-Excel, correio eletrônico e navegação na Internet.', status: 0 }
-            ]
-          },
-          {
-            id: 'vs_gcm_4',
-            name: 'CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO GCM',
-            topics: [
-              { id: 'vt7', text: '1. Lei Federal nº 13.022/2014 (Estatuto Geral das Guardas Municipais).', status: 1 },
-              { id: 'vt8', text: '2. Constituição Federal: Art. 5º (Direitos Fundamentais) e Art. 144, § 8º (Segurança Pública).', status: 3 },
-              { id: 'vt9', text: '3. Lei Maria da Penha (Lei 11.340/2006) e Estatuto da Criança e do Adolescente (Lei 8.069/1990).', status: 2 },
-              { id: 'vt10', text: '4. Código Penal (Crimes contra a Pessoa, Patrimônio e Administração Pública) e CTB.', status: 0 }
-            ]
-          }
-        ]
-      };
-    }
-
-    function getInitialCaveiraPreset() {
-      return [
-        {
-          id: 'cav_1',
-          disciplina: 'Lei Maria da Penha',
-          assunto: 'Artigo 18-A • Criança e Adolescente',
-          tipo: 'Certo ou Errado',
-          enunciado: 'O art. 18-A da Lei Maria da Penha trata do tratamento cruel ou degradante e do castigo físico, não sendo permitido agredir menor de idade.',
-          options: ['CERTO', 'ERRADO'],
-          correctIndex: 0,
-          bizu: 'A banca costuma trocar com o artigo 24 do ECA — atenção à regra expressa no §2º.'
-        },
-        {
-          id: 'cav_2',
-          disciplina: 'Legislação Específica (Lei 13.022/14)',
-          assunto: 'Requisitos para Investidura (Art. 10)',
-          tipo: 'Caça-Pegadinha',
-          enunciado: 'Pegadinha de prova: "A Lei nº 13.022/2014 exige idade mínima de 21 anos para investidura em cargo público de guarda municipal." O que está errado nessa afirmação?',
-          options: [
-            'A idade mínima exigida na lei é 18 anos (e não 21 anos).',
-            'A lei não exige ensino médio completo, apenas ensino fundamental.'
-          ],
-          correctIndex: 0,
-          bizu: 'Art. 10, IV da Lei 13.022/14 = idade mínima de 18 anos e ensino médio completo.'
-        },
-        {
-          id: 'cav_3',
-          disciplina: 'Legislação Específica (Lei 13.022/14)',
-          assunto: 'Princípios Mínimos (Art. 3º)',
-          tipo: 'Complete a Lacuna',
-          enunciado: 'Segundo o art. 3º da Lei nº 13.022/2014, são princípios mínimos de atuação das guardas municipais o patrulhamento _______________ e o uso _______________ da força.',
-          options: [
-            'preventivo | progressivo',
-            'ostensivo repressivo | irrestrito'
-          ],
-          correctIndex: 0,
-          bizu: 'Mnemônico P-P-P-C-U: Proteção DH, Preservação da vida, Patrulhamento preventivo, Compromisso social, Uso progressivo da força.'
-        },
-        {
-          id: 'cav_4',
-          disciplina: 'Língua Portuguesa',
-          assunto: 'Conjunções (VUNESP)',
-          tipo: 'Duelo de Conceitos/Artigos',
-          enunciado: 'Na frase "A equipe avançou, posto que chovesse forte", qual é o valor da locução "posto que" e sua equivalência direta?',
-          options: [
-            'Concessão (equivale a "embora" / "ainda que").',
-            'Causa (equivale a "porque" / "já que").'
-          ],
-          correctIndex: 0,
-          bizu: 'VUNESP ama "posto que" com verbo no subjuntivo = CONCESSÃO (embora).'
-        }
-      ];
-    }
-
-    const DEFAULT_STATE = {
-      updatedAt: new Date().toISOString(),
-      config: {
-        concurso: 'GCM Campinas 2027',
-        banca: 'VUNESP',
-        horasDia: 3,
-        escala: '12×36'
-      },
-      totalMinutesStudied: 285,
-      studyMinutesBySubject: {
-        'CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO GCM': 120,
-        'LÍNGUA PORTUGUESA': 85,
-        'MATEMÁTICA E RACIOCÍNIO LÓGICO': 45,
-        'NOÇÕES DE INFORMÁTICA': 35
-      },
-      studySessionsLog: [
-        {
-          id: 'ses_init_1',
-          disciplina: 'CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO GCM',
-          assunto: 'Lei Federal nº 13.022/2014 (Estatuto Geral das Guardas Municipais)',
-          minutos: 120,
-          questoesFeitas: 6,
-          questoesCorretas: 5,
-          origem: 'Ciclo / Base',
-          data: 'Hoje'
-        },
-        {
-          id: 'ses_init_2',
-          disciplina: 'LÍNGUA PORTUGUESA',
-          assunto: 'Leitura, interpretação e conjunções (VUNESP)',
-          minutos: 85,
-          questoesFeitas: 4,
-          questoesCorretas: 3,
-          origem: 'Ciclo / Base',
-          data: 'Hoje'
-        },
-        {
-          id: 'ses_init_3',
-          disciplina: 'MATEMÁTICA E RACIOCÍNIO LÓGICO',
-          assunto: 'Porcentagem e razão/proporção',
-          minutos: 45,
-          questoesFeitas: 2,
-          questoesCorretas: 1,
-          origem: 'Ciclo / Base',
-          data: 'Ontem'
-        },
-        {
-          id: 'ses_init_4',
-          disciplina: 'NOÇÕES DE INFORMÁTICA',
-          assunto: 'MS-Windows 10/11 e navegação segura',
-          minutos: 35,
-          questoesFeitas: 0,
-          questoesCorretas: 0,
-          origem: 'Ciclo / Base',
-          data: 'Ontem'
-        }
-      ],
-      cycle: [
-        {
-          id: 'c1',
-          materia: 'CONHECIMENTOS ESPECÍFICOS E LEGISLAÇÃO GCM',
-          assunto: 'Lei Federal nº 13.022/2014 (Estatuto Geral das Guardas Municipais)',
-          minutos: 60,
-          prioridade: 'Alta',
-          completedCount: 1,
-          lastStudied: 'Ontem'
-        },
-        {
-          id: 'c2',
-          materia: 'LÍNGUA PORTUGUESA',
-          assunto: 'Leitura e interpretação de diversos tipos de textos',
-          minutos: 50,
-          prioridade: 'Alta',
-          completedCount: 0,
-          lastStudied: 'Pendente'
-        },
-        {
-          id: 'c3',
-          materia: 'MATEMÁTICA E RACIOCÍNIO LÓGICO',
-          assunto: 'Porcentagem, razão e proporção, regra de três simples e composta',
-          minutos: 45,
-          prioridade: 'Média',
-          completedCount: 0,
-          lastStudied: 'Pendente'
-        },
-        {
-          id: 'c4',
-          materia: 'NOÇÕES DE INFORMÁTICA',
-          assunto: 'MS-Windows 10/11, MS-Word, MS-Excel e navegação na Internet',
-          minutos: 40,
-          prioridade: 'Média',
-          completedCount: 0,
-          lastStudied: 'Pendente'
-        }
-      ],
-      studyContents: [
-        {
-          id: 's1',
-          materia: 'Lei Maria da Penha',
-          assunto: 'Artigo 18-A - Tratamento Cruel ou Degradante',
-          subassunto: 'VUNESP • GCM Campinas 2027',
-          teoria: 'Artigo 18-A\nTratamento Cruel ou degradante e castigo físico',
-          resumo: '§2 não é permitido agredir menor de idade.',
-          bizu: 'a banca costuma trocar com o artigo 24 do ECA',
-          link: 'https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm'
-        },
-        {
-          id: 's2',
-          materia: 'Legislação Específica (Lei 13.022/14)',
-          assunto: 'Princípios Mínimos de Atuação das Guardas',
-          subassunto: 'Art. 3º do Estatuto Geral das Guardas Municipais',
-          teoria: 'Art. 3º São princípios mínimos de atuação das guardas municipais: I - proteção dos direitos humanos fundamentais; II - preservação da vida; III - patrulhamento preventivo; IV - compromisso com a evolução social da comunidade; e V - uso progressivo da força.',
-          resumo: 'A guarda atua preventivamente e respeitando os direitos humanos.',
-          bizu: 'Mnemônico "P-P-P-C-U": Proteção DH, Preservação da vida, Patrulhamento preventivo, Compromisso social, Uso progressivo da força.',
-          link: 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13022.htm'
-        },
-        {
-          id: 's3',
-          materia: 'Língua Portuguesa',
-          assunto: 'Conjunções e Sentido Lógico (VUNESP)',
-          subassunto: 'Conjunções Adversativas e Concessivas',
-          teoria: 'Adversativas (mas, porém, contudo, todavia, entretanto) indicam oposição com ênfase na segunda oração. Concessivas (embora, conquanto, ainda que, posto que) indicam oposição sem anular a ideia principal.',
-          resumo: 'Nunca troque "mas" por "embora" diretamente sem ajustar o modo verbal (Indicativo -> Subjuntivo).',
-          bizu: 'BIZU VUNESP: "POSTO QUE" = EMBORA (Concessão). Cai em 8 de cada 10 provas!',
-          link: ''
-        }
-      ],
-      verticalGuide: getGCMVerticalPreset(),
-      summaries: [
-        {
-          id: 'sum_init_1',
-          disciplina: 'Lei Maria da Penha',
-          createdAt: 'Hoje',
-          blocks: [
-            {
-              id: 'blk_init_1',
-              assunto: '',
-              letraTeoria: 'Artigo 18-A\nTratamento Cruel ou degradante e castigo físico',
-              observacoes: '§2 não é permitido agredir menor de idade.',
-              bizuPegadinha: 'a banca costuma trocar com o artigo 24 do ECA'
-            }
-          ]
-        }
-      ],
-      caveiraExercises: getInitialCaveiraPreset(),
-      questions: [
-        {
-          id: 'q1',
-          materia: 'Legislação Específica (Lei 13.022/14)',
-          assunto: 'Princípios Mínimos',
-          banca: 'VUNESP',
-          enunciado: 'De acordo com o Estatuto Geral das Guardas Municipais (Lei Federal nº 13.022/2014), assinale a alternativa que apresenta corretamente um dos princípios mínimos de atuação das guardas municipais.',
-          alternativas: [
-            'Policiamento ostensivo repressivo e investigação de infrações penais comuns.',
-            'Patrulhamento preventivo e uso progressivo da força.',
-            'Substituição das polícias militares no policiamento de fronteiras estaduais.',
-            'Uso irrestrito da força letal para contenção de distúrbios civis.'
-          ],
-          correta: 1,
-          comentario: 'Art. 3º da Lei 13.022/2014: São princípios mínimos o patrulhamento preventivo (inciso III) e o uso progressivo da força (inciso V).'
-        },
-        {
-          id: 'q2',
-          materia: 'Língua Portuguesa',
-          assunto: 'Conjunções (Semântica)',
-          banca: 'VUNESP',
-          enunciado: 'No trecho: "A viatura chegou rapidamente ao local da ocorrência, posto que o trânsito estivesse congestionado na avenida principal", a conjunção destacada ("posto que") estabelece relação de sentido de:',
-          alternativas: [
-            'Causa, podendo ser substituída por "já que".',
-            'Consequência, podendo ser substituída por "de modo que".',
-            'Concessão, podendo ser substituída por "embora".',
-            'Condição, podendo ser substituída por "caso".'
-          ],
-          correta: 2,
-          comentario: '"Posto que" seguido de verbo no subjuntivo ("estivesse") tem valor CONCESSIVO, equivalendo a "embora", "ainda que" ou "conquanto".'
-        },
-        {
-          id: 'q3',
-          materia: 'Direito Constitucional e Penal',
-          assunto: 'Segurança Pública (Art. 144 CF/88)',
-          banca: 'VUNESP',
-          enunciado: 'Nos termos expressos do § 8º do artigo 144 da Constituição Federal de 1988, os Municípios poderão constituir guardas municipais destinadas à:',
-          alternativas: [
-            'Apuração de infrações penais contra a ordem política e social.',
-            'Execução de atividades de defesa civil e prevenção de incêndios.',
-            'Proteção de seus bens, serviços e instalações, conforme dispuser a lei.',
-            'Polícia judiciária municipal e cumprimento de mandados judiciais federais.'
-          ],
-          correta: 2,
-          comentario: 'Texto literal do Art. 144, § 8º da CF/88: "Os Municípios poderão constituir guardas municipais destinadas à proteção de seus bens, serviços e instalações, conforme dispuser a lei."'
-        },
-        {
-          id: 'q4',
-          materia: 'Matemática e RLM',
-          assunto: 'Porcentagem',
-          banca: 'VUNESP',
-          enunciado: 'Um equipamento tático custava R$ 200,00. No mês passado sofreu um aumento de 10% e, neste mês, teve um desconto de 10% sobre o novo valor. O preço atual desse equipamento é de:',
-          alternativas: [
-            'R$ 200,00',
-            'R$ 198,00',
-            'R$ 196,00',
-            'R$ 202,00'
-          ],
-          correta: 1,
-          comentario: 'R$ 200 + 10% (R$ 20) = R$ 220,00. Desconto de 10% sobre R$ 220 = R$ 22,00. Preço final: 220 - 22 = R$ 198,00.'
-        },
-        {
-          id: 'q5',
-          materia: 'Legislação Específica (Lei 13.022/14)',
-          assunto: 'Requisitos para Investidura',
-          banca: 'VUNESP',
-          enunciado: 'Conforme o art. 10 da Lei nº 13.022/2014, são requisitos básicos para investidura em cargo público na guarda municipal, EXCETO:',
-          alternativas: [
-            'Nacionalidade brasileira.',
-            'Nível médio completo de escolaridade.',
-            'Idade mínima de 21 (vinte e um) anos.',
-            'Aptidão física, mental e psicológica.'
-          ],
-          correta: 2,
-          comentario: 'O art. 10, inciso IV da Lei 13.022/2014 exige idade mínima de 18 (dezoito) anos, e não 21 anos!'
-        }
-      ],
-      questionStats: {
-        totalAnswered: 12,
-        totalCorrect: 9,
-        bySubject: {
-          'Legislação Específica (Lei 13.022/14)': { answered: 4, correct: 3 },
-          'Língua Portuguesa': { answered: 3, correct: 2 },
-          'Direito Constitucional e Penal': { answered: 3, correct: 3 },
-          'Matemática e RLM': { answered: 2, correct: 1 }
-        }
-      },
-      errorBank: [
-        {
-          id: 'err1',
-          questionId: 'q5',
-          materia: 'Legislação Específica (Lei 13.022/14)',
-          assunto: 'Requisitos para Investidura (Art. 10)',
-          enunciado: 'Conforme o art. 10 da Lei nº 13.022/2014, são requisitos básicos para investidura na guarda municipal, EXCETO:',
-          chosenText: 'Nível médio completo de escolaridade.',
-          correctText: 'Idade mínima de 21 (vinte e um) anos (O correto na lei é 18 anos).',
-          comentario: 'O art. 10, inciso IV da Lei 13.022/2014 exige idade mínima de 18 anos.',
-          motivo: 'Esqueci a letra da lei',
-          errorCount: 2
-        }
-      ],
-      revisions: [
-        {
-          id: 'rev1',
-          materia: 'Legislação Específica (Lei 13.022/14)',
-          assunto: 'Princípios Mínimos (Art. 3º)',
-          stage: 'D+1',
-          dueDate: new Date().toISOString().split('T')[0],
-          status: 'Pendente'
-        },
-        {
-          id: 'rev2',
-          materia: 'Língua Portuguesa',
-          assunto: 'Conjunções Concessivas (Posto que)',
-          stage: 'D+3',
-          dueDate: new Date().toISOString().split('T')[0],
-          status: 'Pendente'
-        }
-      ],
-      flashcards: [
-        {
-          id: 'fc1',
-          materia: 'Lei Maria da Penha',
-          front: 'Artigo 18-A: Tratamento Cruel ou degradante e castigo físico — Qual a observação e pegadinha?',
-          back: '§2 não é permitido agredir menor de idade. | Pegadinha: a banca costuma trocar com o artigo 24 do ECA',
-          level: 'Médio'
-        },
-        {
-          id: 'fc2',
-          materia: 'Legislação Específica (Lei 13.022/14)',
-          front: 'Qual a idade mínima exigida pela Lei 13.022/2014 (Art. 10) para ingresso na Guarda Municipal?',
-          back: '18 (dezoito) anos completos! (Cuidado: a banca costuma trocar por 21 anos).',
-          level: 'Médio'
-        },
-        {
-          id: 'fc3',
-          materia: 'Língua Portuguesa',
-          front: 'Qual o valor semântico da conjunção "POSTO QUE" nas provas da VUNESP?',
-          back: 'Valor CONCESSIVO (equivale a "embora", "ainda que", "conquanto").',
-          level: 'Difícil'
-        }
-      ],
-      simuladoHistory: [
-        {
-          id: 'sim1',
-          date: '05/12/2026',
-          title: 'Mini-Simulado Diagnóstico GCM',
-          score: '4 / 5 (80%)',
-          timeUsed: '06m 42s'
-        }
-      ]
-    };
-
-    let appState = loadState();
-    let cloudConfig = loadCloudConfig();
-    let currentTabName = 'dashboard';
-    let currentQuestionSubtab = 'caveira';
-    let currentCaveiraIndex = 0;
-    let selectedCaveiraOption = null;
-    let currentQuestionIndex = 0;
-    let selectedOptionIndex = null;
-    let selectedConfidence = 'Acerto Seguro';
-    let currentStudyFilter = 'TODAS';
-    let currentFlashcardIndex = 0;
-    let isFlashcardFlipped = false;
-    let activeSummaryId = appState.summaries[0]?.id || null;
-    let isEditingEditalAnalysis = false;
-    let confirmResetStudyHoursStep = false;
-
-    let timerSeconds = 0;
-    let timerInterval = null;
-    let simuladoInterval = null;
-    let simuladoSecondsLeft = 300;
-    let simuladoAnswers = {};
-
-    // =========================================================
-    // SUPABASE CLOUD SYNC (TABLE: operacao_aprova_sync)
-    // =========================================================
-    function loadCloudConfig() {
-      try {
-        const raw = localStorage.getItem(CLOUD_CFG_KEY);
-        if (!raw) {
-          return {
-            url: DEFAULT_SUPABASE_URL,
-            anonKey: '',
-            profileId: DEFAULT_PROFILE_ID,
-            enabled: false
-          };
-        }
-        const parsed = JSON.parse(raw);
-        return {
-          url: (parsed.url || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, ''),
-          anonKey: (parsed.anonKey || '').trim(),
-          profileId: (parsed.profileId || DEFAULT_PROFILE_ID).trim(),
-          enabled: Boolean(parsed.enabled)
-        };
-      } catch (_) {
-        return {
-          url: DEFAULT_SUPABASE_URL,
-          anonKey: '',
-          profileId: DEFAULT_PROFILE_ID,
-          enabled: false
-        };
-      }
-    }
-
-    function persistCloudConfig() {
-      try {
-        localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudConfig));
-        updateCloudUI();
-      } catch (_) {}
-    }
-
-    function updateCloudUI() {
-      const configured = Boolean(cloudConfig.url && cloudConfig.anonKey && cloudConfig.profileId);
-      const statusEl = document.getElementById('sidebar-cloud-status');
-      const pillEl = document.getElementById('dash-cloud-pill');
-      const mobLabel = document.getElementById('mobile-cloud-label');
-      const mobDot = document.getElementById('mobile-cloud-dot');
-      const modalLine = document.getElementById('cloud-modal-status-line');
-
-      let shortLabel = 'Ligar Nuvem';
-      if (isCloudSyncing) {
-        shortLabel = 'Sincronizando';
-      } else if (configured && cloudConfig.enabled) {
-        shortLabel = 'Nuvem Ativa';
-      } else if (configured) {
-        shortLabel = 'Nuvem Pronta';
-      }
-
-      if (mobLabel) mobLabel.textContent = shortLabel;
-      if (mobDot) mobDot.classList.toggle('hidden', !(configured && cloudConfig.enabled));
-
-      if (statusEl) {
-        statusEl.innerHTML = isCloudSyncing
-          ? `<i class="fa-solid fa-rotate fa-spin text-gold-400"></i> Sincronizando...`
-          : configured && cloudConfig.enabled
-          ? `<i class="fa-solid fa-cloud-check text-emerald-400"></i> Nuvem Ativa ${lastSyncLabel ? `(${lastSyncLabel})` : ''}`
-          : `<i class="fa-solid fa-cloud text-slate-500"></i> ${shortLabel}`;
-      }
-
-      if (pillEl) {
-        pillEl.innerHTML = isCloudSyncing
-          ? `<i class="fa-solid fa-rotate fa-spin text-gold-400"></i> <span>Sincronizando...</span>`
-          : configured && cloudConfig.enabled
-          ? `<i class="fa-solid fa-cloud-check text-emerald-400"></i> <span>Nuvem Ativa ${lastSyncLabel ? `(${lastSyncLabel})` : ''}</span>`
-          : `<i class="fa-solid fa-cloud text-emerald-300"></i> <span>${shortLabel}</span>`;
-      }
-
-      if (modalLine) {
-        modalLine.textContent = configured
-          ? `Perfil: ${cloudConfig.profileId} • Auto-sync: ${cloudConfig.enabled ? 'ATIVADO' : 'DESATIVADO'}${lastSyncLabel ? ` • Último: ${lastSyncLabel}` : ''}`
-          : 'Status: Cole a chave pública anon/publishable para ativar a nuvem';
-      }
-    }
-
-    function openCloudModal() {
-      document.getElementById('cloud-url').value = cloudConfig.url || DEFAULT_SUPABASE_URL;
-      document.getElementById('cloud-anon-key').value = cloudConfig.anonKey || '';
-      document.getElementById('cloud-profile-id').value = cloudConfig.profileId || DEFAULT_PROFILE_ID;
-      document.getElementById('cloud-enabled').checked = Boolean(cloudConfig.enabled);
-      updateCloudUI();
-      document.getElementById('cloud-modal').classList.remove('hidden');
-    }
-
-    function closeCloudModal() {
-      document.getElementById('cloud-modal').classList.add('hidden');
-    }
-
-    async function saveCloudConfig(e) {
-      e.preventDefault();
-      cloudConfig = {
-        url: (document.getElementById('cloud-url').value || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, ''),
-        anonKey: document.getElementById('cloud-anon-key').value.trim(),
-        profileId: (document.getElementById('cloud-profile-id').value || DEFAULT_PROFILE_ID).trim(),
-        enabled: document.getElementById('cloud-enabled').checked
-      };
-      persistCloudConfig();
-
-      if (!cloudConfig.anonKey) {
-        showToast('Guardado! Cole a chave pública anon/publishable para sincronizar.', 'warning');
-        return;
-      }
-
-      const pulledNewer = await pullFromSupabase(false);
-      if (!pulledNewer) {
-        await pushToSupabase(true);
-      }
-      closeCloudModal();
-    }
-
-    function buildSupabaseHeaders() {
-      return {
-        'Content-Type': 'application/json',
-        'apikey': cloudConfig.anonKey,
-        'Authorization': `Bearer ${cloudConfig.anonKey}`,
-        'Prefer': 'resolution=merge-duplicates,return=representation'
-      };
-    }
-
-    async function pullFromSupabase(notifyIfSameOrEmpty = true) {
-      if (!cloudConfig.url || !cloudConfig.anonKey || !cloudConfig.profileId) {
-        if (notifyIfSameOrEmpty) showToast('Configure a chave pública do Supabase primeiro.', 'warning');
-        return false;
-      }
-
-      isCloudSyncing = true;
-      updateCloudUI();
-
-      try {
+        // Lê exatamente as colunas perfil_id, dados e atualizado_em da tabela operacao_aprova_sync
         const endpoint = `${cloudConfig.url}/rest/v1/${DEFAULT_SUPABASE_TABLE}?perfil_id=eq.${encodeURIComponent(cloudConfig.profileId)}&select=perfil_id,dados,atualizado_em`;
         const resp = await fetch(endpoint, {
           method: 'GET',
@@ -2110,23 +1351,33 @@
         });
 
         if (!resp.ok) {
-          throw new Error(`HTTP ${resp.status}`);
+          const errDetail = await resp.text().catch(() => '');
+          throw new Error(`HTTP ${resp.status}${errDetail ? `: ${errDetail}` : ''}`);
         }
 
         const rows = await resp.json();
-        if (!Array.isArray(rows) || rows.length === 0 || !rows[0].dados) {
+        if (!Array.isArray(rows) || rows.length === 0) {
           lastSyncLabel = 'Sem dados';
           if (notifyIfSameOrEmpty) showToast('Nenhum dado encontrado na nuvem ainda para este ID de Perfil.', 'warning');
           return false;
         }
 
         const remoteRow = rows[0];
-        const remoteDados = typeof remoteRow.dados === 'string' ? JSON.parse(remoteRow.dados) : remoteRow.dados;
-        const remoteTime = new Date(remoteDados.updatedAt || remoteRow.atualizado_em || 0).getTime();
+        // Suporta a coluna 'dados' (padrão atual) e mantém fallback para 'payload' se houver registro legado
+        const rawPayload = remoteRow.dados !== undefined && remoteRow.dados !== null ? remoteRow.dados : remoteRow.payload;
+        if (!rawPayload) {
+          lastSyncLabel = 'Sem dados';
+          if (notifyIfSameOrEmpty) showToast('Registro encontrado sem conteúdo em "dados".', 'warning');
+          return false;
+        }
+
+        const remoteDados = typeof rawPayload === 'string' ? JSON.parse(rawPayload) : rawPayload;
+        const remoteTime = new Date(remoteDados.updatedAt || remoteRow.atualizado_em || remoteRow.updated_at || 0).getTime();
         const localTime = new Date(appState.updatedAt || 0).getTime();
 
         if (remoteTime > localTime || notifyIfSameOrEmpty) {
           appState = normalizeLoadedState(remoteDados);
+          appState.updatedAt = remoteDados.updatedAt || remoteRow.atualizado_em || new Date().toISOString();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
           activeSummaryId = appState.summaries[0]?.id || null;
           lastSyncLabel = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
@@ -2145,7 +1396,58 @@
         console.error('Erro ao baixar do Supabase:', err);
         lastSyncLabel = 'Erro rede';
         if (notifyIfSameOrEmpty) {
-          showToast('Falha ao baixar da nuvem. Verifique URL, chave e tabela.', 'error');
+          showToast(`Falha ao baixar da nuvem (${err && err.message ? err.message.slice(0, 70) : 'verifique URL/chave/tabela'}).`, 'error');
+        }
+        return false;
+      } finally {
+        isCloudSyncing = false;
+        updateCloudUI();
+      }
+    }
+
+    async function pushToSupabase(notify = false) {
+      if (!cloudConfig.url || !cloudConfig.anonKey || !cloudConfig.profileId) {
+        if (notify) showToast('Configure a chave pública do Supabase primeiro.', 'warning');
+        return false;
+      }
+
+      isCloudSyncing = true;
+      updateCloudUI();
+
+      try {
+        // Envia com onConflict=perfil_id usando exatamente as colunas perfil_id, dados e atualizado_em
+        const endpoint = `${cloudConfig.url}/rest/v1/${DEFAULT_SUPABASE_TABLE}?on_conflict=perfil_id`;
+        const nowIso = new Date().toISOString();
+        appState.updatedAt = nowIso;
+
+        const payload = [{
+          perfil_id: cloudConfig.profileId,
+          dados: appState,
+          atualizado_em: nowIso
+        }];
+
+        const resp = await fetch(endpoint, {
+          method: 'POST',
+          headers: buildSupabaseHeaders(),
+          body: JSON.stringify(payload)
+        });
+
+        if (!resp.ok) {
+          const errDetail = await resp.text().catch(() => '');
+          throw new Error(`HTTP ${resp.status}${errDetail ? `: ${errDetail}` : ''}`);
+        }
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        lastSyncLabel = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        if (notify) {
+          showToast('Dados enviados para a nuvem Supabase!');
+        }
+        return true;
+      } catch (err) {
+        console.error('Erro ao enviar para o Supabase:', err);
+        lastSyncLabel = 'Erro envio';
+        if (notify) {
+          showToast(`Falha ao enviar para o Supabase (${err && err.message ? err.message.slice(0, 70) : 'verifique tabela/política'}).`, 'error');
         }
         return false;
       } finally {
