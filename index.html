@@ -138,8 +138,8 @@
       <div id="sidebar-exam-name" class="font-bold text-sm text-white truncate">GCM Campinas 2027</div>
       <div id="sidebar-banca-name" class="text-xs text-slate-400">Banca: VUNESP</div>
       <div class="mt-2.5 flex items-center justify-between text-[11px]">
-        <span id="sidebar-cloud-status" class="text-slate-400 flex items-center gap-1.5">
-          <i class="fa-solid fa-cloud text-slate-500"></i> Ligar Nuvem
+        <span id="sidebar-cloud-status" class="text-emerald-300 flex items-center gap-1.5">
+          <i class="fa-solid fa-cloud text-emerald-400"></i> Firestore Pronto
         </span>
         <button type="button" data-action="open-cloud" class="text-emerald-300 hover:underline font-extrabold">
           Sincronizar Nuvem
@@ -245,8 +245,8 @@
       </button>
       <button type="button" data-action="open-cloud" id="header-cloud-btn" aria-label="Nuvem" class="relative px-2.5 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-400/50 text-emerald-300 text-[11px] font-extrabold active:scale-95 transition flex items-center gap-1">
         <i class="fa-solid fa-cloud"></i>
-        <span id="mobile-cloud-label">Ligar Nuvem</span>
-        <span id="mobile-cloud-dot" class="hidden w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="mobile-cloud-label">Firestore</span>
+        <span id="mobile-cloud-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
       </button>
       <button type="button" data-action="open-settings" aria-label="Configurações" class="w-8 h-8 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 flex items-center justify-center text-slate-200 active:scale-95 transition">
         <i class="fa-solid fa-gear text-xs"></i>
@@ -275,7 +275,7 @@
                   <i class="fa-solid fa-calendar-check text-gold-400"></i> Escala 12×36
                 </span>
                 <button type="button" data-action="open-cloud" id="dash-cloud-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/25 text-xs font-extrabold transition">
-                  <i class="fa-solid fa-cloud"></i> <span>Ligar Nuvem</span>
+                  <i class="fa-solid fa-cloud"></i> <span>Firestore Pronto</span>
                 </button>
               </div>
               <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Disciplina, estratégia e aprovação.</h2>
@@ -1207,7 +1207,7 @@
 
         <div class="p-3 rounded-xl bg-navy-900 border border-emerald-500/30 flex items-center justify-between gap-2">
           <div class="text-xs text-slate-300">
-            <strong class="text-emerald-300">Sincronização PC / Celular:</strong> Supabase (<code class="text-white">operacao_aprova_sync</code>)
+            <strong class="text-emerald-300">Sincronização PC / Celular:</strong> Firebase Firestore (<code class="text-white">operacaooaprova</code>)
           </div>
           <button type="button" data-action="settings-to-cloud" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shrink-0">
             Sincronizar Nuvem
@@ -1236,35 +1236,61 @@
   </div>
 
   <!-- =========================================================
-       MODAL: SINCRONIZAÇÃO NA NUVEM (SUPABASE)
+       MODAL: SINCRONIZAÇÃO NA NUVEM (FIREBASE FIRESTORE)
   ========================================================= -->
   <div id="cloud-modal" class="hidden fixed inset-0 z-50 bg-navy-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-navy-850 rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-emerald-500/40 text-slate-100">
       <div class="sticky top-0 bg-navy-900 border-b border-navy-800 text-white px-5 py-4 flex items-center justify-between z-10">
         <h3 class="font-extrabold text-base flex items-center gap-2">
-          <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> Sincronização na Nuvem (Supabase)
+          <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> Sincronização na Nuvem (Firebase Firestore)
         </h3>
         <button type="button" data-action="close-cloud" class="w-8 h-8 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-300 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <form id="form-cloud-config" class="p-5 space-y-4">
+      <form id="form-cloud-config" class="p-5 space-y-3.5 text-xs">
         <div class="p-3.5 rounded-xl bg-navy-900 border border-navy-800 text-xs text-slate-300 space-y-1">
-          <div class="font-extrabold text-gold-400">Tabela: <code class="text-white">public.operacao_aprova_sync</code></div>
-          <div>Colunas: <code class="text-white">perfil_id</code>, <code class="text-white">dados</code> e <code class="text-white">atualizado_em</code>. Use o mesmo <strong>ID de Perfil</strong> no celular e no computador.</div>
-          <div id="cloud-modal-status-line" class="text-[11px] font-bold text-emerald-300 pt-1">Status: Aguardando configuração da chave pública</div>
+          <div class="font-extrabold text-gold-400">Projeto: <code class="text-white">operacaooaprova</code> • Coleção: <code class="text-white">operacao_aprova_perfis</code></div>
+          <div>Use o mesmo <strong>ID de Perfil</strong> no celular e no computador e toque em <strong>Enviar para a Nuvem</strong> ou <strong>Baixar da Nuvem</strong>.</div>
+          <div id="cloud-modal-status-line" class="text-[11px] font-bold text-emerald-300 pt-1">Status: Firestore configurado</div>
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">URL do Projeto (Supabase)</label>
-          <input id="cloud-url" type="url" required value="https://xachtinasfekiqbajgv.supabase.co" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-mono focus:border-emerald-400 focus:outline-none" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Project ID</label>
+            <input id="cloud-project-id" type="text" required value="operacaooaprova" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-mono focus:border-emerald-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">API Key</label>
+            <input id="cloud-api-key" type="text" required autocomplete="off" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-mono focus:border-emerald-400 focus:outline-none" />
+          </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">Chave Pública (`anon` / publishable key)</label>
-          <input id="cloud-anon-key" type="password" autocomplete="off" placeholder="Cole aqui a chave pública anon/publishable do Supabase" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-mono focus:border-emerald-400 focus:outline-none" />
-          <p class="text-[10px] text-slate-400 mt-1">Use apenas a chave pública (`anon` / `publishable`). Nunca use `service_role` no navegador.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Auth Domain</label>
+            <input id="cloud-auth-domain" type="text" value="operacaooaprova.firebaseapp.com" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-mono focus:border-emerald-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Storage Bucket</label>
+            <input id="cloud-storage-bucket" type="text" value="operacaooaprova.firebasestorage.app" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-mono focus:border-emerald-400 focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Messaging Sender ID</label>
+            <input id="cloud-sender-id" type="text" value="903056745450" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-mono focus:border-emerald-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">App ID</label>
+            <input id="cloud-app-id" type="text" value="1:903056745450:web:e39f7c3373b7651f13889" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-mono focus:border-emerald-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Measurement ID</label>
+            <input id="cloud-measurement-id" type="text" value="G-WKG4B1HNKP" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-mono focus:border-emerald-400 focus:outline-none" />
+          </div>
         </div>
 
         <div>
@@ -1277,7 +1303,7 @@
             <div class="text-xs font-bold text-white">Sincronização Automática</div>
             <div class="text-[11px] text-slate-400">Baixa ao abrir se houver versão mais nova e envia alterações automaticamente.</div>
           </div>
-          <input id="cloud-enabled" type="checkbox" class="w-5 h-5 accent-emerald-500 rounded" />
+          <input id="cloud-enabled" type="checkbox" checked class="w-5 h-5 accent-emerald-500 rounded" />
         </label>
 
         <div class="grid grid-cols-2 gap-2.5 pt-1">
@@ -1302,14 +1328,25 @@
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT: CORE ENGINE, PDF PARSER, BIZURADA, CAVEIRA & SUPABASE
+       JAVASCRIPT: CORE ENGINE, PDF PARSER, BIZURADA, CAVEIRA & FIRESTORE
   ========================================================= -->
   <script>
-    const STORAGE_KEY = 'operacao_aprova_gcm_campinas_v11_data';
-    const CLOUD_CFG_KEY = 'operacao_aprova_supabase_cfg_v3';
-    const DEFAULT_SUPABASE_URL = 'https://xachtinasfekiqbajgv.supabase.co';
-    const DEFAULT_SUPABASE_TABLE = 'operacao_aprova_sync';
+    const STORAGE_KEY = 'operacao_aprova_gcm_campinas_v12_data';
+    const CLOUD_CFG_KEY = 'operacao_aprova_firebase_cfg_v1';
+    const FIRESTORE_COLLECTION = 'operacao_aprova_perfis';
     const DEFAULT_PROFILE_ID = 'tz-eletrica-gcm-campinas';
+
+    const DEFAULT_FIREBASE_WEB_CONFIG = {
+      apiKey: 'AIzaSyBnFcI7-7nDMLbUAuW5fnLSQCzxSjC8d8M',
+      authDomain: 'operacaooaprova.firebaseapp.com',
+      projectId: 'operacaooaprova',
+      storageBucket: 'operacaooaprova.firebasestorage.app',
+      messagingSenderId: '903056745450',
+      appId: '1:903056745450:web:e39f7c3373b7651f13889',
+      measurementId: 'G-WKG4B1HNKP',
+      profileId: DEFAULT_PROFILE_ID,
+      enabled: true
+    };
 
     const PDFJS_CDN_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
     const PDFJS_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -1797,15 +1834,10 @@
     }
 
     // =========================================================
-    // SUPABASE CLOUD SYNC (COLUNAS: perfil_id, dados, atualizado_em)
+    // FIREBASE CLOUD FIRESTORE SYNC (SDK V11 + REST FALLBACK)
     // =========================================================
     function getDefaultCloudConfig() {
-      return {
-        url: DEFAULT_SUPABASE_URL,
-        anonKey: '',
-        profileId: DEFAULT_PROFILE_ID,
-        enabled: false
-      };
+      return { ...DEFAULT_FIREBASE_WEB_CONFIG };
     }
 
     function loadCloudConfig() {
@@ -1816,10 +1848,15 @@
         return {
           ...getDefaultCloudConfig(),
           ...(parsed || {}),
-          url: (parsed && parsed.url ? String(parsed.url).trim() : DEFAULT_SUPABASE_URL).replace(/\/+$/, ''),
-          anonKey: parsed && parsed.anonKey ? String(parsed.anonKey).trim() : '',
-          profileId: parsed && parsed.profileId ? String(parsed.profileId).trim() : DEFAULT_PROFILE_ID,
-          enabled: Boolean(parsed && parsed.enabled)
+          apiKey: (parsed && parsed.apiKey ? String(parsed.apiKey).trim() : DEFAULT_FIREBASE_WEB_CONFIG.apiKey),
+          authDomain: (parsed && parsed.authDomain ? String(parsed.authDomain).trim() : DEFAULT_FIREBASE_WEB_CONFIG.authDomain),
+          projectId: (parsed && parsed.projectId ? String(parsed.projectId).trim() : DEFAULT_FIREBASE_WEB_CONFIG.projectId),
+          storageBucket: (parsed && parsed.storageBucket ? String(parsed.storageBucket).trim() : DEFAULT_FIREBASE_WEB_CONFIG.storageBucket),
+          messagingSenderId: (parsed && parsed.messagingSenderId ? String(parsed.messagingSenderId).trim() : DEFAULT_FIREBASE_WEB_CONFIG.messagingSenderId),
+          appId: (parsed && parsed.appId ? String(parsed.appId).trim() : DEFAULT_FIREBASE_WEB_CONFIG.appId),
+          measurementId: (parsed && parsed.measurementId ? String(parsed.measurementId).trim() : DEFAULT_FIREBASE_WEB_CONFIG.measurementId),
+          profileId: (parsed && parsed.profileId ? String(parsed.profileId).trim() : DEFAULT_PROFILE_ID),
+          enabled: parsed && typeof parsed.enabled === 'boolean' ? parsed.enabled : true
         };
       } catch (_) {
         return getDefaultCloudConfig();
@@ -1829,49 +1866,58 @@
     function saveCloudConfig(e) {
       e.preventDefault();
       try {
-        const urlVal = (document.getElementById('cloud-url').value || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, '');
-        const keyVal = (document.getElementById('cloud-anon-key').value || '').trim();
+        const projectIdVal = (document.getElementById('cloud-project-id').value || '').trim();
+        const apiKeyVal = (document.getElementById('cloud-api-key').value || '').trim();
+        const authDomainVal = (document.getElementById('cloud-auth-domain').value || `${projectIdVal}.firebaseapp.com`).trim();
+        const storageBucketVal = (document.getElementById('cloud-storage-bucket').value || `${projectIdVal}.firebasestorage.app`).trim();
+        const senderIdVal = (document.getElementById('cloud-sender-id').value || '').trim();
+        const appIdVal = (document.getElementById('cloud-app-id').value || '').trim();
+        const measurementIdVal = (document.getElementById('cloud-measurement-id').value || '').trim();
         const profVal = (document.getElementById('cloud-profile-id').value || DEFAULT_PROFILE_ID).trim();
         const enabledVal = Boolean(document.getElementById('cloud-enabled').checked);
 
-        if (!profVal) {
-          showToast('Informe um ID de Perfil para sincronizar.', 'warning');
+        if (!projectIdVal || !apiKeyVal || !profVal) {
+          showToast('Preencha Project ID, API Key e ID de Perfil.', 'warning');
           return;
         }
 
         cloudConfig = {
-          url: urlVal,
-          anonKey: keyVal,
+          apiKey: apiKeyVal,
+          authDomain: authDomainVal,
+          projectId: projectIdVal,
+          storageBucket: storageBucketVal,
+          messagingSenderId: senderIdVal,
+          appId: appIdVal,
+          measurementId: measurementIdVal,
           profileId: profVal,
-          enabled: enabledVal && Boolean(keyVal)
+          enabled: enabledVal
         };
 
         localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudConfig));
         updateCloudUI();
-
-        if (!cloudConfig.anonKey) {
-          showToast('Configuração salva. Cole a chave pública anon do Supabase para sincronizar.', 'warning');
-          return;
-        }
-
         closeCloudModal();
-        pushToSupabase(true);
+        pushToFirestore(true);
       } catch (err) {
-        console.error('Erro ao salvar config da nuvem:', err);
-        showToast('Erro ao salvar configuração da nuvem.', 'error');
+        console.error('Erro ao salvar config Firestore:', err);
+        showToast('Erro ao salvar configuração do Firestore.', 'error');
       }
     }
 
     function openCloudModal() {
       try {
-        document.getElementById('cloud-url').value = cloudConfig.url || DEFAULT_SUPABASE_URL;
-        document.getElementById('cloud-anon-key').value = cloudConfig.anonKey || '';
+        document.getElementById('cloud-project-id').value = cloudConfig.projectId || DEFAULT_FIREBASE_WEB_CONFIG.projectId;
+        document.getElementById('cloud-api-key').value = cloudConfig.apiKey || DEFAULT_FIREBASE_WEB_CONFIG.apiKey;
+        document.getElementById('cloud-auth-domain').value = cloudConfig.authDomain || DEFAULT_FIREBASE_WEB_CONFIG.authDomain;
+        document.getElementById('cloud-storage-bucket').value = cloudConfig.storageBucket || DEFAULT_FIREBASE_WEB_CONFIG.storageBucket;
+        document.getElementById('cloud-sender-id').value = cloudConfig.messagingSenderId || DEFAULT_FIREBASE_WEB_CONFIG.messagingSenderId;
+        document.getElementById('cloud-app-id').value = cloudConfig.appId || DEFAULT_FIREBASE_WEB_CONFIG.appId;
+        document.getElementById('cloud-measurement-id').value = cloudConfig.measurementId || DEFAULT_FIREBASE_WEB_CONFIG.measurementId;
         document.getElementById('cloud-profile-id').value = cloudConfig.profileId || DEFAULT_PROFILE_ID;
         document.getElementById('cloud-enabled').checked = Boolean(cloudConfig.enabled);
         updateCloudUI();
         document.getElementById('cloud-modal').classList.remove('hidden');
       } catch (err) {
-        console.error('Erro ao abrir modal da nuvem:', err);
+        console.error('Erro ao abrir modal Firestore:', err);
       }
     }
 
@@ -1881,55 +1927,105 @@
 
     function updateCloudUI() {
       try {
-        const hasKey = Boolean(cloudConfig && cloudConfig.anonKey && cloudConfig.profileId);
+        const hasCreds = Boolean(cloudConfig && cloudConfig.projectId && cloudConfig.apiKey && cloudConfig.profileId);
         const sidebarEl = document.getElementById('sidebar-cloud-status');
         const mobileLabel = document.getElementById('mobile-cloud-label');
         const mobileDot = document.getElementById('mobile-cloud-dot');
         const dashPill = document.getElementById('dash-cloud-pill');
         const modalStatus = document.getElementById('cloud-modal-status-line');
 
-        let statusText = 'Ligar Nuvem';
+        let statusText = 'Firestore Pronto';
         if (isCloudSyncing) {
           statusText = 'Sincronizando...';
-        } else if (hasKey && cloudConfig.enabled) {
-          statusText = lastSyncLabel ? `Nuvem Ativa (${lastSyncLabel})` : 'Nuvem Ativa';
-        } else if (hasKey) {
-          statusText = 'Nuvem Pronta';
+        } else if (hasCreds && lastSyncLabel) {
+          statusText = `Firestore (${lastSyncLabel})`;
+        } else if (hasCreds) {
+          statusText = `Firestore (${cloudConfig.projectId})`;
+        } else {
+          statusText = 'Ligar Nuvem';
         }
 
         if (sidebarEl) {
-          sidebarEl.innerHTML = `<i class="fa-solid fa-cloud ${hasKey ? 'text-emerald-400' : 'text-slate-500'}"></i> ${escapeHtml(statusText)}`;
+          sidebarEl.innerHTML = `<i class="fa-solid fa-cloud ${hasCreds ? 'text-emerald-400' : 'text-slate-500'}"></i> ${escapeHtml(statusText)}`;
         }
         if (mobileLabel) {
-          mobileLabel.textContent = hasKey ? (lastSyncLabel ? `Nuvem (${lastSyncLabel})` : 'Nuvem Ativa') : 'Ligar Nuvem';
+          mobileLabel.textContent = hasCreds ? (lastSyncLabel ? `Nuvem (${lastSyncLabel})` : 'Firestore') : 'Ligar Nuvem';
         }
         if (mobileDot) {
-          mobileDot.classList.toggle('hidden', !hasKey);
+          mobileDot.classList.toggle('hidden', !hasCreds);
         }
         if (dashPill) {
           dashPill.innerHTML = `<i class="fa-solid fa-cloud"></i> <span>${escapeHtml(statusText)}</span>`;
         }
         if (modalStatus) {
-          modalStatus.textContent = hasKey
+          modalStatus.textContent = hasCreds
             ? `Status: ${statusText} • Perfil: ${cloudConfig.profileId}`
-            : 'Status: Aguardando configuração da chave pública';
+            : 'Status: Preencha Project ID, API Key e Perfil ID';
         }
       } catch (_) {}
     }
 
-    function buildSupabaseHeaders() {
-      return {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'apikey': cloudConfig.anonKey,
-        'Authorization': `Bearer ${cloudConfig.anonKey}`,
-        'Prefer': 'resolution=merge-duplicates,return=representation'
-      };
+    async function loadFirestoreModule() {
+      try {
+        const mod = await import('https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js');
+        const appMod = await import('https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js');
+        const firebaseConfig = {
+          apiKey: cloudConfig.apiKey,
+          authDomain: cloudConfig.authDomain,
+          projectId: cloudConfig.projectId,
+          storageBucket: cloudConfig.storageBucket,
+          messagingSenderId: cloudConfig.messagingSenderId,
+          appId: cloudConfig.appId,
+          measurementId: cloudConfig.measurementId
+        };
+        const appInstance = appMod.getApps().length > 0
+          ? appMod.getApps()[0]
+          : appMod.initializeApp(firebaseConfig);
+        const dbInstance = mod.getFirestore(appInstance);
+        return { db: dbInstance, doc: mod.doc, getDoc: mod.getDoc, setDoc: mod.setDoc };
+      } catch (err) {
+        return null;
+      }
     }
 
-    async function pullFromSupabase(notifyIfSameOrEmpty = false) {
-      if (!cloudConfig.url || !cloudConfig.anonKey || !cloudConfig.profileId) {
-        if (notifyIfSameOrEmpty) showToast('Configure a chave pública do Supabase primeiro.', 'warning');
+    async function firestoreRestGetDoc(projectId, apiKey, profileId) {
+      const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/${FIRESTORE_COLLECTION}/${encodeURIComponent(profileId)}?key=${encodeURIComponent(apiKey)}`;
+      const resp = await fetch(url, { method: 'GET' });
+      if (resp.status === 404) return null;
+      if (!resp.ok) {
+        const txt = await resp.text().catch(() => '');
+        throw new Error(`Firestore HTTP ${resp.status}${txt ? `: ${txt.slice(0, 100)}` : ''}`);
+      }
+      const docJson = await resp.json();
+      const jsonStr = docJson?.fields?.dadosJson?.stringValue;
+      if (!jsonStr) return null;
+      return JSON.parse(jsonStr);
+    }
+
+    async function firestoreRestSetDoc(projectId, apiKey, profileId, stateObj) {
+      const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/${FIRESTORE_COLLECTION}/${encodeURIComponent(profileId)}?key=${encodeURIComponent(apiKey)}`;
+      const body = {
+        fields: {
+          perfilId: { stringValue: profileId },
+          atualizadoEm: { stringValue: stateObj.updatedAt },
+          dadosJson: { stringValue: JSON.stringify(stateObj) }
+        }
+      };
+      const resp = await fetch(url, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (!resp.ok) {
+        const txt = await resp.text().catch(() => '');
+        throw new Error(`Firestore HTTP ${resp.status}${txt ? `: ${txt.slice(0, 100)}` : ''}`);
+      }
+      return true;
+    }
+
+    async function pullFromFirestore(notifyIfSameOrEmpty = false) {
+      if (!cloudConfig.projectId || !cloudConfig.apiKey || !cloudConfig.profileId) {
+        if (notifyIfSameOrEmpty) showToast('Configure Project ID, API Key e ID de Perfil primeiro.', 'warning');
         return false;
       }
 
@@ -1937,47 +2033,43 @@
       updateCloudUI();
 
       try {
-        const endpoint = `${cloudConfig.url}/rest/v1/${DEFAULT_SUPABASE_TABLE}?perfil_id=eq.${encodeURIComponent(cloudConfig.profileId)}&select=perfil_id,dados,atualizado_em`;
-        const resp = await fetch(endpoint, {
-          method: 'GET',
-          headers: buildSupabaseHeaders()
-        });
-
-        if (!resp.ok) {
-          const errDetail = await resp.text().catch(() => '');
-          throw new Error(`HTTP ${resp.status}${errDetail ? `: ${errDetail}` : ''}`);
+        let remoteDados = null;
+        const sdk = await loadFirestoreModule();
+        if (sdk) {
+          const ref = sdk.doc(sdk.db, FIRESTORE_COLLECTION, cloudConfig.profileId);
+          const snap = await sdk.getDoc(ref);
+          if (snap.exists()) {
+            const data = snap.data();
+            if (data && typeof data.dadosJson === 'string') {
+              remoteDados = JSON.parse(data.dadosJson);
+            } else if (data && data.dados) {
+              remoteDados = data.dados;
+            }
+          }
+        } else {
+          remoteDados = await firestoreRestGetDoc(cloudConfig.projectId, cloudConfig.apiKey, cloudConfig.profileId);
         }
 
-        const rows = await resp.json();
-        if (!Array.isArray(rows) || rows.length === 0) {
+        if (!remoteDados) {
           lastSyncLabel = 'Sem dados';
-          if (notifyIfSameOrEmpty) showToast('Nenhum dado encontrado na nuvem ainda para este ID de Perfil.', 'warning');
+          if (notifyIfSameOrEmpty) showToast('Nenhum registro encontrado no Firestore para este Perfil.', 'warning');
           return false;
         }
 
-        const remoteRow = rows[0];
-        const rawPayload = remoteRow.dados !== undefined && remoteRow.dados !== null ? remoteRow.dados : remoteRow.payload;
-        if (!rawPayload) {
-          lastSyncLabel = 'Sem dados';
-          if (notifyIfSameOrEmpty) showToast('Registro encontrado sem conteúdo em "dados".', 'warning');
-          return false;
-        }
-
-        const remoteDados = typeof rawPayload === 'string' ? JSON.parse(rawPayload) : rawPayload;
-        const remoteTime = new Date(remoteDados.updatedAt || remoteRow.atualizado_em || remoteRow.updated_at || 0).getTime();
+        const remoteTime = new Date(remoteDados.updatedAt || 0).getTime();
         const localTime = new Date(appState.updatedAt || 0).getTime();
 
         if (remoteTime > localTime || notifyIfSameOrEmpty) {
           appState = normalizeLoadedState(remoteDados);
-          appState.updatedAt = remoteDados.updatedAt || remoteRow.atualizado_em || new Date().toISOString();
+          appState.updatedAt = remoteDados.updatedAt || new Date().toISOString();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
           activeSummaryId = appState.summaries[0]?.id || null;
           lastSyncLabel = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
           refreshActiveView();
           if (notifyIfSameOrEmpty) {
-            showToast('Dados baixados da nuvem Supabase!');
+            showToast('Dados baixados do Firebase Firestore!');
           } else if (remoteTime > localTime) {
-            showToast('Versão mais recente baixada da nuvem Supabase!');
+            showToast('Versão mais recente baixada do Firestore!');
           }
           return remoteTime > localTime;
         }
@@ -1985,10 +2077,10 @@
         lastSyncLabel = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
         return false;
       } catch (err) {
-        console.error('Erro ao baixar do Supabase:', err);
+        console.error('Erro ao baixar do Firestore:', err);
         lastSyncLabel = 'Erro rede';
         if (notifyIfSameOrEmpty) {
-          showToast(`Falha ao baixar da nuvem (${err && err.message ? err.message.slice(0, 75) : 'verifique URL/chave/tabela'}).`, 'error');
+          showToast(`Falha ao baixar do Firestore (${err && err.message ? err.message.slice(0, 75) : 'verifique regras/credenciais'}).`, 'error');
         }
         return false;
       } finally {
@@ -1997,9 +2089,9 @@
       }
     }
 
-    async function pushToSupabase(notify = false) {
-      if (!cloudConfig.url || !cloudConfig.anonKey || !cloudConfig.profileId) {
-        if (notify) showToast('Configure a chave pública do Supabase primeiro.', 'warning');
+    async function pushToFirestore(notify = false) {
+      if (!cloudConfig.projectId || !cloudConfig.apiKey || !cloudConfig.profileId) {
+        if (notify) showToast('Configure Project ID, API Key e ID de Perfil primeiro.', 'warning');
         return false;
       }
 
@@ -2007,38 +2099,32 @@
       updateCloudUI();
 
       try {
-        const endpoint = `${cloudConfig.url}/rest/v1/${DEFAULT_SUPABASE_TABLE}?on_conflict=perfil_id`;
         const nowIso = new Date().toISOString();
         appState.updatedAt = nowIso;
 
-        const payload = [{
-          perfil_id: cloudConfig.profileId,
-          dados: appState,
-          atualizado_em: nowIso
-        }];
-
-        const resp = await fetch(endpoint, {
-          method: 'POST',
-          headers: buildSupabaseHeaders(),
-          body: JSON.stringify(payload)
-        });
-
-        if (!resp.ok) {
-          const errDetail = await resp.text().catch(() => '');
-          throw new Error(`HTTP ${resp.status}${errDetail ? `: ${errDetail}` : ''}`);
+        const sdk = await loadFirestoreModule();
+        if (sdk) {
+          const ref = sdk.doc(sdk.db, FIRESTORE_COLLECTION, cloudConfig.profileId);
+          await sdk.setDoc(ref, {
+            perfilId: cloudConfig.profileId,
+            atualizadoEm: nowIso,
+            dadosJson: JSON.stringify(appState)
+          });
+        } else {
+          await firestoreRestSetDoc(cloudConfig.projectId, cloudConfig.apiKey, cloudConfig.profileId, appState);
         }
 
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
         lastSyncLabel = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
         if (notify) {
-          showToast('Dados enviados para a nuvem Supabase!');
+          showToast('Dados enviados para o Firebase Firestore!');
         }
         return true;
       } catch (err) {
-        console.error('Erro ao enviar para o Supabase:', err);
+        console.error('Erro ao enviar para o Firestore:', err);
         lastSyncLabel = 'Erro envio';
         if (notify) {
-          showToast(`Falha ao enviar para o Supabase (${err && err.message ? err.message.slice(0, 75) : 'verifique tabela/política'}).`, 'error');
+          showToast(`Falha ao enviar para o Firestore (${err && err.message ? err.message.slice(0, 75) : 'verifique regras do Firestore'}).`, 'error');
         }
         return false;
       } finally {
@@ -2048,11 +2134,11 @@
     }
 
     function scheduleCloudPush() {
-      if (!cloudConfig.enabled || !cloudConfig.anonKey || !cloudConfig.profileId) return;
+      if (!cloudConfig.enabled || !cloudConfig.projectId || !cloudConfig.apiKey || !cloudConfig.profileId) return;
       if (cloudPushTimer) clearTimeout(cloudPushTimer);
       cloudPushTimer = setTimeout(() => {
-        pushToSupabase(false);
-      }, 900);
+        pushToFirestore(false);
+      }, 950);
     }
 
     // =========================================================
@@ -2396,7 +2482,7 @@
     function saveTimerSession() {
       const minutesToAdd = Math.max(1, Math.round(timerSeconds / 60));
       if (timerSeconds < 5) {
-        showToast('Deixe o cronómetro rodar alguns segundos ou use Concluir Missão.', 'warning');
+        showToast('Deixe o cronômetro rodar alguns segundos ou use Concluir Missão.', 'warning');
         return;
       }
       const activeDisciplina = (appState.cycle && appState.cycle[0] && appState.cycle[0].materia) || 'LEGISLAÇÃO ESPECÍFICA (LEI 13.022/14)';
@@ -3802,54 +3888,54 @@
       const pct = totalTopics > 0 ? Math.round((completedOrDominated / totalTopics) * 100) : 0;
 
       sheet.innerHTML = `
-        <div class="border-b-2 border-gold-500 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="border-b border-navy-800 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span class="text-[11px] font-black uppercase tracking-widest text-gold-400">Conteúdo Programático Verticalizado</span>
-            <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight mt-0.5">${escapeHtml(appState.verticalGuide.title)}</h3>
-            <p class="text-xs font-semibold text-slate-400 mt-1">${escapeHtml(appState.verticalGuide.banca)} • ${escapeHtml(appState.verticalGuide.date)}</p>
+            <h3 class="text-xl sm:text-2xl font-black text-white mt-0.5">${escapeHtml(appState.verticalGuide.title)}</h3>
+            <p class="text-xs font-bold text-slate-400 mt-1">${escapeHtml(appState.verticalGuide.banca)} • ${escapeHtml(appState.verticalGuide.date)}</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 no-print">
-            <button type="button" data-action="import-syllabus-cycle" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-xs shadow transition flex items-center gap-1.5">
-              <i class="fa-solid fa-rotate"></i> Levar Conteúdo para o Ciclo de Estudos
+            <button type="button" data-action="import-syllabus-cycle" data-mode="append" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition">
+              <i class="fa-solid fa-rotate mr-1"></i> Levar Conteúdo para o Ciclo
             </button>
-            <div class="bg-navy-900 border border-navy-700 px-3.5 py-2 rounded-xl text-left">
-              <div class="text-[10px] font-bold uppercase text-slate-400">Avanço</div>
-              <div class="text-lg font-black text-gold-400 leading-tight">${pct}%</div>
+            <div class="bg-navy-900 border border-navy-700 px-3.5 py-2 rounded-xl text-right">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Avanço Programático</div>
+              <div class="text-lg font-black text-gold-400">${pct}% <span class="text-xs text-slate-400">(${completedOrDominated}/${totalTopics})</span></div>
             </div>
           </div>
         </div>
 
-        <div class="space-y-5">
-          ${subjects.length === 0 ? `<div class="p-8 text-center text-sm text-slate-400">Nenhuma disciplina cadastrada no edital verticalizado.</div>` : ''}
+        <div class="space-y-6">
           ${subjects.map(subj => `
-            <div class="border border-navy-700/80 rounded-2xl overflow-hidden bg-navy-900/60">
-              <div class="bg-navy-900 text-white px-4 py-3 flex items-center justify-between gap-2 border-b border-navy-800">
-                <span class="font-black text-xs sm:text-sm tracking-wide uppercase text-gold-400">${escapeHtml(subj.name)}</span>
-                <button type="button" data-action="delete-v-subject" data-id="${escapeHtml(subj.id)}" class="no-print text-slate-400 hover:text-rose-400 text-xs px-2 py-1 rounded transition" title="Excluir disciplina">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2 bg-navy-900 border border-navy-800 text-white px-4 py-2.5 rounded-xl">
+                <h4 class="text-xs sm:text-sm font-black uppercase tracking-wider text-gold-400">${escapeHtml(subj.name)}</h4>
+                <button type="button" data-action="delete-v-subject" data-id="${escapeHtml(subj.id)}" class="no-print text-xs text-slate-400 hover:text-rose-400 transition" title="Remover disciplina">
                   <i class="fa-solid fa-trash"></i>
                 </button>
               </div>
-              <div class="divide-y divide-navy-800">
-                ${(subj.topics || []).length === 0 ? `<div class="p-4 text-xs text-slate-400">Nenhum tópico nesta disciplina.</div>` : ''}
+
+              <div class="space-y-2">
                 ${(subj.topics || []).map(tp => {
                   const meta = VERTICAL_STATUS_META[tp.status] || VERTICAL_STATUS_META[0];
                   return `
-                    <div class="p-3.5 sm:px-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 hover:bg-navy-900/90 transition">
-                      <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-100 font-medium leading-snug">
+                    <div class="p-3 sm:p-3.5 rounded-xl bg-navy-900/80 border border-navy-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                      <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-100 leading-snug">
                         <span class="w-2.5 h-2.5 rounded-full ${meta.dotClass} mt-1.5 shrink-0"></span>
                         <span>${escapeHtml(tp.text)}</span>
                       </div>
+
                       <div class="flex flex-wrap items-center gap-1.5 shrink-0 no-print">
                         ${VERTICAL_STATUS_META.map(st => {
                           const active = tp.status === st.code;
                           return `
-                            <button type="button" data-action="set-v-status" data-subject-id="${escapeHtml(subj.id)}" data-topic-id="${escapeHtml(tp.id)}" data-status="${st.code}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${active ? st.badgeClass + ' ring-1 ring-white/25' : 'bg-navy-950 text-slate-400 border-navy-800 hover:text-white'}">
-                              ${st.label}
+                            <button type="button" data-action="set-v-status" data-subj="${escapeHtml(subj.id)}" data-topic="${escapeHtml(tp.id)}" data-code="${st.code}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${active ? st.badgeClass + ' ring-1 ring-white/25' : 'bg-navy-950 text-slate-400 border-navy-800 hover:text-white'}">
+                              ${escapeHtml(st.label)}
                             </button>
                           `;
                         }).join('')}
-                        <button type="button" data-action="delete-v-topic" data-subject-id="${escapeHtml(subj.id)}" data-topic-id="${escapeHtml(tp.id)}" class="p-1.5 text-slate-500 hover:text-rose-400 text-xs" title="Remover tópico">
-                          <i class="fa-solid fa-xmark"></i>
+                        <button type="button" data-action="delete-v-topic" data-subj="${escapeHtml(subj.id)}" data-topic="${escapeHtml(tp.id)}" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 transition" title="Excluir tópico">
+                          <i class="fa-solid fa-xmark text-xs"></i>
                         </button>
                       </div>
                     </div>
@@ -3865,327 +3951,341 @@
     // =========================================================
     // 6. CRIADOR DE RESUMOS (REVISÃO BIZURADA)
     // =========================================================
-    function clearSummaryForm() {
-      document.getElementById('sum-disciplina').value = '';
-      document.getElementById('sum-assunto').value = '';
-      document.getElementById('sum-letra-teoria').value = '';
-      document.getElementById('sum-observacoes').value = '';
-      document.getElementById('sum-bizu-pegadinha').value = '';
-      updateDisciplineMergeBanner();
+    function buildSummaryBlockFromInputs() {
+      const disciplina = (document.getElementById('sum-disciplina').value || '').trim();
+      const assunto = (document.getElementById('sum-assunto').value || '').trim();
+      const letraTeoria = (document.getElementById('sum-letra-teoria').value || '').trim();
+      const observacoes = (document.getElementById('sum-observacoes').value || '').trim();
+      const bizuPegadinha = (document.getElementById('sum-bizu-pegadinha').value || '').trim();
+
+      if (!disciplina) {
+        showToast('Preencha o campo 1. Disciplina.', 'warning');
+        return null;
+      }
+      if (!letraTeoria && !observacoes && !bizuPegadinha && !assunto) {
+        showToast('Preencha ao menos Assunto, Letra da Lei/Teoria, Observações ou Bizu/Pegadinha.', 'warning');
+        return null;
+      }
+
+      return {
+        disciplina,
+        block: {
+          id: 'blk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          assunto,
+          letraTeoria,
+          observacoes,
+          bizuPegadinha
+        }
+      };
     }
 
     function findExistingSummaryByDiscipline(disciplina) {
       const targetKey = normalizeDisciplineKey(disciplina);
-      if (!targetKey) return null;
-      return appState.summaries.find(s => normalizeDisciplineKey(s.disciplina) === targetKey) || null;
+      return (appState.summaries || []).find(s => normalizeDisciplineKey(s.disciplina) === targetKey) || null;
     }
 
-    function updateDisciplineMergeBanner() {
-      const discInput = document.getElementById('sum-disciplina');
+    function updateMergeDisciplineBanner() {
       const banner = document.getElementById('merge-discipline-banner');
-      const bannerText = document.getElementById('merge-discipline-text');
-      if (!discInput || !banner || !bannerText) return;
+      const textEl = document.getElementById('merge-discipline-text');
+      const discVal = (document.getElementById('sum-disciplina')?.value || '').trim();
+      if (!banner || !textEl) return;
 
-      const discValue = discInput.value.trim();
-      const existing = findExistingSummaryByDiscipline(discValue);
+      if (!discVal) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      const existing = findExistingSummaryByDiscipline(discVal);
       if (existing) {
-        bannerText.innerHTML = `Já existe resumo de <strong>${escapeHtml(existing.disciplina)}</strong>. Clique em <strong>Somar Agora</strong> ou <strong>Somar na Mesma Disciplina</strong> para somar neste card.`;
+        textEl.textContent = `Já existe resumo salvo para "${existing.disciplina}" (${existing.blocks.length} bloco(s)). Clique em "Somar Agora" para juntar neste mesmo resumo.`;
         banner.classList.remove('hidden');
       } else {
         banner.classList.add('hidden');
       }
     }
 
-    function readSummaryInputs() {
-      const disciplina = (document.getElementById('sum-disciplina').value || '').trim();
-      const assunto = (document.getElementById('sum-assunto').value || '').trim();
-      const letraTeoria = (document.getElementById('sum-letra-teoria').value || '').trim();
-      const observacoes = (document.getElementById('sum-observacoes').value || '').trim();
-      const bizuPegadinha = (document.getElementById('sum-bizu-pegadinha').value || '').trim();
-      return { disciplina, assunto, letraTeoria, observacoes, bizuPegadinha };
-    }
-
-    function buildSummaryBlockFromInputs(inputs) {
-      return {
-        id: 'blk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-        assunto: inputs.assunto,
-        letraTeoria: inputs.letraTeoria,
-        observacoes: inputs.observacoes,
-        bizuPegadinha: inputs.bizuPegadinha
-      };
-    }
-
     function handleGenerateSummary(e) {
       e.preventDefault();
-      const inputs = readSummaryInputs();
-      if (!inputs.disciplina) {
-        showToast('Preencha a Disciplina.', 'warning');
-        return;
-      }
-      if (!inputs.letraTeoria && !inputs.observacoes && !inputs.bizuPegadinha && !inputs.assunto) {
-        showToast('Preencha pelo menos um campo do resumo.', 'warning');
-        return;
-      }
+      const built = buildSummaryBlockFromInputs();
+      if (!built) return;
 
-      const block = buildSummaryBlockFromInputs(inputs);
-      const existing = findExistingSummaryByDiscipline(inputs.disciplina);
-
+      const existing = findExistingSummaryByDiscipline(built.disciplina);
       if (existing) {
-        existing.blocks.push(block);
-        existing.createdAt = 'Hoje';
+        existing.blocks.push(built.block);
+        existing.createdAt = 'Atualizado hoje';
         activeSummaryId = existing.id;
-        showToast(`Somado na disciplina "${existing.disciplina}"!`);
-      } else {
-        const newSummary = {
-          id: 'sum_' + Date.now(),
-          disciplina: inputs.disciplina,
-          createdAt: 'Hoje',
-          blocks: [block]
-        };
-        appState.summaries.unshift(newSummary);
-        activeSummaryId = newSummary.id;
-        showToast('Resumo REVISÃO BIZURADA criado e salvo!');
+        saveState();
+        clearSummaryForm(false);
+        renderSummariesSection();
+        showToast(`Novo conteúdo somado ao resumo de "${existing.disciplina}"!`);
+        return;
       }
 
+      const newSummary = {
+        id: 'sum_' + Date.now(),
+        disciplina: built.disciplina,
+        createdAt: 'Hoje',
+        blocks: [built.block]
+      };
+
+      appState.summaries.unshift(newSummary);
+      activeSummaryId = newSummary.id;
       saveState();
+      clearSummaryForm(false);
+      renderSummariesSection();
+      showToast(`Resumo REVISÃO BIZURADA gerado para "${built.disciplina}"!`);
+    }
+
+    function appendSummaryToSameDiscipline() {
+      const built = buildSummaryBlockFromInputs();
+      if (!built) return;
+
+      const existing = findExistingSummaryByDiscipline(built.disciplina);
+      if (existing) {
+        existing.blocks.push(built.block);
+        existing.createdAt = 'Atualizado hoje';
+        activeSummaryId = existing.id;
+        saveState();
+        clearSummaryForm(false);
+        renderSummariesSection();
+        showToast(`Conteúdo somado na mesma disciplina ("${existing.disciplina}")!`);
+        return;
+      }
+
+      const active = appState.summaries.find(s => s.id === activeSummaryId);
+      if (active) {
+        active.blocks.push(built.block);
+        active.createdAt = 'Atualizado hoje';
+        saveState();
+        clearSummaryForm(false);
+        renderSummariesSection();
+        showToast(`Conteúdo somado ao resumo ativo de "${active.disciplina}"!`);
+        return;
+      }
+
+      const created = {
+        id: 'sum_' + Date.now(),
+        disciplina: built.disciplina,
+        createdAt: 'Hoje',
+        blocks: [built.block]
+      };
+      appState.summaries.unshift(created);
+      activeSummaryId = created.id;
+      saveState();
+      clearSummaryForm(false);
+      renderSummariesSection();
+      showToast(`Resumo criado para "${built.disciplina}"!`);
+    }
+
+    function clearSummaryForm(showNotice = true) {
+      document.getElementById('sum-disciplina').value = '';
+      document.getElementById('sum-assunto').value = '';
+      document.getElementById('sum-letra-teoria').value = '';
+      document.getElementById('sum-observacoes').value = '';
+      document.getElementById('sum-bizu-pegadinha').value = '';
+      updateMergeDisciplineBanner();
+      if (showNotice) showToast('Campos do resumo limpos.');
+    }
+
+    function selectSummaryToView(id) {
+      activeSummaryId = id;
       renderSummariesSection();
     }
 
-    function appendToSameDisciplineSummary() {
-      const inputs = readSummaryInputs();
-      const activeSummary = appState.summaries.find(s => s.id === activeSummaryId);
-      const targetDisciplina = inputs.disciplina || (activeSummary ? activeSummary.disciplina : '');
-
-      if (!targetDisciplina) {
-        showToast('Informe a Disciplina para somar o conteúdo.', 'warning');
-        return;
+    function deleteSummaryBlock(summaryId, blockId) {
+      const sum = appState.summaries.find(s => s.id === summaryId);
+      if (!sum) return;
+      sum.blocks = sum.blocks.filter(b => b.id !== blockId);
+      if (sum.blocks.length === 0) {
+        appState.summaries = appState.summaries.filter(s => s.id !== summaryId);
+        activeSummaryId = appState.summaries[0]?.id || null;
       }
-      if (!inputs.letraTeoria && !inputs.observacoes && !inputs.bizuPegadinha && !inputs.assunto) {
-        showToast('Preencha o conteúdo que deseja somar na disciplina.', 'warning');
-        return;
-      }
-
-      const block = buildSummaryBlockFromInputs(inputs);
-      const existing = findExistingSummaryByDiscipline(targetDisciplina) || activeSummary;
-
-      if (existing) {
-        existing.blocks.push(block);
-        existing.createdAt = 'Hoje';
-        activeSummaryId = existing.id;
-      } else {
-        const created = {
-          id: 'sum_' + Date.now(),
-          disciplina: targetDisciplina,
-          createdAt: 'Hoje',
-          blocks: [block]
-        };
-        appState.summaries.unshift(created);
-        activeSummaryId = created.id;
-      }
-
       saveState();
       renderSummariesSection();
-      showToast(`Conteúdo somado em "${(existing || appState.summaries[0]).disciplina}"!`);
+      showToast('Bloco removido do resumo.', 'warning');
     }
 
-    function renderBizuradaCardHTML(summary) {
-      const blocks = Array.isArray(summary.blocks) ? summary.blocks : [];
+    function deleteSummary(id) {
+      appState.summaries = appState.summaries.filter(s => s.id !== id);
+      if (activeSummaryId === id) {
+        activeSummaryId = appState.summaries[0]?.id || null;
+      }
+      saveState();
+      renderSummariesSection();
+      showToast('Resumo excluído.', 'warning');
+    }
 
-      const blocksHtml = blocks.map((blk, idx) => {
-        const hasAssunto = Boolean(blk.assunto && blk.assunto.trim().length > 0);
-        const hasLetra = Boolean(blk.letraTeoria && blk.letraTeoria.trim().length > 0);
-        const hasObs = Boolean(blk.observacoes && blk.observacoes.trim().length > 0);
-        const hasBizu = Boolean(blk.bizuPegadinha && blk.bizuPegadinha.trim().length > 0);
+    function formatPlainTextForCopy(summary) {
+      const lines = [`REVISÃO BIZURADA — ${summary.disciplina.toUpperCase()}`];
+      (summary.blocks || []).forEach((b, idx) => {
+        if (summary.blocks.length > 1) lines.push(`\n--- BLOCO ${idx + 1} ---`);
+        if (b.assunto) lines.push(`Assunto: ${b.assunto}`);
+        if (b.letraTeoria) {
+          lines.push('Letra da Lei / Teoria:');
+          b.letraTeoria.split(/\r?\n/).filter(l => l.trim()).forEach(l => lines.push(`  • ${l.trim()}`));
+        }
+        if (b.observacoes) lines.push(`Observações: ${b.observacoes}`);
+        if (b.bizuPegadinha) lines.push(`Bizu / Pegadinha: ${b.bizuPegadinha}`);
+      });
+      return lines.join('\n');
+    }
 
-        return `
-          <div class="${idx > 0 ? 'pt-4 mt-4 border-t border-navy-800' : ''} space-y-2.5 text-xs sm:text-sm leading-relaxed">
-            ${hasAssunto ? `
-              <div>
-                <span class="font-black text-gold-400">Assunto:</span>
-                <span class="font-bold text-white">${escapeHtml(blk.assunto)}</span>
-              </div>
-            ` : ''}
+    function copySummaryText(id) {
+      const sum = appState.summaries.find(s => s.id === id);
+      if (!sum) return;
+      const text = formatPlainTextForCopy(sum);
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Resumo REVISÃO BIZURADA copiado!');
+      } catch (_) {
+        showToast('Não foi possível copiar automaticamente.', 'warning');
+      }
+    }
 
-            ${hasLetra ? `
-              <div>
-                <span class="font-black text-gold-300">Letra da Lei/Teoria:</span>
-                <div class="text-slate-200 whitespace-pre-line mt-0.5">${escapeHtml(blk.letraTeoria)}</div>
-              </div>
-            ` : ''}
+    function convertSummaryToFlashcards(id) {
+      const sum = appState.summaries.find(s => s.id === id);
+      if (!sum) return;
+      let added = 0;
 
-            ${hasObs ? `
-              <div>
-                <span class="font-black text-amber-300">Observações do assunto:</span>
-                <div class="text-slate-200 whitespace-pre-line mt-0.5">${escapeHtml(blk.observacoes)}</div>
-              </div>
-            ` : ''}
+      (sum.blocks || []).forEach(b => {
+        const frontLabel = b.assunto ? `${sum.disciplina} — ${b.assunto}` : sum.disciplina;
+        const backParts = [];
+        if (b.letraTeoria) backParts.push(b.letraTeoria);
+        if (b.observacoes) backParts.push(`Obs: ${b.observacoes}`);
+        if (b.bizuPegadinha) backParts.push(`Bizu/Pegadinha: ${b.bizuPegadinha}`);
 
-            ${hasBizu ? `
-              <div>
-                <span class="font-black text-gold-400">Como lembrar/Bizu/Pegadinha:</span>
-                <div class="text-gold-200 font-semibold whitespace-pre-line mt-0.5">${escapeHtml(blk.bizuPegadinha)}</div>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
+        if (backParts.length > 0) {
+          appState.flashcards.unshift({
+            id: 'fc_sum_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+            materia: sum.disciplina,
+            front: frontLabel,
+            back: backParts.join(' | '),
+            level: 'Novo'
+          });
+          added++;
+        }
+      });
 
-      return `
-        <div class="rounded-2xl bg-navy-950/90 border border-navy-700/90 p-4 sm:p-5 space-y-3 shadow-inner">
-          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-navy-800">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 text-[11px] font-black uppercase tracking-wider">
-              <i class="fa-solid fa-fire-flame-curved"></i> REVISÃO BIZURADA
-            </span>
-            <span class="text-[11px] font-bold text-slate-400">${blocks.length} tópico(s) • ${escapeHtml(summary.createdAt || 'Hoje')}</span>
-          </div>
-
-          <div class="text-sm sm:text-base">
-            <span class="font-black text-gold-400">Disciplina:</span>
-            <span class="font-extrabold text-white">${escapeHtml(summary.disciplina)}</span>
-          </div>
-
-          <div>${blocksHtml}</div>
-        </div>
-      `;
+      saveState();
+      showToast(`${added} flashcard(s) criado(s) a partir de "${sum.disciplina}"!`);
     }
 
     function renderSummariesSection() {
-      updateGlobalBadges();
-      updateDisciplineMergeBanner();
-
+      updateMergeDisciplineBanner();
       const viewer = document.getElementById('active-summary-viewer');
       const listEl = document.getElementById('saved-summaries-list');
       const countEl = document.getElementById('saved-summaries-count');
 
       countEl.textContent = appState.summaries.length;
 
-      if (appState.summaries.length === 0) {
-        viewer.innerHTML = `<div class="p-8 text-center text-sm text-slate-400">Preencha o formulário ao lado para gerar seu primeiro resumo REVISÃO BIZURADA.</div>`;
-        listEl.innerHTML = `<div class="col-span-full text-xs text-slate-400 py-4 text-center">Nenhum resumo salvo ainda.</div>`;
-        return;
+      if (!activeSummaryId && appState.summaries.length > 0) {
+        activeSummaryId = appState.summaries[0].id;
       }
 
-      const active = appState.summaries.find(s => s.id === activeSummaryId) || appState.summaries[0];
-      activeSummaryId = active.id;
+      const active = appState.summaries.find(s => s.id === activeSummaryId) || appState.summaries[0] || null;
 
-      viewer.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-navy-800 no-print">
-          <span class="text-xs font-extrabold text-gold-400 uppercase tracking-wider">Resumo Selecionado</span>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" data-action="copy-summary" data-id="${escapeHtml(active.id)}" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
-              <i class="fa-solid fa-copy mr-1 text-gold-400"></i> Copiar
-            </button>
-            <button type="button" data-action="summary-to-study" data-id="${escapeHtml(active.id)}" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 border border-navy-700 text-gold-300 text-xs font-bold">
-              <i class="fa-solid fa-book-open mr-1 text-gold-400"></i> Enviar p/ Estudos
-            </button>
-            <button type="button" data-action="summary-to-flashcard" data-id="${escapeHtml(active.id)}" class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold">
-              <i class="fa-solid fa-clone mr-1"></i> Criar Flashcard
-            </button>
+      if (!active) {
+        viewer.innerHTML = `
+          <div class="text-center py-10 space-y-2">
+            <div class="text-gold-400 text-2xl"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <div class="text-sm font-extrabold text-white">Nenhum resumo gerado ainda</div>
+            <p class="text-xs text-slate-400 max-w-sm mx-auto">Preencha os campos ao lado para gerar seu resumo REVISÃO BIZURADA ou use "Somar na Mesma Disciplina".</p>
           </div>
-        </div>
-        ${renderBizuradaCardHTML(active)}
-      `;
+        `;
+      } else {
+        viewer.innerHTML = `
+          <div class="border-b border-navy-800 pb-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 text-[10px] font-black uppercase tracking-widest">
+                <i class="fa-solid fa-bolt"></i> REVISÃO BIZURADA
+              </span>
+              <h3 class="text-xl font-black text-white mt-1.5">${escapeHtml(active.disciplina.toUpperCase())}</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">${(active.blocks || []).length} bloco(s) nesta disciplina • ${escapeHtml(active.createdAt)}</p>
+            </div>
 
-      listEl.innerHTML = appState.summaries.map(sm => {
-        const isSel = sm.id === active.id;
-        const firstBlock = (sm.blocks && sm.blocks[0]) || {};
-        const previewText = firstBlock.assunto || firstBlock.bizuPegadinha || firstBlock.letraTeoria || sm.disciplina;
-        return `
-          <div data-action="select-summary" data-id="${escapeHtml(sm.id)}" class="cursor-pointer p-3.5 rounded-xl border transition ${isSel ? 'bg-navy-900 border-gold-500 ring-1 ring-gold-500/30' : 'bg-navy-900/60 border-navy-800 hover:border-gold-500/40'}">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-black uppercase text-gold-400 truncate">${escapeHtml(sm.disciplina)}</span>
-              <button type="button" data-action="delete-summary" data-id="${escapeHtml(sm.id)}" class="text-slate-500 hover:text-rose-400 text-xs" title="Excluir">
+            <div class="flex flex-wrap items-center gap-1.5 no-print">
+              <button type="button" data-action="copy-summary" data-id="${escapeHtml(active.id)}" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
+                <i class="fa-regular fa-copy mr-1 text-gold-400"></i> Copiar
+              </button>
+              <button type="button" data-action="summary-to-cards" data-id="${escapeHtml(active.id)}" class="px-3 py-1.5 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-300 text-xs font-extrabold">
+                <i class="fa-solid fa-layer-group mr-1 text-gold-400"></i> Virar Flashcards
+              </button>
+              <button type="button" data-action="delete-summary" data-id="${escapeHtml(active.id)}" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold" title="Excluir">
                 <i class="fa-solid fa-trash"></i>
               </button>
             </div>
-            <div class="text-xs font-extrabold text-white mt-1 line-clamp-1">${escapeHtml(previewText)}</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">${(sm.blocks || []).length} bloco(s) • ${escapeHtml(sm.createdAt || 'Hoje')}</div>
+          </div>
+
+          <div class="space-y-4">
+            ${(active.blocks || []).map((blk, idx) => {
+              const theoryLines = (blk.letraTeoria || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+              return `
+                <div class="p-4 rounded-xl bg-navy-900 border border-navy-800 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    ${blk.assunto
+                      ? `<h4 class="text-sm font-black text-gold-400"><i class="fa-solid fa-bookmark mr-1.5"></i>Assunto: ${escapeHtml(blk.assunto)}</h4>`
+                      : `<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Bloco #${idx + 1} (Sem assunto específico)</span>`
+                    }
+                    ${(active.blocks || []).length > 1 ? `
+                      <button type="button" data-action="delete-summary-block" data-sum="${escapeHtml(active.id)}" data-blk="${escapeHtml(blk.id)}" class="no-print text-[11px] text-slate-400 hover:text-rose-400" title="Remover este bloco">
+                        <i class="fa-solid fa-xmark"></i>
+                      </button>
+                    ` : ''}
+                  </div>
+
+                  ${theoryLines.length > 0 ? `
+                    <div class="space-y-1.5">
+                      <div class="text-[10px] font-black uppercase tracking-wider text-slate-400">Letra da Lei / Teoria</div>
+                      <ul class="space-y-1 text-xs sm:text-sm text-slate-100 leading-relaxed">
+                        ${theoryLines.map(line => `<li class="flex items-start gap-2"><span class="text-gold-400 font-black">→</span><span>${escapeHtml(line)}</span></li>`).join('')}
+                      </ul>
+                    </div>
+                  ` : ''}
+
+                  ${blk.observacoes ? `
+                    <div class="p-3 rounded-lg bg-blue-500/10 border border-blue-500/30 text-xs text-blue-100 leading-relaxed">
+                      <span class="font-black uppercase text-blue-300 mr-1">Observações:</span> ${escapeHtml(blk.observacoes)}
+                    </div>
+                  ` : ''}
+
+                  ${blk.bizuPegadinha ? `
+                    <div class="p-3 rounded-lg bg-gold-500/10 border border-gold-500/35 text-xs text-gold-200 font-semibold leading-relaxed">
+                      <span class="font-black uppercase text-gold-400 mr-1"><i class="fa-solid fa-bolt mr-1"></i>Bizu / Pegadinha:</span> ${escapeHtml(blk.bizuPegadinha)}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
           </div>
         `;
-      }).join('');
-    }
+      }
 
-    function selectSummary(id) {
-      activeSummaryId = id;
-      renderSummariesSection();
-    }
-
-    function deleteSummary(id) {
-      appState.summaries = appState.summaries.filter(s => s.id !== id);
-      if (activeSummaryId === id) activeSummaryId = appState.summaries[0]?.id || null;
-      saveState();
-      renderSummariesSection();
-      showToast('Resumo removido.', 'warning');
-    }
-
-    function formatSummaryPlainText(sm) {
-      const lines = ['REVISÃO BIZURADA', `Disciplina: ${sm.disciplina}`];
-      (sm.blocks || []).forEach(blk => {
-        if (blk.assunto) lines.push(`Assunto: ${blk.assunto}`);
-        if (blk.letraTeoria) lines.push(`Letra da Lei/Teoria: ${blk.letraTeoria}`);
-        if (blk.observacoes) lines.push(`Observações do assunto: ${blk.observacoes}`);
-        if (blk.bizuPegadinha) lines.push(`Como lembrar/Bizu/Pegadinha: ${blk.bizuPegadinha}`);
-        lines.push('---');
-      });
-      return lines.join('\n');
-    }
-
-    function copySummaryText(id) {
-      const sm = appState.summaries.find(s => s.id === id);
-      if (!sm) return;
-      const text = formatSummaryPlainText(sm);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('Resumo copiado!')).catch(() => fallbackCopy(text));
+      if (appState.summaries.length === 0) {
+        listEl.innerHTML = `<p class="col-span-full text-xs text-slate-400 text-center py-4">Nenhum resumo salvo ainda.</p>`;
       } else {
-        fallbackCopy(text);
+        listEl.innerHTML = appState.summaries.map(s => {
+          const isSelected = active && s.id === active.id;
+          const totalBlocks = (s.blocks || []).length;
+          const firstSubject = (s.blocks || []).find(b => b.assunto)?.assunto || `${totalBlocks} bloco(s) bizurados`;
+          return `
+            <div data-action="select-summary" data-id="${escapeHtml(s.id)}" class="cursor-pointer p-3.5 rounded-xl border transition ${isSelected ? 'bg-navy-900 border-gold-500 ring-1 ring-gold-500/30' : 'bg-navy-900/70 border-navy-800 hover:border-gold-500/40'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black text-gold-400 truncate">${escapeHtml(s.disciplina)}</span>
+                <span class="text-[10px] font-bold text-slate-400 shrink-0">${totalBlocks} bloco(s)</span>
+              </div>
+              <div class="text-xs font-semibold text-slate-200 mt-1 truncate">${escapeHtml(firstSubject)}</div>
+            </div>
+          `;
+        }).join('');
       }
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Resumo copiado!');
-      } catch (_) {
-        showToast('Não foi possível copiar automaticamente.', 'warning');
-      }
-      ta.remove();
-    }
-
-    function sendSummaryToStudy(id) {
-      const sm = appState.summaries.find(s => s.id === id);
-      if (!sm) return;
-      const first = (sm.blocks && sm.blocks[0]) || {};
-      appState.studyContents.unshift({
-        id: 's_sum_' + Date.now(),
-        materia: sm.disciplina,
-        assunto: first.assunto || `Revisão Bizurada — ${sm.disciplina}`,
-        subassunto: `REVISÃO BIZURADA • ${appState.config.banca}`,
-        teoria: (sm.blocks || []).map(b => b.letraTeoria).filter(Boolean).join('\n\n') || 'Resumo estruturado na aba Resumos.',
-        resumo: (sm.blocks || []).map(b => b.observacoes).filter(Boolean).join(' • ') || 'Ponto de atenção para prova.',
-        bizu: (sm.blocks || []).map(b => b.bizuPegadinha).filter(Boolean).join(' • ') || 'Bizu de memorização.',
-        link: ''
-      });
-      saveState();
-      showToast('Resumo enviado para Estudos & Legislação!');
-    }
-
-    function sendSummaryToFlashcard(id) {
-      const sm = appState.summaries.find(s => s.id === id);
-      if (!sm) return;
-      const first = (sm.blocks && sm.blocks[0]) || {};
-      appState.flashcards.unshift({
-        id: 'fc_sum_' + Date.now(),
-        materia: sm.disciplina,
-        front: first.assunto ? `${sm.disciplina} — ${first.assunto}` : `REVISÃO BIZURADA: ${sm.disciplina}`,
-        back: [first.letraTeoria, first.observacoes, first.bizuPegadinha].filter(Boolean).join(' | ') || 'Revisar ponto-chave.',
-        level: 'Novo'
-      });
-      saveState();
-      showToast('Flashcard criado a partir do resumo!');
     }
 
     // =========================================================
@@ -4193,12 +4293,12 @@
     // =========================================================
     function switchQuestionSubtab(subtab) {
       currentQuestionSubtab = subtab;
-      ['caveira', 'praticar', 'erros'].forEach(st => {
-        const panel = document.getElementById(`subtab-${st}`);
-        const btn = document.getElementById(`subtab-btn-${st}`);
-        if (panel) panel.classList.toggle('hidden', st !== subtab);
+      ['caveira', 'praticar', 'erros'].forEach(t => {
+        const panel = document.getElementById(`subtab-${t}`);
+        const btn = document.getElementById(`subtab-btn-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== subtab);
         if (btn) {
-          btn.className = st === subtab
+          btn.className = t === subtab
             ? 'px-3.5 py-2 rounded-lg text-xs font-black bg-gold-500 text-navy-950 shadow transition flex items-center gap-1.5'
             : 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5';
         }
@@ -4214,18 +4314,17 @@
 
     function toggleCaveiraForm() {
       const form = document.getElementById('form-add-caveira');
-      if (!form) return;
       form.classList.toggle('hidden');
       if (!form.classList.contains('hidden')) {
         const dl = document.getElementById('caveira-disciplinas-datalist');
         if (dl) {
           dl.innerHTML = collectKnownDisciplines().map(d => `<option value="${escapeHtml(d)}"></option>`).join('');
         }
-        syncCaveiraFormTypeUI();
+        onCaveiraTipoChange();
       }
     }
 
-    function syncCaveiraFormTypeUI() {
+    function onCaveiraTipoChange() {
       const tipo = document.getElementById('cav-tipo')?.value || 'Certo ou Errado';
       const ceBox = document.getElementById('cav-ce-box');
       const customBox = document.getElementById('cav-custom-choices-box');
@@ -4243,13 +4342,13 @@
     function addCaveiraExercise(e) {
       e.preventDefault();
       const disciplina = (document.getElementById('cav-disciplina').value || '').trim();
-      const assunto = (document.getElementById('cav-assunto').value || '').trim() || 'Geral / Bizu';
-      const tipo = document.getElementById('cav-tipo').value || 'Certo ou Errado';
+      const assunto = (document.getElementById('cav-assunto').value || '').trim() || 'Ponto-Chave da Disciplina';
+      const tipo = document.getElementById('cav-tipo').value;
       const enunciado = (document.getElementById('cav-enunciado').value || '').trim();
       const bizu = (document.getElementById('cav-bizu').value || '').trim();
 
       if (!disciplina || !enunciado || !bizu) {
-        showToast('Preencha Disciplina, Afirmação/Pergunta e Bizu/Justificativa.', 'warning');
+        showToast('Preencha Disciplina, Afirmação/Pergunta e Bizu/Pegadinha.', 'warning');
         return;
       }
 
@@ -4263,13 +4362,12 @@
       } else {
         const alt1 = (document.getElementById('cav-alt-1').value || '').trim();
         const alt2 = (document.getElementById('cav-alt-2').value || '').trim();
-        const cIdx = parseInt(document.getElementById('cav-correct-idx').value, 10) || 0;
         if (alt1 && alt2) {
           options = [alt1, alt2];
-          correctIndex = cIdx === 1 ? 1 : 0;
+          correctIndex = parseInt(document.getElementById('cav-correct-idx').value, 10) || 0;
         } else {
-          options = ['SIM / CORRETO', 'NÃO / PEGADINHA'];
-          correctIndex = cIdx === 1 ? 1 : 0;
+          options = ['Alternativa / Resposta A (Correta)', 'Pegadinha / Resposta B'];
+          correctIndex = 0;
         }
       }
 
@@ -4295,61 +4393,71 @@
       showToast(`Exercício Caveira criado em "${disciplina}"!`);
     }
 
-    function generateCaveiraFromSummariesAndEdital() {
-      let added = 0;
+    function generateCaveiraFromNotes() {
+      let generatedCount = 0;
 
-      (appState.summaries || []).forEach(sm => {
-        (sm.blocks || []).forEach(blk => {
-          const textBase = blk.bizuPegadinha || blk.observacoes || blk.letraTeoria;
-          if (!textBase) return;
-          const exists = appState.caveiraExercises.some(ex => ex.enunciado.includes(textBase.slice(0, 35)));
-          if (!exists) {
-            appState.caveiraExercises.push({
-              id: 'cav_gen_' + Date.now() + '_' + added,
-              disciplina: sm.disciplina,
-              assunto: blk.assunto || 'Resumo Bizurado',
-              tipo: 'Caça-Pegadinha',
-              enunciado: `Ponto de atenção em ${sm.disciplina}${blk.assunto ? ' (' + blk.assunto + ')' : ''}: ${blk.letraTeoria || blk.observacoes || textBase}`,
-              options: ['BIZU / REGRA VALIDADA', 'EXIGE ATENÇÃO À PEGADINHA'],
-              correctIndex: blk.bizuPegadinha ? 1 : 0,
-              bizu: blk.bizuPegadinha || blk.observacoes || 'Revise este ponto no resumo bizurado.'
-            });
-            added++;
+      (appState.summaries || []).forEach(sum => {
+        (sum.blocks || []).forEach(blk => {
+          if (blk.bizuPegadinha || blk.letraTeoria) {
+            const exists = appState.caveiraExercises.some(
+              ex => ex.enunciado.includes((blk.letraTeoria || blk.bizuPegadinha).slice(0, 35))
+            );
+            if (!exists) {
+              appState.caveiraExercises.unshift({
+                id: 'cav_gen_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+                disciplina: sum.disciplina,
+                assunto: blk.assunto || 'Resumo Bizurado',
+                tipo: 'Caça-Pegadinha',
+                enunciado: blk.letraTeoria
+                  ? `Afirmação sobre "${blk.assunto || sum.disciplina}": ${blk.letraTeoria}`
+                  : `Fique atento ao ponto crítico de ${sum.disciplina}: ${blk.bizuPegadinha}`,
+                options: ['CORRETO / ATENÇÃO AO BIZU', 'PEGADINHA / INVERSÃO DE CONCEITO'],
+                correctIndex: 0,
+                bizu: blk.bizuPegadinha || blk.observacoes || 'Revise este ponto no seu resumo bizurado.'
+              });
+              generatedCount++;
+            }
           }
         });
       });
 
-      if (added > 0) {
-        saveState();
-        populateCaveiraFilters();
-        renderCaveiraStage();
-        showToast(`${added} novo(s) exercício(s) Caveira gerados dos seus resumos!`);
-      } else {
-        showToast('Seus resumos já estão contemplados ou crie um exercício próprio!', 'warning');
+      if (generatedCount === 0) {
+        showToast('Seus resumos já estão refletidos ou adicione mais resumos/tópicos.', 'warning');
+        return;
       }
+
+      currentCaveiraIndex = 0;
+      selectedCaveiraOption = null;
+      saveState();
+      populateCaveiraFilters();
+      renderCaveiraStage();
+      showToast(`${generatedCount} novo(s) exercício(s) Caveira gerado(s) dos seus resumos!`);
     }
 
     function populateCaveiraFilters() {
-      const sel = document.getElementById('filter-caveira-disciplina');
-      if (!sel) return;
-      const currentVal = sel.value || 'TODAS';
-      const discs = ['TODAS', ...new Set((appState.caveiraExercises || []).map(ex => ex.disciplina).filter(Boolean))];
-      sel.innerHTML = discs.map(d => `<option value="${escapeHtml(d)}" ${d === currentVal ? 'selected' : ''}>${d === 'TODAS' ? 'Todas as Disciplinas' : escapeHtml(d)}</option>`).join('');
+      const selDisc = document.getElementById('filter-caveira-disciplina');
+      if (!selDisc) return;
+      const prev = selDisc.value || 'TODAS';
+      const discs = [...new Set((appState.caveiraExercises || []).map(x => x.disciplina).filter(Boolean))];
+      selDisc.innerHTML = `<option value="TODAS">Todas as Disciplinas</option>` + discs.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+      if ([...selDisc.options].some(o => o.value === prev)) {
+        selDisc.value = prev;
+      }
     }
 
     function getFilteredCaveiraExercises() {
       const discFilter = document.getElementById('filter-caveira-disciplina')?.value || 'TODAS';
-      const topicFilter = (document.getElementById('filter-caveira-assunto')?.value || '').trim().toLowerCase();
-      const typeFilter = document.getElementById('filter-caveira-tipo')?.value || 'TODOS';
+      const assuntoFilter = (document.getElementById('filter-caveira-assunto')?.value || '').trim().toLowerCase();
+      const tipoFilter = document.getElementById('filter-caveira-tipo')?.value || 'TODOS';
 
       return (appState.caveiraExercises || []).filter(ex => {
-        if (discFilter !== 'TODAS' && ex.disciplina !== discFilter) return false;
-        if (typeFilter !== 'TODOS' && ex.tipo !== typeFilter) return false;
-        if (topicFilter) {
-          const hay = `${ex.assunto || ''} ${ex.enunciado || ''} ${ex.bizu || ''}`.toLowerCase();
-          if (!hay.includes(topicFilter)) return false;
-        }
-        return true;
+        const matchDisc = discFilter === 'TODAS' || ex.disciplina === discFilter;
+        const matchTipo = tipoFilter === 'TODOS' || ex.tipo === tipoFilter;
+        const matchAssunto = !assuntoFilter
+          || (ex.assunto || '').toLowerCase().includes(assuntoFilter)
+          || (ex.enunciado || '').toLowerCase().includes(assuntoFilter)
+          || (ex.bizu || '').toLowerCase().includes(assuntoFilter);
+        return matchDisc && matchTipo && matchAssunto;
       });
     }
 
@@ -4360,11 +4468,10 @@
       const list = getFilteredCaveiraExercises();
       if (list.length === 0) {
         stage.innerHTML = `
-          <div class="p-8 text-center space-y-3">
-            <div class="text-sm font-bold text-slate-300">Nenhum exercício Caveira encontrado com esse filtro.</div>
-            <button type="button" data-action="toggle-caveira-form" class="px-4 py-2 rounded-xl bg-gold-500 text-navy-950 text-xs font-black">
-              + Criar Exercício Caveira
-            </button>
+          <div class="text-center py-8 space-y-2">
+            <div class="text-gold-400 text-2xl"><i class="fa-solid fa-skull-crossbones"></i></div>
+            <div class="text-sm font-extrabold text-white">Nenhum exercício Caveira encontrado com esse filtro</div>
+            <p class="text-xs text-slate-400">Altere o filtro acima ou clique em "Criar Exercício Caveira".</p>
           </div>
         `;
         return;
@@ -4376,56 +4483,67 @@
       const isCorrect = answered && selectedCaveiraOption === ex.correctIndex;
 
       stage.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-navy-800 pb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-black">${escapeHtml(ex.disciplina)}</span>
-            <span class="px-2.5 py-1 rounded-lg bg-navy-900 border border-navy-700 text-gold-300 text-xs font-bold">${escapeHtml(ex.assunto || 'Geral')}</span>
-            <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[11px] font-extrabold">${escapeHtml(ex.tipo)}</span>
+            <span class="px-3 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-black">${escapeHtml(ex.disciplina)}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-navy-900 border border-navy-700 text-gold-300 text-xs font-bold">${escapeHtml(ex.tipo)}</span>
+            <span class="text-xs font-semibold text-slate-400">• ${escapeHtml(ex.assunto)}</span>
           </div>
-          <span class="text-xs font-black text-slate-400">Item ${currentCaveiraIndex + 1} de ${list.length}</span>
+          <span class="text-xs font-extrabold text-slate-400">Exercício ${currentCaveiraIndex + 1} de ${list.length}</span>
         </div>
 
-        <p class="text-sm sm:text-base font-bold text-white leading-relaxed">${escapeHtml(ex.enunciado)}</p>
+        <p class="text-sm sm:text-base font-bold text-white leading-relaxed bg-navy-900/80 border border-navy-800 p-4 rounded-xl">
+          ${escapeHtml(ex.enunciado)}
+        </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           ${(ex.options || []).map((opt, idx) => {
-            let cls = 'bg-navy-900 hover:bg-navy-800 border-navy-700 text-slate-100';
+            let cls = 'bg-navy-900 border-navy-700 hover:border-gold-500 text-slate-100';
             if (answered) {
-              if (idx === ex.correctIndex) cls = 'bg-emerald-600/25 border-emerald-400 text-emerald-200 ring-1 ring-emerald-400';
-              else if (idx === selectedCaveiraOption) cls = 'bg-rose-600/25 border-rose-400 text-rose-200 ring-1 ring-rose-400';
-              else cls = 'bg-navy-950/60 border-navy-800 text-slate-500';
+              if (idx === ex.correctIndex) cls = 'bg-emerald-500/15 border-emerald-400 text-emerald-200 ring-1 ring-emerald-400';
+              else if (idx === selectedCaveiraOption) cls = 'bg-rose-500/15 border-rose-400 text-rose-200 ring-1 ring-rose-400';
+              else cls = 'bg-navy-950/60 border-navy-800 text-slate-500 opacity-65';
             }
             return `
-              <button type="button" data-action="answer-caveira" data-id="${escapeHtml(ex.id)}" data-idx="${idx}" ${answered ? 'disabled' : ''} class="text-left p-3.5 rounded-xl border text-xs sm:text-sm font-extrabold transition ${cls}">
-                ${escapeHtml(opt)}
+              <button type="button" data-action="answer-caveira" data-id="${escapeHtml(ex.id)}" data-idx="${idx}" ${answered ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-center gap-3 ${cls}">
+                <span class="w-7 h-7 rounded-lg bg-navy-800 border border-navy-700 text-gold-400 font-black text-xs flex items-center justify-center shrink-0">
+                  ${idx === 0 ? '1' : '2'}
+                </span>
+                <span class="text-xs sm:text-sm font-bold">${escapeHtml(opt)}</span>
               </button>
             `;
           }).join('')}
         </div>
 
         ${answered ? `
-          <div class="p-4 rounded-xl ${isCorrect ? 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-100' : 'bg-rose-500/15 border border-rose-500/40 text-rose-100'} space-y-2 text-xs">
-            <div class="font-black text-sm flex items-center gap-2">
-              <i class="fa-solid ${isCorrect ? 'fa-circle-check text-emerald-400' : 'fa-skull-crossbones text-rose-400'}"></i>
-              ${isCorrect ? 'ACERTO CAVEIRA!' : 'ERROU — ENVIADO PARA O BANCO DE ERROS E REVISÕES!'}
+          <div class="p-4 rounded-xl border ${isCorrect ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-rose-500/10 border-rose-500/40'} space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-black uppercase ${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">
+                <i class="fa-solid ${isCorrect ? 'fa-circle-check' : 'fa-skull-crossbones'} mr-1"></i>
+                ${isCorrect ? 'Mandou bem! Resposta correta' : 'Errado! Registrado no Banco de Erros'}
+              </span>
+              <button type="button" data-action="delete-caveira" data-id="${escapeHtml(ex.id)}" class="text-[11px] text-slate-400 hover:text-rose-400">
+                <i class="fa-solid fa-trash mr-1"></i> Excluir
+              </button>
             </div>
-            <p class="leading-relaxed"><strong>Bizu / Pegadinha:</strong> ${escapeHtml(ex.bizu)}</p>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-            <button type="button" data-action="prev-caveira" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
-              <i class="fa-solid fa-arrow-left mr-1"></i> Anterior
-            </button>
-            <button type="button" data-action="next-caveira" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow">
-              Próximo Exercício Caveira <i class="fa-solid fa-arrow-right ml-1"></i>
-            </button>
+            <p class="text-xs text-slate-200 leading-relaxed"><strong class="text-gold-400">Bizu Caveira:</strong> ${escapeHtml(ex.bizu)}</p>
           </div>
         ` : ''}
+
+        <div class="flex items-center justify-between pt-2 border-t border-navy-800 no-print">
+          <button type="button" data-action="prev-caveira" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Anterior
+          </button>
+          <button type="button" data-action="next-caveira" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow">
+            Próximo Exercício <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+        </div>
       `;
     }
 
-    function answerCaveiraExercise(exId, optIdx) {
+    function answerCaveira(exId, optIdx) {
       if (selectedCaveiraOption !== null) return;
-      const ex = (appState.caveiraExercises || []).find(item => item.id === exId);
+      const ex = (appState.caveiraExercises || []).find(x => x.id === exId);
       if (!ex) return;
 
       selectedCaveiraOption = optIdx;
@@ -4434,27 +4552,27 @@
       appState.questionStats.totalAnswered += 1;
       if (isCorrect) appState.questionStats.totalCorrect += 1;
 
-      if (!appState.questionStats.bySubject[ex.disciplina]) {
-        appState.questionStats.bySubject[ex.disciplina] = { answered: 0, correct: 0 };
+      const disc = ex.disciplina || 'Geral';
+      if (!appState.questionStats.bySubject[disc]) {
+        appState.questionStats.bySubject[disc] = { answered: 0, correct: 0 };
       }
-      appState.questionStats.bySubject[ex.disciplina].answered += 1;
-      if (isCorrect) appState.questionStats.bySubject[ex.disciplina].correct += 1;
+      appState.questionStats.bySubject[disc].answered += 1;
+      if (isCorrect) appState.questionStats.bySubject[disc].correct += 1;
 
       if (!isCorrect) {
-        addErrorToBank({
-          materia: ex.disciplina,
-          assunto: `${ex.assunto || 'Caveira'} — ${ex.tipo}`,
+        logErrorToBank({
+          materia: disc,
+          assunto: `${ex.assunto} (${ex.tipo})`,
           enunciado: ex.enunciado,
-          motivo: `Pegadinha / Bizu: ${ex.bizu}`
+          comentario: ex.bizu
         });
-        scheduleSpacedRevisions(ex.disciplina, ex.assunto || 'Exercício Caveira');
       }
 
       saveState();
       renderCaveiraStage();
     }
 
-    function nextCaveiraExercise() {
+    function nextCaveira() {
       const list = getFilteredCaveiraExercises();
       if (list.length === 0) return;
       currentCaveiraIndex = (currentCaveiraIndex + 1) % list.length;
@@ -4462,7 +4580,7 @@
       renderCaveiraStage();
     }
 
-    function prevCaveiraExercise() {
+    function prevCaveira() {
       const list = getFilteredCaveiraExercises();
       if (list.length === 0) return;
       currentCaveiraIndex = (currentCaveiraIndex - 1 + list.length) % list.length;
@@ -4470,11 +4588,21 @@
       renderCaveiraStage();
     }
 
+    function deleteCaveiraExercise(exId) {
+      appState.caveiraExercises = (appState.caveiraExercises || []).filter(x => x.id !== exId);
+      selectedCaveiraOption = null;
+      saveState();
+      populateCaveiraFilters();
+      renderCaveiraStage();
+      showToast('Exercício Caveira removido.', 'warning');
+    }
+
+    // --- QUESTÕES OBJETIVAS & BANCO DE ERROS ---
     function toggleQuestionForm() {
       document.getElementById('form-add-question').classList.toggle('hidden');
     }
 
-    function addNewQuestion(e) {
+    function addCustomQuestion(e) {
       e.preventDefault();
       const newQ = {
         id: 'q_' + Date.now(),
@@ -4491,103 +4619,104 @@
         correta: parseInt(document.getElementById('nq-correta').value, 10),
         comentario: document.getElementById('nq-comentario').value.trim()
       };
-      appState.questions.push(newQ);
+      appState.questions.unshift(newQ);
       saveState();
       e.target.reset();
       toggleQuestionForm();
-      currentQuestionIndex = appState.questions.length - 1;
-      renderCurrentQuestion(currentQuestionIndex);
+      currentQuestionIndex = 0;
+      selectedOptionIndex = null;
+      renderCurrentQuestion(0);
       showToast('Nova questão adicionada ao banco!');
     }
 
     function getFilteredQuestions() {
       const filter = document.getElementById('filter-question-materia')?.value || 'TODAS';
-      if (filter === 'TODAS') return appState.questions;
-      return appState.questions.filter(q => q.materia === filter);
+      return filter === 'TODAS' ? appState.questions : appState.questions.filter(q => q.materia === filter);
     }
 
-    function renderCurrentQuestion(index) {
+    function renderCurrentQuestion(index = 0) {
       const list = getFilteredQuestions();
       const stage = document.getElementById('question-stage');
       const badge = document.getElementById('question-counter-badge');
 
-      if (!list || list.length === 0) {
+      if (list.length === 0) {
         badge.textContent = '0 questões';
-        stage.innerHTML = `<div class="p-8 text-center text-sm text-slate-400">Nenhuma questão encontrada para este filtro.</div>`;
+        stage.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Nenhuma questão encontrada para este filtro.</p>`;
         return;
       }
 
-      if (index < 0) index = 0;
       if (index >= list.length) index = 0;
       currentQuestionIndex = index;
-      const q = list[currentQuestionIndex];
-      badge.textContent = `Questão ${currentQuestionIndex + 1} de ${list.length}`;
+      const q = list[index];
+      badge.textContent = `Questão ${index + 1} de ${list.length}`;
 
       const letters = ['A', 'B', 'C', 'D'];
-      const hasAnswered = selectedOptionIndex !== null;
-      const isCorrect = hasAnswered && selectedOptionIndex === q.correta;
+      const answered = selectedOptionIndex !== null;
+      const isCorrect = answered && selectedOptionIndex === q.correta;
 
       stage.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-navy-800 pb-3">
-          <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
             <span class="px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-black">${escapeHtml(q.materia)}</span>
-            <span class="px-2.5 py-1 rounded-lg bg-navy-900 border border-navy-700 text-gold-300 text-xs font-bold">${escapeHtml(q.banca)}</span>
+            <span class="text-xs font-bold text-slate-400">${escapeHtml(q.banca)} • ${escapeHtml(q.assunto)}</span>
           </div>
-          <span class="text-xs font-semibold text-slate-400">${escapeHtml(q.assunto)}</span>
         </div>
 
         <p class="text-sm sm:text-base font-bold text-white leading-relaxed">${escapeHtml(q.enunciado)}</p>
 
         <div class="space-y-2.5">
           ${q.alternativas.map((alt, idx) => {
-            let btnStyle = 'bg-navy-900 hover:bg-navy-800 border-navy-700 text-slate-200';
-            if (hasAnswered) {
+            let btnClass = 'bg-navy-900 border-navy-700 hover:border-gold-500 text-slate-100';
+            if (answered) {
               if (idx === q.correta) {
-                btnStyle = 'bg-emerald-600/25 border-emerald-400 text-emerald-200 ring-1 ring-emerald-400';
+                btnClass = 'bg-emerald-500/15 border-emerald-400 text-emerald-200 ring-1 ring-emerald-400';
               } else if (idx === selectedOptionIndex) {
-                btnStyle = 'bg-rose-600/25 border-rose-400 text-rose-200 ring-1 ring-rose-400';
+                btnClass = 'bg-rose-500/15 border-rose-400 text-rose-200 ring-1 ring-rose-400';
               } else {
-                btnStyle = 'bg-navy-950/60 border-navy-800 text-slate-500';
+                btnClass = 'bg-navy-950/60 border-navy-800 text-slate-500 opacity-60';
               }
             }
             return `
-              <button type="button" data-action="answer-question" data-id="${escapeHtml(q.id)}" data-idx="${idx}" ${hasAnswered ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-start gap-3 ${btnStyle}">
-                <span class="w-6 h-6 rounded-lg bg-navy-950 border border-navy-700 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[idx]}</span>
-                <span class="leading-snug">${escapeHtml(alt)}</span>
+              <button type="button" data-action="select-option" data-idx="${idx}" ${answered ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${btnClass}">
+                <span class="w-7 h-7 rounded-lg bg-navy-800 border border-navy-700 font-black text-xs flex items-center justify-center shrink-0 mt-0.5 text-gold-400">${letters[idx]}</span>
+                <span class="text-xs sm:text-sm font-semibold leading-snug">${escapeHtml(alt)}</span>
               </button>
             `;
           }).join('')}
         </div>
 
-        ${!hasAnswered ? `
-          <div class="pt-2">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Como você se sente nesta questão?</div>
-            <div class="flex flex-wrap gap-2">
-              ${['Acerto Seguro', 'Chute', 'Dúvida'].map(conf => {
-                const active = selectedConfidence === conf;
-                return `<button type="button" data-action="set-confidence" data-conf="${escapeHtml(conf)}" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${active ? 'bg-gold-500 text-navy-950 border-gold-500' : 'bg-navy-900 text-slate-300 border-navy-700'}">${escapeHtml(conf)}</button>`;
-              }).join('')}
+        ${!answered ? `
+          <div class="p-3.5 rounded-xl bg-navy-900 border border-navy-800 flex flex-wrap items-center justify-between gap-2 no-print">
+            <span class="text-xs font-bold text-slate-300">Nível de confiança na resposta:</span>
+            <div class="flex flex-wrap gap-1.5">
+              ${['Acerto Seguro', 'Chute Consciente', 'Dúvida'].map(conf => `
+                <button type="button" data-action="set-confidence" data-conf="${escapeHtml(conf)}" class="px-3 py-1 rounded-lg text-xs font-bold border transition ${selectedConfidence === conf ? 'bg-gold-500 text-navy-950 border-gold-500' : 'bg-navy-950 text-slate-300 border-navy-700'}">
+                  ${escapeHtml(conf)}
+                </button>
+              `).join('')}
             </div>
           </div>
         ` : `
-          <div class="p-4 rounded-xl ${isCorrect ? 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-100' : 'bg-rose-500/15 border border-rose-500/40 text-rose-100'} space-y-2">
-            <div class="font-black text-sm flex items-center gap-2">
-              <i class="fa-solid ${isCorrect ? 'fa-circle-check text-emerald-400' : 'fa-circle-xmark text-rose-400'}"></i>
-              ${isCorrect ? 'Resposta Correta!' : `Resposta Incorreta — Gabarito: ${letters[q.correta]}`}
+          <div class="p-4 rounded-xl border ${isCorrect ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-rose-500/10 border-rose-500/40'} space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black uppercase ${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">
+                <i class="fa-solid ${isCorrect ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1"></i>
+                ${isCorrect ? `Resposta Correta (${escapeHtml(selectedConfidence)})` : `Incorreta — Gabarito: ${letters[q.correta]}`}
+              </span>
+              ${!isCorrect ? '<span class="text-[11px] font-bold text-rose-300">Enviada ao Banco de Erros</span>' : ''}
             </div>
-            <p class="text-xs leading-relaxed">${escapeHtml(q.comentario)}</p>
-            ${!isCorrect ? `<div class="text-[11px] font-bold pt-1 text-rose-300"><i class="fa-solid fa-bookmark mr-1"></i> Questão enviada automaticamente ao Banco de Erros e revisões agendadas!</div>` : ''}
-          </div>
-
-          <div class="flex items-center justify-between pt-2">
-            <button type="button" data-action="prev-question" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
-              <i class="fa-solid fa-arrow-left mr-1"></i> Anterior
-            </button>
-            <button type="button" data-action="next-question" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow">
-              Próxima Questão <i class="fa-solid fa-arrow-right ml-1"></i>
-            </button>
+            <p class="text-xs text-slate-200 leading-relaxed">${escapeHtml(q.comentario)}</p>
           </div>
         `}
+
+        <div class="flex items-center justify-between pt-2 border-t border-navy-800 no-print">
+          <button type="button" data-action="prev-question" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Anterior
+          </button>
+          <button type="button" data-action="next-question" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow">
+            Próxima Questão <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+        </div>
       `;
     }
 
@@ -4596,13 +4725,14 @@
       renderCurrentQuestion(currentQuestionIndex);
     }
 
-    function answerQuestion(qId, chosenIdx) {
+    function selectQuestionOption(optIdx) {
       if (selectedOptionIndex !== null) return;
-      const q = appState.questions.find(item => item.id === qId);
+      const list = getFilteredQuestions();
+      const q = list[currentQuestionIndex];
       if (!q) return;
 
-      selectedOptionIndex = chosenIdx;
-      const isCorrect = chosenIdx === q.correta;
+      selectedOptionIndex = optIdx;
+      const isCorrect = optIdx === q.correta;
 
       appState.questionStats.totalAnswered += 1;
       if (isCorrect) appState.questionStats.totalCorrect += 1;
@@ -4614,60 +4744,57 @@
       if (isCorrect) appState.questionStats.bySubject[q.materia].correct += 1;
 
       if (!isCorrect) {
-        addErrorToBank({
+        logErrorToBank({
           materia: q.materia,
           assunto: q.assunto,
           enunciado: q.enunciado,
-          motivo: `Marcou ${['A', 'B', 'C', 'D'][chosenIdx]} • ${selectedConfidence}`
+          comentario: q.comentario
         });
-        scheduleSpacedRevisions(q.materia, q.assunto);
-      } else if (selectedConfidence === 'Chute' || selectedConfidence === 'Dúvida') {
-        scheduleSpacedRevisions(q.materia, `${q.assunto} (${selectedConfidence})`);
       }
 
       saveState();
       renderCurrentQuestion(currentQuestionIndex);
     }
 
-    function nextQuestion() {
-      const list = getFilteredQuestions();
-      selectedOptionIndex = null;
-      selectedConfidence = 'Acerto Seguro';
-      currentQuestionIndex = (currentQuestionIndex + 1) % Math.max(1, list.length);
-      renderCurrentQuestion(currentQuestionIndex);
-    }
-
-    function prevQuestion() {
-      const list = getFilteredQuestions();
-      selectedOptionIndex = null;
-      selectedConfidence = 'Acerto Seguro';
-      currentQuestionIndex = (currentQuestionIndex - 1 + Math.max(1, list.length)) % Math.max(1, list.length);
-      renderCurrentQuestion(currentQuestionIndex);
-    }
-
-    function addErrorToBank({ materia, assunto, enunciado, motivo }) {
-      const existing = appState.errorBank.find(e => e.enunciado === enunciado);
+    function logErrorToBank({ materia, assunto, enunciado, comentario }) {
+      const existing = appState.errorBank.find(e => e.assunto === assunto && e.materia === materia);
       if (existing) {
         existing.errorCount += 1;
-        existing.motivo = motivo;
+        existing.lastError = new Date().toLocaleDateString('pt-BR');
       } else {
         appState.errorBank.unshift({
           id: 'err_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
           materia,
           assunto,
           enunciado,
-          motivo,
+          comentario,
+          motivo: `Erro (${selectedConfidence})`,
           errorCount: 1,
-          nota: ''
+          lastError: new Date().toLocaleDateString('pt-BR')
         });
       }
     }
 
+    function nextQuestion() {
+      const list = getFilteredQuestions();
+      if (list.length === 0) return;
+      selectedOptionIndex = null;
+      selectedConfidence = 'Acerto Seguro';
+      renderCurrentQuestion((currentQuestionIndex + 1) % list.length);
+    }
+
+    function prevQuestion() {
+      const list = getFilteredQuestions();
+      if (list.length === 0) return;
+      selectedOptionIndex = null;
+      selectedConfidence = 'Acerto Seguro';
+      renderCurrentQuestion((currentQuestionIndex - 1 + list.length) % list.length);
+    }
+
     function renderErrorBank() {
-      updateGlobalBadges();
       const container = document.getElementById('error-bank-list');
       if (appState.errorBank.length === 0) {
-        container.innerHTML = `<div class="bg-navy-850 border border-navy-800 p-8 rounded-2xl text-center text-sm text-slate-400">Seu Banco de Erros está limpo! Questões ou exercícios Caveira errados aparecerão aqui automaticamente.</div>`;
+        container.innerHTML = `<div class="bg-navy-850 border border-navy-800 p-8 rounded-2xl text-center text-sm text-slate-400">Nenhum erro registrado ainda. Continue treinando!</div>`;
         return;
       }
 
@@ -4675,77 +4802,68 @@
         <div class="bg-navy-850 rounded-2xl p-5 border border-rose-500/30 shadow-lg space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-bold">${err.errorCount}× erro</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-xs font-extrabold">${err.errorCount}× erro</span>
               <span class="text-xs font-extrabold text-gold-400">${escapeHtml(err.materia)}</span>
             </div>
-            <span class="text-xs font-semibold text-slate-400">${escapeHtml(err.assunto)}</span>
+            <span class="text-[11px] text-slate-400">Último erro: ${escapeHtml(err.lastError)} • ${escapeHtml(err.motivo)}</span>
           </div>
-          <p class="text-sm font-bold text-white leading-snug">${escapeHtml(err.enunciado)}</p>
-          <div class="text-xs text-rose-300 font-semibold"><i class="fa-solid fa-circle-info mr-1"></i> ${escapeHtml(err.motivo)}</div>
-          <div>
-            <input type="text" value="${escapeHtml(err.nota || '')}" data-action="save-error-note" data-id="${escapeHtml(err.id)}" placeholder="Escreva por que errou ou o bizu para não errar mais..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs focus:border-gold-500 focus:outline-none" />
-          </div>
-          <div class="flex items-center justify-end gap-2 pt-1">
-            <button type="button" data-action="resolve-error" data-id="${escapeHtml(err.id)}" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-              <i class="fa-solid fa-check mr-1"></i> Marcar Dominado
+          <h4 class="text-sm font-extrabold text-white">${escapeHtml(err.assunto)}</h4>
+          <p class="text-xs text-slate-300 bg-navy-900 border border-navy-800 p-3 rounded-xl">${escapeHtml(err.enunciado)}</p>
+          <p class="text-xs text-emerald-200 bg-emerald-500/10 border border-emerald-500/30 p-3 rounded-xl"><strong>Bizu / Resolução:</strong> ${escapeHtml(err.comentario)}</p>
+          <div class="flex justify-end gap-2 no-print">
+            <button type="button" data-action="resolve-error" data-id="${escapeHtml(err.id)}" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
+              <i class="fa-solid fa-check mr-1"></i> Marcar como Dominado
             </button>
           </div>
         </div>
       `).join('');
     }
 
-    function saveErrorNote(errId, noteVal) {
-      const item = appState.errorBank.find(e => e.id === errId);
-      if (item) {
-        item.nota = noteVal;
-        saveState();
-      }
-    }
-
     function resolveErrorItem(errId) {
       appState.errorBank = appState.errorBank.filter(e => e.id !== errId);
       saveState();
       renderErrorBank();
-      renderDashboard();
       showToast('Ponto crítico marcado como dominado!');
     }
 
     function generateRevisionsFromErrors() {
       if (appState.errorBank.length === 0) {
-        showToast('Nenhum erro pendente para agendar.', 'warning');
+        showToast('Não há erros pendentes para agendar.', 'warning');
         return;
       }
-      appState.errorBank.forEach(err => scheduleSpacedRevisions(err.materia, `Reforço: ${err.assunto}`));
+      appState.errorBank.forEach(err => {
+        scheduleSpacedRevisions(err.materia, `Reforço de Erro: ${err.assunto}`);
+      });
       saveState();
-      showToast('Revisões espaçadas agendadas para todos os itens do Banco de Erros!');
+      showToast('Revisões espaçadas geradas a partir do Banco de Erros!');
     }
 
     // =========================================================
-    // 8. REVISÕES PROGRAMADAS & FLASHCARDS
+    // 8. REVISÕES & FLASHCARDS
     // =========================================================
     function renderRevisions() {
-      updateGlobalBadges();
-      const pending = appState.revisions.filter(r => r.status === 'Pendente');
-      document.getElementById('revisions-header-count').textContent = `${pending.length} pendentes`;
-
       const listEl = document.getElementById('revisions-list');
+      const countEl = document.getElementById('revisions-header-count');
+      const pending = appState.revisions.filter(r => r.status === 'Pendente');
+      countEl.textContent = `${pending.length} pendentes`;
+
       if (pending.length === 0) {
-        listEl.innerHTML = `<div class="bg-navy-850 border border-navy-800 p-6 rounded-2xl text-center text-xs text-slate-400">Nenhuma revisão pendente! Conclua blocos no Ciclo Contínuo ou responda questões para agendar.</div>`;
+        listEl.innerHTML = `<div class="bg-navy-850 border border-navy-800 p-6 rounded-2xl text-center text-xs text-slate-400">Nenhuma revisão pendente hoje! Conclua blocos no Ciclo Contínuo para agendar novas.</div>`;
         return;
       }
 
-      listEl.innerHTML = pending.map(rev => `
+      listEl.innerHTML = pending.slice(0, 12).map(rev => `
         <div class="bg-navy-850 rounded-2xl p-4 border border-navy-800 shadow flex items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
               <span class="px-2 py-0.5 rounded-md bg-gold-500 text-navy-950 text-[10px] font-black">${escapeHtml(rev.stage)}</span>
               <span class="text-xs font-extrabold text-gold-400">${escapeHtml(rev.materia)}</span>
             </div>
-            <div class="text-sm font-extrabold text-white mt-1">${escapeHtml(rev.assunto)}</div>
-            <div class="text-[11px] text-slate-400 mt-0.5"><i class="fa-regular fa-calendar mr-1"></i> Prevista: ${escapeHtml(rev.dueDate)}</div>
+            <div class="text-sm font-bold text-white mt-1">${escapeHtml(rev.assunto)}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Prevista para: ${escapeHtml(rev.dueDate)}</div>
           </div>
-          <button type="button" data-action="complete-revision" data-id="${escapeHtml(rev.id)}" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shrink-0">
-            <i class="fa-solid fa-check mr-1"></i> Revisado
+          <button type="button" data-action="complete-revision" data-id="${escapeHtml(rev.id)}" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shrink-0 no-print">
+            <i class="fa-solid fa-check mr-1"></i> Revisar
           </button>
         </div>
       `).join('');
@@ -4757,8 +4875,7 @@
       rev.status = 'Concluída';
       saveState();
       renderRevisions();
-      renderDashboard();
-      showToast(`Revisão (${rev.stage}) concluída!`);
+      showToast(`Revisão (${rev.stage}) de "${rev.assunto}" concluída!`);
     }
 
     function toggleFlashcardForm() {
@@ -4780,43 +4897,52 @@
       currentFlashcardIndex = 0;
       isFlashcardFlipped = false;
       renderFlashcardDeck();
-      showToast('Flashcard criado!');
+      showToast('Flashcard criado com sucesso!');
     }
 
     function renderFlashcardDeck() {
       const container = document.getElementById('flashcard-deck-container');
-      if (!appState.flashcards || appState.flashcards.length === 0) {
-        container.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Nenhum flashcard disponível.</div>`;
+      if (appState.flashcards.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Nenhum flashcard cadastrado.</p>`;
         return;
       }
 
       if (currentFlashcardIndex >= appState.flashcards.length) currentFlashcardIndex = 0;
-      const fc = appState.flashcards[currentFlashcardIndex];
+      const card = appState.flashcards[currentFlashcardIndex];
 
       container.innerHTML = `
         <div class="space-y-4">
-          <div class="flex items-center justify-between text-xs text-slate-400 font-bold">
-            <span>${escapeHtml(fc.materia)}</span>
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span class="font-extrabold text-gold-400">${escapeHtml(card.materia)}</span>
             <span>Card ${currentFlashcardIndex + 1} de ${appState.flashcards.length}</span>
           </div>
 
-          <div data-action="flip-flashcard" class="perspective-1000 cursor-pointer h-52 w-full">
-            <div class="relative w-full h-full transform-style-3d ${isFlashcardFlipped ? 'rotate-y-180' : ''}">
-              <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-950 border border-gold-500/40 text-white p-6 flex flex-col items-center justify-center text-center shadow-xl">
-                <span class="text-[10px] uppercase tracking-widest text-gold-400 font-black mb-2">Frente • Toque para virar</span>
-                <p class="text-base sm:text-lg font-extrabold leading-snug">${escapeHtml(fc.front)}</p>
+          <div data-action="flip-card" class="perspective-1000 cursor-pointer select-none">
+            <div class="transform-style-3d relative min-h-[190px] ${isFlashcardFlipped ? 'rotate-y-180' : ''}">
+              <div class="backface-hidden bg-gradient-to-br from-navy-900 to-navy-950 border border-gold-500/40 text-white rounded-2xl p-6 flex flex-col justify-between min-h-[190px] shadow-lg">
+                <span class="text-[10px] uppercase tracking-widest text-gold-400 font-bold">Frente • Toque para virar</span>
+                <p class="text-base sm:text-lg font-extrabold text-center my-3 leading-snug">${escapeHtml(card.front)}</p>
+                <span class="text-[11px] text-slate-400 text-center">Memorização Ativa</span>
               </div>
-              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-navy-900 border-2 border-gold-500 p-6 flex flex-col items-center justify-center text-center shadow-xl">
-                <span class="text-[10px] uppercase tracking-widest text-gold-400 font-black mb-2">Verso • Resposta & Bizu</span>
-                <p class="text-sm sm:text-base font-bold text-slate-100 leading-relaxed">${escapeHtml(fc.back)}</p>
+
+              <div class="backface-hidden rotate-y-180 bg-navy-900 border-2 border-emerald-500/50 rounded-2xl p-6 flex flex-col justify-between min-h-[190px] shadow-lg">
+                <span class="text-[10px] uppercase tracking-widest text-emerald-400 font-black">Verso • Resposta & Bizu</span>
+                <p class="text-sm font-semibold text-slate-100 text-center my-3 leading-relaxed">${escapeHtml(card.back)}</p>
+                <span class="text-[11px] text-slate-400 text-center">Toque para voltar à pergunta</span>
               </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-action="rate-flashcard" data-level="Difícil" class="py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-extrabold">Difícil</button>
-            <button type="button" data-action="rate-flashcard" data-level="Médio" class="py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-extrabold">Médio</button>
-            <button type="button" data-action="rate-flashcard" data-level="Fácil" class="py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold">Fácil</button>
+          <div class="flex items-center justify-between gap-2 pt-1 no-print">
+            <button type="button" data-action="prev-card" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Anterior
+            </button>
+            <button type="button" data-action="flip-card" class="px-4 py-2 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-300 text-xs font-extrabold">
+              <i class="fa-solid fa-rotate mr-1"></i> Virar Card
+            </button>
+            <button type="button" data-action="next-card" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold">
+              Próximo <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
           </div>
         </div>
       `;
@@ -4827,61 +4953,62 @@
       renderFlashcardDeck();
     }
 
-    function rateFlashcard(level) {
-      const fc = appState.flashcards[currentFlashcardIndex];
-      if (fc) fc.level = level;
+    function nextFlashcard() {
       isFlashcardFlipped = false;
       currentFlashcardIndex = (currentFlashcardIndex + 1) % appState.flashcards.length;
-      saveState();
       renderFlashcardDeck();
-      showToast(`Flashcard avaliado como "${level}"!`);
+    }
+
+    function prevFlashcard() {
+      isFlashcardFlipped = false;
+      currentFlashcardIndex = (currentFlashcardIndex - 1 + appState.flashcards.length) % appState.flashcards.length;
+      renderFlashcardDeck();
     }
 
     function exportFlashcardsCSV() {
-      if (!appState.flashcards || appState.flashcards.length === 0) {
+      if (appState.flashcards.length === 0) {
         showToast('Nenhum flashcard para exportar.', 'warning');
         return;
       }
       const csvRows = [
-        ['Disciplina', 'Frente', 'Verso', 'Nivel'].join(';'),
-        ...appState.flashcards.map(fc => [
-          `"${(fc.materia || '').replace(/"/g, '""')}"`,
-          `"${(fc.front || '').replace(/"/g, '""')}"`,
-          `"${(fc.back || '').replace(/"/g, '""')}"`,
-          `"${(fc.level || 'Novo').replace(/"/g, '""')}"`
+        ['Disciplina', 'Frente', 'Verso'].join(';'),
+        ...appState.flashcards.map(c => [
+          `"${c.materia.replace(/"/g, '""')}"`,
+          `"${c.front.replace(/"/g, '""')}"`,
+          `"${c.back.replace(/"/g, '""')}"`
         ].join(';'))
       ];
       const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'operacao_aprova_flashcards_anki.csv';
+      a.download = 'flashcards_operacao_aprova_gcm_campinas.csv';
       a.click();
       URL.revokeObjectURL(url);
-      showToast('CSV exportado para o Anki!');
+      showToast('CSV exportado para Anki/Planilhas!');
     }
 
     // =========================================================
     // 9. SIMULADOS & DESEMPENHO
     // =========================================================
     function renderPerformance() {
-      const barsContainer = document.getElementById('performance-bars');
-      const subjects = Object.keys(appState.questionStats.bySubject || {});
+      const barsEl = document.getElementById('performance-bars');
+      const subjects = Object.keys(appState.questionStats.bySubject);
 
       if (subjects.length === 0) {
-        barsContainer.innerHTML = `<p class="text-xs text-slate-400">Responda questões, use o Projeto Caveira ou registre na aba Painel para ver o aproveitamento por disciplina.</p>`;
+        barsEl.innerHTML = `<p class="text-xs text-slate-400">Responda questões, use o Projeto Caveira ou registre questões no Painel para ver seu desempenho por disciplina.</p>`;
       } else {
-        barsContainer.innerHTML = subjects.map(subj => {
+        barsEl.innerHTML = subjects.map(subj => {
           const st = appState.questionStats.bySubject[subj];
           const pct = st.answered > 0 ? Math.round((st.correct / st.answered) * 100) : 0;
           const color = pct >= 75 ? 'bg-emerald-500' : pct >= 50 ? 'bg-gold-500' : 'bg-rose-500';
           return `
             <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-xs font-bold">
-                <span class="text-white">${escapeHtml(subj)}</span>
-                <span class="text-slate-300">${st.correct}/${st.answered} (<strong class="text-gold-400">${pct}%</strong>)</span>
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-extrabold text-white">${escapeHtml(subj)}</span>
+                <span class="font-bold text-slate-300">${st.correct}/${st.answered} (${pct}%)</span>
               </div>
-              <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden">
+              <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden border border-navy-800">
                 <div class="${color} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
               </div>
             </div>
@@ -4890,26 +5017,23 @@
       }
 
       const histEl = document.getElementById('simulado-history-list');
-      if (!appState.simuladoHistory || appState.simuladoHistory.length === 0) {
-        histEl.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Nenhum simulado finalizado ainda.</p>`;
+      if (appState.simuladoHistory.length === 0) {
+        histEl.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Nenhum simulado realizado ainda.</p>`;
       } else {
         histEl.innerHTML = appState.simuladoHistory.map(sim => `
-          <div class="p-3.5 rounded-xl bg-navy-900 border border-navy-800 flex items-center justify-between">
+          <div class="p-3 rounded-xl bg-navy-900 border border-navy-800 flex items-center justify-between text-xs">
             <div>
-              <div class="text-xs font-extrabold text-white">${escapeHtml(sim.titulo)}</div>
-              <div class="text-[11px] text-slate-400">${escapeHtml(sim.data)} • ${sim.corretas}/${sim.total} acertos</div>
+              <div class="font-extrabold text-white">${escapeHtml(sim.titulo)}</div>
+              <div class="text-[11px] text-slate-400">${escapeHtml(sim.data)}</div>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-black">${sim.pct}%</span>
+            <span class="px-2.5 py-1 rounded-lg bg-gold-500/20 text-gold-400 font-black">${sim.acertos}/${sim.total} (${sim.pct}%)</span>
           </div>
         `).join('');
       }
     }
 
     function startMiniSimulado() {
-      if (!appState.questions || appState.questions.length === 0) {
-        showToast('Cadastre questões antes de iniciar o simulado.', 'warning');
-        return;
-      }
+      if (appState.questions.length === 0) return;
       simuladoAnswers = {};
       simuladoSecondsLeft = 300;
       const arena = document.getElementById('simulado-arena');
@@ -4934,32 +5058,32 @@
 
     function renderSimuladoArena() {
       const arena = document.getElementById('simulado-arena');
+      const qs = appState.questions.slice(0, 5);
       const m = Math.floor(simuladoSecondsLeft / 60);
       const s = simuladoSecondsLeft % 60;
-      const letters = ['A', 'B', 'C', 'D'];
 
       arena.innerHTML = `
         <div class="flex items-center justify-between border-b border-navy-800 pb-3">
           <div>
-            <span class="text-[10px] font-black uppercase text-gold-400">Modo Prova Ativa</span>
-            <h4 class="text-base font-black text-white">Mini-Simulado ${escapeHtml(appState.config.banca)}</h4>
+            <span class="text-[10px] font-black uppercase text-gold-400">Modo Prova • ${escapeHtml(appState.config.banca)}</span>
+            <h3 class="text-base font-black text-white">Mini-Simulado Cronometrado</h3>
           </div>
-          <div class="px-3.5 py-1.5 rounded-xl bg-navy-950 border border-gold-500/40 text-gold-400 font-mono font-black text-sm">
-            <i class="fa-regular fa-clock mr-1"></i> <span id="simulado-clock">${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}</span>
+          <div id="simulado-clock" class="px-3 py-1.5 rounded-xl bg-navy-950 border border-gold-500/40 text-gold-400 font-mono font-black text-sm">
+            ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}
           </div>
         </div>
 
-        <div class="space-y-4 max-h-96 overflow-y-auto pr-1">
-          ${appState.questions.map((q, qIdx) => `
+        <div class="space-y-4">
+          ${qs.map((q, qIdx) => `
             <div class="p-4 rounded-xl bg-navy-900 border border-navy-800 space-y-2">
               <div class="text-xs font-extrabold text-gold-400">${qIdx + 1}. ${escapeHtml(q.materia)}</div>
               <p class="text-xs sm:text-sm font-bold text-white">${escapeHtml(q.enunciado)}</p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+              <div class="space-y-1.5 pt-1">
                 ${q.alternativas.map((alt, aIdx) => {
                   const picked = simuladoAnswers[q.id] === aIdx;
                   return `
-                    <button type="button" data-action="pick-simulado" data-qid="${escapeHtml(q.id)}" data-aidx="${aIdx}" class="text-left p-2.5 rounded-lg border text-xs font-semibold transition ${picked ? 'bg-gold-500 text-navy-950 border-gold-500 font-extrabold' : 'bg-navy-950 text-slate-300 border-navy-800 hover:border-gold-500/40'}">
-                      <strong>${letters[aIdx]})</strong> ${escapeHtml(alt)}
+                    <button type="button" data-action="pick-sim" data-qid="${escapeHtml(q.id)}" data-aidx="${aIdx}" class="w-full text-left px-3 py-2 rounded-lg border text-xs font-semibold transition ${picked ? 'bg-gold-500 text-navy-950 border-gold-500 font-extrabold' : 'bg-navy-950 border-navy-800 text-slate-200 hover:border-gold-500/50'}">
+                      ${['A', 'B', 'C', 'D'][aIdx]}) ${escapeHtml(alt)}
                     </button>
                   `;
                 }).join('')}
@@ -4968,70 +5092,66 @@
           `).join('')}
         </div>
 
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" data-action="cancel-simulado" class="px-4 py-2 rounded-xl bg-navy-900 text-slate-300 text-xs font-bold">Cancelar</button>
-          <button type="button" data-action="finish-simulado" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow">
-            <i class="fa-solid fa-flag-checkered mr-1"></i> Finalizar e Corrigir
+        <div class="flex justify-end gap-2">
+          <button type="button" data-action="cancel-sim" class="px-4 py-2 rounded-xl bg-navy-900 border border-navy-700 text-slate-300 text-xs font-bold">Cancelar</button>
+          <button type="button" data-action="finish-sim" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow">
+            Finalizar e Corrigir
           </button>
         </div>
       `;
     }
 
-    function selectSimuladoAnswer(qId, aIdx) {
+    function pickSimuladoAnswer(qId, aIdx) {
       simuladoAnswers[qId] = aIdx;
       renderSimuladoArena();
     }
 
-    function cancelMiniSimulado() {
+    function cancelSimulado() {
       if (simuladoInterval) clearInterval(simuladoInterval);
       document.getElementById('simulado-arena').classList.add('hidden');
     }
 
     function finishMiniSimulado() {
       if (simuladoInterval) clearInterval(simuladoInterval);
-      let corretas = 0;
-      const total = appState.questions.length;
+      const qs = appState.questions.slice(0, 5);
+      let correct = 0;
 
-      appState.questions.forEach(q => {
-        const picked = simuladoAnswers[q.id];
-        appState.questionStats.totalAnswered += 1;
-        if (!appState.questionStats.bySubject[q.materia]) {
-          appState.questionStats.bySubject[q.materia] = { answered: 0, correct: 0 };
-        }
-        appState.questionStats.bySubject[q.materia].answered += 1;
-
-        if (picked === q.correta) {
-          corretas++;
-          appState.questionStats.totalCorrect += 1;
-          appState.questionStats.bySubject[q.materia].correct += 1;
-        } else {
-          addErrorToBank({
-            materia: q.materia,
-            assunto: q.assunto,
-            enunciado: q.enunciado,
-            motivo: 'Errou durante Mini-Simulado'
-          });
+      qs.forEach(q => {
+        const ans = simuladoAnswers[q.id];
+        if (ans !== undefined) {
+          appState.questionStats.totalAnswered += 1;
+          if (ans === q.correta) {
+            correct++;
+            appState.questionStats.totalCorrect += 1;
+          } else {
+            logErrorToBank({
+              materia: q.materia,
+              assunto: q.assunto,
+              enunciado: q.enunciado,
+              comentario: q.comentario
+            });
+          }
         }
       });
 
-      const pct = total > 0 ? Math.round((corretas / total) * 100) : 0;
+      const pct = qs.length > 0 ? Math.round((correct / qs.length) * 100) : 0;
       appState.simuladoHistory.unshift({
         id: 'sim_' + Date.now(),
-        titulo: `Simulado ${appState.config.banca}`,
-        data: new Date().toLocaleDateString('pt-BR'),
-        corretas,
-        total,
-        pct
+        titulo: `Mini-Simulado ${appState.config.banca}`,
+        acertos: correct,
+        total: qs.length,
+        pct,
+        data: new Date().toLocaleDateString('pt-BR')
       });
 
       saveState();
       document.getElementById('simulado-arena').classList.add('hidden');
       renderPerformance();
-      showToast(`Simulado finalizado: ${corretas}/${total} (${pct}%)!`);
+      showToast(`Simulado finalizado: ${correct}/${qs.length} (${pct}%)!`);
     }
 
     // =========================================================
-    // 10. CONFIGURAÇÕES & BACKUP JSON
+    // CONFIGURAÇÕES & BACKUP JSON
     // =========================================================
     function openSettingsModal() {
       document.getElementById('cfg-concurso').value = appState.config.concurso;
@@ -5054,16 +5174,20 @@
       saveState();
       closeSettingsModal();
       renderDashboard();
-      showToast('Configurações atualizadas!');
+      showToast('Configurações atualizadas com sucesso!');
     }
 
-    function exportAllDataJSON() {
-      const dataStr = JSON.stringify(appState, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
+    function exportBackupJSON() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        cloudConfig,
+        state: appState
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `operacao_aprova_backup_${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `backup_operacao_aprova_gcm_campinas_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('Backup JSON exportado!');
@@ -5076,278 +5200,342 @@
       if (!file) return;
 
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = function () {
         try {
           const parsed = JSON.parse(String(reader.result || '{}'));
-          appState = normalizeLoadedState(parsed);
+          const nextStateRaw = parsed && parsed.state ? parsed.state : parsed;
+          if (!nextStateRaw || typeof nextStateRaw !== 'object') {
+            showToast('Arquivo JSON inválido.', 'error');
+            return;
+          }
+          appState = normalizeLoadedState(nextStateRaw);
+          appState.updatedAt = new Date().toISOString();
+          if (parsed && parsed.cloudConfig && typeof parsed.cloudConfig === 'object') {
+            cloudConfig = { ...getDefaultCloudConfig(), ...parsed.cloudConfig };
+            localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudConfig));
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
           activeSummaryId = appState.summaries[0]?.id || null;
-          saveState();
+          closeSettingsModal();
           refreshActiveView();
+          scheduleCloudPush();
           showToast('Backup JSON importado com sucesso!');
         } catch (err) {
           console.error('Erro ao importar JSON:', err);
-          showToast('Arquivo JSON inválido.', 'error');
+          showToast('Não foi possível ler o arquivo JSON.', 'error');
         }
       };
       reader.readAsText(file);
     }
 
     function resetAllData() {
+      localStorage.removeItem(STORAGE_KEY);
       appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
       activeSummaryId = appState.summaries[0]?.id || null;
       confirmResetStudyHoursStep = false;
       saveState();
       closeSettingsModal();
       refreshActiveView();
-      showToast('Dados restaurados para o padrão GCM Campinas 2027 (VUNESP)!', 'warning');
+      showToast('Dados restaurados para o padrão GCM Campinas 2027 (VUNESP).', 'warning');
     }
 
     // =========================================================
-    // DELEGAÇÃO GLOBAL DE EVENTOS (TOQUE E CLIQUE SEMPRE ATIVOS)
+    // DELEGAÇÃO GLOBAL DE EVENTOS & INICIALIZAÇÃO
     // =========================================================
-    function handleActionDispatch(actionEl) {
-      if (!actionEl) return;
-      const action = actionEl.dataset.action;
-      if (!action) return;
+    function handleDelegatedClick(event) {
+      try {
+        const targetEl = event.target && event.target.closest ? event.target.closest('[data-action]') : null;
+        if (!targetEl) return;
 
-      switch (action) {
-        case 'switch-tab':
-          switchTab(actionEl.dataset.tab, actionEl.dataset.subtab || null);
-          break;
-        case 'switch-qsubtab':
-          switchQuestionSubtab(actionEl.dataset.subtab);
-          break;
-        case 'open-cloud':
-          openCloudModal();
-          break;
-        case 'close-cloud':
-          closeCloudModal();
-          break;
-        case 'cloud-pull':
-          pullFromSupabase(true);
-          break;
-        case 'cloud-push':
-          pushToSupabase(true);
-          break;
-        case 'open-settings':
-          openSettingsModal();
-          break;
-        case 'close-settings':
-          closeSettingsModal();
-          break;
-        case 'settings-to-cloud':
-          closeSettingsModal();
-          openCloudModal();
-          break;
-        case 'open-quick-log':
-          openQuickLogModal();
-          break;
-        case 'close-quick-log':
-          closeQuickLogModal();
-          break;
-        case 'pull-timer-log':
-          pullElapsedFromCronometro();
-          break;
-        case 'timer-toggle':
-          toggleTimer();
-          break;
-        case 'timer-save':
-          saveTimerSession();
-          break;
-        case 'timer-reset':
-          resetTimer();
-          break;
-        case 'mission-study':
-          openStudyFromMission();
-          break;
-        case 'mission-complete':
-          completeCurrentMission();
-          break;
-        case 'import-syllabus-cycle':
-          importSyllabusIntoCycle('append');
-          break;
-        case 'reorganize-cycle':
-          reorganizeDelayedTasks();
-          break;
-        case 'toggle-cycle-form':
-          toggleCycleForm();
-          break;
-        case 'complete-cycle':
-          completeCycleItem(actionEl.dataset.id);
-          break;
-        case 'delete-cycle':
-          deleteCycleItem(actionEl.dataset.id);
-          break;
-        case 'request-reset-hours':
-          requestResetAllStudyHours();
-          break;
-        case 'cancel-reset-hours':
-          cancelResetAllStudyHours();
-          break;
-        case 'confirm-reset-hours':
-          executeResetAllStudyHours();
-          break;
-        case 'toggle-study-form':
-          toggleStudyForm();
-          break;
-        case 'set-study-filter':
-          setStudyFilter(actionEl.dataset.filter);
-          break;
-        case 'open-study-modal':
-          openStudyModal(actionEl.dataset.id);
-          break;
-        case 'close-study-modal':
-          closeStudyModal();
-          break;
-        case 'send-study-rev':
-          sendStudyToRevision(actionEl.dataset.id);
-          break;
-        case 'send-study-rev-close':
-          sendStudyToRevision(actionEl.dataset.id);
-          closeStudyModal();
-          break;
-        case 'load-gcm-model':
-          loadGCMVerticalModel();
-          break;
-        case 'save-vertical-manual':
-          saveVerticalGuideManual();
-          break;
-        case 'print-vertical':
-          printVerticalGuide();
-          break;
-        case 'toggle-paste-edital':
-          togglePasteEditalBox();
-          break;
-        case 'fill-sample-edital':
-          fillSampleEditalText();
-          break;
-        case 'analyze-pasted-edital':
-          processEditalText(document.getElementById('edital-raw-text')?.value || '', 'Edital Colado');
-          break;
-        case 'toggle-edit-edital':
-          toggleEditEditalAnalysis();
-          break;
-        case 'delete-v-subject':
-          deleteVerticalSubject(actionEl.dataset.id);
-          break;
-        case 'set-v-status':
-          setVerticalTopicStatus(actionEl.dataset.subjectId, actionEl.dataset.topicId, parseInt(actionEl.dataset.status, 10) || 0);
-          break;
-        case 'delete-v-topic':
-          deleteVerticalTopic(actionEl.dataset.subjectId, actionEl.dataset.topicId);
-          break;
-        case 'clear-summary-form':
-          clearSummaryForm();
-          break;
-        case 'append-summary-discipline':
-          appendToSameDisciplineSummary();
-          break;
-        case 'select-summary':
-          selectSummary(actionEl.dataset.id);
-          break;
-        case 'delete-summary':
-          deleteSummary(actionEl.dataset.id);
-          break;
-        case 'copy-summary':
-          copySummaryText(actionEl.dataset.id);
-          break;
-        case 'summary-to-study':
-          sendSummaryToStudy(actionEl.dataset.id);
-          break;
-        case 'summary-to-flashcard':
-          sendSummaryToFlashcard(actionEl.dataset.id);
-          break;
-        case 'toggle-caveira-form':
-          toggleCaveiraForm();
-          break;
-        case 'generate-caveira-drafts':
-          generateCaveiraFromSummariesAndEdital();
-          break;
-        case 'answer-caveira':
-          answerCaveiraExercise(actionEl.dataset.id, parseInt(actionEl.dataset.idx, 10));
-          break;
-        case 'prev-caveira':
-          prevCaveiraExercise();
-          break;
-        case 'next-caveira':
-          nextCaveiraExercise();
-          break;
-        case 'toggle-question-form':
-          toggleQuestionForm();
-          break;
-        case 'answer-question':
-          answerQuestion(actionEl.dataset.id, parseInt(actionEl.dataset.idx, 10));
-          break;
-        case 'set-confidence':
-          setConfidence(actionEl.dataset.conf);
-          break;
-        case 'prev-question':
-          prevQuestion();
-          break;
-        case 'next-question':
-          nextQuestion();
-          break;
-        case 'resolve-error':
-          resolveErrorItem(actionEl.dataset.id);
-          break;
-        case 'generate-revisions-errors':
-          generateRevisionsFromErrors();
-          break;
-        case 'export-anki-csv':
-          exportFlashcardsCSV();
-          break;
-        case 'toggle-flashcard-form':
-          toggleFlashcardForm();
-          break;
-        case 'flip-flashcard':
-          flipFlashcard();
-          break;
-        case 'rate-flashcard':
-          rateFlashcard(actionEl.dataset.level);
-          break;
-        case 'start-simulado':
-          startMiniSimulado();
-          break;
-        case 'pick-simulado':
-          selectSimuladoAnswer(actionEl.dataset.qid, parseInt(actionEl.dataset.aidx, 10));
-          break;
-        case 'cancel-simulado':
-          cancelMiniSimulado();
-          break;
-        case 'finish-simulado':
-          finishMiniSimulado();
-          break;
-        case 'export-json':
-          exportAllDataJSON();
-          break;
-        case 'reset-all-data':
-          resetAllData();
-          break;
-        default:
-          break;
+        const action = targetEl.dataset.action;
+        const id = targetEl.dataset.id || '';
+
+        switch (action) {
+          case 'switch-tab':
+            switchTab(targetEl.dataset.tab, targetEl.dataset.subtab || null);
+            break;
+          case 'switch-qsubtab':
+            switchQuestionSubtab(targetEl.dataset.subtab);
+            break;
+          case 'open-cloud':
+            openCloudModal();
+            break;
+          case 'close-cloud':
+            closeCloudModal();
+            break;
+          case 'cloud-pull':
+            pullFromFirestore(true);
+            break;
+          case 'cloud-push':
+            pushToFirestore(true);
+            break;
+          case 'settings-to-cloud':
+            closeSettingsModal();
+            openCloudModal();
+            break;
+          case 'open-settings':
+            openSettingsModal();
+            break;
+          case 'close-settings':
+            closeSettingsModal();
+            break;
+          case 'open-quick-log':
+            openQuickLogModal();
+            break;
+          case 'close-quick-log':
+            closeQuickLogModal();
+            break;
+          case 'pull-timer-log':
+            pullElapsedFromCronometro();
+            break;
+          case 'timer-toggle':
+            toggleTimer();
+            break;
+          case 'timer-save':
+            saveTimerSession();
+            break;
+          case 'timer-reset':
+            resetTimer();
+            break;
+          case 'mission-study':
+            openStudyFromMission();
+            break;
+          case 'mission-complete':
+            completeCurrentMission();
+            break;
+          case 'import-syllabus-cycle':
+            importSyllabusIntoCycle(targetEl.dataset.mode || 'append');
+            break;
+          case 'reorganize-cycle':
+            reorganizeDelayedTasks();
+            break;
+          case 'toggle-cycle-form':
+            toggleCycleForm();
+            break;
+          case 'complete-cycle':
+            completeCycleItem(id);
+            break;
+          case 'delete-cycle':
+            deleteCycleItem(id);
+            break;
+          case 'request-reset-hours':
+            requestResetAllStudyHours();
+            break;
+          case 'cancel-reset-hours':
+            cancelResetAllStudyHours();
+            break;
+          case 'confirm-reset-hours':
+            executeResetAllStudyHours();
+            break;
+          case 'toggle-study-form':
+            toggleStudyForm();
+            break;
+          case 'set-study-filter':
+            setStudyFilter(targetEl.dataset.filter);
+            break;
+          case 'open-study-modal':
+            openStudyModal(id);
+            break;
+          case 'close-study-modal':
+            closeStudyModal();
+            break;
+          case 'send-study-rev':
+            sendStudyToRevision(id);
+            break;
+          case 'send-study-rev-close':
+            sendStudyToRevision(id);
+            closeStudyModal();
+            break;
+          case 'load-gcm-model':
+            loadGCMVerticalModel();
+            break;
+          case 'save-vertical-manual':
+            saveVerticalGuideManual();
+            break;
+          case 'print-vertical':
+            printVerticalGuide();
+            break;
+          case 'toggle-paste-edital':
+            togglePasteEditalBox();
+            break;
+          case 'fill-sample-edital':
+            fillSampleEditalText();
+            break;
+          case 'analyze-pasted-edital':
+            processEditalText(document.getElementById('edital-raw-text')?.value || '', 'Edital Colado');
+            break;
+          case 'toggle-edit-edital':
+            toggleEditEditalAnalysis();
+            break;
+          case 'delete-v-subject':
+            deleteVerticalSubject(id);
+            break;
+          case 'set-v-status':
+            setVerticalTopicStatus(targetEl.dataset.subj, targetEl.dataset.topic, parseInt(targetEl.dataset.code, 10) || 0);
+            break;
+          case 'delete-v-topic':
+            deleteVerticalTopic(targetEl.dataset.subj, targetEl.dataset.topic);
+            break;
+          case 'clear-summary-form':
+            clearSummaryForm(true);
+            break;
+          case 'append-summary-discipline':
+            appendSummaryToSameDiscipline();
+            break;
+          case 'copy-summary':
+            copySummaryText(id);
+            break;
+          case 'summary-to-cards':
+            convertSummaryToFlashcards(id);
+            break;
+          case 'delete-summary':
+            deleteSummary(id);
+            break;
+          case 'delete-summary-block':
+            deleteSummaryBlock(targetEl.dataset.sum, targetEl.dataset.blk);
+            break;
+          case 'select-summary':
+            selectSummaryToView(id);
+            break;
+          case 'toggle-caveira-form':
+            toggleCaveiraForm();
+            break;
+          case 'generate-caveira-drafts':
+            generateCaveiraFromNotes();
+            break;
+          case 'answer-caveira':
+            answerCaveira(id, parseInt(targetEl.dataset.idx, 10) || 0);
+            break;
+          case 'delete-caveira':
+            deleteCaveiraExercise(id);
+            break;
+          case 'prev-caveira':
+            prevCaveira();
+            break;
+          case 'next-caveira':
+            nextCaveira();
+            break;
+          case 'toggle-question-form':
+            toggleQuestionForm();
+            break;
+          case 'select-option':
+            selectQuestionOption(parseInt(targetEl.dataset.idx, 10) || 0);
+            break;
+          case 'set-confidence':
+            setConfidence(targetEl.dataset.conf);
+            break;
+          case 'prev-question':
+            prevQuestion();
+            break;
+          case 'next-question':
+            nextQuestion();
+            break;
+          case 'resolve-error':
+            resolveErrorItem(id);
+            break;
+          case 'generate-revisions-errors':
+            generateRevisionsFromErrors();
+            break;
+          case 'export-anki-csv':
+            exportFlashcardsCSV();
+            break;
+          case 'toggle-flashcard-form':
+            toggleFlashcardForm();
+            break;
+          case 'complete-revision':
+            completeRevision(id);
+            break;
+          case 'flip-card':
+            flipFlashcard();
+            break;
+          case 'prev-card':
+            prevFlashcard();
+            break;
+          case 'next-card':
+            nextFlashcard();
+            break;
+          case 'start-simulado':
+            startMiniSimulado();
+            break;
+          case 'pick-sim':
+            pickSimuladoAnswer(targetEl.dataset.qid, parseInt(targetEl.dataset.aidx, 10) || 0);
+            break;
+          case 'cancel-sim':
+            cancelSimulado();
+            break;
+          case 'finish-sim':
+            finishMiniSimulado();
+            break;
+          case 'export-json':
+            exportBackupJSON();
+            break;
+          case 'reset-all-data':
+            resetAllData();
+            break;
+          default:
+            break;
+        }
+      } catch (err) {
+        console.error('Erro na ação delegada:', err);
       }
     }
 
-    function bindAllEvents() {
-      document.addEventListener('click', (e) => {
-        const target = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
-        if (!target) return;
-        try {
-          handleActionDispatch(target);
-        } catch (err) {
-          console.error('Erro na ação:', target.dataset.action, err);
-          showToast('Ocorreu um erro ao executar a ação.', 'error');
+    function handleDelegatedSubmit(event) {
+      const form = event.target;
+      if (!form || !form.id) return;
+      try {
+        switch (form.id) {
+          case 'form-add-cycle':
+            addCycleItem(event);
+            break;
+          case 'form-add-study':
+            addStudyContent(event);
+            break;
+          case 'form-add-v-subject':
+            addVerticalSubject(event);
+            break;
+          case 'form-add-v-topic':
+            addVerticalTopic(event);
+            break;
+          case 'form-edit-edital-analysis':
+            saveEditedEditalAnalysis(event);
+            break;
+          case 'form-generate-summary':
+            handleGenerateSummary(event);
+            break;
+          case 'form-add-caveira':
+            addCaveiraExercise(event);
+            break;
+          case 'form-add-question':
+            addCustomQuestion(event);
+            break;
+          case 'form-add-flashcard':
+            addFlashcard(event);
+            break;
+          case 'form-quick-log':
+            saveQuickStudyLog(event);
+            break;
+          case 'form-settings':
+            saveSettings(event);
+            break;
+          case 'form-cloud-config':
+            saveCloudConfig(event);
+            break;
+          default:
+            break;
         }
-      });
+      } catch (err) {
+        console.error('Erro ao enviar formulário:', err);
+        showToast('Não foi possível concluir a ação do formulário.', 'error');
+      }
+    }
 
-      document.getElementById('form-add-cycle')?.addEventListener('submit', addCycleItem);
-      document.getElementById('form-add-study')?.addEventListener('submit', addStudyContent);
-      document.getElementById('form-add-v-subject')?.addEventListener('submit', addVerticalSubject);
-      document.getElementById('form-add-v-topic')?.addEventListener('submit', addVerticalTopic);
-      document.getElementById('form-generate-summary')?.addEventListener('submit', handleGenerateSummary);
-      document.getElementById('sum-disciplina')?.addEventListener('input', updateDisciplineMergeBanner);
-      document.getElementById('form-add-caveira')?.addEventListener('submit', addCaveiraExercise);
-      document.getElementById('cav-tipo')?.addEventListener('change', syncCaveiraFormTypeUI);
+    function bindStaticListeners() {
+      document.addEventListener('click', handleDelegatedClick);
+      document.addEventListener('submit', handleDelegatedSubmit);
+
+      document.getElementById('sum-disciplina')?.addEventListener('input', updateMergeDisciplineBanner);
+      document.getElementById('cav-tipo')?.addEventListener('change', onCaveiraTipoChange);
       document.getElementById('filter-caveira-disciplina')?.addEventListener('change', () => {
         currentCaveiraIndex = 0;
         selectedCaveiraOption = null;
@@ -5363,63 +5551,36 @@
         selectedCaveiraOption = null;
         renderCaveiraStage();
       });
-      document.getElementById('form-add-question')?.addEventListener('submit', addNewQuestion);
       document.getElementById('filter-question-materia')?.addEventListener('change', () => {
-        currentQuestionIndex = 0;
         selectedOptionIndex = null;
         renderCurrentQuestion(0);
       });
-      document.getElementById('form-add-flashcard')?.addEventListener('submit', addFlashcard);
-      document.getElementById('form-settings')?.addEventListener('submit', saveSettings);
-      document.getElementById('form-cloud-config')?.addEventListener('submit', saveCloudConfig);
-      document.getElementById('form-quick-log')?.addEventListener('submit', saveQuickStudyLog);
+
       document.getElementById('qlog-questions-done')?.addEventListener('input', syncQuickLogCorrectMax);
       document.getElementById('qlog-questions-correct')?.addEventListener('input', syncQuickLogCorrectMax);
 
       document.getElementById('edital-pdf-input')?.addEventListener('change', handleEditalPdfUpload);
       document.getElementById('edital-pdf-input-secondary')?.addEventListener('change', handleEditalPdfUpload);
       document.getElementById('import-backup-json-input')?.addEventListener('change', importBackupJSON);
-
-      document.addEventListener('change', (e) => {
-        const el = e.target;
-        if (el && el.dataset && el.dataset.action === 'save-error-note') {
-          saveErrorNote(el.dataset.id, el.value);
-        }
-      });
-
-      document.addEventListener('submit', (e) => {
-        if (e.target && e.target.id === 'form-edit-edital-analysis') {
-          saveEditedEditalAnalysis(e);
-        }
-      });
-
-      ['study-modal', 'settings-modal', 'cloud-modal', 'quick-log-modal'].forEach(modalId => {
-        const modal = document.getElementById(modalId);
-        modal?.addEventListener('click', (e) => {
-          if (e.target === modal) modal.classList.add('hidden');
-        });
-      });
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', () => {
       try {
+        document.documentElement.classList.add('dark');
         appState = loadState();
         cloudConfig = loadCloudConfig();
+        localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudConfig));
         activeSummaryId = appState.summaries[0]?.id || null;
-        bindAllEvents();
-        updateGlobalBadges();
-        updateCloudUI();
-        switchTab('dashboard');
 
-        if (cloudConfig.enabled && cloudConfig.anonKey && cloudConfig.profileId) {
-          pullFromSupabase(false);
+        bindStaticListeners();
+        updateCloudUI();
+        renderDashboard();
+
+        if (cloudConfig.enabled && cloudConfig.projectId && cloudConfig.apiKey && cloudConfig.profileId) {
+          pullFromFirestore(false);
         }
       } catch (err) {
         console.error('Erro na inicialização:', err);
-        appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
-        cloudConfig = getDefaultCloudConfig();
-        bindAllEvents();
-        switchTab('dashboard');
       }
     });
   </script>
