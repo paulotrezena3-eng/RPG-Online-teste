@@ -323,7 +323,599 @@
           </div>
         </div>
 
-        <!-- =========================================================
+        <!-- 4 CARDS DE MÉTRICAS PRINCIPAIS -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-navy-850 rounded-2xl p-4 sm:p-5 border border-navy-800 shadow-lg flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-400">Progresso Ciclo</span>
+              <span class="w-8 h-8 rounded-xl bg-navy-900 border border-navy-700 text-gold-400 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-rotate"></i>
+              </span>
+            </div>
+            <div id="kpi-cycle-progress" class="text-2xl sm:text-3xl font-black text-white mt-3">0%</div>
+            <div class="w-full h-1.5 bg-navy-950 rounded-full overflow-hidden mt-2.5">
+              <div id="kpi-cycle-bar" class="bg-gold-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-navy-850 rounded-2xl p-4 sm:p-5 border border-navy-800 shadow-lg flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-400">Tempo Estudado</span>
+              <span class="w-8 h-8 rounded-xl bg-navy-900 border border-navy-700 text-blue-400 flex items-center justify-center text-xs">
+                <i class="fa-regular fa-clock"></i>
+              </span>
+            </div>
+            <div id="kpi-study-time" class="text-2xl sm:text-3xl font-black text-white mt-3">4h 45m</div>
+            <div id="kpi-daily-goal" class="text-[11px] font-semibold text-slate-400 mt-2">Meta diária: 3h</div>
+          </div>
+
+          <div class="bg-navy-850 rounded-2xl p-4 sm:p-5 border border-navy-800 shadow-lg flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-400">Revisões Pendentes</span>
+              <span class="w-8 h-8 rounded-xl bg-navy-900 border border-navy-700 text-gold-400 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-bell"></i>
+              </span>
+            </div>
+            <div id="kpi-pending-revisions" class="text-2xl sm:text-3xl font-black text-gold-400 mt-3">0</div>
+            <div class="text-[11px] font-semibold text-slate-400 mt-2">Ciclo D+1 a D+30</div>
+          </div>
+
+          <div class="bg-navy-850 rounded-2xl p-4 sm:p-5 border border-navy-800 shadow-lg flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-400">Taxa de Acerto</span>
+              <span class="w-8 h-8 rounded-xl bg-navy-900 border border-navy-700 text-emerald-400 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-crosshairs"></i>
+              </span>
+            </div>
+            <div id="kpi-accuracy" class="text-2xl sm:text-3xl font-black text-emerald-400 mt-3">0%</div>
+            <div id="kpi-questions-count" class="text-[11px] font-semibold text-slate-400 mt-2">0 questões resolvidas</div>
+          </div>
+        </div>
+
+        <!-- MISSÃO DIÁRIA DE ESTUDOS -->
+        <div class="bg-navy-850 rounded-2xl p-5 sm:p-6 border border-gold-500/35 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 text-xs font-black uppercase tracking-wider">
+              <i class="fa-solid fa-crosshairs"></i> Missão Diária de Estudos
+            </span>
+            <span id="mission-shift-tip" class="text-xs font-bold text-slate-400 bg-navy-950 border border-navy-800 px-3 py-1 rounded-full">
+              Escala: 12×36
+            </span>
+          </div>
+
+          <div id="daily-mission-card" class="p-4 rounded-xl bg-navy-900 border border-navy-800"></div>
+
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <button type="button" onclick="openStudyFromMission()" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-white text-xs font-extrabold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-book-open text-gold-400"></i> Abrir Material / Lei
+            </button>
+            <button type="button" onclick="completeCurrentMission()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-check"></i> Concluir Missão
+            </button>
+            <button type="button" onclick="switchTab('cronograma')" class="px-4 py-2.5 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-400 text-xs font-extrabold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-rotate"></i> Ver Ciclo Completo
+            </button>
+          </div>
+        </div>
+
+        <!-- GRADE INFERIOR: PRÓXIMAS REVISÕES & PONTOS CRÍTICOS (BANCO DE ERROS) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+          <div class="bg-navy-850 rounded-2xl p-5 border border-navy-800 shadow-lg space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-black uppercase tracking-wider text-gold-400 flex items-center gap-2">
+                <i class="fa-solid fa-brain"></i> Próximas Revisões Espaçadas
+              </h3>
+              <button type="button" onclick="switchTab('revisoes')" class="text-xs font-bold text-gold-400 hover:underline">
+                Ver todas
+              </button>
+            </div>
+            <div id="dashboard-revisions-preview" class="space-y-2.5"></div>
+          </div>
+
+          <div class="bg-navy-850 rounded-2xl p-5 border border-navy-800 shadow-lg space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-black uppercase tracking-wider text-rose-400 flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation"></i> Banco de Erros & Pontos Críticos
+              </h3>
+              <button type="button" onclick="switchTab('questoes', 'erros')" class="text-xs font-bold text-rose-300 hover:underline">
+                Abrir banco
+              </button>
+            </div>
+            <div id="dashboard-difficulties-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. CICLO CONTÍNUO DE ESTUDOS
+      ========================================================= -->
+      <section id="tab-cronograma" class="tab-section hidden space-y-6">
+        <div class="bg-navy-850 rounded-2xl p-5 sm:p-6 border border-navy-800 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-black uppercase tracking-wider text-gold-400">Planejamento Adaptativo</span>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Ciclo Contínuo de Estudos</h2>
+            <p class="text-xs text-slate-400 mt-1">
+              Conclua cada bloco na ordem: o sistema registra horas, agenda revisões D+1 a D+30 e gira o ciclo automaticamente.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <span id="cycle-shift-label" class="px-3 py-1.5 rounded-xl bg-navy-950 border border-navy-700 text-xs font-bold text-gold-400">12×36</span>
+            <button type="button" onclick="switchTab('verticalizado')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-300 text-xs font-extrabold transition">
+              <i class="fa-solid fa-file-import mr-1"></i> Importar do Edital
+            </button>
+            <button type="button" onclick="reorganizeDelayedTasks()" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold transition">
+              <i class="fa-solid fa-arrow-up-wide-short mr-1 text-gold-400"></i> Priorizar Pendentes
+            </button>
+            <button type="button" onclick="toggleCycleForm()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow transition">
+              <i class="fa-solid fa-plus mr-1"></i> Adicionar Bloco
+            </button>
+          </div>
+        </div>
+
+        <form id="form-add-cycle" onsubmit="addCycleItem(event)" class="hidden bg-navy-850 rounded-2xl p-5 border border-gold-500/40 shadow-xl space-y-4 text-xs no-print">
+          <h3 class="font-black text-sm text-gold-400 uppercase tracking-wider">Novo Bloco do Ciclo</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label class="block font-bold text-slate-300 mb-1">Disciplina</label>
+              <input id="cycle-materia" type="text" required list="cycle-disciplinas-datalist" placeholder="Ex: Língua Portuguesa" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-semibold" />
+              <datalist id="cycle-disciplinas-datalist"></datalist>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-bold text-slate-300 mb-1">Assunto / Tópico</label>
+              <input id="cycle-assunto" type="text" required placeholder="Ex: Crase, concordância e regência" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-semibold" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-300 mb-1">Tempo Previsto (min)</label>
+              <input id="cycle-minutos" type="number" min="10" max="360" value="60" required class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-semibold" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <label class="font-bold text-slate-300">Prioridade:</label>
+              <select id="cycle-prioridade" class="rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 font-bold">
+                <option value="Alta">Alta</option>
+                <option value="Média" selected>Média</option>
+                <option value="Revisão/Reforço">Revisão/Reforço</option>
+              </select>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="toggleCycleForm()" class="px-4 py-2 rounded-xl bg-navy-800 text-slate-300 font-bold">Cancelar</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-gold-500 text-navy-950 font-black">Salvar Bloco</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="cycle-list" class="space-y-3"></div>
+      </section>
+
+      <!-- =========================================================
+           3. ESTUDOS & LEGISLAÇÃO
+      ========================================================= -->
+      <section id="tab-estudos" class="tab-section hidden space-y-6">
+        <div class="bg-navy-850 rounded-2xl p-5 sm:p-6 border border-navy-800 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-black uppercase tracking-wider text-gold-400">Lei Seca & Teoria Direcionada</span>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Estudos & Legislação</h2>
+            <p class="text-xs text-slate-400 mt-1">
+              Central de artigos de lei, resumos de teoria e bizus rápidos para a banca VUNESP.
+            </p>
+          </div>
+          <button type="button" onclick="toggleStudyForm()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow transition self-start sm:self-center no-print">
+            <i class="fa-solid fa-plus mr-1"></i> Novo Estudo / Lei
+          </button>
+        </div>
+
+        <form id="form-add-study" onsubmit="addStudyContent(event)" class="hidden bg-navy-850 rounded-2xl p-5 border border-gold-500/40 shadow-xl space-y-4 text-xs no-print">
+          <h3 class="font-black text-sm text-gold-400 uppercase tracking-wider">Cadastrar Conteúdo / Legislação</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block font-bold text-slate-300 mb-1">Disciplina</label>
+              <input id="study-materia" type="text" required placeholder="Ex: Lei Maria da Penha" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-semibold" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-300 mb-1">Assunto / Artigo</label>
+              <input id="study-assunto" type="text" required placeholder="Ex: Art. 18-A e Medidas Protetivas" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-semibold" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-300 mb-1">Subassunto / Referência</label>
+              <input id="study-subassunto" type="text" placeholder="Ex: Lei 11.340/2006 • VUNESP" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-semibold" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">Letra da Lei / Teoria</label>
+            <textarea id="study-teoria" rows="4" required placeholder="Cole o texto da lei ou teoria..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-medium"></textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-slate-300 mb-1">Observações do Assunto</label>
+              <input id="study-resumo" type="text" required placeholder="Pontos de atenção e exceções..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-medium" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-300 mb-1">Como Lembrar / Bizu / Pegadinha</label>
+              <input id="study-bizu" type="text" placeholder="Ex: Banca costuma trocar com..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-medium" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">Link Oficial (opcional)</label>
+            <input id="study-link" type="url" placeholder="https://www.planalto.gov.br/..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 font-medium" />
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="toggleStudyForm()" class="px-4 py-2 rounded-xl bg-navy-800 text-slate-300 font-bold">Cancelar</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-gold-500 text-navy-950 font-black">Guardar Estudo</button>
+          </div>
+        </form>
+
+        <div id="study-filters" class="flex items-center gap-2 overflow-x-auto pb-1 no-print"></div>
+        <div id="study-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- =========================================================
+           4. EDITAL VERTICALIZADO & ANALISADOR DE EDITAL PDF
+      ========================================================= -->
+      <section id="tab-verticalizado" class="tab-section hidden space-y-6">
+        <div class="bg-navy-850 rounded-2xl p-5 sm:p-6 border border-navy-800 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+          <div>
+            <span class="text-[11px] font-black uppercase tracking-wider text-gold-400">Extração Inteligente de Edital</span>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Analisador de Edital & Edital Verticalizado</h2>
+            <p class="text-xs text-slate-400 mt-1">
+              Envie o PDF do edital para extrair informações gerais, banca, data da prova, turno, taxa, remuneração, CNH, etapas, estrutura da prova objetiva e conteúdo programático.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="vert-pdf-file-input" class="cursor-pointer px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow transition flex items-center gap-1.5">
+              <i class="fa-solid fa-file-pdf"></i> Importar PDF
+            </label>
+            <button type="button" onclick="loadVerticalPreset()" class="px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold transition">
+              <i class="fa-solid fa-shield-halved text-gold-400 mr-1"></i> Modelo GCM Campinas
+            </button>
+            <button type="button" onclick="saveVerticalGuide(true)" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">
+              <i class="fa-solid fa-floppy-disk mr-1"></i> Salvar Edital
+            </button>
+            <button type="button" onclick="printTargetElement('vertical-sheet-preview')" class="px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold transition">
+              <i class="fa-solid fa-print mr-1"></i> Imprimir
+            </button>
+          </div>
+        </div>
+
+        <!-- CAIXA DE IMPORTAÇÃO PDF / TEXTO -->
+        <div class="bg-navy-850 rounded-2xl p-5 border border-gold-500/35 shadow-lg space-y-4 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-black uppercase tracking-wider text-gold-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-file-arrow-up"></i> Importar PDF ou Texto do Edital
+            </h3>
+            <span class="text-[11px] text-slate-400">Ignora sumários com pontos (... 106) e cabeçalhos repetitivos</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label for="vert-pdf-file-input" class="cursor-pointer px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow transition flex items-center gap-2">
+              <i class="fa-solid fa-upload"></i> Selecionar PDF
+            </label>
+            <input id="vert-pdf-file-input" type="file" accept="application/pdf,.pdf" onchange="handleVerticalPdfUpload(event)" class="hidden" />
+            <button type="button" onclick="toggleVerticalPdfFallbackText()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold transition flex items-center gap-2">
+              <i class="fa-solid fa-paste text-gold-400"></i> Colar Texto do Edital
+            </button>
+          </div>
+
+          <div id="vert-pdf-status" class="hidden p-3.5 rounded-xl bg-navy-950 border border-navy-700 text-xs text-slate-200 flex items-start gap-2.5">
+            <i id="vert-pdf-status-icon" class="fa-solid fa-circle-info text-gold-400 text-base mt-0.5"></i>
+            <div id="vert-pdf-status-text" class="leading-relaxed"></div>
+          </div>
+
+          <div id="vert-pdf-fallback-panel" class="hidden p-4 rounded-xl bg-navy-900 border border-navy-800 space-y-3 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-gold-400">Colar Texto do Edital</span>
+              <button type="button" onclick="fillSamplePdfEditalText()" class="text-[11px] font-bold text-gold-300 hover:underline">
+                Preencher exemplo completo de Edital
+              </button>
+            </div>
+            <textarea id="vert-pdf-raw-paste" rows="6" placeholder="Cole aqui o texto do edital (informações gerais, banca, data, turno, taxa, remuneração, CNH, etapas, estrutura da prova objetiva e conteúdo programático)..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white p-3 font-medium"></textarea>
+            <div class="flex justify-end">
+              <button type="button" onclick="parseRawEditalTextIntoVertical()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-xs shadow">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Analisar Edital & Montar Verticalizado
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RAIO-X ESTRUTURADO DO EDITAL ANALISADO -->
+        <div id="edital-intelligence-panel" class="bg-navy-850 rounded-2xl p-5 sm:p-6 border border-navy-700 shadow-xl space-y-5"></div>
+
+        <!-- ADICIONAR DISCIPLINA E TÓPICO MANUALMENTE -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 no-print">
+          <form onsubmit="addVerticalSubject(event)" class="bg-navy-850 rounded-2xl p-4 border border-navy-800 space-y-3 text-xs">
+            <h4 class="font-black text-gold-400 uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-folder-plus"></i> Nova Disciplina
+            </h4>
+            <input id="vert-new-subject" type="text" required placeholder="Ex: Legislação Municipal de Campinas" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-semibold" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black">
+              + Disciplina
+            </button>
+          </form>
+
+          <form onsubmit="addVerticalTopic(event)" class="bg-navy-850 rounded-2xl p-4 border border-navy-800 space-y-3 text-xs">
+            <h4 class="font-black text-gold-400 uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-list-check"></i> Novo Tópico Programático
+            </h4>
+            <select id="vert-topic-subject-select" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-semibold"></select>
+            <input id="vert-new-topic-text" type="text" required placeholder="Digite o tópico do edital..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-semibold" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-300 font-black">
+              + Tópico
+            </button>
+          </form>
+        </div>
+
+        <!-- CONTEÚDO PROGRAMÁTICO VERTICALIZADO -->
+        <div id="vertical-sheet-preview" class="print-target bg-navy-900 rounded-2xl border border-navy-700 shadow-2xl overflow-hidden"></div>
+      </section>
+
+      <!-- =========================================================
+           5. CRIADOR DE RESUMOS (REVISÃO BIZURADA)
+      ========================================================= -->
+      <section id="tab-resumos" class="tab-section hidden space-y-6">
+        <div class="bg-navy-850 rounded-2xl p-5 sm:p-6 border border-navy-800 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+          <div>
+            <span class="text-[11px] font-black uppercase tracking-wider text-gold-400">Síntese Tática para Prova</span>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Criador de Resumos (Revisão Bizurada)</h2>
+            <p class="text-xs text-slate-400 mt-1">
+              Gere revisões na ordem exata e use <strong class="text-emerald-300">Somar na Mesma Disciplina</strong> sempre que preencher a mesma disciplina novamente.
+            </p>
+          </div>
+          <button type="button" onclick="fillSampleSummaryInput()" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-300 text-xs font-extrabold transition self-start sm:self-center">
+            <i class="fa-solid fa-wand-sparkles text-gold-400 mr-1"></i> Preencher Exemplo
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <form id="form-generate-summary" onsubmit="generateAndSaveSummary(event)" class="lg:col-span-5 bg-navy-850 rounded-2xl p-5 border border-navy-800 shadow-xl space-y-3.5 text-xs no-print">
+            <div>
+              <label for="sum-disciplina" class="block font-extrabold text-white mb-1">1. Disciplina *</label>
+              <input id="sum-disciplina" type="text" required oninput="updateDisciplineMergeBanner()" placeholder="Ex: Lei Maria da Penha / Língua Portuguesa" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-semibold" />
+            </div>
+
+            <div>
+              <label for="sum-assunto" class="block font-bold text-slate-300 mb-1">2. Assunto <span class="text-slate-500 font-normal">(opcional)</span></label>
+              <input id="sum-assunto" type="text" placeholder="Se deixar em branco, não aparece assunto na revisão" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-medium" />
+            </div>
+
+            <div>
+              <label for="sum-letra-teoria" class="block font-bold text-slate-300 mb-1">3. Letra da Lei/Teoria da disciplina</label>
+              <textarea id="sum-letra-teoria" rows="4" placeholder="Ex: Artigo 18-A&#10;Tratamento Cruel ou degradante e castigo físico" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-medium"></textarea>
+            </div>
+
+            <div>
+              <label for="sum-observacoes" class="block font-bold text-slate-300 mb-1">4. Observações do assunto</label>
+              <textarea id="sum-observacoes" rows="2" placeholder="Ex: §2 não é permitido agredir menor de idade." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-medium"></textarea>
+            </div>
+
+            <div>
+              <label for="sum-bizu-pegadinha" class="block font-bold text-slate-300 mb-1">5. Como lembrar/Bizu/Pegadinha</label>
+              <textarea id="sum-bizu-pegadinha" rows="2" placeholder="Ex: a banca costuma trocar com o artigo 24 do ECA" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-medium"></textarea>
+            </div>
+
+            <div id="merge-discipline-banner" class="hidden p-3 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-200 flex items-center justify-between gap-2">
+              <span id="merge-discipline-text" class="text-[11px] leading-snug"></span>
+              <button type="button" onclick="appendInputToExistingDiscipline()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] shrink-0">
+                Somar Agora
+              </button>
+            </div>
+
+            <div class="pt-1 space-y-2">
+              <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:brightness-105 text-navy-950 font-black text-xs shadow-lg transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Gerar & Guardar Revisão
+              </button>
+              <button type="button" onclick="appendInputToExistingDiscipline()" class="w-full py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/50 text-emerald-300 font-extrabold text-xs transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-circle-plus"></i> Somar na Mesma Disciplina
+              </button>
+            </div>
+          </form>
+
+          <div class="lg:col-span-7 space-y-5">
+            <div id="active-summary-viewer" class="print-target bg-navy-850 rounded-2xl p-5 sm:p-6 border border-gold-500/35 shadow-xl space-y-4"></div>
+
+            <div class="bg-navy-850 rounded-2xl p-5 border border-navy-800 shadow-lg space-y-3 no-print">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-black uppercase tracking-wider text-gold-400">Resumos Salvos por Disciplina</h3>
+                <span id="saved-summaries-count" class="px-2.5 py-0.5 rounded-full bg-navy-950 border border-navy-700 text-gold-400 text-xs font-black">0</span>
+              </div>
+              <div id="saved-summaries-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           6. QUESTÕES & BANCO DE ERROS
+      ========================================================= -->
+      <section id="tab-questoes" class="tab-section hidden space-y-6">
+        <div class="bg-navy-850 rounded-2xl p-5 sm:p-6 border border-navy-800 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-black uppercase tracking-wider text-gold-400">Treino Focada na Banca</span>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Central de Questões & Banco de Erros</h2>
+          </div>
+          <div class="flex items-center gap-2 bg-navy-950 p-1 rounded-xl border border-navy-800 no-print">
+            <button type="button" id="subtab-btn-praticar" onclick="switchQuestionSubtab('praticar')" class="px-4 py-2 rounded-lg text-xs font-bold bg-gold-500 text-navy-950 shadow transition">
+              Praticar Questões
+            </button>
+            <button type="button" id="subtab-btn-erros" onclick="switchQuestionSubtab('erros')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+              Banco de Erros <span id="subtab-error-count" class="bg-rose-600 text-white text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="subtab-praticar" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+            <div class="flex items-center gap-2">
+              <select id="filter-question-materia" onchange="renderCurrentQuestion(0)" class="rounded-xl bg-navy-850 border border-navy-700 text-white px-3 py-2 text-xs font-bold">
+                <option value="TODAS">Todas as Disciplinas</option>
+                <option value="Legislação Específica (Lei 13.022/14)">Legislação Específica (Lei 13.022/14)</option>
+                <option value="Língua Portuguesa">Língua Portuguesa</option>
+                <option value="Direito Constitucional e Penal">Direito Constitucional e Penal</option>
+                <option value="Matemática e RLM">Matemática e RLM</option>
+              </select>
+              <span id="question-counter-badge" class="text-xs font-extrabold text-gold-400 bg-navy-850 border border-navy-800 px-3 py-2 rounded-xl">Questão 1</span>
+            </div>
+            <button type="button" onclick="toggleNewQuestionForm()" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-300 text-xs font-extrabold">
+              <i class="fa-solid fa-plus mr-1"></i> Nova Questão
+            </button>
+          </div>
+
+          <form id="form-add-question" onsubmit="addNewQuestion(event)" class="hidden bg-navy-850 rounded-2xl p-5 border border-gold-500/40 space-y-3 text-xs no-print">
+            <h3 class="font-black text-gold-400 uppercase tracking-wider">Cadastrar Nova Questão</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="nq-materia" type="text" required placeholder="Disciplina" class="rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 font-semibold" />
+              <input id="nq-assunto" type="text" required placeholder="Assunto" class="rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 font-semibold" />
+              <input id="nq-banca" type="text" required value="VUNESP" placeholder="Banca" class="rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 font-semibold" />
+            </div>
+            <textarea id="nq-enunciado" rows="3" required placeholder="Enunciado da questão..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 font-medium"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="nq-alt-a" type="text" required placeholder="Alternativa A" class="rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2" />
+              <input id="nq-alt-b" type="text" required placeholder="Alternativa B" class="rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2" />
+              <input id="nq-alt-c" type="text" required placeholder="Alternativa C" class="rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2" />
+              <input id="nq-alt-d" type="text" required placeholder="Alternativa D" class="rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <select id="nq-correta" class="rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 font-bold">
+                <option value="0">Gabarito: A</option>
+                <option value="1">Gabarito: B</option>
+                <option value="2">Gabarito: C</option>
+                <option value="3">Gabarito: D</option>
+              </select>
+              <input id="nq-comentario" type="text" required placeholder="Comentário / justificativa do gabarito" class="rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2" />
+            </div>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="toggleNewQuestionForm()" class="px-4 py-2 rounded-xl bg-navy-800 text-slate-300 font-bold">Cancelar</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-gold-500 text-navy-950 font-black">Salvar Questão</button>
+            </div>
+          </form>
+
+          <div id="question-stage" class="bg-navy-850 rounded-2xl p-5 sm:p-6 border border-navy-800 shadow-xl space-y-5"></div>
+        </div>
+
+        <div id="subtab-erros" class="hidden space-y-4">
+          <div class="flex items-center justify-between gap-2 no-print">
+            <p class="text-xs text-slate-400">Revise seus erros e agende reforço espaçado para zerar reincidências.</p>
+            <button type="button" onclick="generateRevisionsFromAllErrors()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black">
+              <i class="fa-solid fa-calendar-plus mr-1"></i> Agendar Revisões dos Erros
+            </button>
+          </div>
+          <div id="error-bank-list" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           7. REVISÕES PROGRAMADAS & FLASHCARDS (ANKI)
+      ========================================================= -->
+      <section id="tab-revisoes" class="tab-section hidden space-y-6">
+        <div class="bg-navy-850 rounded-2xl p-5 sm:p-6 border border-navy-800 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-black uppercase tracking-wider text-gold-400">Curva de Esquecimento (D+1 a D+30)</span>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Revisões Programadas & Flashcards</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" onclick="exportAnkiCSV()" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
+              <i class="fa-solid fa-file-csv text-emerald-400 mr-1"></i> Exportar CSV (Anki)
+            </button>
+            <button type="button" onclick="toggleFlashcardForm()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black">
+              <i class="fa-solid fa-plus mr-1"></i> Novo Flashcard
+            </button>
+          </div>
+        </div>
+
+        <form id="form-add-flashcard" onsubmit="addFlashcard(event)" class="hidden bg-navy-850 rounded-2xl p-5 border border-gold-500/40 space-y-3 text-xs no-print">
+          <h3 class="font-black text-gold-400 uppercase tracking-wider">Criar Flashcard</h3>
+          <input id="fc-materia" type="text" required placeholder="Disciplina (ex: Lei Maria da Penha)" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-semibold" />
+          <input id="fc-front" type="text" required placeholder="Frente (Pergunta / Artigo / Conceito)" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-semibold" />
+          <textarea id="fc-back" rows="3" required placeholder="Verso (Resposta, observação e bizu/pegadinha)" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2.5 font-medium"></textarea>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="toggleFlashcardForm()" class="px-4 py-2 rounded-xl bg-navy-800 text-slate-300 font-bold">Cancelar</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-gold-500 text-navy-950 font-black">Salvar Flashcard</button>
+          </div>
+        </form>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-black uppercase tracking-wider text-gold-400">Fila de Revisões</h3>
+              <span id="revisions-header-count" class="text-xs font-bold text-slate-400">0 pendentes</span>
+            </div>
+            <div id="revisions-list" class="space-y-3"></div>
+          </div>
+
+          <div class="lg:col-span-6 bg-navy-850 rounded-2xl p-5 border border-navy-800 shadow-xl">
+            <h3 class="text-sm font-black uppercase tracking-wider text-gold-400 mb-3">Baralho Interativo de Flashcards</h3>
+            <div id="flashcard-deck-container"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           8. SIMULADOS & DESEMPENHO (DADOS)
+      ========================================================= -->
+      <section id="tab-desempenho" class="tab-section hidden space-y-6">
+        <div class="bg-navy-850 rounded-2xl p-5 sm:p-6 border border-navy-800 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-black uppercase tracking-wider text-gold-400">Diagnóstico & Métricas</span>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">Simulados & Desempenho</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" onclick="openQuickLogModal()" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-300 text-xs font-extrabold transition">
+              <i class="fa-solid fa-plus-circle text-gold-400 mr-1"></i> + Registrar Tempo / Questões
+            </button>
+            <button type="button" onclick="startSimulado()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow transition">
+              <i class="fa-solid fa-stopwatch mr-1"></i> Iniciar Mini-Simulado (5 min)
+            </button>
+          </div>
+        </div>
+
+        <div id="simulado-arena" class="hidden bg-navy-850 rounded-2xl p-5 sm:p-6 border border-gold-500/50 shadow-2xl space-y-4"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-navy-850 rounded-2xl p-5 border border-navy-800 shadow-lg space-y-4">
+            <h3 class="text-sm font-black uppercase tracking-wider text-gold-400">Aproveitamento por Disciplina</h3>
+            <div id="performance-bars" class="space-y-4"></div>
+          </div>
+
+          <div class="lg:col-span-5 bg-navy-850 rounded-2xl p-5 border border-navy-800 shadow-lg space-y-3">
+            <h3 class="text-sm font-black uppercase tracking-wider text-gold-400">Histórico de Simulados</h3>
+            <div id="simulado-history-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR (MOBILE & TABLET) -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-navy-900/95 backdrop-blur-md border-t border-navy-800 px-2 py-1.5 grid grid-cols-6 gap-1 text-[10px] font-bold no-print">
+    <button type="button" onclick="switchTab('dashboard')" data-nav="dashboard" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-gold-400 transition">
+      <i class="fa-solid fa-gauge-high text-sm mb-0.5"></i>
+      <span>Painel</span>
+    </button>
+    <button type="button" onclick="switchTab('cronograma')" data-nav="cronograma" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
+      <i class="fa-solid fa-rotate text-sm mb-0.5"></i>
+      <span>Ciclo</span>
+    </button>
+    <button type="button" onclick="switchTab('estudos')" data-nav="estudos" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
+      <i class="fa-solid fa-book-open-reader text-sm mb-0.5"></i>
+      <span>Estudos</span>
+    </button>
+    <button type="button" onclick="switchTab('questoes')" data-nav="questoes" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
+      <i class="fa-solid fa-list-check text-sm mb-0.5"></i>
+      <span>Questões</span>
+      <span id="mob-errors-dot" class="hidden absolute top-1 right-2.5 w-2 h-2 rounded-full bg-rose-500"></span>
+    </button>
+    <button type="button" onclick="switchTab('revisoes')" data-nav="revisoes" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
+      <i class="fa-solid fa-brain text-sm mb-0.5"></i>
+      <span>Revisões</span>
+      <span id="mob-rev-dot" class="hidden absolute top-1 right-2.5 w-2 h-2 rounded-full bg-gold-400"></span>
+    </button>
+    <button type="button" onclick="switchTab('desempenho')" data-nav="desempenho" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
+      <i class="fa-solid fa-chart-line text-sm mb-0.5"></i>
+      <span>Dados</span>
+    </button>
+  </nav>
+
+  <!-- =========================================================
        MODAL: REGISTRO RÁPIDO DE TEMPO, DISCIPLINA E QUESTÕES
   ========================================================= -->
   <div id="quick-log-modal" class="hidden fixed inset-0 z-50 bg-navy-950/85 backdrop-blur-sm flex items-center justify-center p-4 no-print">
@@ -1652,6 +2244,24 @@
               <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold shrink-0">${err.errorCount}× erro</span>
             </div>
           `).join('');
+        }
+
+        const revPreview = document.getElementById('dashboard-revisions-preview');
+        if (revPreview) {
+          const pendingList = appState.revisions.filter(r => r.status === 'Pendente').slice(0, 3);
+          if (pendingList.length === 0) {
+            revPreview.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Nenhuma revisão pendente no momento.</p>`;
+          } else {
+            revPreview.innerHTML = pendingList.map(rev => `
+              <div class="p-3 rounded-xl bg-navy-900 border border-navy-800 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-extrabold text-white">${escapeHtml(rev.assunto)}</div>
+                  <div class="text-[11px] text-slate-400">${escapeHtml(rev.materia)} • ${escapeHtml(rev.dueDate)}</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-gold-500 text-navy-950 text-[10px] font-black shrink-0">${escapeHtml(rev.stage)}</span>
+              </div>
+            `).join('');
+          }
         }
       } catch (err) {
         console.error('Erro ao renderizar painel:', err);
