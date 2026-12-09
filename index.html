@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RPG da Lei — Tactics & 16-Bit (TZ Elétrica)</title>
+  <title>RPG da Lei — Tactics & 16-Bit Classes (TZ Elétrica)</title>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -14,7 +14,6 @@
       --gold: #f5b700;
       --gold-hi: #ffe066;
       --parchment: #e5d4a3;
-      --parchment-dark: #cbb47c;
       --ink: #24180b;
       --txt: #f3f4f6;
       --mut: #a3b1c8;
@@ -257,11 +256,11 @@
       color: #e0f2fe;
     }
 
-    .shake { animation: shakeScreen 0.25s linear 2; }
+    .shake { animation: shakeScreen 0.28s linear 2; }
     @keyframes shakeScreen {
       0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
     }
 
     .form-grid {
@@ -289,7 +288,7 @@
   <header>
     <div>
       <h1>⚔️ RPG DA LEI — TACTICS & 16-BIT</h1>
-      <p class="sub">Mapa Isométrico Tático • Combate 16-Bit por Turnos • 16 Legislações • TZ Elétrica</p>
+      <p class="sub">Classes em Pixel Art • Ataques Inimigos com Dano Real • 16 Legislações • TZ Elétrica</p>
     </div>
     <div class="row">
       <button onclick="toggleForge()">➕ FORJAR QUESTÃO</button>
@@ -440,11 +439,11 @@
   </div>
 
   <script>
-    const SAVE_KEY = 'tz_rpg_ff_95_v1';
+    const SAVE_KEY = 'tz_rpg_ff_classes_v1';
     const GRID_COLS = 10;
     const GRID_ROWS = 10;
 
-    // 0 = abismo/água escura, 1 = encosta/grama, 2 = ponte/calçada de pedra, 3 = muralha alta
+    // 0 = abismo/água, 1 = encosta/grama, 2 = ponte/calçada de pedra, 3 = muralha alta
     const ELEV_MAP = [
       [3,3,3,3,3,3,3,3,3,3],
       [3,1,1,2,2,2,1,1,1,3],
@@ -461,6 +460,7 @@
     const DUNGEONS = [
       {
         id: 'd1', x: 2, y: 1, bgTheme: 'hall_fire', enemyType: 'dragon', enemyName: 'Dragão da Muralha',
+        attackName: 'Labareda Infernal', baseDmg: 1, heavyDmg: 2,
         speaker: 'Gafgarion da Lei',
         speech: 'A Lei 13.022/2014 e o SUSP protegem o bem comum! Avance e prove seu domínio.',
         name: 'Masmorra 1: Guardas & SUSP',
@@ -497,6 +497,7 @@
       },
       {
         id: 'd2', x: 8, y: 2, bgTheme: 'forest', enemyType: 'cavalry', enemyName: 'Cavaleiros da Floresta',
+        attackName: 'Carga de Lanças', baseDmg: 1, heavyDmg: 2,
         speaker: 'Guardião do Bosque',
         speech: 'Nas florestas do CTN (arts. 77–79), o tributo da taxa nasce do poder de polícia ou serviço público específico e divisível.',
         name: 'Masmorra 2: CTN (Arts. 77–79)',
@@ -520,6 +521,7 @@
       },
       {
         id: 'd3', x: 2, y: 7, bgTheme: 'marsh', enemyType: 'turtle', enemyName: 'Tartaruga & Ogros do Brejo',
+        attackName: 'Impacto Sísmico', baseDmg: 1, heavyDmg: 2,
         speaker: 'Defensora dos Direitos',
         speech: 'DUDH, Igualdade Racial, ECA, Estatuto do Idoso e Lei Maria da Penha protegem os mais vulneráveis.',
         name: 'Masmorra 3: Direitos & Vulneráveis',
@@ -556,6 +558,7 @@
       },
       {
         id: 'd4', x: 4, y: 5, bgTheme: 'hall_fire', enemyType: 'dragon', enemyName: 'Lorde das Chamas Penais',
+        attackName: 'Sopro Incendiário', baseDmg: 1, heavyDmg: 2,
         speaker: 'Juiz da Cidadela',
         speech: 'Cuidado com os tipos penais (arts. 121–154B, 155–183A e 312–327 do Código Penal).',
         name: 'Masmorra 4: Cidadela Penal',
@@ -582,6 +585,7 @@
       },
       {
         id: 'd5', x: 7, y: 7, bgTheme: 'waterfall', enemyType: 'plant', enemyName: 'Fera da Cachoeira',
+        attackName: 'Chicote Aquático', baseDmg: 1, heavyDmg: 2,
         speaker: 'Mestre Processual',
         speech: 'Menor potencial ofensivo, controle de armas, abuso de autoridade e flagrante no CPP exigem precisão!',
         name: 'Masmorra 5: Força, Armas & CPP',
@@ -618,6 +622,7 @@
       },
       {
         id: 'd6', x: 5, y: 8, bgTheme: 'waterfall', enemyType: 'plant', enemyName: 'Guardião das Cataratas',
+        attackName: 'Onda das Águas', baseDmg: 1, heavyDmg: 2,
         speaker: 'Patrulheiro das Fronteiras',
         speech: 'Encerre a jornada dominando o Código de Trânsito Brasileiro e os Crimes Ambientais (arts. 29–69A).',
         name: 'Masmorra 6: Trânsito & Ambiente',
@@ -658,7 +663,8 @@
     let battle = null;
     let selectedOpt = null;
     let fxTimer = 0;
-    let fxKind = null;
+    let fxKind = null; // 'slash' | 'enemy_lunge'
+    let fxDmg = 0;
     let floatingLabel = '';
     let animFrame = 0;
 
@@ -676,6 +682,12 @@
 
     function getQuestions(dng) {
       return [...dng.questions, ...(state.customQs[dng.id] || [])];
+    }
+
+    function currentEnemyDamage() {
+      if (!battle) return 1;
+      const isFinalQuestion = battle.qIdx === battle.qs.length - 1;
+      return isFinalQuestion ? battle.dng.heavyDmg : battle.dng.baseDmg;
     }
 
     function updateHud() {
@@ -712,7 +724,6 @@
       }).join('');
     }
 
-    // Desenho em matriz de pixels (pixel art escalonada)
     function drawPixelMatrix(ctx, matrix, palette, ox, oy, pxSize) {
       for (let r = 0; r < matrix.length; r++) {
         for (let c = 0; c < matrix[r].length; c++) {
@@ -724,34 +735,54 @@
       }
     }
 
-    // Sprite detalhado de personagem tático (14x18 pixels)
-    const TACTIC_HERO_SPRITE = [
-      '....YYYYYY....',
-      '...YYYYYYYY...',
-      '...YYBBBBYY...',
-      '...YYBBBBYY...',
-      '....SSSSSS....',
-      '...SSSSSSSS...',
-      '..WWBBBBBBWW..',
-      '.WWBBBBBBBBWW.',
-      '.WW.BBBBBB.WW.',
-      '....BBBBBB....',
-      '....BBBBBB....',
-      '....DD..DD....',
-      '....DD..DD....',
-      '...KKK..KKK...'
+    // Sprites detalhados por classe (16-bit)
+    const KNIGHT_SPRITE = [
+      '....KKKKKK....',
+      '...KYYYYYYK...',
+      '..KYYYYYYYYK..',
+      '..KYYKKKKYYK..',
+      '...KSSSSSSK...',
+      '..KSSSSSSSSK..',
+      '.KWWKRRRRKWWK.',
+      'KWWKRRRRRRKWWK',
+      'KWK.KRRRRK.KWK',
+      '....KRRRRK....',
+      '....KDDDDK....',
+      '...KDD..DDK...',
+      '...KDD..DDK...',
+      '..KKK....KKK..'
     ];
 
-    const HERO_PALETTE = {
-      Y: '#f5b700',
-      B: '#2563eb',
-      S: '#f3c69f',
-      W: '#e2e8f0',
-      D: '#1e293b',
-      K: '#0f172a'
-    };
+    const MAGE_SPRITE = [
+      '.....KKKK.....',
+      '....KMMMMK....',
+      '...KMMMMMMK...',
+      '..KMMMMMMMMK..',
+      '.KKKKKKKKKKKK.',
+      '...KSSSSSSK...',
+      '..KMMKKKKMMK..',
+      '.KMMKMMMMKMMK.',
+      '.KM.KMMMMK.MK.',
+      '....KMMMMK....',
+      '....KDDDDK....',
+      '...KDD..DDK...',
+      '..KKK....KKK..'
+    ];
 
-    // Retrato pixelado para o balão de pergaminho (estilo Tactics)
+    const CLERIC_SPRITE = [
+      '....KKKKKK....',
+      '...KHHHHHHK...',
+      '...KSSSSSSK...',
+      '..KWWWWWWWWK..',
+      '.KWWKYYYYKWWK.',
+      '.KWKYYYYYYKWK.',
+      '....KWWWWK....',
+      '....KWWWWK....',
+      '....KDDDDK....',
+      '...KDD..DDK...',
+      '..KKK....KKK..'
+    ];
+
     const PORTRAIT_MATRIX = [
       '....KKKKKKKK....',
       '..KKKBBBBBBKKK..',
@@ -789,7 +820,6 @@
     }
 
     function drawCastleBackdrop(ctx) {
-      // Torre e muralha de castelo à esquerda/fundo (referência Tactics)
       ctx.fillStyle = '#64748b';
       ctx.fillRect(18, 22, 128, 175);
       ctx.fillStyle = '#475569';
@@ -797,20 +827,18 @@
       ctx.fillStyle = '#334155';
       ctx.fillRect(18, 22, 16, 175);
 
-      // Ameias no topo
       ctx.fillStyle = '#94a3b8';
       for (let x = 18; x < 152; x += 22) {
         ctx.fillRect(x, 12, 12, 12);
       }
 
-      // Janelas em arco
       ctx.fillStyle = '#1e293b';
       for (let row = 0; row < 2; row++) {
         for (let col = 0; col < 2; col++) {
           ctx.fillRect(44 + col * 36, 56 + row * 48, 12, 22);
         }
       }
-      // Telhado azul/ardósia da torre
+
       ctx.fillStyle = '#1e3a8a';
       ctx.beginPath();
       ctx.moveTo(106, 42);
@@ -826,7 +854,6 @@
       const hh = TILE_H / 2;
       const depth = elev === 0 ? 8 : elev * ELEV_H + 14;
 
-      // Face esquerda
       ctx.beginPath();
       ctx.moveTo(x - hw, y);
       ctx.lineTo(x, y + hh);
@@ -838,7 +865,6 @@
       ctx.strokeStyle = '#0d111a';
       ctx.stroke();
 
-      // Face direita
       ctx.beginPath();
       ctx.moveTo(x + hw, y);
       ctx.lineTo(x, y + hh);
@@ -850,7 +876,6 @@
       ctx.strokeStyle = '#0d111a';
       ctx.stroke();
 
-      // Topo
       ctx.beginPath();
       ctx.moveTo(x, y - hh);
       ctx.lineTo(x + hw, y);
@@ -874,11 +899,9 @@
       const bw = 445;
       const bh = 74;
 
-      // Sombra sólida
       ctx.fillStyle = 'rgba(0,0,0,0.55)';
       ctx.fillRect(bx + 4, by + 4, bw, bh);
 
-      // Pergaminho
       ctx.fillStyle = '#e5d4a3';
       ctx.fillRect(bx, by, bw, bh);
       ctx.strokeStyle = '#4a351e';
@@ -886,7 +909,6 @@
       ctx.strokeRect(bx, by, bw, bh);
       ctx.lineWidth = 1;
 
-      // Ponteiro inferior do balão
       ctx.fillStyle = '#e5d4a3';
       ctx.beginPath();
       ctx.moveTo(bx + 60, by + bh);
@@ -895,14 +917,12 @@
       ctx.closePath();
       ctx.fill();
 
-      // Retrato pixelado à direita do balão
       ctx.fillStyle = '#cbb47c';
       ctx.fillRect(bx + bw - 68, by + 8, 58, 58);
       ctx.strokeStyle = '#4a351e';
       ctx.strokeRect(bx + bw - 68, by + 8, 58, 58);
       drawPixelMatrix(ctx, PORTRAIT_MATRIX, PORTRAIT_PALETTE, bx + bw - 61, by + 13, 3.6);
 
-      // Nome e fala
       ctx.fillStyle = '#9a3412';
       ctx.font = 'bold 11px "Silkscreen", monospace';
       ctx.fillText(speaker, bx + 12, by + 20);
@@ -929,7 +949,6 @@
       const ctx = document.getElementById('isoCanvas').getContext('2d');
       ctx.clearRect(0, 0, 640, 390);
 
-      // Céu tempestuoso
       const grad = ctx.createLinearGradient(0, 0, 0, 390);
       grad.addColorStop(0, '#182236');
       grad.addColorStop(0.65, '#1e2b42');
@@ -979,15 +998,21 @@
           ctx.fillRect(x - 3, y - 18, 6, 8);
         } else {
           const { x, y } = toIso(item.x, item.y, item.elev);
-          ctx.fillStyle = 'rgba(0,0,0,0.4)';
+          ctx.fillStyle = 'rgba(0,0,0,0.42)';
           ctx.beginPath();
-          ctx.ellipse(x, y + 2, 10, 5, 0, 0, Math.PI * 2);
+          ctx.ellipse(x, y + 2, 11, 5, 0, 0, Math.PI * 2);
           ctx.fill();
-          drawPixelMatrix(ctx, TACTIC_HERO_SPRITE, HERO_PALETTE, x - 14, y - 28, 2);
+          drawPixelMatrix(ctx, KNIGHT_SPRITE, {
+            K: '#0f172a',
+            Y: '#f5b700',
+            S: '#f3c69f',
+            W: '#e2e8f0',
+            R: '#2563eb',
+            D: '#1e293b'
+          }, x - 14, y - 28, 2);
         }
       });
 
-      // Chuva sutil (referência Tactics)
       ctx.strokeStyle = 'rgba(186, 230, 253, 0.22)';
       for (let i = 0; i < 36; i++) {
         const rx = ((i * 73 + animFrame * 11) % 630) + 5;
@@ -1005,7 +1030,6 @@
         : 'Ande pelas trilhas e degraus até um portal de masmorra para enfrentar os guardiões das 16 leis.';
       drawSpeechScroll(ctx, speaker, speech);
 
-      // Radar lateral
       const rctx = document.getElementById('radarCanvas').getContext('2d');
       rctx.clearRect(0, 0, 244, 156);
       rctx.fillStyle = '#090e16';
@@ -1046,77 +1070,74 @@
       renderWorld();
     }
 
-    // Batalha lateral 16-bit (estilo Final Fantasy clássico)
-    const PARTY_MEMBER_SPRITE = [
-      '..HHHH..',
-      '.HHHHHH.',
-      '.SSSSSS.',
-      '.CCRRCC.',
-      '.CCCCCC.',
-      '..LLLL..',
-      '..BB.BB.'
-    ];
+    function drawPartySquad(ctx, lungeOffset) {
+      const ox = 475 + lungeOffset;
+      const oy = 116;
 
-    function drawPartyMember(ctx, x, y, hairColor, shirtColor, hasSword) {
-      drawPixelMatrix(ctx, PARTY_MEMBER_SPRITE, {
-        H: hairColor,
-        S: '#f3c69f',
-        C: shirtColor,
-        R: '#f5b700',
-        L: '#334155',
-        B: '#0f172a'
-      }, x, y, 3);
-      if (hasSword) {
-        ctx.fillStyle = '#7dd3fc';
-        ctx.fillRect(x - 10, y + 6, 9, 3);
-        ctx.fillStyle = '#f5b700';
-        ctx.fillRect(x - 3, y + 4, 2, 7);
-      }
+      // 1. Cavaleiro (líder com espada)
+      drawPixelMatrix(ctx, KNIGHT_SPRITE, {
+        K: '#0f172a', Y: '#f5b700', S: '#f3c69f', W: '#e2e8f0', R: '#dc2626', D: '#1e293b'
+      }, ox, oy, 3);
+      ctx.fillStyle = '#7dd3fc';
+      ctx.fillRect(ox - 12, oy + 18, 12, 4);
+
+      // 2. Mago do Código (manto índigo e cajado)
+      drawPixelMatrix(ctx, MAGE_SPRITE, {
+        K: '#0f172a', M: '#2563eb', S: '#f3c69f', D: '#1e293b'
+      }, ox + 46, oy + 18, 3);
+      ctx.fillStyle = '#f5b700';
+      ctx.fillRect(ox + 40, oy + 6, 3, 42);
+
+      // 3. Clérigo da Ordem (túnica branca/dourada)
+      drawPixelMatrix(ctx, CLERIC_SPRITE, {
+        K: '#0f172a', H: '#facc15', S: '#f3c69f', W: '#f8fafc', Y: '#eab308', D: '#334155'
+      }, ox + 6, oy + 44, 3);
+
+      // 4. Escudeiro / Sentinela
+      drawPixelMatrix(ctx, KNIGHT_SPRITE, {
+        K: '#0f172a', Y: '#38bdf8', S: '#f3c69f', W: '#cbd5e1', R: '#16a34a', D: '#1e293b'
+      }, ox + 58, oy + 52, 3);
     }
 
-    function drawBattleEnemy(ctx, type, x, y) {
+    function drawBattleEnemy(ctx, type, x, y, lungeOffset) {
+      const ex = x + lungeOffset;
       ctx.fillStyle = 'rgba(0,0,0,0.42)';
-      ctx.fillRect(x - 22, y + 34, 54, 8);
+      ctx.fillRect(ex - 22, y + 34, 54, 8);
 
       if (type === 'dragon') {
-        // Serpe/dragão com chamas (estilo quadro superior esquerdo)
         ctx.fillStyle = '#5b21b6';
-        ctx.fillRect(x - 14, y - 16, 36, 44);
+        ctx.fillRect(ex - 14, y - 16, 36, 44);
         ctx.fillStyle = '#a855f7';
-        ctx.fillRect(x - 24, y - 28, 24, 18);
+        ctx.fillRect(ex - 24, y - 28, 24, 18);
         ctx.fillStyle = '#facc15';
-        ctx.fillRect(x - 18, y - 22, 6, 5);
-        // Labareda de fogo
+        ctx.fillRect(ex - 18, y - 22, 6, 5);
         const flameH = 26 + (animFrame % 3) * 6;
         ctx.fillStyle = '#ea580c';
-        ctx.fillRect(x - 10, y - 28 - flameH, 28, flameH);
+        ctx.fillRect(ex - 10, y - 28 - flameH, 28, flameH);
         ctx.fillStyle = '#facc15';
-        ctx.fillRect(x - 4, y - 22 - Math.floor(flameH * 0.7), 16, Math.floor(flameH * 0.7));
+        ctx.fillRect(ex - 4, y - 22 - Math.floor(flameH * 0.7), 16, Math.floor(flameH * 0.7));
       } else if (type === 'cavalry') {
-        // Cavaleiro encouraçado (estilo quadro superior direito)
         ctx.fillStyle = '#475569';
-        ctx.fillRect(x - 18, y + 4, 42, 24);
+        ctx.fillRect(ex - 18, y + 4, 42, 24);
         ctx.fillStyle = '#94a3b8';
-        ctx.fillRect(x - 8, y - 18, 22, 22);
+        ctx.fillRect(ex - 8, y - 18, 22, 22);
         ctx.fillStyle = '#e2e8f0';
-        ctx.fillRect(x + 22, y + 10, 18, 3);
+        ctx.fillRect(ex + 22, y + 10, 18, 3);
       } else if (type === 'turtle') {
-        // Tartaruga/ogro em área alagada (estilo quadro inferior esquerdo)
         ctx.fillStyle = '#15803d';
-        ctx.fillRect(x - 20, y - 4, 44, 30);
+        ctx.fillRect(ex - 20, y - 4, 44, 30);
         ctx.fillStyle = '#4ade80';
-        ctx.fillRect(x - 32, y - 10, 16, 16);
+        ctx.fillRect(ex - 32, y - 10, 16, 16);
         ctx.fillStyle = '#1e293b';
-        ctx.fillRect(x - 27, y - 6, 4, 4);
+        ctx.fillRect(ex - 27, y - 6, 4, 4);
       } else {
-        // Planta/fera junto à cachoeira (estilo quadro inferior direito)
         ctx.fillStyle = '#6b21a8';
-        ctx.fillRect(x - 18, y - 18, 40, 44);
+        ctx.fillRect(ex - 18, y - 18, 40, 44);
         ctx.fillStyle = '#e11d48';
-        ctx.fillRect(x - 12, y - 10, 26, 14);
+        ctx.fillRect(ex - 12, y - 10, 26, 14);
         ctx.fillStyle = '#fef08a';
-        ctx.fillRect(x - 6, y - 6, 4, 4);
-        ctx.fillRect(x + 6, y - 6, 4, 4);
+        ctx.fillRect(ex - 6, y - 6, 4, 4);
+        ctx.fillRect(ex + 6, y - 6, 4, 4);
       }
     }
 
@@ -1157,7 +1178,6 @@
         ctx.fillRect(30, 152, 240, 24);
         ctx.fillRect(340, 168, 210, 22);
       } else {
-        // waterfall
         ctx.fillStyle = '#1e3a5f';
         ctx.fillRect(0, 0, w, 138);
         ctx.fillStyle = '#38bdf8';
@@ -1170,30 +1190,35 @@
         ctx.fillRect(445, 132, 195, 93);
       }
 
-      // Inimigos à esquerda (principal + reforço)
-      drawBattleEnemy(ctx, battle.dng.enemyType, 120, 146);
-      drawBattleEnemy(ctx, battle.dng.enemyType, 205, 124);
+      const enemyLunge = (fxTimer > 0 && fxKind === 'enemy_lunge') ? Math.min(180, (18 - fxTimer) * 14) : 0;
+      const partyRecoil = (fxTimer > 0 && fxKind === 'enemy_lunge') ? 10 : 0;
 
-      // Grupo de 4 heróis à direita (estilo Final Fantasy)
-      drawPartyMember(ctx, 475, 118, '#f59e0b', '#dc2626', true);
-      drawPartyMember(ctx, 520, 138, '#a855f7', '#2563eb', false);
-      drawPartyMember(ctx, 480, 162, '#facc15', '#16a34a', false);
-      drawPartyMember(ctx, 540, 174, '#38bdf8', '#7c3aed', false);
+      drawBattleEnemy(ctx, battle.dng.enemyType, 120, 146, enemyLunge);
+      drawBattleEnemy(ctx, battle.dng.enemyType, 205, 124, Math.floor(enemyLunge * 0.7));
+      drawPartySquad(ctx, partyRecoil);
 
       if (fxTimer > 0) {
-        const tx = fxKind === 'hit' ? 495 : 135;
-        const ty = fxKind === 'hit' ? 120 : 110;
         if (fxKind === 'slash') {
           ctx.strokeStyle = '#ffe066';
           ctx.lineWidth = 4;
           ctx.beginPath();
-          ctx.moveTo(tx - 24, ty - 20);
-          ctx.lineTo(tx + 24, ty + 20);
+          ctx.moveTo(115, 95);
+          ctx.lineTo(165, 145);
+          ctx.stroke();
+        } else if (fxKind === 'enemy_lunge') {
+          ctx.strokeStyle = '#ef4444';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(475, 110);
+          ctx.lineTo(525, 160);
           ctx.stroke();
         }
+
         ctx.font = 'bold 13px "Press Start 2P", monospace';
-        ctx.fillStyle = fxKind === 'hit' ? '#fca5a5' : '#fef08a';
-        ctx.fillText(floatingLabel, tx - 28, ty - 28);
+        ctx.fillStyle = fxKind === 'enemy_lunge' ? '#fca5a5' : '#fef08a';
+        const lx = fxKind === 'enemy_lunge' ? 450 : 105;
+        const ly = fxKind === 'enemy_lunge' ? 85 : 78;
+        ctx.fillText(floatingLabel, lx, ly);
       }
     }
 
@@ -1238,11 +1263,13 @@
 
     function renderBattleQuestion() {
       const q = battle.qs[battle.qIdx];
+      const dmgPreview = currentEnemyDamage();
       selectedOpt = null;
       battle.resolved = false;
 
       document.getElementById('bTitle').textContent = `${battle.dng.name} — ${battle.dng.enemyName}`;
-      document.getElementById('bTurnInfo').textContent = `Questão ${battle.qIdx + 1}/${battle.qs.length} • Turno do Herói`;
+      document.getElementById('bTurnInfo').textContent =
+        `Questão ${battle.qIdx + 1}/${battle.qs.length} • Ataque Inimigo: ${battle.dng.attackName} (-${dmgPreview} ❤️)`;
       document.getElementById('bEnemyHpTxt').textContent = `${battle.dng.enemyName} HP: ${battle.enemyHp}/${battle.maxEnemyHp}`;
 
       document.getElementById('qLaw').textContent = `📜 ${q.law}`;
@@ -1294,15 +1321,16 @@
       if (selectedOpt === q.correct) {
         battle.enemyHp = Math.max(0, battle.enemyHp - 50);
         triggerFx('slash', '-50 HIT');
-        log.innerHTML = `⚔️ <strong style="color:var(--ok)">GOLPE CERTEIRO!</strong> 50 de dano em ${battle.dng.enemyName}. ${q.exp}`;
+        log.innerHTML = `⚔️ <strong style="color:var(--ok)">GOLPE CERTEIRO!</strong> Seu grupo causou 50 de dano em ${battle.dng.enemyName}. ${q.exp}`;
       } else {
+        const dmg = currentEnemyDamage();
         btns[selectedOpt].classList.add('wrong');
-        state.hp = Math.max(0, state.hp - 1);
-        triggerFx('hit', '-1 ❤️');
+        state.hp = Math.max(0, state.hp - dmg);
+        triggerFx('enemy_lunge', `-${dmg} ❤️`);
         bPanel.classList.remove('shake');
         void bPanel.offsetWidth;
         bPanel.classList.add('shake');
-        log.innerHTML = `❌ <strong style="color:var(--err)">CONTRA-ATAQUE!</strong> Você perdeu 1 ❤️. ${q.exp}`;
+        log.innerHTML = `💥 <strong style="color:var(--err)">${battle.dng.attackName.toUpperCase()}!</strong> ${battle.dng.enemyName} causou ${dmg} de dano ❤️. ${q.exp}`;
       }
 
       save();
@@ -1310,8 +1338,8 @@
       document.getElementById('bEnemyHpTxt').textContent = `${battle.dng.enemyName} HP: ${battle.enemyHp}/${battle.maxEnemyHp}`;
 
       if (state.hp <= 0) {
-        log.innerHTML += '<br><strong style="color:var(--err)">💀 HP zerado! Recuando para o mapa tático...</strong>';
-        setTimeout(exitBattle, 1400);
+        log.innerHTML += '<br><strong style="color:var(--err)">💀 O grupo perdeu todo o HP! Recuando ao mapa tático...</strong>';
+        setTimeout(exitBattle, 1450);
         return;
       }
 
@@ -1323,7 +1351,7 @@
         log.innerHTML += `<br><strong style="color:var(--gold)">🏆 VITÓRIA! +${xpGain} XP e +${battle.dng.coins} 🪙!</strong>`;
         save();
         updateHud();
-        setTimeout(exitBattle, 1500);
+        setTimeout(exitBattle, 1550);
         return;
       }
 
@@ -1332,10 +1360,10 @@
         battle.qIdx += 1;
         battle.turn = 'player';
         document.getElementById('bScrollBox').classList.add('hidden');
-        document.getElementById('bLogBox').innerHTML = '🛡️ Próximo turno! Escolha uma opção e acione <b>1. GOLPEAR</b> ou <b>2. PERGAMINHO</b>.';
+        document.getElementById('bLogBox').innerHTML = '🛡️ Próximo turno! Escolha uma opção e use <b>1. GOLPEAR</b> ou <b>2. PERGAMINHO</b>.';
         renderBattleQuestion();
         renderBattleScene();
-      }, 1300);
+      }, 1350);
     }
 
     function doScroll() {
