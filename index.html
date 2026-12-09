@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RPG da Lei — TZ Elétrica</title>
+  <style>
+    :root {
+      --bg: #0c0e13;
+      --card: #151922;
+      --card-2: #1d222e;
+      --border: #2b3242;
+      --gold: #f5b700;
+      --gold-2: #ffd447;
+      --text: #f3f4f6;
+      --muted: #9aa3b2;
+      --green: #22c55e;
+      --red: #ef4444;
+      --blue: #38bdf8;
+      --purple: #a855f7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 18px;
+      max-width: 1160px;
+      margin: 0 auto;
+      line-height: 1.45;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .brand h1 { font-size: 1.35rem; color: var(--gold); letter-spacing: 0.4px; }
+    .brand p { font-size: 0.84rem; color: var(--muted); }
+
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    button {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: 0.18s;
+    }
+    button:hover:not(:disabled) { border-color: var(--gold); transform: translateY(-1px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { background: var(--gold); color: #111; border-color: var(--gold); }
+    button.primary:hover:not(:disabled) { background: var(--gold-2); }
+    button.green-btn { background: rgba(34,197,94,0.16); border-color: var(--green); color: #86efac; }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hud-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .hud-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .hud-value { font-size: 1.35rem; font-weight: 700; color: var(--gold); margin: 4px 0; }
+    .hud-sub { font-size: 0.8rem; color: var(--muted); }
+
+    .xp-track {
+      width: 100%;
+      height: 8px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .xp-fill { height: 100%; background: linear-gradient(90deg, var(--gold), #ff8800); width: 0%; transition: width 0.3s; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn.active { background: var(--gold); color: #111; border-color: var(--gold); }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .panel h2 { font-size: 1.08rem; color: var(--gold); margin-bottom: 12px; }
+
+    .realm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+    }
+
+    .realm-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .realm-card.locked { opacity: 0.65; border-style: dashed; }
+
+    .realm-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .realm-title { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(245,183,0,0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245,183,0,0.35);
+      white-space: nowrap;
+    }
+
+    .law-list {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .law-list li::before { content: "📜 "; }
+
+    .stages-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stage-btn {
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      border-radius: 7px;
+    }
+    .stage-btn.cleared { border-color: var(--green); color: #86efac; }
+
+    /* Arena de Batalha */
+    .battle-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .hearts { font-size: 1.15rem; }
+    .boss-bar-wrap { flex: 1; min-width: 200px; }
+    .boss-track {
+      width: 100%;
+      height: 10px;
+      background: #0d1017;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .boss-fill { height: 100%; background: var(--red); width: 100%; transition: width 0.3s; }
+
+    .law-scroll {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: #e0f2fe;
+    }
+
+    .question-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .q-law { font-size: 0.78rem; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
+    .q-text { font-size: 0.98rem; font-weight: 600; margin-bottom: 14px; }
+
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .opt-btn.correct { border-color: var(--green); background: rgba(34,197,94,0.16); color: #dcfce7; }
+    .opt-btn.wrong { border-color: var(--red); background: rgba(239,68,68,0.16); color: #fee2e2; }
+    .opt-btn.eliminated { opacity: 0.25; text-decoration: line-through; }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--card);
+      border-left: 4px solid var(--gold);
+      font-size: 0.86rem;
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .shop-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .form-grid .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--card);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      z-index: 99;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>⚔️ RPG DA LEI — TZ ELÉTRICA</h1>
+      <p>Evolua de nível e patente dominando as 16 legislações do seu edital</p>
+    </div>
+    <div class="top-actions">
+      <button onclick="renameHero()">✏️ Nome do Herói</button>
+      <button onclick="resetProgress()">↺ Novo Jogo</button>
+    </div>
+  </header>
+
+  <section class="hud">
+    <div class="hud-card">
+      <div class="hud-label">Personagem & Patente</div>
+      <div class="hud-value" id="hudHero">Recruta — Nv. 1</div>
+      <div class="hud-sub" id="hudRank">Patente: Aspirante da Lei</div>
+      <div class="xp-track"><div class="xp-fill" id="xpBar"></div></div>
+      <div class="hud-sub" style="margin-top:5px;" id="hudXp">0 / 100 XP para próximo nível</div>
+    </div>
+
+    <div class="hud-card">
+      <div class="hud-label">Recursos & Inventário</div>
+      <div class="hud-value" id="hudCoins">🪙 60 Moedas</div>
+      <div class="hud-sub" id="hudItems">🧪 Poções: 1 | 🎯 50/50: 1</div>
+    </div>
+
+    <div class="hud-card">
+      <div class="hud-label">Atributos da Lei</div>
+      <div class="hud-value" style="font-size:1rem; color:var(--blue);" id="hudAttrs">
+        EST 1 • ESC 1 • ATQ 1 • PRE 1 • INV 1 • MOB 1
+      </div>
+      <div class="hud-sub" id="hudAccuracy">Aproveitamento geral: 0%</div>
+    </div>
+
+    <div class="hud-card">
+      <div class="hud-label">Revisão & Fases</div>
+      <div class="hud-value" style="font-size:1.1rem; color:var(--green);" id="hudCleared">0 Fases Vencidas</div>
+      <div class="hud-sub" id="hudReviewCount">Masmorra de Revisão: 0 questões</div>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab-btn active" id="tab-map" onclick="switchTab('map')">🗺️ Mapa dos Reinos</button>
+    <button class="tab-btn" id="tab-battle" onclick="switchTab('battle')">⚔️ Arena de Combate</button>
+    <button class="tab-btn" id="tab-review" onclick="switchTab('review')">🔥 Masmorra de Revisão</button>
+    <button class="tab-btn" id="tab-shop" onclick="switchTab('shop')">🛒 Loja de Itens</button>
+    <button class="tab-btn" id="tab-create" onclick="switchTab('create')">➕ Cadastrar Questões</button>
+  </nav>
+
+  <!-- ABA 1: MAPA -->
+  <section id="view-map" class="panel">
+    <h2>🗺️ Reinos Legislativos (Mínimo de 70% de acerto para vencer cada fase)</h2>
+    <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">
+      Cada reino reúne legislações específicas do seu programa. Complete as fases para liberar os próximos reinos e subir de nível!
+    </p>
+    <div class="realm-grid" id="realmGrid"></div>
+  </section>
+
+  <!-- ABA 2: ARENA -->
+  <section id="view-battle" class="panel hidden">
+    <div id="battleEmpty">
+      <h2>⚔️ Arena de Combate Jurídico</h2>
+      <p style="color:var(--muted); font-size:0.88rem; margin-bottom:12px;">
+        Escolha uma fase no <strong>Mapa dos Reinos</strong> ou inicie uma missão na <strong>Masmorra de Revisão</strong> para entrar em combate.
+      </p>
+      <button class="primary" onclick="switchTab('map')">Ir para o Mapa</button>
+    </div>
+
+    <div id="battleActive" class="hidden">
+      <div class="battle-header">
+        <div>
+          <strong id="battleTitle" style="color:var(--gold);">Fase</strong>
+          <div style="font-size:0.78rem; color:var(--muted);" id="battleProgressText">Questão 1 de 3</div>
+        </div>
+        <div class="hearts" id="battleHearts">❤️❤️❤️</div>
+        <div class="boss-bar-wrap">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem;">
+            <span>HP do Desafio / Chefe</span>
+            <span id="bossHpText">100%</span>
+          </div>
+          <div class="boss-track"><div class="boss-fill" id="bossHpBar"></div></div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <button onclick="toggleLawScroll()">📜 Consultar Pergaminho da Lei</button>
+        <button onclick="useFiftyFifty()" id="btn5050">🎯 Usar 50/50</button>
+        <button onclick="usePotionInBattle()" id="btnPotion">🧪 Beber Poção (+1 ❤️)</button>
+        <button onclick="quitBattle()">🏳️ Recuar</button>
+      </div>
+
+      <div class="law-scroll hidden" id="lawScrollBox"></div>
+
+      <div class="question-box">
+        <div class="q-law" id="qLawTag">LEI</div>
+        <div class="q-text" id="qPrompt">Carregando questão...</div>
+        <div class="options-list" id="qOptions"></div>
+        <div class="feedback-box hidden" id="qFeedback"></div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="primary hidden" id="btnNextQ" onclick="nextQuestion()">Próxima Questão →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 3: MASMORRA DE REVISÃO -->
+  <section id="view-review" class="panel hidden">
+    <h2>🔥 Masmorra de Revisão (Questões que Você Errou)</h2>
+    <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">
+      Toda questão errada em batalha vem para cá. Vencer a revisão concede <strong>+35 XP extra</strong> e remove a questão da lista de pendências.
+    </p>
+    <div id="reviewList" style="margin-bottom:14px; font-size:0.86rem;"></div>
+    <button class="primary" id="btnStartReview" onclick="startReviewBattle()">⚔️ Enfrentar Masmorra de Revisão</button>
+  </section>
+
+  <!-- ABA 4: LOJA -->
+  <section id="view-shop" class="panel hidden">
+    <h2>🛒 Quartel & Loja de Suprimentos</h2>
+    <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">
+      Use suas moedas conquistadas nas fases para reforçar seu personagem.
+    </p>
+    <div class="shop-grid">
+      <div class="shop-card">
+        <div>
+          <strong style="color:var(--gold);">🧪 Poção de Vida (+1 Coração)</strong>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:4px;">Recupera 1 coração durante uma batalha quando você tiver menos de 3 corações.</p>
+        </div>
+        <button class="primary" onclick="buyItem('potion', 25)">Comprar — 25 🪙</button>
+      </div>
+
+      <div class="shop-card">
+        <div>
+          <strong style="color:var(--gold);">🎯 Anular Alternativa (50/50)</strong>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:4px;">Elimina duas opções incorretas na questão atual da arena.</p>
+        </div>
+        <button class="primary" onclick="buyItem('fifty', 30)">Comprar — 30 🪙</button>
+      </div>
+
+      <div class="shop-card">
+        <div>
+          <strong style="color:var(--gold);">🛡️ Escudo de Patente (+25 XP)</strong>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:4px;">Concede 25 pontos de experiência direta para acelerar sua subida de nível.</p>
+        </div>
+        <button class="green-btn" onclick="buyXpBoost(40)">Treinar Tática — 40 🪙 (+25 XP)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 5: CADASTRAR QUESTÕES -->
+  <section id="view-create" class="panel hidden">
+    <h2>➕ Cadastrar Nova Questão de Legislação</h2>
+    <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">
+      Adicione novas questões de qualquer lei do seu edital diretamente no banco de fases do jogo.
+    </p>
+    <form class="form-grid" onsubmit="createCustomQuestion(event)">
+      <div>
+        <label>Reino / Fase Destino</label>
+        <select id="newStageSelect"></select>
+      </div>
+      <div>
+        <label>Lei / Artigo de Referência</label>
+        <input type="text" id="newLawInput" placeholder="Ex.: Lei 13.022/2014, Art. 5º" required />
+      </div>
+      <div class="full">
+        <label>Resumo do Pergaminho (Dica / Lei Seca)</label>
+        <input type="text" id="newTipInput" placeholder="Ex.: Competências gerais das guardas municipais..." required />
+      </div>
+      <div class="full">
+        <label>Enunciado da Questão</label>
+        <textarea id="newPromptInput" placeholder="Digite o enunciado..." required></textarea>
+      </div>
+      <div>
+        <label>Alternativa A</label>
+        <input type="text" id="opt0" required />
+      </div>
+      <div>
+        <label>Alternativa B</label>
+        <input type="text" id="opt1" required />
+      </div>
+      <div>
+        <label>Alternativa C</label>
+        <input type="text" id="opt2" required />
+      </div>
+      <div>
+        <label>Alternativa D</label>
+        <input type="text" id="opt3" required />
+      </div>
+      <div>
+        <label>Gabarito Correto</label>
+        <select id="newCorrectSelect">
+          <option value="0">Alternativa A</option>
+          <option value="1">Alternativa B</option>
+          <option value="2">Alternativa C</option>
+          <option value="3">Alternativa D</option>
+        </select>
+      </div>
+      <div class="full">
+        <label>Comentário / Justificativa</label>
+        <input type="text" id="newExplanationInput" placeholder="Explique por que a alternativa está correta..." required />
+      </div>
+      <div class="full">
+        <button type="submit" class="primary">Salvar Questão no Jogo</button>
+      </div>
+    </form>
+  </section>
+
+  <div class="toast hidden" id="toastBox"></div>
+
+  <script>
+    const SAVE_KEY = '
