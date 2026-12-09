@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RPG da Lei — Tactics & 16-Bit Battle (TZ Elétrica)</title>
+  <title>RPG da Lei — Tactics & 16-Bit (TZ Elétrica)</title>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #080a0f;
-      --panel: #121722;
-      --panel-2: #192030;
-      --bdr: #3b4660;
+      --bg: #07090e;
+      --panel: #111622;
+      --panel-2: #182030;
+      --bdr: #3c4863;
       --gold: #f5b700;
       --gold-hi: #ffe066;
-      --parchment: #e7d7a7;
-      --ink: #23190d;
+      --parchment: #e5d4a3;
+      --parchment-dark: #cbb47c;
+      --ink: #24180b;
       --txt: #f3f4f6;
-      --mut: #a3b0c6;
+      --mut: #a3b1c8;
       --ok: #22c55e;
       --err: #ef4444;
       --mana: #38bdf8;
-      --sh: #040508;
+      --sh: #030407;
     }
 
     * {
@@ -32,10 +33,10 @@
     }
 
     body {
-      background: radial-gradient(circle at 50% 0%, #19243b 0%, var(--bg) 72%);
+      background: radial-gradient(circle at 50% 0%, #182338 0%, var(--bg) 72%);
       color: var(--txt);
       padding: 12px;
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
     }
 
@@ -58,13 +59,13 @@
 
     h1 {
       font-family: 'Press Start 2P', monospace;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--gold);
       text-shadow: 3px 3px 0 var(--sh);
       line-height: 1.4;
     }
 
-    .sub { font-size: 0.73rem; color: var(--mut); }
+    .sub { font-size: 0.72rem; color: var(--mut); }
 
     button {
       background: var(--panel-2);
@@ -72,7 +73,7 @@
       border: 2px solid var(--bdr);
       padding: 8px 11px;
       cursor: pointer;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       box-shadow: 3px 3px 0 var(--sh);
     }
@@ -84,8 +85,8 @@
 
     button:disabled { opacity: 0.42; cursor: not-allowed; }
     button.pri { background: var(--gold); color: #111; border-color: var(--gold-hi); }
-    button.act2 { background: #14344e; border-color: var(--mana); color: #e0f2fe; }
-    button.camp { background: #133622; border-color: var(--ok); color: #bbf7d0; }
+    button.act2 { background: #133552; border-color: var(--mana); color: #e0f2fe; }
+    button.camp { background: #123622; border-color: var(--ok); color: #bbf7d0; }
 
     .hud {
       display: grid;
@@ -99,12 +100,12 @@
       border: 2px solid var(--bdr);
       padding: 9px 10px;
       box-shadow: 3px 3px 0 var(--sh);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
     }
 
     .hud-val {
       font-family: 'Press Start 2P', monospace;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--gold);
       margin-top: 4px;
       line-height: 1.35;
@@ -113,7 +114,7 @@
     .xp-track {
       width: 100%;
       height: 7px;
-      background: #090c12;
+      background: #080b10;
       border: 1px solid var(--bdr);
       margin-top: 6px;
     }
@@ -126,11 +127,11 @@
 
     .layout {
       display: grid;
-      grid-template-columns: 1fr 270px;
+      grid-template-columns: 1fr 272px;
       gap: 12px;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
       .layout { grid-template-columns: 1fr; }
     }
 
@@ -144,7 +145,7 @@
 
     .panel-title {
       font-family: 'Press Start 2P', monospace;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--gold);
       margin-bottom: 8px;
       line-height: 1.4;
@@ -156,7 +157,7 @@
       width: 100%;
       border: 2px solid var(--bdr);
       image-rendering: pixelated;
-      background: #0c121d;
+      background: #0a0f18;
     }
 
     canvas.radar-canvas {
@@ -164,25 +165,8 @@
       width: 100%;
       border: 2px solid var(--bdr);
       image-rendering: pixelated;
-      background: #0a0e14;
+      background: #090d13;
       margin-bottom: 8px;
-    }
-
-    .tactics-speech {
-      margin-top: 10px;
-      background: var(--parchment);
-      color: var(--ink);
-      border: 3px solid #5c4628;
-      box-shadow: 4px 4px 0 var(--sh);
-      padding: 9px 12px;
-      font-size: 0.74rem;
-      line-height: 1.38;
-    }
-
-    .tactics-speech b {
-      color: #9a3412;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 0.68rem;
     }
 
     .controls-bar {
@@ -218,9 +202,9 @@
     .dpad .blank { visibility: hidden; }
 
     .dng-item {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       padding: 6px 0;
-      border-bottom: 1px solid #253044;
+      border-bottom: 1px solid #242f44;
       color: var(--mut);
       line-height: 1.35;
     }
@@ -245,7 +229,7 @@
     .opt {
       text-align: left;
       background: var(--panel);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       line-height: 1.35;
     }
 
@@ -255,20 +239,20 @@
 
     .log-box {
       margin-top: 10px;
-      background: #0c111a;
+      background: #0b1018;
       border: 2px solid var(--bdr);
       border-left: 4px solid var(--gold);
       padding: 9px 11px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       line-height: 1.4;
     }
 
     .scroll-box {
       margin-top: 8px;
-      background: #0d1f30;
+      background: #0c1f30;
       border: 2px solid var(--mana);
       padding: 9px 11px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       line-height: 1.4;
       color: #e0f2fe;
     }
@@ -294,7 +278,7 @@
       border: 2px solid var(--bdr);
       color: var(--txt);
       padding: 7px 8px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
     }
     textarea { min-height: 58px; resize: vertical; }
 
@@ -305,7 +289,7 @@
   <header>
     <div>
       <h1>⚔️ RPG DA LEI — TACTICS & 16-BIT</h1>
-      <p class="sub">Mapa Tático Isométrico • Batalha 16-Bit por Turnos • 16 Legislações • TZ Elétrica</p>
+      <p class="sub">Mapa Isométrico Tático • Combate 16-Bit por Turnos • 16 Legislações • TZ Elétrica</p>
     </div>
     <div class="row">
       <button onclick="toggleForge()">➕ FORJAR QUESTÃO</button>
@@ -330,11 +314,11 @@
     <div class="hud-box">
       <div>MASMORRAS VENCIDAS</div>
       <div class="hud-val" style="color:var(--ok)" id="hCleared">0 / 6</div>
-      <div class="sub" id="hCoord">Grade: (5, 1)</div>
+      <div class="sub" id="hCoord">Grade: (5, 2)</div>
     </div>
     <div class="hud-box">
       <div>LOCAL ATUAL</div>
-      <div class="hud-val" style="color:var(--mana)" id="hPlace">Planície</div>
+      <div class="hud-val" style="color:var(--mana)" id="hPlace">Fortaleza</div>
       <div class="sub" id="hLawFocus">16 leis do programa</div>
     </div>
   </section>
@@ -386,16 +370,14 @@
     <div>
       <!-- MUNDO ISOMÉTRICO TÁTICO -->
       <div id="worldPanel" class="panel">
-        <div class="panel-title">🏰 REINO TÁTICO DE TZ — MAPA ISOMÉTRICO</div>
-        <canvas id="isoCanvas" class="stage-canvas" width="640" height="380"></canvas>
-
-        <div id="tacticsBox" class="tactics-speech">
-          <b>Comandante da Lei:</b> Avance pelas plataformas elevadas e trilhas de pedra até o portal de uma masmorra para iniciar o combate!
-        </div>
+        <div class="panel-title">🏰 REINO TÁTICO — MAPA ISOMÉTRICO</div>
+        <canvas id="isoCanvas" class="stage-canvas" width="640" height="390"></canvas>
 
         <div class="controls-bar">
           <div>
-            <div class="sub" style="margin-bottom:6px">Mova o herói com as setas da tela ou teclado:</div>
+            <div id="worldHint" class="sub" style="margin-bottom:6px; color:var(--gold)">
+              Avance pela ponte de pedra ou encostas até uma masmorra.
+            </div>
             <div class="row">
               <button class="pri" id="btnEnter" disabled onclick="enterBattle()">⚔️ ENTRAR NA MASMORRA</button>
               <button class="camp" onclick="healCamp()">🏕️ DESCANSAR (+1 ❤️)</button>
@@ -413,19 +395,19 @@
         </div>
       </div>
 
-      <!-- BATALHA LATERAL 16-BIT (ESTILO FINAL FANTASY CLÁSSICO) -->
+      <!-- BATALHA LATERAL 16-BIT -->
       <div id="battlePanel" class="panel hidden">
         <div class="row" style="justify-content:space-between; margin-bottom:8px;">
           <div>
             <div class="panel-title" id="bTitle" style="margin-bottom:2px">BATALHA 16-BIT</div>
             <div class="sub" id="bTurnInfo">Turno do Herói • Escolha A, B, C ou D</div>
           </div>
-          <div style="text-align:right; font-size:0.74rem;">
+          <div style="text-align:right; font-size:0.73rem;">
             <span id="bEnemyHpTxt" style="color:#fca5a5;">Inimigo HP: 100%</span>
           </div>
         </div>
 
-        <canvas id="battleCanvas" class="stage-canvas" width="640" height="210"></canvas>
+        <canvas id="battleCanvas" class="stage-canvas" width="640" height="225"></canvas>
 
         <div id="bScrollBox" class="scroll-box hidden"></div>
         <div id="bLogBox" class="log-box">Selecione uma alternativa abaixo e acione <b>1. GOLPEAR</b> ou <b>2. PERGAMINHO</b>.</div>
@@ -458,28 +440,29 @@
   </div>
 
   <script>
-    const SAVE_KEY = 'tz_rpg_ff_tactics_v1';
+    const SAVE_KEY = 'tz_rpg_ff_95_v1';
     const GRID_COLS = 10;
     const GRID_ROWS = 10;
 
-    // Elevação: 0 = água/abismo, 1 = grama/trilha, 2 = platô/muralha baixa, 3 = torre/obstáculo intransponível
+    // 0 = abismo/água escura, 1 = encosta/grama, 2 = ponte/calçada de pedra, 3 = muralha alta
     const ELEV_MAP = [
       [3,3,3,3,3,3,3,3,3,3],
-      [3,1,1,2,1,1,1,2,1,3],
-      [3,1,2,2,1,1,1,2,2,3],
-      [3,1,1,1,1,2,1,1,1,3],
-      [3,0,0,1,2,2,2,1,0,3],
-      [3,0,0,1,1,1,1,1,0,3],
-      [3,1,1,1,2,1,2,1,1,3],
-      [3,1,2,1,1,1,1,1,2,3],
+      [3,1,1,2,2,2,1,1,1,3],
+      [3,1,2,2,2,2,2,1,2,3],
+      [3,1,1,1,2,2,1,1,1,3],
+      [3,0,1,1,2,2,1,1,0,3],
+      [3,0,1,1,2,2,1,1,0,3],
+      [3,1,1,1,1,1,1,1,1,3],
+      [3,1,2,1,1,1,1,2,1,3],
       [3,1,1,1,1,1,1,1,1,3],
       [3,3,3,3,3,3,3,3,3,3]
     ];
 
-    // Cada masmorra possui cenário de fundo 16-bit próprio ('stone', 'forest', 'marsh', 'waterfall') e tipo de inimigo
     const DUNGEONS = [
       {
-        id: 'd1', x: 2, y: 1, bgTheme: 'stone', enemyType: 'knight', enemyName: 'Guardião da Muralha',
+        id: 'd1', x: 2, y: 1, bgTheme: 'hall_fire', enemyType: 'dragon', enemyName: 'Dragão da Muralha',
+        speaker: 'Gafgarion da Lei',
+        speech: 'A Lei 13.022/2014 e o SUSP protegem o bem comum! Avance e prove seu domínio.',
         name: 'Masmorra 1: Guardas & SUSP',
         laws: 'Lei 13.022/2014 & Lei 13.675/2018',
         xp: 50, coins: 25,
@@ -513,7 +496,9 @@
         ]
       },
       {
-        id: 'd2', x: 8, y: 1, bgTheme: 'forest', enemyType: 'dragon', enemyName: 'Serpe da Floresta',
+        id: 'd2', x: 8, y: 2, bgTheme: 'forest', enemyType: 'cavalry', enemyName: 'Cavaleiros da Floresta',
+        speaker: 'Guardião do Bosque',
+        speech: 'Nas florestas do CTN (arts. 77–79), o tributo da taxa nasce do poder de polícia ou serviço público específico e divisível.',
         name: 'Masmorra 2: CTN (Arts. 77–79)',
         laws: 'CTN — Lei 5.172/1966',
         xp: 55, coins: 25,
@@ -534,7 +519,9 @@
         ]
       },
       {
-        id: 'd3', x: 1, y: 7, bgTheme: 'marsh', enemyType: 'turtle', enemyName: 'Colosso do Pântano',
+        id: 'd3', x: 2, y: 7, bgTheme: 'marsh', enemyType: 'turtle', enemyName: 'Tartaruga & Ogros do Brejo',
+        speaker: 'Defensora dos Direitos',
+        speech: 'DUDH, Igualdade Racial, ECA, Estatuto do Idoso e Lei Maria da Penha protegem os mais vulneráveis.',
         name: 'Masmorra 3: Direitos & Vulneráveis',
         laws: 'DUDH, Lei Est. 14.187/10, ECA, Idoso & Maria da Penha',
         xp: 60, coins: 30,
@@ -568,7 +555,9 @@
         ]
       },
       {
-        id: 'd4', x: 5, y: 5, bgTheme: 'stone', enemyType: 'dragon', enemyName: 'Lorde da Cidadela',
+        id: 'd4', x: 4, y: 5, bgTheme: 'hall_fire', enemyType: 'dragon', enemyName: 'Lorde das Chamas Penais',
+        speaker: 'Juiz da Cidadela',
+        speech: 'Cuidado com os tipos penais (arts. 121–154B, 155–183A e 312–327 do Código Penal).',
         name: 'Masmorra 4: Cidadela Penal',
         laws: 'Código Penal (Arts. 121–154B, 155–183A, 312–327)',
         xp: 65, coins: 35,
@@ -592,7 +581,9 @@
         ]
       },
       {
-        id: 'd5', x: 8, y: 7, bgTheme: 'waterfall', enemyType: 'plant', enemyName: 'Guardião das Águas',
+        id: 'd5', x: 7, y: 7, bgTheme: 'waterfall', enemyType: 'plant', enemyName: 'Fera da Cachoeira',
+        speaker: 'Mestre Processual',
+        speech: 'Menor potencial ofensivo, controle de armas, abuso de autoridade e flagrante no CPP exigem precisão!',
         name: 'Masmorra 5: Força, Armas & CPP',
         laws: 'Leis 13.060/14, 13.869/19, Decretos 12.341/24 & 11.615/23, CPP',
         xp: 70, coins: 40,
@@ -626,7 +617,9 @@
         ]
       },
       {
-        id: 'd6', x: 5, y: 8, bgTheme: 'waterfall', enemyType: 'plant', enemyName: 'Sentinela do Vale',
+        id: 'd6', x: 5, y: 8, bgTheme: 'waterfall', enemyType: 'plant', enemyName: 'Guardião das Cataratas',
+        speaker: 'Patrulheiro das Fronteiras',
+        speech: 'Encerre a jornada dominando o Código de Trânsito Brasileiro e os Crimes Ambientais (arts. 29–69A).',
         name: 'Masmorra 6: Trânsito & Ambiente',
         laws: 'CTB (Lei 9.503/1997) & Crimes Ambientais (Lei 9.605/1998 Arts. 29–69A)',
         xp: 75, coins: 45,
@@ -657,7 +650,7 @@
       maxHp: 3,
       scrolls: 2,
       px: 5,
-      py: 1,
+      py: 2,
       cleared: [],
       customQs: {}
     };
@@ -665,8 +658,9 @@
     let battle = null;
     let selectedOpt = null;
     let fxTimer = 0;
-    let fxKind = null; // 'fire' | 'slash' | 'hit'
-    let floatingNum = '';
+    let fxKind = null;
+    let floatingLabel = '';
+    let animFrame = 0;
 
     function save() {
       localStorage.setItem(SAVE_KEY, JSON.stringify(state));
@@ -703,9 +697,9 @@
       document.getElementById('hLawFocus').textContent = dng ? dng.laws : '16 legislações';
 
       document.getElementById('btnEnter').disabled = !dng;
-      document.getElementById('tacticsBox').innerHTML = dng
-        ? `<b>${dng.name}:</b> Portal ativo (${dng.laws}). Clique em <b>ENTRAR NA MASMORRA</b> para iniciar a batalha!`
-        : `<b>Comandante da Lei:</b> Caminhe pelas plataformas isométricas até um portal de masmorra para lutar.`;
+      document.getElementById('worldHint').textContent = dng
+        ? `⚔️ Entrada de ${dng.name} alcançada! Clique em ENTRAR NA MASMORRA.`
+        : 'Ande com as setas até um portal de masmorra no mapa.';
 
       document.getElementById('dngList').innerHTML = DUNGEONS.map(d => {
         const done = state.cleared.includes(d.id);
@@ -718,50 +712,145 @@
       }).join('');
     }
 
-    // Projeção isométrica (estilo Final Fantasy Tactics)
-    const ISO_ORIGIN_X = 320;
-    const ISO_ORIGIN_Y = 74;
-    const TILE_W = 54;
-    const TILE_H = 27;
-    const ELEV_STEP = 12;
-
-    function toIso(gx, gy, elev) {
-      const x = ISO_ORIGIN_X + (gx - gy) * (TILE_W / 2);
-      const y = ISO_ORIGIN_Y + (gx + gy) * (TILE_H / 2) - elev * ELEV_STEP;
-      return { x, y };
+    // Desenho em matriz de pixels (pixel art escalonada)
+    function drawPixelMatrix(ctx, matrix, palette, ox, oy, pxSize) {
+      for (let r = 0; r < matrix.length; r++) {
+        for (let c = 0; c < matrix[r].length; c++) {
+          const ch = matrix[r][c];
+          if (ch === '.' || !palette[ch]) continue;
+          ctx.fillStyle = palette[ch];
+          ctx.fillRect(ox + c * pxSize, oy + r * pxSize, pxSize, pxSize);
+        }
+      }
     }
 
-    function drawIsoBlock(ctx, gx, gy, elev) {
+    // Sprite detalhado de personagem tático (14x18 pixels)
+    const TACTIC_HERO_SPRITE = [
+      '....YYYYYY....',
+      '...YYYYYYYY...',
+      '...YYBBBBYY...',
+      '...YYBBBBYY...',
+      '....SSSSSS....',
+      '...SSSSSSSS...',
+      '..WWBBBBBBWW..',
+      '.WWBBBBBBBBWW.',
+      '.WW.BBBBBB.WW.',
+      '....BBBBBB....',
+      '....BBBBBB....',
+      '....DD..DD....',
+      '....DD..DD....',
+      '...KKK..KKK...'
+    ];
+
+    const HERO_PALETTE = {
+      Y: '#f5b700',
+      B: '#2563eb',
+      S: '#f3c69f',
+      W: '#e2e8f0',
+      D: '#1e293b',
+      K: '#0f172a'
+    };
+
+    // Retrato pixelado para o balão de pergaminho (estilo Tactics)
+    const PORTRAIT_MATRIX = [
+      '....KKKKKKKK....',
+      '..KKKBBBBBBKKK..',
+      '.KKBBBBBBBBBBKK.',
+      '.KKBBKKKKKKBBKK.',
+      '.KKSSSSSSSSSSKK.',
+      '..KSSKKSSKKSSK..',
+      '..KSSSSSSSSSSK..',
+      '..KSSRRRRRRSSK..',
+      '...SSSSSSSSSS...',
+      '..KBBBBBBBBBBK..',
+      '.KKYYYYYYYYYYKK.',
+      'KKKBBBBBBBBBBKKK'
+    ];
+
+    const PORTRAIT_PALETTE = {
+      K: '#1c140d',
+      B: '#475569',
+      S: '#eab382',
+      R: '#991b1b',
+      Y: '#f5b700'
+    };
+
+    const ISO_OX = 365;
+    const ISO_OY = 76;
+    const TILE_W = 54;
+    const TILE_H = 27;
+    const ELEV_H = 12;
+
+    function toIso(gx, gy, elev) {
+      return {
+        x: ISO_OX + (gx - gy) * (TILE_W / 2),
+        y: ISO_OY + (gx + gy) * (TILE_H / 2) - elev * ELEV_H
+      };
+    }
+
+    function drawCastleBackdrop(ctx) {
+      // Torre e muralha de castelo à esquerda/fundo (referência Tactics)
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(18, 22, 128, 175);
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(112, 42, 46, 155);
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(18, 22, 16, 175);
+
+      // Ameias no topo
+      ctx.fillStyle = '#94a3b8';
+      for (let x = 18; x < 152; x += 22) {
+        ctx.fillRect(x, 12, 12, 12);
+      }
+
+      // Janelas em arco
+      ctx.fillStyle = '#1e293b';
+      for (let row = 0; row < 2; row++) {
+        for (let col = 0; col < 2; col++) {
+          ctx.fillRect(44 + col * 36, 56 + row * 48, 12, 22);
+        }
+      }
+      // Telhado azul/ardósia da torre
+      ctx.fillStyle = '#1e3a8a';
+      ctx.beginPath();
+      ctx.moveTo(106, 42);
+      ctx.lineTo(135, 14);
+      ctx.lineTo(164, 42);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawIsoTile(ctx, gx, gy, elev) {
       const { x, y } = toIso(gx, gy, elev);
       const hw = TILE_W / 2;
       const hh = TILE_H / 2;
-      const depth = elev === 0 ? 6 : elev * ELEV_STEP + 10;
+      const depth = elev === 0 ? 8 : elev * ELEV_H + 14;
 
-      // Face esquerda (pedra sombreada)
+      // Face esquerda
       ctx.beginPath();
       ctx.moveTo(x - hw, y);
       ctx.lineTo(x, y + hh);
       ctx.lineTo(x, y + hh + depth);
       ctx.lineTo(x - hw, y + depth);
       ctx.closePath();
-      ctx.fillStyle = elev === 0 ? '#163854' : '#586278';
+      ctx.fillStyle = elev === 0 ? '#112942' : elev === 2 ? '#64748b' : '#4b6b38';
       ctx.fill();
-      ctx.strokeStyle = '#1b2230';
+      ctx.strokeStyle = '#0d111a';
       ctx.stroke();
 
-      // Face direita (pedra mais escura)
+      // Face direita
       ctx.beginPath();
       ctx.moveTo(x + hw, y);
       ctx.lineTo(x, y + hh);
       ctx.lineTo(x, y + hh + depth);
       ctx.lineTo(x + hw, y + depth);
       ctx.closePath();
-      ctx.fillStyle = elev === 0 ? '#0f273d' : '#3d4557';
+      ctx.fillStyle = elev === 0 ? '#0b1b2d' : elev === 2 ? '#475569' : '#354f27';
       ctx.fill();
-      ctx.strokeStyle = '#1b2230';
+      ctx.strokeStyle = '#0d111a';
       ctx.stroke();
 
-      // Topo do bloco (grama / platô / muralha)
+      // Topo
       ctx.beginPath();
       ctx.moveTo(x, y - hh);
       ctx.lineTo(x + hw, y);
@@ -769,100 +858,164 @@
       ctx.lineTo(x - hw, y);
       ctx.closePath();
 
-      if (elev === 0) ctx.fillStyle = '#1d4ed8';
-      else if (elev === 1) ctx.fillStyle = (gx + gy) % 2 === 0 ? '#3f7d32' : '#356b29';
-      else if (elev === 2) ctx.fillStyle = '#5e8c3d';
-      else ctx.fillStyle = '#7e899e';
+      if (elev === 0) ctx.fillStyle = '#1e3a8a';
+      else if (elev === 2) ctx.fillStyle = (gx + gy) % 2 === 0 ? '#94a3b8' : '#828ea0';
+      else if (elev === 3) ctx.fillStyle = '#64748b';
+      else ctx.fillStyle = (gx + gy) % 2 === 0 ? '#558b2f' : '#4a7a28';
 
       ctx.fill();
-      ctx.strokeStyle = 'rgba(0,0,0,0.32)';
+      ctx.strokeStyle = 'rgba(0,0,0,0.35)';
       ctx.stroke();
     }
 
-    function drawIsoUnit(ctx, gx, gy, elev, isHero, color) {
-      const { x, y } = toIso(gx, gy, elev);
-      // Sombra no piso
-      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    function drawSpeechScroll(ctx, speaker, text) {
+      const bx = 175;
+      const by = 14;
+      const bw = 445;
+      const bh = 74;
+
+      // Sombra sólida
+      ctx.fillStyle = 'rgba(0,0,0,0.55)';
+      ctx.fillRect(bx + 4, by + 4, bw, bh);
+
+      // Pergaminho
+      ctx.fillStyle = '#e5d4a3';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = '#4a351e';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(bx, by, bw, bh);
+      ctx.lineWidth = 1;
+
+      // Ponteiro inferior do balão
+      ctx.fillStyle = '#e5d4a3';
       ctx.beginPath();
-      ctx.ellipse(x, y + 2, 10, 5, 0, 0, Math.PI * 2);
+      ctx.moveTo(bx + 60, by + bh);
+      ctx.lineTo(bx + 76, by + bh);
+      ctx.lineTo(bx + 64, by + bh + 12);
+      ctx.closePath();
       ctx.fill();
 
-      if (isHero) {
-        // Cavaleiro tático (túnica azul + capa + elmo dourado)
-        ctx.fillStyle = '#2563eb';
-        ctx.fillRect(x - 6, y - 16, 12, 11);
-        ctx.fillStyle = '#f5b700';
-        ctx.fillRect(x - 6, y - 25, 12, 9);
-        ctx.fillStyle = '#111827';
-        ctx.fillRect(x - 4, y - 21, 8, 2);
-        // Espada
-        ctx.fillStyle = '#f8fafc';
-        ctx.fillRect(x + 7, y - 22, 3, 12);
-      } else {
-        // Portal / cristal da masmorra
-        ctx.fillStyle = color;
-        ctx.fillRect(x - 7, y - 22, 14, 16);
-        ctx.fillStyle = '#fef08a';
-        ctx.fillRect(x - 3, y - 18, 6, 8);
+      // Retrato pixelado à direita do balão
+      ctx.fillStyle = '#cbb47c';
+      ctx.fillRect(bx + bw - 68, by + 8, 58, 58);
+      ctx.strokeStyle = '#4a351e';
+      ctx.strokeRect(bx + bw - 68, by + 8, 58, 58);
+      drawPixelMatrix(ctx, PORTRAIT_MATRIX, PORTRAIT_PALETTE, bx + bw - 61, by + 13, 3.6);
+
+      // Nome e fala
+      ctx.fillStyle = '#9a3412';
+      ctx.font = 'bold 11px "Silkscreen", monospace';
+      ctx.fillText(speaker, bx + 12, by + 20);
+
+      ctx.fillStyle = '#24180b';
+      ctx.font = '11px "Silkscreen", monospace';
+      const words = text.split(' ');
+      let line = '';
+      let ly = by + 36;
+      for (const w of words) {
+        const test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > bw - 92) {
+          ctx.fillText(line, bx + 12, ly);
+          line = w;
+          ly += 14;
+        } else {
+          line = test;
+        }
       }
+      if (line) ctx.fillText(line, bx + 12, ly);
     }
 
     function renderWorld() {
       const ctx = document.getElementById('isoCanvas').getContext('2d');
-      ctx.clearRect(0, 0, 640, 380);
+      ctx.clearRect(0, 0, 640, 390);
 
-      // Céu / fundo tático
-      const sky = ctx.createLinearGradient(0, 0, 0, 380);
-      sky.addColorStop(0, '#131b2e');
-      sky.addColorStop(1, '#090d16');
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, 640, 380);
+      // Céu tempestuoso
+      const grad = ctx.createLinearGradient(0, 0, 0, 390);
+      grad.addColorStop(0, '#182236');
+      grad.addColorStop(0.65, '#1e2b42');
+      grad.addColorStop(1, '#0c121c');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 640, 390);
 
-      // Desenho em ordem de profundidade (x + y)
-      const items = [];
+      drawCastleBackdrop(ctx);
+
+      const drawList = [];
       for (let y = 0; y < GRID_ROWS; y++) {
         for (let x = 0; x < GRID_COLS; x++) {
-          items.push({ type: 'tile', x, y, elev: ELEV_MAP[y][x], depth: x + y });
+          drawList.push({ kind: 'tile', x, y, elev: ELEV_MAP[y][x], depth: x + y });
         }
       }
+
       DUNGEONS.forEach(d => {
         const done = state.cleared.includes(d.id);
-        items.push({
-          type: 'dng',
+        drawList.push({
+          kind: 'portal',
           x: d.x,
           y: d.y,
           elev: ELEV_MAP[d.y][d.x],
-          color: done ? '#22c55e' : d.color,
-          depth: d.x + d.y + 0.2
+          color: done ? '#22c55e' : '#ef4444',
+          depth: d.x + d.y + 0.25
         });
       });
-      items.push({
-        type: 'hero',
+
+      drawList.push({
+        kind: 'hero',
         x: state.px,
         y: state.py,
         elev: ELEV_MAP[state.py][state.px],
-        depth: state.px + state.py + 0.4
+        depth: state.px + state.py + 0.45
       });
 
-      items.sort((a, b) => a.depth - b.depth);
-      items.forEach(it => {
-        if (it.type === 'tile') drawIsoBlock(ctx, it.x, it.y, it.elev);
-        else if (it.type === 'dng') drawIsoUnit(ctx, it.x, it.y, it.elev, false, it.color);
-        else drawIsoUnit(ctx, it.x, it.y, it.elev, true, '#f5b700');
+      drawList.sort((a, b) => a.depth - b.depth);
+
+      drawList.forEach(item => {
+        if (item.kind === 'tile') {
+          drawIsoTile(ctx, item.x, item.y, item.elev);
+        } else if (item.kind === 'portal') {
+          const { x, y } = toIso(item.x, item.y, item.elev);
+          ctx.fillStyle = item.color;
+          ctx.fillRect(x - 7, y - 22, 14, 16);
+          ctx.fillStyle = '#fef08a';
+          ctx.fillRect(x - 3, y - 18, 6, 8);
+        } else {
+          const { x, y } = toIso(item.x, item.y, item.elev);
+          ctx.fillStyle = 'rgba(0,0,0,0.4)';
+          ctx.beginPath();
+          ctx.ellipse(x, y + 2, 10, 5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          drawPixelMatrix(ctx, TACTIC_HERO_SPRITE, HERO_PALETTE, x - 14, y - 28, 2);
+        }
       });
+
+      // Chuva sutil (referência Tactics)
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.22)';
+      for (let i = 0; i < 36; i++) {
+        const rx = ((i * 73 + animFrame * 11) % 630) + 5;
+        const ry = ((i * 47 + animFrame * 19) % 375) + 8;
+        ctx.beginPath();
+        ctx.moveTo(rx, ry);
+        ctx.lineTo(rx - 3, ry + 9);
+        ctx.stroke();
+      }
+
+      const curDng = getDungeonAt(state.px, state.py);
+      const speaker = curDng ? curDng.speaker : 'Comandante da Lei';
+      const speech = curDng
+        ? curDng.speech
+        : 'Ande pelas trilhas e degraus até um portal de masmorra para enfrentar os guardiões das 16 leis.';
+      drawSpeechScroll(ctx, speaker, speech);
 
       // Radar lateral
       const rctx = document.getElementById('radarCanvas').getContext('2d');
       rctx.clearRect(0, 0, 244, 156);
-      rctx.fillStyle = '#0b1017';
+      rctx.fillStyle = '#090e16';
       rctx.fillRect(0, 0, 244, 156);
       const sx = 244 / GRID_COLS;
       const sy = 156 / GRID_ROWS;
-
       for (let y = 0; y < GRID_ROWS; y++) {
         for (let x = 0; x < GRID_COLS; x++) {
           const el = ELEV_MAP[y][x];
-          rctx.fillStyle = el === 0 ? '#172554' : el === 3 ? '#334155' : '#1e3a29';
+          rctx.fillStyle = el === 0 ? '#172554' : el === 2 ? '#475569' : '#1e3a29';
           rctx.fillRect(x * sx + 1, y * sy + 1, sx - 2, sy - 2);
         }
       }
@@ -882,155 +1035,180 @@
       const targetElev = ELEV_MAP[ny][nx];
       const curElev = ELEV_MAP[state.py][state.px];
       if (targetElev === 0 || targetElev === 3 || Math.abs(targetElev - curElev) > 1) {
-        document.getElementById('tacticsBox').innerHTML = '<b>Comandante da Lei:</b> Desnível alto ou área bloqueada! Contorne pela trilha.';
+        document.getElementById('worldHint').textContent = '⛔ Desnível alto ou área bloqueada. Siga pela trilha ou degraus.';
         return;
       }
       state.px = nx;
       state.py = ny;
+      animFrame += 1;
       save();
       updateHud();
       renderWorld();
     }
 
     // Batalha lateral 16-bit (estilo Final Fantasy clássico)
+    const PARTY_MEMBER_SPRITE = [
+      '..HHHH..',
+      '.HHHHHH.',
+      '.SSSSSS.',
+      '.CCRRCC.',
+      '.CCCCCC.',
+      '..LLLL..',
+      '..BB.BB.'
+    ];
+
+    function drawPartyMember(ctx, x, y, hairColor, shirtColor, hasSword) {
+      drawPixelMatrix(ctx, PARTY_MEMBER_SPRITE, {
+        H: hairColor,
+        S: '#f3c69f',
+        C: shirtColor,
+        R: '#f5b700',
+        L: '#334155',
+        B: '#0f172a'
+      }, x, y, 3);
+      if (hasSword) {
+        ctx.fillStyle = '#7dd3fc';
+        ctx.fillRect(x - 10, y + 6, 9, 3);
+        ctx.fillStyle = '#f5b700';
+        ctx.fillRect(x - 3, y + 4, 2, 7);
+      }
+    }
+
+    function drawBattleEnemy(ctx, type, x, y) {
+      ctx.fillStyle = 'rgba(0,0,0,0.42)';
+      ctx.fillRect(x - 22, y + 34, 54, 8);
+
+      if (type === 'dragon') {
+        // Serpe/dragão com chamas (estilo quadro superior esquerdo)
+        ctx.fillStyle = '#5b21b6';
+        ctx.fillRect(x - 14, y - 16, 36, 44);
+        ctx.fillStyle = '#a855f7';
+        ctx.fillRect(x - 24, y - 28, 24, 18);
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(x - 18, y - 22, 6, 5);
+        // Labareda de fogo
+        const flameH = 26 + (animFrame % 3) * 6;
+        ctx.fillStyle = '#ea580c';
+        ctx.fillRect(x - 10, y - 28 - flameH, 28, flameH);
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(x - 4, y - 22 - Math.floor(flameH * 0.7), 16, Math.floor(flameH * 0.7));
+      } else if (type === 'cavalry') {
+        // Cavaleiro encouraçado (estilo quadro superior direito)
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(x - 18, y + 4, 42, 24);
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(x - 8, y - 18, 22, 22);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(x + 22, y + 10, 18, 3);
+      } else if (type === 'turtle') {
+        // Tartaruga/ogro em área alagada (estilo quadro inferior esquerdo)
+        ctx.fillStyle = '#15803d';
+        ctx.fillRect(x - 20, y - 4, 44, 30);
+        ctx.fillStyle = '#4ade80';
+        ctx.fillRect(x - 32, y - 10, 16, 16);
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(x - 27, y - 6, 4, 4);
+      } else {
+        // Planta/fera junto à cachoeira (estilo quadro inferior direito)
+        ctx.fillStyle = '#6b21a8';
+        ctx.fillRect(x - 18, y - 18, 40, 44);
+        ctx.fillStyle = '#e11d48';
+        ctx.fillRect(x - 12, y - 10, 26, 14);
+        ctx.fillStyle = '#fef08a';
+        ctx.fillRect(x - 6, y - 6, 4, 4);
+        ctx.fillRect(x + 6, y - 6, 4, 4);
+      }
+    }
+
     function renderBattleScene() {
       if (!battle) return;
       const ctx = document.getElementById('battleCanvas').getContext('2d');
       const w = 640;
-      const h = 210;
+      const h = 225;
       ctx.clearRect(0, 0, w, h);
 
       const theme = battle.dng.bgTheme;
-      if (theme === 'stone') {
-        ctx.fillStyle = '#1e2433';
-        ctx.fillRect(0, 0, w, 145);
-        ctx.fillStyle = '#2d3748';
-        for (let x = 0; x < w; x += 40) ctx.fillRect(x, 40, 20, 105);
-        ctx.fillStyle = '#4a5568';
-        ctx.fillRect(0, 145, w, 65);
-        ctx.strokeStyle = '#2d3748';
-        for (let y = 145; y < h; y += 16) ctx.strokeRect(0, y, w, 16);
+      if (theme === 'hall_fire') {
+        ctx.fillStyle = '#1c1917';
+        ctx.fillRect(0, 0, w, 150);
+        ctx.fillStyle = '#292524';
+        for (let x = 20; x < w; x += 70) ctx.fillRect(x, 24, 26, 126);
+        ctx.fillStyle = '#57534e';
+        ctx.fillRect(0, 150, w, 75);
+        ctx.strokeStyle = '#292524';
+        for (let y = 150; y < h; y += 15) ctx.strokeRect(0, y, w, 15);
       } else if (theme === 'forest') {
-        ctx.fillStyle = '#143322';
-        ctx.fillRect(0, 0, w, 145);
-        ctx.fillStyle = '#1e5631';
-        for (let x = 10; x < w; x += 52) ctx.fillRect(x, 32, 34, 113);
-        ctx.fillStyle = '#2d6a3e';
-        ctx.fillRect(0, 145, w, 65);
+        ctx.fillStyle = '#0f291e';
+        ctx.fillRect(0, 0, w, 150);
+        ctx.fillStyle = '#164e34';
+        for (let x = 0; x < w; x += 44) ctx.fillRect(x, 28, 30, 122);
+        ctx.fillStyle = '#22c55e';
+        ctx.globalAlpha = 0.22;
+        ctx.fillRect(0, 150, w, 75);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = '#1f5134';
+        ctx.fillRect(0, 150, w, 75);
       } else if (theme === 'marsh') {
         ctx.fillStyle = '#1e3a5f';
-        ctx.fillRect(0, 0, w, 115);
-        ctx.fillStyle = '#2b543e';
-        ctx.fillRect(0, 115, w, 95);
+        ctx.fillRect(0, 0, w, 120);
+        ctx.fillStyle = '#2d5a43';
+        ctx.fillRect(0, 120, w, 105);
         ctx.fillStyle = '#1d4ed8';
-        ctx.fillRect(40, 145, 220, 24);
-        ctx.fillRect(320, 162, 180, 20);
+        ctx.fillRect(30, 152, 240, 24);
+        ctx.fillRect(340, 168, 210, 22);
       } else {
-        // waterfall + margem rochosa
+        // waterfall
         ctx.fillStyle = '#1e3a5f';
-        ctx.fillRect(0, 0, w, 130);
+        ctx.fillRect(0, 0, w, 138);
         ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(190, 0, 95, 145);
-        ctx.fillStyle = '#2563eb';
-        ctx.fillRect(0, 130, 440, 80);
+        ctx.fillRect(195, 0, 105, 155);
+        ctx.fillStyle = '#e0f2fe';
+        for (let i = 0; i < 6; i++) ctx.fillRect(200 + i * 16, 140 + (i % 2) * 6, 10, 6);
+        ctx.fillStyle = '#1d4ed8';
+        ctx.fillRect(0, 138, 455, 87);
         ctx.fillStyle = '#9ca3af';
-        ctx.fillRect(430, 125, 210, 85);
+        ctx.fillRect(445, 132, 195, 93);
       }
 
-      // Inimigo à esquerda
-      const ex = 125;
-      const ey = 128;
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(ex - 20, ey + 24, 48, 8);
+      // Inimigos à esquerda (principal + reforço)
+      drawBattleEnemy(ctx, battle.dng.enemyType, 120, 146);
+      drawBattleEnemy(ctx, battle.dng.enemyType, 205, 124);
 
-      if (battle.dng.enemyType === 'dragon') {
-        ctx.fillStyle = '#6d28d9';
-        ctx.fillRect(ex - 16, ey - 18, 36, 36);
-        ctx.fillStyle = '#a855f7';
-        ctx.fillRect(ex - 22, ey - 28, 22, 16);
-        ctx.fillStyle = '#facc15';
-        ctx.fillRect(ex - 16, ey - 23, 5, 5);
-      } else if (battle.dng.enemyType === 'turtle') {
-        ctx.fillStyle = '#15803d';
-        ctx.fillRect(ex - 20, ey - 10, 44, 28);
-        ctx.fillStyle = '#4ade80';
-        ctx.fillRect(ex - 30, ey - 16, 16, 14);
-      } else if (battle.dng.enemyType === 'plant') {
-        ctx.fillStyle = '#7e22ce';
-        ctx.fillRect(ex - 18, ey - 22, 40, 40);
-        ctx.fillStyle = '#f43f5e';
-        ctx.fillRect(ex - 10, ey - 14, 24, 12);
-      } else {
-        ctx.fillStyle = '#475569';
-        ctx.fillRect(ex - 14, ey - 24, 28, 42);
-        ctx.fillStyle = '#f59e0b';
-        ctx.fillRect(ex - 12, ey - 34, 24, 12);
-      }
+      // Grupo de 4 heróis à direita (estilo Final Fantasy)
+      drawPartyMember(ctx, 475, 118, '#f59e0b', '#dc2626', true);
+      drawPartyMember(ctx, 520, 138, '#a855f7', '#2563eb', false);
+      drawPartyMember(ctx, 480, 162, '#facc15', '#16a34a', false);
+      drawPartyMember(ctx, 540, 174, '#38bdf8', '#7c3aed', false);
 
-      // Grupo do Herói à direita (estilo Final Fantasy)
-      const hx = 490;
-      const hy = 126;
-      const party = [
-        { dx: 0, dy: -16, shirt: '#dc2626', hair: '#f59e0b' },
-        { dx: 24, dy: 4, shirt: '#2563eb', hair: '#a855f7' },
-        { dx: -4, dy: 22, shirt: '#16a34a', hair: '#facc15' }
-      ];
-      party.forEach((p, idx) => {
-        const px = hx + p.dx;
-        const py = hy + p.dy;
-        ctx.fillStyle = p.hair;
-        ctx.fillRect(px, py, 12, 8);
-        ctx.fillStyle = p.shirt;
-        ctx.fillRect(px, py + 8, 12, 12);
-        if (idx === 0) {
-          // Espada azul do líder
-          ctx.fillStyle = '#60a5fa';
-          ctx.fillRect(px - 10, py + 4, 8, 4);
-        }
-      });
-
-      // Efeitos visuais de turno
       if (fxTimer > 0) {
-        if (fxKind === 'fire') {
-          ctx.fillStyle = '#f97316';
-          ctx.beginPath();
-          ctx.arc(ex, ey - 10, 26, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#fef08a';
-          ctx.beginPath();
-          ctx.arc(ex, ey - 10, 13, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (fxKind === 'slash') {
+        const tx = fxKind === 'hit' ? 495 : 135;
+        const ty = fxKind === 'hit' ? 120 : 110;
+        if (fxKind === 'slash') {
           ctx.strokeStyle = '#ffe066';
           ctx.lineWidth = 4;
           ctx.beginPath();
-          ctx.moveTo(ex - 24, ey - 24);
-          ctx.lineTo(ex + 24, ey + 24);
-          ctx.stroke();
-        } else if (fxKind === 'hit') {
-          ctx.strokeStyle = '#ef4444';
-          ctx.lineWidth = 4;
-          ctx.beginPath();
-          ctx.moveTo(hx - 14, hy - 14);
-          ctx.lineTo(hx + 14, hy + 14);
+          ctx.moveTo(tx - 24, ty - 20);
+          ctx.lineTo(tx + 24, ty + 20);
           ctx.stroke();
         }
-        ctx.font = 'bold 14px "Press Start 2P", monospace';
+        ctx.font = 'bold 13px "Press Start 2P", monospace';
         ctx.fillStyle = fxKind === 'hit' ? '#fca5a5' : '#fef08a';
-        ctx.fillText(floatingNum, fxKind === 'hit' ? hx - 20 : ex - 22, (fxKind === 'hit' ? hy : ey) - 38);
+        ctx.fillText(floatingLabel, tx - 28, ty - 28);
       }
     }
 
-    function triggerFx(kind, text) {
+    function triggerFx(kind, label) {
       fxKind = kind;
-      floatingNum = text;
+      floatingLabel = label;
       fxTimer = 18;
+      animFrame += 1;
       renderBattleScene();
       const iv = setInterval(() => {
         fxTimer -= 1;
+        animFrame += 1;
         renderBattleScene();
         if (fxTimer <= 0) clearInterval(iv);
-      }, 45);
+      }, 50);
     }
 
     function enterBattle() {
@@ -1097,7 +1275,7 @@
     function doAttack() {
       if (!battle || battle.turn !== 'player' || battle.resolved) return;
       if (selectedOpt === null) {
-        document.getElementById('bLogBox').innerHTML = '⚠️ Escolha uma alternativa (A, B, C ou D) antes de usar <b>1. GOLPEAR</b>!';
+        document.getElementById('bLogBox').innerHTML = '⚠️ Escolha uma alternativa (A, B, C ou D) antes de acionar <b>1. GOLPEAR</b>!';
         return;
       }
 
@@ -1115,7 +1293,7 @@
 
       if (selectedOpt === q.correct) {
         battle.enemyHp = Math.max(0, battle.enemyHp - 50);
-        triggerFx(battle.dng.enemyType === 'dragon' ? 'fire' : 'slash', '-50');
+        triggerFx('slash', '-50 HIT');
         log.innerHTML = `⚔️ <strong style="color:var(--ok)">GOLPE CERTEIRO!</strong> 50 de dano em ${battle.dng.enemyName}. ${q.exp}`;
       } else {
         btns[selectedOpt].classList.add('wrong');
@@ -1154,7 +1332,7 @@
         battle.qIdx += 1;
         battle.turn = 'player';
         document.getElementById('bScrollBox').classList.add('hidden');
-        document.getElementById('bLogBox').innerHTML = '🛡️ Próximo turno! Escolha uma opção e use <b>1. GOLPEAR</b> ou <b>2. PERGAMINHO</b>.';
+        document.getElementById('bLogBox').innerHTML = '🛡️ Próximo turno! Escolha uma opção e acione <b>1. GOLPEAR</b> ou <b>2. PERGAMINHO</b>.';
         renderBattleQuestion();
         renderBattleScene();
       }, 1300);
@@ -1197,18 +1375,18 @@
 
     function healCamp() {
       if (state.hp >= state.maxHp) {
-        document.getElementById('tacticsBox').innerHTML = '<b>Acampamento:</b> Seu HP já está completo!';
+        document.getElementById('worldHint').textContent = '❤️ Seu HP já está cheio!';
         return;
       }
       if (state.coins < 15) {
-        document.getElementById('tacticsBox').innerHTML = '<b>Acampamento:</b> Você precisa de 15 moedas para descansar (+1 ❤️).';
+        document.getElementById('worldHint').textContent = '🪙 Você precisa de 15 moedas para descansar (+1 ❤️).';
         return;
       }
       state.coins -= 15;
       state.hp = Math.min(state.maxHp, state.hp + 1);
       save();
       updateHud();
-      document.getElementById('tacticsBox').innerHTML = '<b>Acampamento:</b> Descanso restaurador concluído (+1 ❤️)!';
+      document.getElementById('worldHint').textContent = '🏕️ Descanso concluído! +1 ❤️ recuperado.';
     }
 
     function toggleForge() {
@@ -1239,7 +1417,7 @@
       save();
       e.target.reset();
       updateHud();
-      document.getElementById('tacticsBox').innerHTML = '<b>Forja:</b> Nova questão adicionada à masmorra escolhida!';
+      document.getElementById('worldHint').textContent = '✅ Questão forjada na masmorra escolhida!';
     }
 
     function renameHero() {
