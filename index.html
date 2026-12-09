@@ -12,8 +12,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- PDF.js for in-browser PDF text extraction -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -87,7 +85,7 @@
 
     /* Safe bottom padding for mobile nav */
     .pb-safe {
-      padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
+      padding-bottom: calc(6rem + env(safe-area-inset-bottom));
     }
     @media (min-width: 1024px) {
       .pb-safe {
@@ -111,6 +109,9 @@
         padding: 0 !important;
         margin: 0 !important;
         background: #FFFFFF !important;
+      }
+      body.printing-mode .print-hidden {
+        display: none !important;
       }
       body.printing-mode .print-target {
         box-shadow: none !important;
@@ -149,47 +150,47 @@
 
     <!-- Navigation Links -->
     <nav class="flex-1 px-3 py-4 space-y-1.5 overflow-y-auto">
-      <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all bg-gold-500 text-navy-950 shadow-md">
+      <button type="button" onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all bg-gold-500 text-navy-950 shadow-md">
         <i class="fa-solid fa-gauge-high w-5 text-center"></i>
         <span>Painel Inicial</span>
       </button>
-      <button onclick="switchTab('cronograma')" data-nav="cronograma" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+      <button type="button" onclick="switchTab('cronograma')" data-nav="cronograma" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
         <i class="fa-solid fa-rotate w-5 text-center"></i>
         <span>Cronograma Inteligente</span>
       </button>
-      <button onclick="switchTab('estudos')" data-nav="estudos" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+      <button type="button" onclick="switchTab('estudos')" data-nav="estudos" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
         <i class="fa-solid fa-book-open-reader w-5 text-center"></i>
         <span>Sala de Estudos & Leis</span>
       </button>
-      <button onclick="switchTab('verticalizado')" data-nav="verticalizado" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+      <button type="button" onclick="switchTab('verticalizado')" data-nav="verticalizado" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
         <div class="flex items-center gap-3">
           <i class="fa-solid fa-table-list w-5 text-center"></i>
           <span>Edital Verticalizado</span>
         </div>
-        <span class="bg-gold-500/20 text-gold-400 border border-gold-500/30 text-[10px] font-extrabold px-2 py-0.5 rounded-full">CORES</span>
+        <span class="bg-gold-500/20 text-gold-400 border border-gold-500/30 text-[10px] font-extrabold px-2 py-0.5 rounded-full">PDF</span>
       </button>
-      <button onclick="switchTab('resumos')" data-nav="resumos" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+      <button type="button" onclick="switchTab('resumos')" data-nav="resumos" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
         <div class="flex items-center gap-3">
           <i class="fa-solid fa-wand-magic-sparkles w-5 text-center"></i>
           <span>Criador de Resumos</span>
         </div>
         <span id="nav-summaries-badge" class="bg-navy-800 text-gold-400 border border-navy-700 text-[10px] font-extrabold px-2 py-0.5 rounded-full">0</span>
       </button>
-      <button onclick="switchTab('questoes')" data-nav="questoes" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+      <button type="button" onclick="switchTab('questoes')" data-nav="questoes" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
         <div class="flex items-center gap-3">
           <i class="fa-solid fa-list-check w-5 text-center"></i>
           <span>Questões & Banco de Erros</span>
         </div>
         <span id="nav-errors-badge" class="bg-rose-600 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
       </button>
-      <button onclick="switchTab('revisoes')" data-nav="revisoes" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+      <button type="button" onclick="switchTab('revisoes')" data-nav="revisoes" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
         <div class="flex items-center gap-3">
           <i class="fa-solid fa-brain w-5 text-center"></i>
           <span>Revisões & Flashcards</span>
         </div>
         <span id="nav-revisions-badge" class="bg-gold-500 text-navy-950 text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
       </button>
-      <button onclick="switchTab('desempenho')" data-nav="desempenho" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
+      <button type="button" onclick="switchTab('desempenho')" data-nav="desempenho" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all">
         <i class="fa-solid fa-chart-line w-5 text-center"></i>
         <span>Simulados & Desempenho</span>
       </button>
@@ -197,7 +198,7 @@
 
     <!-- Settings Footer Button -->
     <div class="p-4 border-t border-navy-800">
-      <button onclick="openSettingsModal()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 text-xs font-semibold transition-all border border-navy-700">
+      <button type="button" onclick="openSettingsModal()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 text-xs font-semibold transition-all border border-navy-700">
         <i class="fa-solid fa-sliders text-gold-400"></i>
         <span>Configurações & Backup</span>
       </button>
@@ -216,15 +217,15 @@
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
-      <button onclick="switchTab('verticalizado')" class="px-2.5 py-1.5 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-400 text-[11px] font-extrabold active:scale-95 transition flex items-center gap-1" title="Edital Verticalizado">
+      <button type="button" onclick="switchTab('verticalizado')" class="px-2.5 py-1.5 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 border border-gold-500/40 text-gold-400 text-[11px] font-extrabold active:scale-95 transition flex items-center gap-1">
         <i class="fa-solid fa-table-list"></i>
         <span>Vertical</span>
       </button>
-      <button onclick="switchTab('resumos')" class="px-2.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/30 text-gold-300 text-[11px] font-extrabold active:scale-95 transition flex items-center gap-1" title="Criador de Resumos">
+      <button type="button" onclick="switchTab('resumos')" class="px-2.5 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/30 text-gold-300 text-[11px] font-extrabold active:scale-95 transition flex items-center gap-1">
         <i class="fa-solid fa-wand-magic-sparkles text-gold-400"></i>
         <span>Resumos</span>
       </button>
-      <button onclick="openSettingsModal()" aria-label="Configurações" class="w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 flex items-center justify-center text-slate-200 active:scale-95 transition">
+      <button type="button" onclick="openSettingsModal()" aria-label="Configurações" class="w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 flex items-center justify-center text-slate-200 active:scale-95 transition">
         <i class="fa-solid fa-gear"></i>
       </button>
     </div>
@@ -238,7 +239,6 @@
            1. PAINEL INICIAL (DASHBOARD)
       ========================================================= -->
       <section id="tab-dashboard" class="tab-section space-y-6">
-        <!-- Hero Banner + Cronômetro -->
         <div class="bg-gradient-to-br from-navy-850 via-navy-900 to-navy-950 rounded-2xl p-5 sm:p-6 text-white shadow-2xl border border-navy-700/80 relative overflow-hidden">
           <div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-gold-500/10 blur-2xl pointer-events-none"></div>
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
@@ -257,15 +257,14 @@
                 Seu ecossistema integrado: cada estudo concluído agenda revisões automáticas e cada erro alimenta seu treinamento direcionado.
               </p>
 
-              <!-- Dois Botões de Destaque: Montar Edital Verticalizado & Montar Resumos -->
               <div class="flex flex-wrap items-center gap-2.5 pt-1 no-print">
-                <button onclick="switchTab('verticalizado')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:brightness-105 text-navy-950 font-black text-xs shadow-lg transition flex items-center gap-2 active:scale-95">
+                <button type="button" onclick="switchTab('verticalizado')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:brightness-105 text-navy-950 font-black text-xs shadow-lg transition flex items-center gap-2 active:scale-95">
                   <i class="fa-solid fa-table-list"></i>
-                  <span>Montar Edital Verticalizado</span>
+                  <span>Edital Verticalizado</span>
                 </button>
-                <button onclick="switchTab('resumos')" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-gold-300 border border-gold-500/40 font-extrabold text-xs shadow-md transition flex items-center gap-2 active:scale-95">
+                <button type="button" onclick="switchTab('resumos')" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-gold-300 border border-gold-500/40 font-extrabold text-xs shadow-md transition flex items-center gap-2 active:scale-95">
                   <i class="fa-solid fa-wand-magic-sparkles text-gold-400"></i>
-                  <span>Montar Resumos (Colar Conteúdo)</span>
+                  <span>Criador de Resumos</span>
                 </button>
               </div>
             </div>
@@ -277,13 +276,13 @@
               </span>
               <div id="timer-display" class="text-3xl font-black font-mono tracking-wider text-white my-1">00:00:00</div>
               <div class="flex items-center gap-2 mt-2 w-full">
-                <button id="btn-timer-toggle" onclick="toggleTimer()" class="flex-1 py-2.5 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 shadow">
+                <button type="button" id="btn-timer-toggle" onclick="toggleTimer()" class="flex-1 py-2.5 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 shadow">
                   <i class="fa-solid fa-play"></i> Iniciar
                 </button>
-                <button onclick="saveTimerSession()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1 transition active:scale-95" title="Registrar tempo estudado">
+                <button type="button" onclick="saveTimerSession()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1 transition active:scale-95" title="Registrar tempo estudado">
                   <i class="fa-solid fa-check"></i> Salvar
                 </button>
-                <button onclick="resetTimer()" class="py-2.5 px-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-300 text-xs transition" title="Zerar">
+                <button type="button" onclick="resetTimer()" class="py-2.5 px-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-300 text-xs transition" title="Zerar">
                   <i class="fa-solid fa-rotate-left"></i>
                 </button>
               </div>
@@ -342,7 +341,6 @@
 
         <!-- Missão Diária + Principais Dificuldades -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <!-- Missão Diária de Estudos -->
           <div class="lg:col-span-2 bg-navy-850 rounded-2xl p-5 shadow-lg border border-navy-800 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
@@ -352,27 +350,24 @@
                 <span id="mission-shift-tip" class="text-xs font-medium text-slate-400">Escala: 12x36</span>
               </div>
 
-              <div id="daily-mission-card" class="bg-navy-800/80 border border-navy-700 rounded-2xl p-4 sm:p-5 mt-2">
-                <!-- Populated dynamically -->
-              </div>
+              <div id="daily-mission-card" class="bg-navy-800/80 border border-navy-700 rounded-2xl p-4 sm:p-5 mt-2"></div>
             </div>
 
             <div class="mt-4 pt-4 border-t border-navy-800 flex flex-wrap items-center justify-between gap-3 no-print">
-              <button onclick="switchTab('cronograma')" class="text-xs font-bold text-slate-300 hover:text-gold-400 flex items-center gap-1 transition">
+              <button type="button" onclick="switchTab('cronograma')" class="text-xs font-bold text-slate-300 hover:text-gold-400 flex items-center gap-1 transition">
                 Ver ciclo completo <i class="fa-solid fa-arrow-right"></i>
               </button>
               <div class="flex items-center gap-2">
-                <button onclick="openStudyFromMission()" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-white text-xs font-bold transition">
+                <button type="button" onclick="openStudyFromMission()" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-white text-xs font-bold transition">
                   <i class="fa-solid fa-book-open mr-1 text-gold-400"></i> Abrir Teoria & Bizus
                 </button>
-                <button onclick="completeCurrentMission()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-md transition">
+                <button type="button" onclick="completeCurrentMission()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-md transition">
                   <i class="fa-solid fa-check-double mr-1"></i> Concluir Missão
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Principais Dificuldades (Integrado ao Banco de Erros) -->
           <div class="bg-navy-850 rounded-2xl p-5 shadow-lg border border-navy-800 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
@@ -382,12 +377,10 @@
                 <span class="text-[11px] font-bold text-rose-300 bg-rose-500/20 border border-rose-500/30 px-2.5 py-0.5 rounded-full">Radar de Erros</span>
               </div>
               <p class="text-xs text-slate-400 mb-3">Assuntos detectados automaticamente pelo seu Banco de Erros:</p>
-              <div id="dashboard-difficulties-list" class="space-y-2.5">
-                <!-- Populated dynamically -->
-              </div>
+              <div id="dashboard-difficulties-list" class="space-y-2.5"></div>
             </div>
 
-            <button onclick="switchTab('questoes', 'erros')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-bold text-xs transition flex items-center justify-center gap-2 border border-rose-500/30 no-print">
+            <button type="button" onclick="switchTab('questoes', 'erros')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-bold text-xs transition flex items-center justify-center gap-2 border border-rose-500/30 no-print">
               <i class="fa-solid fa-dumbbell"></i> Treinar Pontos Fracos Agora
             </button>
           </div>
@@ -401,19 +394,18 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 class="text-2xl font-black text-white">Cronograma Inteligente</h2>
-            <p class="text-sm text-slate-400">Ciclo contínuo adaptado à sua escala (<span id="cycle-shift-label" class="text-gold-400 font-bold">12x36</span>). Ao concluir um bloco, o sistema agenda revisões D+1 a D+30.</p>
+            <p class="text-sm text-slate-400">Ciclo contínuo adaptado à sua escala (<span id="cycle-shift-label" class="text-gold-400 font-bold">12x36</span>). Ao concluir um bloco, o sistema agenda revisões D+1, D+3, D+7, D+15 e D+30.</p>
           </div>
           <div class="flex flex-wrap gap-2 no-print">
-            <button onclick="reorganizeDelayedTasks()" class="px-4 py-2.5 rounded-xl bg-navy-850 hover:bg-navy-800 text-slate-200 border border-navy-700 text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+            <button type="button" onclick="reorganizeDelayedTasks()" class="px-4 py-2.5 rounded-xl bg-navy-850 hover:bg-navy-800 text-slate-200 border border-navy-700 text-xs font-bold shadow-sm transition flex items-center gap-1.5">
               <i class="fa-solid fa-shuffle text-gold-400"></i> Reorganizar Atrasadas
             </button>
-            <button onclick="toggleCycleForm()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
+            <button type="button" onclick="toggleCycleForm()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
               <i class="fa-solid fa-plus"></i> Adicionar Bloco
             </button>
           </div>
         </div>
 
-        <!-- Form Adicionar Bloco no Ciclo -->
         <form id="form-add-cycle" onsubmit="addCycleItem(event)" class="hidden bg-navy-850 rounded-2xl p-5 shadow-xl border border-gold-500/40 space-y-4 no-print">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-gold-400 text-sm">Novo Bloco no Ciclo Contínuo</h3>
@@ -454,10 +446,7 @@
           </div>
         </form>
 
-        <!-- Lista do Ciclo Contínuo -->
-        <div id="cycle-list" class="space-y-3">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="cycle-list" class="space-y-3"></div>
       </section>
 
       <!-- =========================================================
@@ -470,16 +459,15 @@
             <p class="text-sm text-slate-400">Teoria, resumo simplificado, informação central, bizus, pontos importantes e legislação cobrada pela VUNESP.</p>
           </div>
           <div class="flex flex-wrap gap-2 no-print">
-            <button onclick="switchTab('resumos')" class="px-4 py-2.5 rounded-xl bg-navy-850 hover:bg-navy-800 text-gold-400 border border-gold-500/40 text-xs font-extrabold transition flex items-center gap-1.5">
+            <button type="button" onclick="switchTab('resumos')" class="px-4 py-2.5 rounded-xl bg-navy-850 hover:bg-navy-800 text-gold-400 border border-gold-500/40 text-xs font-extrabold transition flex items-center gap-1.5">
               <i class="fa-solid fa-wand-magic-sparkles"></i> Colar Texto & Gerar Resumo
             </button>
-            <button onclick="toggleStudyForm()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
+            <button type="button" onclick="toggleStudyForm()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
               <i class="fa-solid fa-plus"></i> Novo Conteúdo / Lei
             </button>
           </div>
         </div>
 
-        <!-- Form Novo Conteúdo / Artigo -->
         <form id="form-add-study" onsubmit="addStudyContent(event)" class="hidden bg-navy-850 rounded-2xl p-5 shadow-xl border border-gold-500/40 space-y-4 no-print">
           <div class="flex items-center justify-between">
             <h3 class="font-bold text-gold-400 text-sm">Cadastrar Conteúdo ou Artigo de Lei</h3>
@@ -536,32 +524,25 @@
           </div>
         </form>
 
-        <!-- Filtros por Disciplina -->
-        <div id="study-filters" class="flex items-center gap-2 overflow-x-auto pb-1 no-print">
-          <!-- Populated dynamically -->
-        </div>
-
-        <!-- Cards de Conteúdo e Legislação -->
-        <div id="study-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="study-filters" class="flex items-center gap-2 overflow-x-auto pb-1 no-print"></div>
+        <div id="study-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
       <!-- =========================================================
-           4A. EDITAL VERTICALIZADO (PERSONALIZÁVEL EM CORES)
+           4A. EDITAL VERTICALIZADO (MODELO PCPR + CORES + PDF)
       ========================================================= -->
       <section id="tab-verticalizado" class="tab-section hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
           <div>
             <h2 class="text-2xl font-black text-white">Edital Verticalizado</h2>
-            <p class="text-sm text-slate-400">Monte seu edital verticalizado a partir de um PDF do edital ou manualmente, com cores personalizadas, caixas de Teoria, Revisão e Questões, e salve ou baixe em PDF.</p>
+            <p class="text-sm text-slate-400">Monte seu edital verticalizado no estilo PCPR (resumo, etapas, TAF e tabela com Teoria, Revisão e Questões), personalize cores, importe PDF e salve ou baixe.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <label for="vert-pdf-file-input" class="cursor-pointer px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black shadow-lg transition flex items-center gap-1.5 active:scale-95">
               <i class="fa-solid fa-file-pdf"></i>
               <span>Adicionar PDF</span>
             </label>
-            <input id="vert-pdf-file-input" type="file" accept="application/pdf,.pdf" onchange="handleVerticalPdfUpload(event)" class="hidden" />
+            <input id="vert-pdf-file-input" type="file" accept=".pdf,application/pdf" onchange="handleVerticalPdfUpload(event)" class="hidden" />
             <button type="button" onclick="loadVerticalPreset('gcm')" class="px-3.5 py-2 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-gold-400 text-xs font-bold transition">
               <i class="fa-solid fa-shield mr-1"></i> Modelo GCM Campinas
             </button>
@@ -577,47 +558,45 @@
           </div>
         </div>
 
-        <!-- Cartão Destacado: Importar Edital via PDF + Fallback Colar Texto -->
-        <div id="vert-pdf-importer-box" class="bg-gradient-to-br from-navy-850 to-navy-900 rounded-2xl p-5 shadow-xl border border-gold-500/40 space-y-4 no-print">
+        <!-- Importador de PDF + Fallback de Texto -->
+        <div class="bg-gradient-to-br from-navy-850 to-navy-900 rounded-2xl p-5 shadow-xl border border-gold-500/40 space-y-4 no-print">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-navy-800 pb-3.5">
             <div class="space-y-1">
               <div class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-gold-400">
-                <i class="fa-solid fa-file-import"></i> Montar Edital Verticalizado a partir de PDF
+                <i class="fa-solid fa-file-import"></i> Adicionar PDF do Edital
               </div>
               <p class="text-xs text-slate-300">
-                Selecione o arquivo <strong>.PDF</strong> do edital: o site extrai o texto, separa as disciplinas e tópicos no modelo verticalizado com suas cores e já salva no site.
+                Envie o <strong>.PDF</strong> do edital para extrair disciplinas e tópicos automaticamente no modelo verticalizado com suas cores. Se o PDF for escaneado (imagem), use <strong>Colar Texto do Edital</strong>.
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
               <label for="vert-pdf-file-input" class="cursor-pointer px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-xs shadow transition flex items-center gap-2">
                 <i class="fa-solid fa-upload"></i>
-                <span>Escolher Arquivo PDF</span>
+                <span>Adicionar PDF</span>
               </label>
               <button type="button" onclick="toggleVerticalPdfFallbackText()" class="px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 font-bold text-xs transition flex items-center gap-1.5">
                 <i class="fa-solid fa-paste text-gold-400"></i>
-                <span>Colar Texto do PDF (Scanned)</span>
+                <span>Colar Texto do Edital</span>
               </button>
             </div>
           </div>
 
-          <!-- Status da Leitura do PDF -->
           <div id="vert-pdf-status" class="hidden rounded-xl p-3.5 text-xs border bg-navy-950/90 border-navy-700 text-slate-200 flex items-start gap-3">
             <i id="vert-pdf-status-icon" class="fa-solid fa-circle-info text-gold-400 text-base mt-0.5"></i>
             <div id="vert-pdf-status-text" class="leading-relaxed"></div>
           </div>
 
-          <!-- Fallback: Colar Texto Manualmente caso PDF seja imagem/escaneado -->
           <div id="vert-pdf-fallback-panel" class="hidden bg-navy-950/90 rounded-xl p-4 border border-navy-700 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-extrabold text-gold-400">
-                <i class="fa-solid fa-keyboard mr-1"></i> Fallback: Cole o texto copiado do PDF do Edital
+                <i class="fa-solid fa-keyboard mr-1"></i> Colar Texto do Edital (Fallback para PDF escaneado ou sem texto)
               </span>
               <button type="button" onclick="fillSamplePdfEditalText()" class="text-[11px] font-bold text-gold-300 hover:underline">
                 Preencher exemplo de edital
               </button>
             </div>
-            <textarea id="vert-pdf-raw-paste" rows="6" placeholder="Cole aqui o conteúdo programático do edital em PDF (ex: LÍNGUA PORTUGUESA - 1. Interpretação de texto... CONHECIMENTOS ESPECÍFICOS - 1. Estatuto das Guardas Municipais Lei 13.022/2014...)" class="w-full rounded-xl bg-navy-900 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
-            <div class="flex flex-wrap items-center justify-end gap-2">
+            <textarea id="vert-pdf-raw-paste" rows="6" placeholder="Cole aqui o conteúdo programático do edital (ex: LÍNGUA PORTUGUESA&#10;1. Interpretação de texto...&#10;LEGISLAÇÃO ESPECÍFICA&#10;1. Lei 13.022/2014...)" class="w-full rounded-xl bg-navy-900 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
+            <div class="flex justify-end">
               <button type="button" onclick="parseRawEditalTextIntoVertical()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-xs shadow transition flex items-center gap-1.5">
                 <i class="fa-solid fa-wand-magic-sparkles"></i> Montar Edital Verticalizado & Salvar
               </button>
@@ -625,16 +604,16 @@
           </div>
         </div>
 
-        <!-- Painel de Configuração e Cores do Edital Verticalizado -->
+        <!-- Painel de Cores, Metadados e Adição Manual -->
         <div class="bg-navy-850 rounded-2xl p-5 shadow-xl border border-navy-800 space-y-5 no-print">
           <div class="flex items-center justify-between border-b border-navy-800 pb-3">
             <h3 class="font-extrabold text-sm text-gold-400 flex items-center gap-2">
-              <i class="fa-solid fa-palette"></i> Personalizar Cores e Dados do Edital Verticalizado
+              <i class="fa-solid fa-palette"></i> Cores Personalizadas e Dados do Edital Verticalizado
             </h3>
             <span class="text-[11px] text-slate-400">Salvo automaticamente no navegador</span>
           </div>
 
-          <!-- Color Pickers -->
+          <!-- 4 Seletores de Cores -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div class="bg-navy-900 p-3 rounded-xl border border-navy-800 flex items-center justify-between">
               <div>
@@ -655,7 +634,7 @@
             <div class="bg-navy-900 p-3 rounded-xl border border-navy-800 flex items-center justify-between">
               <div>
                 <label for="vert-color-header" class="block text-xs font-bold text-white">Cor da Tabela</label>
-                <span class="text-[10px] text-slate-400">Faixa das colunas</span>
+                <span class="text-[10px] text-slate-400">Cabeçalho das colunas</span>
               </div>
               <input id="vert-color-header" type="color" value="#16243E" oninput="updateVerticalColorsFromInputs()" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0" />
             </div>
@@ -663,13 +642,13 @@
             <div class="bg-navy-900 p-3 rounded-xl border border-navy-800 flex items-center justify-between">
               <div>
                 <label for="vert-color-surface" class="block text-xs font-bold text-white">Fundo dos Cards</label>
-                <span class="text-[10px] text-slate-400">Base das linhas/blocos</span>
+                <span class="text-[10px] text-slate-400">Superfície da folha</span>
               </div>
               <input id="vert-color-surface" type="color" value="#0A1324" oninput="updateVerticalColorsFromInputs()" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0" />
             </div>
           </div>
 
-          <!-- Dados Principais do Edital -->
+          <!-- Campos do Cabeçalho e Resumo do Concurso -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-300 mb-1">Título do Concurso</label>
@@ -680,19 +659,19 @@
               <input id="vert-banca" type="text" oninput="syncVerticalMeta()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Data da Prova / Prazo</label>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Data da Prova / Remuneração</label>
               <input id="vert-date" type="text" oninput="syncVerticalMeta()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-300 mb-1">Etapas / Requisitos</label>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Etapas / Requisitos & TAF</label>
               <input id="vert-stages" type="text" oninput="syncVerticalMeta()" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white px-3 py-2 text-xs font-semibold" />
             </div>
           </div>
 
-          <!-- Adicionar Nova Disciplina ou Tópico ao Edital Verticalizado -->
+          <!-- Adicionar Nova Disciplina ou Tópico -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2 border-t border-navy-800">
             <form onsubmit="addVerticalSubject(event)" class="bg-navy-900/90 p-4 rounded-xl border border-navy-800 space-y-2.5">
-              <div class="text-xs font-extrabold text-gold-400"><i class="fa-solid fa-folder-plus mr-1"></i> Adicionar Nova Disciplina ao Edital</div>
+              <div class="text-xs font-extrabold text-gold-400"><i class="fa-solid fa-folder-plus mr-1"></i> Adicionar Nova Disciplina</div>
               <div class="flex flex-col sm:flex-row gap-2">
                 <input id="vert-new-subject" type="text" required placeholder="Ex: Legislação Municipal de Campinas" class="flex-1 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
                 <input id="vert-new-weight" type="text" placeholder="Peso/Questões (ex: 15Q)" class="sm:w-32 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
@@ -703,12 +682,10 @@
             </form>
 
             <form onsubmit="addVerticalTopic(event)" class="bg-navy-900/90 p-4 rounded-xl border border-navy-800 space-y-2.5">
-              <div class="text-xs font-extrabold text-gold-400"><i class="fa-solid fa-list-ul mr-1"></i> Adicionar Tópico / Item Programático</div>
+              <div class="text-xs font-extrabold text-gold-400"><i class="fa-solid fa-list-ul mr-1"></i> Adicionar Tópico Programático</div>
               <div class="flex flex-col sm:flex-row gap-2">
-                <select id="vert-topic-subject-select" class="sm:w-44 rounded-xl bg-navy-950 border border-navy-700 text-white px-2.5 py-2 text-xs font-semibold">
-                  <!-- Populated dynamically -->
-                </select>
-                <input id="vert-new-topic-text" type="text" required placeholder="Cole aqui o tópico do edital..." class="flex-1 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
+                <select id="vert-topic-subject-select" class="sm:w-44 rounded-xl bg-navy-950 border border-navy-700 text-white px-2.5 py-2 text-xs font-semibold"></select>
+                <input id="vert-new-topic-text" type="text" required placeholder="Digite ou cole o tópico do edital..." class="flex-1 rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
                 <button type="submit" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-400 font-extrabold text-xs shrink-0">
                   + Tópico
                 </button>
@@ -717,25 +694,22 @@
           </div>
         </div>
 
-        <!-- Folha Visual do Edital Verticalizado (Renderizado com as cores escolhidas) -->
-        <div id="vertical-sheet-preview" class="print-target rounded-2xl overflow-hidden shadow-2xl border border-navy-800">
-          <!-- Populated dynamically -->
-        </div>
+        <!-- Folha Renderizada do Edital Verticalizado -->
+        <div id="vertical-sheet-preview" class="print-target rounded-2xl overflow-hidden shadow-2xl border border-navy-800"></div>
       </section>
 
       <!-- =========================================================
-           4B. CRIADOR DE RESUMOS BIZURADOS (COLAR CONTEÚDO)
+           4B. CRIADOR DE RESUMOS BIZURADOS
       ========================================================= -->
       <section id="tab-resumos" class="tab-section hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
           <div>
             <h2 class="text-2xl font-black text-white">Criador de Resumos (Revisão Bizurada)</h2>
-            <p class="text-sm text-slate-400">Cole o texto da lei, teoria de português ou matéria — o sistema monta o resumo estruturado, salva no site e permite baixar ou ler quando quiser.</p>
+            <p class="text-sm text-slate-400">Cole o conteúdo (lei, teoria de português etc.), gere o resumo bizurado com tópicos diretos, COMO LEMBRAR, PEGADINHA e tabela, e salve no site para ver ou baixar.</p>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Coluna Esquerda: Formulário Colar Conteúdo e Gerar Resumo -->
           <div class="lg:col-span-5 space-y-4 no-print">
             <form id="form-generate-summary" onsubmit="generateAndSaveSummary(event)" class="bg-navy-850 rounded-2xl p-5 shadow-xl border border-gold-500/40 space-y-4">
               <div class="flex items-center justify-between border-b border-navy-800 pb-3">
@@ -749,28 +723,28 @@
 
               <div>
                 <label class="block text-xs font-bold text-slate-300 mb-1">Disciplina / Matéria</label>
-                <input id="sum-materia" type="text" required placeholder="Ex: Legislação Específica / Língua Portuguesa" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
+                <input id="sum-materia" type="text" required placeholder="Ex: Língua Portuguesa ou Legislação" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label class="block text-xs font-bold text-slate-300 mb-1">Título do Tema / Lei</label>
-                  <input id="sum-titulo" type="text" required placeholder="Ex: Crase e Regência / Art. 5º CF" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
+                  <input id="sum-titulo" type="text" required placeholder="Ex: Crase / Lei 13.022/2014" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-300 mb-1">Banca / Foco</label>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Banca / Observação</label>
                   <input id="sum-banca" type="text" value="VUNESP • GCM Campinas" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs font-semibold" />
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1">Cole aqui o Conteúdo (Lei, Teoria de Português, Apostila...)</label>
-                <textarea id="sum-raw-text" rows="8" required placeholder="Cole aqui os artigos de lei, explicações gramaticais ou anotações de aula. O sistema vai organizar em tópicos diretos, COMO LEMBRAR, PEGADINHA e quadro resumo..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2.5 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Cole aqui o Conteúdo Bruto</label>
+                <textarea id="sum-raw-text" rows="8" required placeholder="Cole aqui artigos de lei, teoria gramatical ou anotações..." class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2.5 text-xs leading-relaxed focus:outline-none focus:border-gold-500"></textarea>
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-slate-300 mb-1">Bizu / Macete Extra (Opcional)</label>
-                <input id="sum-bizu-extra" type="text" placeholder="Ex: Se trocar por 'ao', vai crase; se trocar por 'a', não vai!" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
+                <label class="block text-xs font-bold text-slate-300 mb-1">Bizus / Como Lembrar (Opcional)</label>
+                <input id="sum-bizu-extra" type="text" placeholder="Ex: Se trocar por 'ao', vai crase!" class="w-full rounded-xl bg-navy-950 border border-navy-700 text-white placeholder-slate-500 px-3 py-2 text-xs" />
               </div>
 
               <button type="submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:brightness-105 text-navy-950 font-black text-xs shadow-lg transition flex items-center justify-center gap-2">
@@ -779,24 +753,17 @@
             </form>
           </div>
 
-          <!-- Coluna Direita: Visualizador do Resumo + Biblioteca de Resumos Salvos -->
           <div class="lg:col-span-7 space-y-5">
-            <!-- Resumo Ativo / Selecionado -->
-            <div id="active-summary-viewer" class="print-target bg-navy-850 rounded-2xl p-5 sm:p-6 shadow-xl border border-navy-800 space-y-4">
-              <!-- Populated dynamically -->
-            </div>
+            <div id="active-summary-viewer" class="print-target bg-navy-850 rounded-2xl p-5 sm:p-6 shadow-xl border border-navy-800 space-y-4"></div>
 
-            <!-- Biblioteca de Resumos Salvos no Site -->
             <div class="bg-navy-850 rounded-2xl p-5 shadow-xl border border-navy-800 space-y-3 no-print">
               <div class="flex items-center justify-between">
                 <h3 class="font-extrabold text-sm text-white flex items-center gap-2">
                   <i class="fa-solid fa-folder-open text-gold-400"></i> Resumos Salvos no Site (<span id="saved-summaries-count">0</span>)
                 </h3>
-                <span class="text-[11px] text-slate-400">Clique em "Ver" para abrir ou baixar</span>
+                <span class="text-[11px] text-slate-400">Ver, baixar ou enviar para estudo</span>
               </div>
-              <div id="saved-summaries-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <!-- Populated dynamically -->
-              </div>
+              <div id="saved-summaries-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
             </div>
           </div>
         </div>
@@ -806,7 +773,6 @@
            5. CENTRAL DE QUESTÕES & BANCO DE ERROS
       ========================================================= -->
       <section id="tab-questoes" class="tab-section hidden space-y-6">
-        <!-- Sub-navegação Questões vs Banco de Erros -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 class="text-2xl font-black text-white">Central de Questões & Banco de Erros</h2>
@@ -814,19 +780,17 @@
           </div>
 
           <div class="inline-flex bg-navy-850 border border-navy-800 p-1 rounded-xl self-start no-print">
-            <button id="subtab-btn-praticar" onclick="switchQuestionSubtab('praticar')" class="px-4 py-2 rounded-lg text-xs font-bold bg-gold-500 text-navy-950 shadow transition">
+            <button type="button" id="subtab-btn-praticar" onclick="switchQuestionSubtab('praticar')" class="px-4 py-2 rounded-lg text-xs font-bold bg-gold-500 text-navy-950 shadow transition">
               <i class="fa-solid fa-pen-to-square mr-1"></i> Praticar Questões
             </button>
-            <button id="subtab-btn-erros" onclick="switchQuestionSubtab('erros')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+            <button type="button" id="subtab-btn-erros" onclick="switchQuestionSubtab('erros')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
               <i class="fa-solid fa-bug text-rose-400"></i> Banco de Erros
-              <span id="subtab-error-count" class="bg-rose-600 text-white text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+              <span id="subtab-error-count" class="bg-rose-600 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
             </button>
           </div>
         </div>
 
-        <!-- SUB-ABA 5A: PRATICAR QUESTÕES -->
         <div id="subtab-praticar" class="space-y-4">
-          <!-- Barra de Filtro e Botão Nova Questão -->
           <div class="bg-navy-850 p-4 rounded-2xl shadow-lg border border-navy-800 flex flex-wrap items-center justify-between gap-3 no-print">
             <div class="flex flex-wrap items-center gap-2">
               <select id="filter-question-materia" onchange="renderCurrentQuestion(0)" class="rounded-xl bg-navy-950 border border-navy-700 px-3 py-2 text-xs font-semibold text-white focus:border-gold-500 focus:outline-none">
@@ -839,12 +803,11 @@
               <span id="question-counter-badge" class="text-xs font-bold text-slate-300 bg-navy-900 border border-navy-800 px-3 py-2 rounded-xl">Questão 1 de 1</span>
             </div>
 
-            <button onclick="toggleNewQuestionForm()" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-white text-xs font-bold transition">
+            <button type="button" onclick="toggleNewQuestionForm()" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-white text-xs font-bold transition">
               <i class="fa-solid fa-plus text-gold-400 mr-1"></i> Cadastrar Questão
             </button>
           </div>
 
-          <!-- Form Nova Questão -->
           <form id="form-add-question" onsubmit="addNewQuestion(event)" class="hidden bg-navy-850 p-5 rounded-2xl shadow-xl border border-gold-500/40 space-y-3 no-print">
             <div class="flex justify-between items-center">
               <h3 class="font-bold text-sm text-gold-400">Adicionar Nova Questão</h3>
@@ -887,13 +850,9 @@
             </div>
           </form>
 
-          <!-- Card da Questão Ativa -->
-          <div id="question-stage" class="bg-navy-850 rounded-2xl p-5 sm:p-6 shadow-lg border border-navy-800 space-y-5">
-            <!-- Populated dynamically -->
-          </div>
+          <div id="question-stage" class="bg-navy-850 rounded-2xl p-5 sm:p-6 shadow-lg border border-navy-800 space-y-5"></div>
         </div>
 
-        <!-- SUB-ABA 5B: BANCO DE ERROS -->
         <div id="subtab-erros" class="hidden space-y-4">
           <div class="bg-gradient-to-r from-navy-850 to-navy-900 border border-rose-500/30 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
             <div>
@@ -904,14 +863,12 @@
                 Classifique o motivo do erro e transforme automaticamente em Flashcard ou Revisão D+1.
               </p>
             </div>
-            <button onclick="generateRevisionsFromAllErrors()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs shadow transition shrink-0">
+            <button type="button" onclick="generateRevisionsFromAllErrors()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs shadow transition shrink-0">
               <i class="fa-solid fa-bolt mr-1"></i> Agendar Revisão de Todos os Erros
             </button>
           </div>
 
-          <div id="error-bank-list" class="space-y-4">
-            <!-- Populated dynamically -->
-          </div>
+          <div id="error-bank-list" class="space-y-4"></div>
         </div>
       </section>
 
@@ -920,8 +877,6 @@
       ========================================================= -->
       <section id="tab-revisoes" class="tab-section hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-          <!-- Coluna Esquerda: Sistema de Revisões Espaçadas -->
           <div class="lg:col-span-6 space-y-4">
             <div class="flex items-center justify-between">
               <div>
@@ -930,13 +885,9 @@
               </div>
               <span id="revisions-header-count" class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-extrabold">0 pendentes</span>
             </div>
-
-            <div id="revisions-list" class="space-y-3">
-              <!-- Populated dynamically -->
-            </div>
+            <div id="revisions-list" class="space-y-3"></div>
           </div>
 
-          <!-- Coluna Direita: Flashcards & Exportação Anki -->
           <div class="lg:col-span-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -944,16 +895,15 @@
                 <p class="text-xs text-slate-400">Memorização ativa com exportação CSV para Anki</p>
               </div>
               <div class="flex items-center gap-2 no-print">
-                <button onclick="exportAnkiCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                <button type="button" onclick="exportAnkiCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
                   <i class="fa-solid fa-file-csv"></i> Exportar Anki
                 </button>
-                <button onclick="toggleFlashcardForm()" class="px-3 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-sm transition">
+                <button type="button" onclick="toggleFlashcardForm()" class="px-3 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold shadow-sm transition">
                   <i class="fa-solid fa-plus"></i> Criar
                 </button>
               </div>
             </div>
 
-            <!-- Form Novo Flashcard -->
             <form id="form-add-flashcard" onsubmit="addFlashcard(event)" class="hidden bg-navy-850 p-4 rounded-2xl shadow-xl border border-gold-500/40 space-y-3 no-print">
               <div class="flex justify-between items-center">
                 <span class="text-xs font-bold text-gold-400">Novo Cartão de Memória</span>
@@ -965,12 +915,8 @@
               <button type="submit" class="w-full py-2 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-xs">Salvar Flashcard</button>
             </form>
 
-            <!-- Deck Interativo -->
-            <div id="flashcard-deck-container" class="bg-navy-850 rounded-2xl p-5 shadow-lg border border-navy-800">
-              <!-- Populated dynamically -->
-            </div>
+            <div id="flashcard-deck-container" class="bg-navy-850 rounded-2xl p-5 shadow-lg border border-navy-800"></div>
           </div>
-
         </div>
       </section>
 
@@ -983,34 +929,26 @@
             <h2 class="text-2xl font-black text-white">Simulados & Painel de Desempenho</h2>
             <p class="text-sm text-slate-400">Acompanhe sua evolução por matéria e realize simulados cronometrados estilo VUNESP.</p>
           </div>
-          <button onclick="startSimulado()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-black text-xs shadow-lg hover:brightness-105 transition flex items-center gap-2 self-start no-print">
+          <button type="button" onclick="startSimulado()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-950 font-black text-xs shadow-lg hover:brightness-105 transition flex items-center gap-2 self-start no-print">
             <i class="fa-solid fa-stopwatch-20 text-base"></i> Iniciar Mini-Simulado Rápido
           </button>
         </div>
 
-        <!-- Arena do Simulado (Oculta até iniciar) -->
-        <div id="simulado-arena" class="hidden bg-navy-850 text-white rounded-2xl p-5 sm:p-6 shadow-2xl border border-gold-500/40 space-y-5">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="simulado-arena" class="hidden bg-navy-850 text-white rounded-2xl p-5 sm:p-6 shadow-2xl border border-gold-500/40 space-y-5"></div>
 
-        <!-- Gráficos de Desempenho por Matéria -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="bg-navy-850 rounded-2xl p-5 shadow-lg border border-navy-800 space-y-4">
             <h3 class="font-extrabold text-white text-base flex items-center gap-2">
               <i class="fa-solid fa-chart-column text-gold-400"></i> Percentual de Acertos por Matéria
             </h3>
-            <div id="performance-bars" class="space-y-4">
-              <!-- Populated dynamically -->
-            </div>
+            <div id="performance-bars" class="space-y-4"></div>
           </div>
 
           <div class="bg-navy-850 rounded-2xl p-5 shadow-lg border border-navy-800 space-y-4">
             <h3 class="font-extrabold text-white text-base flex items-center gap-2">
               <i class="fa-solid fa-trophy text-gold-400"></i> Histórico de Simulados & Diagnóstico
             </h3>
-            <div id="simulado-history-list" class="space-y-3">
-              <!-- Populated dynamically -->
-            </div>
+            <div id="simulado-history-list" class="space-y-3"></div>
           </div>
         </div>
       </section>
@@ -1020,29 +958,29 @@
 
   <!-- MOBILE BOTTOM NAVIGATION BAR -->
   <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-navy-900/95 backdrop-blur-md border-t border-navy-800 z-40 px-1 py-1.5 flex justify-around items-center shadow-2xl no-print">
-    <button onclick="switchTab('dashboard')" data-nav="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-gold-400 transition">
+    <button type="button" onclick="switchTab('dashboard')" data-nav="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-gold-400 transition">
       <i class="fa-solid fa-gauge-high text-base"></i>
       <span class="text-[10px] font-bold mt-1">Painel</span>
     </button>
-    <button onclick="switchTab('cronograma')" data-nav="cronograma" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
+    <button type="button" onclick="switchTab('cronograma')" data-nav="cronograma" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
       <i class="fa-solid fa-rotate text-base"></i>
       <span class="text-[10px] font-semibold mt-1">Ciclo</span>
     </button>
-    <button onclick="switchTab('estudos')" data-nav="estudos" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
+    <button type="button" onclick="switchTab('estudos')" data-nav="estudos" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
       <i class="fa-solid fa-book-open-reader text-base"></i>
       <span class="text-[10px] font-semibold mt-1">Estudos</span>
     </button>
-    <button onclick="switchTab('questoes')" data-nav="questoes" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
+    <button type="button" onclick="switchTab('questoes')" data-nav="questoes" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
       <i class="fa-solid fa-list-check text-base"></i>
       <span class="text-[10px] font-semibold mt-1">Questões</span>
       <span id="mob-errors-dot" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-rose-500"></span>
     </button>
-    <button onclick="switchTab('revisoes')" data-nav="revisoes" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
+    <button type="button" onclick="switchTab('revisoes')" data-nav="revisoes" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
       <i class="fa-solid fa-brain text-base"></i>
       <span class="text-[10px] font-semibold mt-1">Revisões</span>
       <span id="mob-rev-dot" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-gold-400"></span>
     </button>
-    <button onclick="switchTab('desempenho')" data-nav="desempenho" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
+    <button type="button" onclick="switchTab('desempenho')" data-nav="desempenho" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition">
       <i class="fa-solid fa-chart-line text-base"></i>
       <span class="text-[10px] font-semibold mt-1">Dados</span>
     </button>
@@ -1058,13 +996,11 @@
           <span id="modal-study-materia" class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Matéria</span>
           <h3 id="modal-study-title" class="font-extrabold text-lg leading-tight text-white">Assunto</h3>
         </div>
-        <button onclick="closeStudyModal()" class="w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 flex items-center justify-center">
+        <button type="button" onclick="closeStudyModal()" class="w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <div id="modal-study-body" class="p-5 sm:p-6 space-y-4">
-        <!-- Populated dynamically -->
-      </div>
+      <div id="modal-study-body" class="p-5 sm:p-6 space-y-4"></div>
     </div>
   </div>
 
@@ -1077,7 +1013,7 @@
         <h3 class="font-extrabold text-base flex items-center gap-2">
           <i class="fa-solid fa-sliders text-gold-400"></i> Configurações do Operação Aprova
         </h3>
-        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-300 flex items-center justify-center">
+        <button type="button" onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-300 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -1124,10 +1060,75 @@
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT: CORE ENGINE & LOCALSTORAGE PERSISTENCE
+       JAVASCRIPT: CORE ENGINE, PDF LOADER & STATE MANAGEMENT
   ========================================================= -->
   <script>
-    const STORAGE_KEY = 'operacao_aprova_v2_data';
+    const STORAGE_KEY = 'operacao_aprova_clean_v3_data';
+    const PDFJS_CDN_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    const PDFJS_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    let pdfjsLoadPromise = null;
+
+    /**
+     * Carrega PDF.js sob demanda com try/catch e promessa única para evitar erros de carregamento global.
+     */
+    function ensurePdfJsLoaded() {
+      if (window.pdfjsLib && typeof window.pdfjsLib.getDocument === 'function') {
+        try {
+          if (window.pdfjsLib.GlobalWorkerOptions) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
+          }
+        } catch (_) {}
+        return Promise.resolve(window.pdfjsLib);
+      }
+
+      if (pdfjsLoadPromise) return pdfjsLoadPromise;
+
+      pdfjsLoadPromise = new Promise((resolve, reject) => {
+        try {
+          const existingScript = document.querySelector('script[data-pdfjs-loader="true"]');
+          if (existingScript) {
+            existingScript.addEventListener('load', () => {
+              if (window.pdfjsLib) {
+                try {
+                  window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
+                } catch (_) {}
+                resolve(window.pdfjsLib);
+              } else {
+                reject(new Error('PDF.js não inicializou após o carregamento.'));
+              }
+            }, { once: true });
+            existingScript.addEventListener('error', () => reject(new Error('Falha ao baixar PDF.js.')), { once: true });
+            return;
+          }
+
+          const script = document.createElement('script');
+          script.src = PDFJS_CDN_URL;
+          script.async = true;
+          script.dataset.pdfjsLoader = 'true';
+          script.onload = () => {
+            if (window.pdfjsLib && typeof window.pdfjsLib.getDocument === 'function') {
+              try {
+                window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
+              } catch (_) {}
+              resolve(window.pdfjsLib);
+            } else {
+              reject(new Error('Objeto pdfjsLib indisponível.'));
+            }
+          };
+          script.onerror = () => {
+            pdfjsLoadPromise = null;
+            reject(new Error('Não foi possível carregar o leitor de PDF.'));
+          };
+          document.head.appendChild(script);
+        } catch (err) {
+          pdfjsLoadPromise = null;
+          reject(err);
+        }
+      });
+
+      return pdfjsLoadPromise;
+    }
 
     function getGCMVerticalPreset() {
       return {
@@ -1177,10 +1178,10 @@
 
     function getPCPRVerticalPreset() {
       return {
-        title: 'EDITAL VERTICALIZADO — AGENTE DE POLÍCIA (PCPR)',
+        title: 'EDITAL VERTICALIZADO — AGENTE DE POLÍCIA JUDICIÁRIA (PCPR)',
         banca: 'Banca FGV • Concurso Público 01/2026',
         date: '11/10/2026 (Turno Tarde)',
-        stages: 'Obj. (100Q), Saúde, TAF, Psico., I.S. e Títulos',
+        stages: 'Obj. (100Q), Saúde, TAF (Barra, Abd., Shuttle, Corda, 12min), Psico., I.S. e Títulos',
         colors: {
           primary: '#111827',
           accent: '#38BDF8',
@@ -1194,7 +1195,7 @@
             weight: '25 Questões',
             topics: [
               { id: 'vp1', text: '1. Interpretação e compreensão de texto. Organização estrutural dos textos. Marcas de textualidade: coesão, coerência e intertextualidade.', theory: false, review: false, questions: false },
-              { id: 'vp2', text: '2. Modos de organização discursiva: descrição, narração, exposição, argumentação e injunção; tipos e gêneros textuais.', theory: false, review: false, questions: false },
+              { id: 'vp2', text: '2. Modos de organização discursiva: descrição, narração, exposição, argumentação e injunção; tipos textuais e gêneros.', theory: false, review: false, questions: false },
               { id: 'vp3', text: '3. Pontuação, sintaxe, classes de palavras, semântica e crase.', theory: false, review: false, questions: false }
             ]
           },
@@ -1211,7 +1212,6 @@
       };
     }
 
-    // Dados iniciais realistas focados na GCM Campinas 2027 (Banca VUNESP)
     const DEFAULT_STATE = {
       config: {
         concurso: 'GCM Campinas 2027',
@@ -1324,9 +1324,9 @@
           bizu: 'COMO LEMBRAR: Princípios = P-P-P-C-U (Proteção DH, Preservação da vida, Patrulhamento preventivo, Compromisso social, Uso progressivo da força).',
           pegadinha: 'PEGADINHA: A banca troca "patrulhamento preventivo" por "ostensivo/repressivo" ou muda a idade mínima de 18 anos para 21 anos.',
           topics: [
-            'Natureza: Instituição de caráter civil, uniformizada e armada (conforme lei), de natureza preventiva.',
-            'Art. 3º: Princípios mínimos incluem preservação da vida, redução do sofrimento e uso progressivo da força.',
-            'Art. 10: Requisitos básicos exigem nacionalidade brasileira, nível médio completo e idade mínima de 18 anos.'
+            '1. Natureza: Instituição de caráter civil, uniformizada e armada (conforme lei), de natureza preventiva.',
+            '2. Art. 3º: Princípios mínimos incluem preservação da vida, redução do sofrimento e uso progressivo da força.',
+            '3. Art. 10: Requisitos básicos exigem nacionalidade brasileira, nível médio completo e idade mínima de 18 anos.'
           ],
           tableRows: [
             { col1: 'Idade mínima (Art. 10)', col2: '18 anos completos', col3: 'Banca costuma colocar 21 anos' },
@@ -1491,6 +1491,7 @@
 
     // Estado Global
     let appState = loadState();
+    let currentTabName = 'dashboard';
     let currentQuestionIndex = 0;
     let selectedOptionIndex = null;
     let selectedConfidence = 'Acerto Seguro';
@@ -1513,11 +1514,24 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
         const parsed = JSON.parse(raw);
-        if (!parsed.verticalGuide) parsed.verticalGuide = getGCMVerticalPreset();
-        if (!Array.isArray(parsed.summaries) || parsed.summaries.length === 0) {
-          parsed.summaries = JSON.parse(JSON.stringify(DEFAULT_STATE.summaries));
+        const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const merged = {
+          ...base,
+          ...parsed,
+          config: { ...base.config, ...(parsed.config || {}) },
+          questionStats: {
+            ...base.questionStats,
+            ...(parsed.questionStats || {}),
+            bySubject: { ...base.questionStats.bySubject, ...((parsed.questionStats && parsed.questionStats.bySubject) || {}) }
+          }
+        };
+        if (!merged.verticalGuide || !merged.verticalGuide.colors || !Array.isArray(merged.verticalGuide.subjects)) {
+          merged.verticalGuide = getGCMVerticalPreset();
         }
-        return parsed;
+        if (!Array.isArray(merged.summaries) || merged.summaries.length === 0) {
+          merged.summaries = base.summaries;
+        }
+        return merged;
       } catch (e) {
         console.error('Erro ao carregar dados:', e);
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -1534,35 +1548,526 @@
     }
 
     function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const colors = {
-        success: 'bg-navy-850 border-gold-500 text-white',
-        warning: 'bg-amber-900/95 border-amber-400 text-amber-100',
-        error: 'bg-rose-900/95 border-rose-400 text-rose-100'
-      };
-      const icons = {
-        success: 'fa-circle-check text-gold-400',
-        warning: 'fa-triangle-exclamation text-amber-400',
-        error: 'fa-circle-xmark text-rose-400'
-      };
-      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl text-xs font-semibold transition-all duration-300 transform translate-y-0 ${colors[type] || colors.success}`;
-      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.success} text-base"></i><span>${message}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(-10px)';
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
+      try {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const toast = document.createElement('div');
+        const colors = {
+          success: 'bg-navy-850 border-gold-500 text-white',
+          warning: 'bg-amber-900/95 border-amber-400 text-amber-100',
+          error: 'bg-rose-900/95 border-rose-400 text-rose-100'
+        };
+        const icons = {
+          success: 'fa-circle-check text-gold-400',
+          warning: 'fa-triangle-exclamation text-amber-400',
+          error: 'fa-circle-xmark text-rose-400'
+        };
+        toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl text-xs font-semibold transition-all duration-300 ${colors[type] || colors.success}`;
+        toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.success} text-base"></i><span>${message}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(-10px)';
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      } catch (_) {}
     }
 
     // =========================================================
-    // 4A. EDITAL VERTICALIZADO (CORES LIVRES + PDF + SALVAR + PDF)
+    // NAVEGAÇÃO ENTRE ABAS
     // =========================================================
-    if (window.pdfjsLib && pdfjsLib.GlobalWorkerOptions) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    function switchTab(tabName, subtab = null) {
+      try {
+        currentTabName = tabName;
+        document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+        const targetSec = document.getElementById(`tab-${tabName}`);
+        if (targetSec) targetSec.classList.remove('hidden');
+
+        // Atualiza botão ativo no menu lateral
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const isActive = btn.dataset.nav === tabName;
+          btn.className = isActive
+            ? 'nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-all bg-gold-500 text-navy-950 shadow-md'
+            : 'nav-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition-all';
+        });
+
+        // Atualiza barra inferior mobile
+        document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+          const isActive = btn.dataset.nav === tabName;
+          btn.className = isActive
+            ? 'mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-gold-400 transition'
+            : 'mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 transition';
+        });
+
+        if (tabName === 'dashboard') renderDashboard();
+        if (tabName === 'cronograma') renderCycle();
+        if (tabName === 'estudos') {
+          renderStudyFilters();
+          renderStudyCards();
+        }
+        if (tabName === 'verticalizado') renderVerticalEditorAndSheet();
+        if (tabName === 'resumos') renderSummariesSection();
+        if (tabName === 'questoes') {
+          switchQuestionSubtab(subtab === 'erros' ? 'erros' : 'praticar');
+        }
+        if (tabName === 'revisoes') {
+          renderRevisions();
+          renderFlashcardDeck();
+        }
+        if (tabName === 'desempenho') renderPerformance();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        console.error('Erro ao trocar de aba:', err);
+        showToast('Erro ao abrir a aba selecionada.', 'error');
+      }
     }
 
+    function updateGlobalBadges() {
+      try {
+        const pendingRev = appState.revisions.filter(r => r.status === 'Pendente').length;
+        const errCount = appState.errorBank.length;
+        const sumCount = appState.summaries.length;
+
+        const navErr = document.getElementById('nav-errors-badge');
+        const navRev = document.getElementById('nav-revisions-badge');
+        const navSum = document.getElementById('nav-summaries-badge');
+        const subErr = document.getElementById('subtab-error-count');
+        const mobErrDot = document.getElementById('mob-errors-dot');
+        const mobRevDot = document.getElementById('mob-rev-dot');
+
+        if (navErr) navErr.textContent = errCount;
+        if (navRev) navRev.textContent = pendingRev;
+        if (navSum) navSum.textContent = sumCount;
+        if (subErr) subErr.textContent = errCount;
+
+        if (mobErrDot) mobErrDot.classList.toggle('hidden', errCount === 0);
+        if (mobRevDot) mobRevDot.classList.toggle('hidden', pendingRev === 0);
+      } catch (_) {}
+    }
+
+    // =========================================================
+    // 1. PAINEL INICIAL & CRONÔMETRO
+    // =========================================================
+    function renderDashboard() {
+      try {
+        updateGlobalBadges();
+        const { concurso, banca, horasDia, escala } = appState.config;
+
+        document.getElementById('sidebar-exam-name').textContent = concurso;
+        document.getElementById('sidebar-banca-name').textContent = `Banca: ${banca}`;
+        document.getElementById('sidebar-shift-badge').textContent = escala;
+        document.getElementById('mobile-exam-subtitle').textContent = `${concurso} • ${banca}`;
+        document.getElementById('dash-exam-badge').textContent = `${concurso} • Banca ${banca}`;
+        document.getElementById('dash-shift-badge').innerHTML = `<i class="fa-solid fa-calendar-check text-gold-400"></i> Escala ${escala}`;
+        document.getElementById('mission-shift-tip').textContent = `Escala: ${escala}`;
+        document.getElementById('kpi-daily-goal').textContent = `Meta diária: ${horasDia}h`;
+
+        const completedBlocks = appState.cycle.filter(c => c.completedCount > 0).length;
+        const progressPct = appState.cycle.length > 0 ? Math.round((completedBlocks / appState.cycle.length) * 100) : 0;
+        document.getElementById('kpi-cycle-progress').textContent = `${progressPct}%`;
+        document.getElementById('kpi-cycle-bar').style.width = `${progressPct}%`;
+
+        const hrs = Math.floor(appState.totalMinutesStudied / 60);
+        const mins = appState.totalMinutesStudied % 60;
+        document.getElementById('kpi-study-time').textContent = `${hrs}h ${String(mins).padStart(2, '0')}m`;
+
+        const pendingRevs = appState.revisions.filter(r => r.status === 'Pendente').length;
+        document.getElementById('kpi-pending-revisions').textContent = pendingRevs;
+
+        const { totalAnswered, totalCorrect } = appState.questionStats;
+        const accPct = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+        document.getElementById('kpi-accuracy').textContent = `${accPct}%`;
+        document.getElementById('kpi-questions-count').textContent = `${totalAnswered} questões resolvidas`;
+
+        const missionCard = document.getElementById('daily-mission-card');
+        if (appState.cycle.length > 0) {
+          const nextBlock = appState.cycle[0];
+          missionCard.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-black">${nextBlock.materia}</span>
+              <span class="text-xs font-bold text-slate-300 bg-navy-950 border border-navy-700 px-2.5 py-1 rounded-lg">
+                <i class="fa-regular fa-clock mr-1 text-gold-400"></i> ${nextBlock.minutos} min • Prioridade ${nextBlock.prioridade}
+              </span>
+            </div>
+            <h4 class="text-lg font-extrabold text-white mt-2">${nextBlock.assunto}</h4>
+            <p class="text-xs text-slate-400 mt-1">
+              Concluído ${nextBlock.completedCount}x no ciclo • Último registro: <strong class="text-slate-200">${nextBlock.lastStudied}</strong>
+            </p>
+          `;
+        } else {
+          missionCard.innerHTML = `<p class="text-sm text-slate-400">Nenhum bloco no cronograma. Adicione um na aba Cronograma.</p>`;
+        }
+
+        const diffContainer = document.getElementById('dashboard-difficulties-list');
+        if (appState.errorBank.length === 0) {
+          diffContainer.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Nenhum ponto crítico registrado ainda.</p>`;
+        } else {
+          diffContainer.innerHTML = appState.errorBank.slice(0, 3).map(err => `
+            <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-rose-300">${err.assunto}</div>
+                <div class="text-[11px] text-slate-400">${err.materia} • ${err.motivo}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold shrink-0">${err.errorCount}x erro</span>
+            </div>
+          `).join('');
+        }
+      } catch (err) {
+        console.error('Erro ao renderizar dashboard:', err);
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('btn-timer-toggle');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.innerHTML = '<i class="fa-solid fa-play"></i> Retomar';
+        btn.className = 'flex-1 py-2.5 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 shadow';
+      } else {
+        timerInterval = setInterval(() => {
+          timerSeconds++;
+          updateTimerDisplay();
+        }, 1000);
+        btn.innerHTML = '<i class="fa-solid fa-pause"></i> Pausar';
+        btn.className = 'flex-1 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 shadow';
+      }
+    }
+
+    function updateTimerDisplay() {
+      const hrs = Math.floor(timerSeconds / 3600);
+      const mins = Math.floor((timerSeconds % 3600) / 60);
+      const secs = timerSeconds % 60;
+      const el = document.getElementById('timer-display');
+      if (el) {
+        el.textContent = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+    }
+
+    function saveTimerSession() {
+      const minutesToAdd = Math.max(1, Math.round(timerSeconds / 60));
+      if (timerSeconds < 5) {
+        showToast('Deixe o cronômetro rodar alguns segundos ou use Concluir Missão.', 'warning');
+        return;
+      }
+      appState.totalMinutesStudied += minutesToAdd;
+      saveState();
+      resetTimer();
+      renderDashboard();
+      showToast(`+${minutesToAdd} min adicionados ao seu tempo líquido de estudo!`);
+    }
+
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 0;
+      updateTimerDisplay();
+      const btn = document.getElementById('btn-timer-toggle');
+      if (btn) {
+        btn.innerHTML = '<i class="fa-solid fa-play"></i> Iniciar';
+        btn.className = 'flex-1 py-2.5 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 shadow';
+      }
+    }
+
+    function openStudyFromMission() {
+      if (appState.cycle.length === 0) return;
+      const mission = appState.cycle[0];
+      const match = appState.studyContents.find(s => s.materia === mission.materia) || appState.studyContents[0];
+      if (match) {
+        openStudyModal(match.id);
+      } else {
+        switchTab('estudos');
+      }
+    }
+
+    function completeCurrentMission() {
+      if (appState.cycle.length === 0) return;
+      completeCycleItem(appState.cycle[0].id);
+      renderDashboard();
+    }
+
+    // =========================================================
+    // 2. CRONOGRAMA INTELIGENTE (CICLO + REVISÕES D+1..D+30)
+    // =========================================================
+    function toggleCycleForm() {
+      document.getElementById('form-add-cycle').classList.toggle('hidden');
+    }
+
+    function addCycleItem(e) {
+      e.preventDefault();
+      const newItem = {
+        id: 'c_' + Date.now(),
+        materia: document.getElementById('cycle-materia').value,
+        assunto: document.getElementById('cycle-assunto').value.trim(),
+        minutos: parseInt(document.getElementById('cycle-minutos').value, 10) || 60,
+        prioridade: document.getElementById('cycle-prioridade').value,
+        completedCount: 0,
+        lastStudied: 'Pendente'
+      };
+      appState.cycle.push(newItem);
+      saveState();
+      e.target.reset();
+      toggleCycleForm();
+      renderCycle();
+      showToast('Bloco adicionado ao ciclo contínuo!');
+    }
+
+    function completeCycleItem(itemId) {
+      const idx = appState.cycle.findIndex(c => c.id === itemId);
+      if (idx === -1) return;
+
+      const item = appState.cycle[idx];
+      item.completedCount += 1;
+      item.lastStudied = 'Hoje';
+      appState.totalMinutesStudied += item.minutos;
+
+      scheduleSpacedRevisions(item.materia, item.assunto);
+
+      appState.cycle.splice(idx, 1);
+      appState.cycle.push(item);
+
+      saveState();
+      renderCycle();
+      showToast(`"${item.assunto}" concluído! Revisões D+1, D+3, D+7, D+15 e D+30 agendadas.`);
+    }
+
+    function scheduleSpacedRevisions(materia, assunto) {
+      const intervals = [1, 3, 7, 15, 30];
+      const baseDate = new Date();
+
+      intervals.forEach(days => {
+        const due = new Date(baseDate);
+        due.setDate(due.getDate() + days);
+        const dueStr = due.toISOString().split('T')[0];
+
+        appState.revisions.push({
+          id: 'rev_' + Date.now() + '_' + days + '_' + Math.random().toString(36).substr(2, 4),
+          materia,
+          assunto,
+          stage: `D+${days}`,
+          dueDate: dueStr,
+          status: 'Pendente'
+        });
+      });
+    }
+
+    function reorganizeDelayedTasks() {
+      appState.cycle.sort((a, b) => {
+        if (a.completedCount === 0 && b.completedCount > 0) return -1;
+        if (a.completedCount > 0 && b.completedCount === 0) return 1;
+        const pWeight = { 'Alta': 1, 'Revisão/Reforço': 2, 'Média': 3 };
+        return (pWeight[a.prioridade] || 9) - (pWeight[b.prioridade] || 9);
+      });
+      saveState();
+      renderCycle();
+      showToast('Ciclo reorganizado priorizando conteúdos pendentes e de maior peso!');
+    }
+
+    function deleteCycleItem(itemId) {
+      appState.cycle = appState.cycle.filter(c => c.id !== itemId);
+      saveState();
+      renderCycle();
+      showToast('Bloco removido do ciclo.', 'warning');
+    }
+
+    function renderCycle() {
+      document.getElementById('cycle-shift-label').textContent = appState.config.escala;
+      const container = document.getElementById('cycle-list');
+
+      if (appState.cycle.length === 0) {
+        container.innerHTML = `<div class="bg-navy-850 border border-navy-800 p-8 rounded-2xl text-center text-sm text-slate-400">Seu ciclo está vazio. Clique em "Adicionar Bloco" para começar.</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.cycle.map((item, index) => {
+        const isNext = index === 0;
+        const prioBadge = item.prioridade === 'Alta'
+          ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
+          : item.prioridade === 'Revisão/Reforço'
+          ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+          : 'bg-blue-500/20 text-blue-300 border-blue-500/30';
+
+        return `
+          <div class="bg-navy-850 rounded-2xl p-4 sm:p-5 shadow-lg border ${isNext ? 'border-gold-500 ring-1 ring-gold-500/30' : 'border-navy-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition">
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-xl ${isNext ? 'bg-gold-500 text-navy-950' : 'bg-navy-900 border border-navy-700 text-slate-300'} font-black text-sm flex items-center justify-center shrink-0 mt-0.5">
+                ${index + 1}º
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-extrabold text-gold-400">${item.materia}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${prioBadge}">${item.prioridade}</span>
+                  ${isNext ? '<span class="text-[10px] font-black uppercase bg-gold-500/20 text-gold-400 border border-gold-500/40 px-2 py-0.5 rounded-full">Próxima Missão</span>' : ''}
+                </div>
+                <h4 class="text-base font-extrabold text-white mt-1">${item.assunto}</h4>
+                <div class="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-3">
+                  <span><i class="fa-regular fa-clock mr-1 text-gold-400"></i> ${item.minutos} min</span>
+                  <span><i class="fa-solid fa-check-circle mr-1 text-emerald-400"></i> Feito ${item.completedCount}x</span>
+                  <span><i class="fa-regular fa-calendar mr-1"></i> ${item.lastStudied}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 self-end sm:self-center no-print">
+              <button type="button" onclick="completeCycleItem('${item.id}')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
+                <i class="fa-solid fa-check"></i> Concluir Estudo
+              </button>
+              <button type="button" onclick="deleteCycleItem('${item.id}')" class="p-2.5 rounded-xl bg-navy-900 hover:bg-rose-500/20 border border-navy-800 text-slate-400 hover:text-rose-400 transition" title="Excluir bloco">
+                <i class="fa-solid fa-trash text-xs"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // 3. SALA DE ESTUDOS & MÓDULO DE LEGISLAÇÃO
+    // =========================================================
+    function toggleStudyForm() {
+      document.getElementById('form-add-study').classList.toggle('hidden');
+    }
+
+    function addStudyContent(e) {
+      e.preventDefault();
+      const newContent = {
+        id: 's_' + Date.now(),
+        materia: document.getElementById('study-materia').value,
+        assunto: document.getElementById('study-assunto').value.trim(),
+        subassunto: document.getElementById('study-subassunto').value.trim(),
+        teoria: document.getElementById('study-teoria').value.trim(),
+        resumo: document.getElementById('study-resumo').value.trim(),
+        bizu: document.getElementById('study-bizu').value.trim(),
+        pontos: document.getElementById('study-pontos').value.trim() || 'Foco na literalidade e pegadinhas da banca.',
+        link: document.getElementById('study-link').value.trim()
+      };
+      appState.studyContents.unshift(newContent);
+      saveState();
+      e.target.reset();
+      toggleStudyForm();
+      renderStudyFilters();
+      renderStudyCards();
+      showToast('Conteúdo / legislação salvo na Sala de Estudos!');
+    }
+
+    function renderStudyFilters() {
+      const subjects = ['TODAS', ...new Set(appState.studyContents.map(s => s.materia))];
+      const container = document.getElementById('study-filters');
+      container.innerHTML = subjects.map(sub => {
+        const active = currentStudyFilter === sub;
+        return `
+          <button type="button" onclick="setStudyFilter('${sub.replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${active ? 'bg-gold-500 text-navy-950 shadow' : 'bg-navy-850 text-slate-300 border border-navy-800 hover:border-gold-500/50'}">
+            ${sub === 'TODAS' ? 'Todas as Disciplinas' : sub}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setStudyFilter(sub) {
+      currentStudyFilter = sub;
+      renderStudyFilters();
+      renderStudyCards();
+    }
+
+    function renderStudyCards() {
+      const grid = document.getElementById('study-cards-grid');
+      const items = currentStudyFilter === 'TODAS'
+        ? appState.studyContents
+        : appState.studyContents.filter(s => s.materia === currentStudyFilter);
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-2 bg-navy-850 border border-navy-800 p-8 rounded-2xl text-center text-sm text-slate-400">Nenhum conteúdo encontrado.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => `
+        <div class="bg-navy-850 rounded-2xl p-5 shadow-lg border border-navy-800 flex flex-col justify-between hover:border-gold-500/50 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-lg bg-navy-950 border border-navy-700 text-gold-400 text-[11px] font-extrabold">${item.materia}</span>
+              <span class="text-[11px] font-semibold text-slate-400 truncate">${item.subassunto}</span>
+            </div>
+            <h3 class="text-base font-extrabold text-white">${item.assunto}</h3>
+            <p class="text-xs text-slate-300 mt-2 line-clamp-3 leading-relaxed">${item.resumo}</p>
+
+            <div class="mt-3 p-3 rounded-xl bg-gold-500/10 border border-gold-500/30 text-xs text-gold-300 font-semibold">
+              <i class="fa-solid fa-lightbulb text-gold-400 mr-1"></i> ${item.bizu}
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-navy-800 flex items-center justify-between gap-2 no-print">
+            <button type="button" onclick="openStudyModal('${item.id}')" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-xs transition">
+              Ler Completo
+            </button>
+            <button type="button" onclick="createFlashcardFromStudy('${item.id}')" class="px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-navy-700 text-slate-200 font-bold text-xs transition">
+              <i class="fa-solid fa-clone mr-1 text-gold-400"></i> + Flashcard
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openStudyModal(id) {
+      const item = appState.studyContents.find(s => s.id === id);
+      if (!item) return;
+
+      document.getElementById('modal-study-materia').textContent = `${item.materia} • ${item.subassunto}`;
+      document.getElementById('modal-study-title').textContent = item.assunto;
+      document.getElementById('modal-study-body').innerHTML = `
+        <div class="space-y-4 text-sm text-slate-200">
+          <div class="p-4 rounded-xl bg-navy-900 border border-navy-800">
+            <h4 class="text-xs font-extrabold uppercase text-gold-400 mb-1.5"><i class="fa-solid fa-book mr-1"></i> Teoria / Texto Legal</h4>
+            <p class="leading-relaxed text-xs sm:text-sm text-slate-200">${item.teoria}</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-blue-500/10 border border-blue-500/30">
+            <h4 class="text-xs font-extrabold uppercase text-blue-300 mb-1.5"><i class="fa-solid fa-bolt mr-1"></i> Resumo Simplificado & Informação Central</h4>
+            <p class="leading-relaxed text-xs sm:text-sm text-slate-200">${item.resumo}</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-gold-500/15 border border-gold-500/40">
+            <h4 class="text-xs font-extrabold uppercase text-gold-400 mb-1"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Bizu para Memorizar</h4>
+            <p class="font-bold text-xs sm:text-sm text-white">${item.bizu}</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-200">
+            <strong class="text-rose-400">Pontos Importantes para Concursos:</strong> ${item.pontos}
+          </div>
+
+          ${item.link ? `
+            <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-gold-400 hover:underline">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Acessar legislação oficial no Planalto
+            </a>
+          ` : ''}
+        </div>
+      `;
+      document.getElementById('study-modal').classList.remove('hidden');
+    }
+
+    function closeStudyModal() {
+      document.getElementById('study-modal').classList.add('hidden');
+    }
+
+    function createFlashcardFromStudy(id) {
+      const item = appState.studyContents.find(s => s.id === id);
+      if (!item) return;
+      appState.flashcards.unshift({
+        id: 'fc_' + Date.now(),
+        materia: item.materia,
+        front: `${item.assunto} (${item.subassunto}) — Qual o ponto chave e bizu?`,
+        back: `${item.resumo} | BIZU: ${item.bizu}`,
+        level: 'Médio'
+      });
+      saveState();
+      showToast('Flashcard criado e enviado para o deck Anki!');
+    }
+
+    // =========================================================
+    // 4A. EDITAL VERTICALIZADO (PDF.JS ROBUSTO + CORES + SALVAR)
+    // =========================================================
     function setVerticalPdfStatus(message, tone = 'info') {
       const box = document.getElementById('vert-pdf-status');
       const icon = document.getElementById('vert-pdf-status-icon');
@@ -1608,60 +2113,66 @@ LEGISLAÇÃO ESPECÍFICA
 MATEMÁTICA E RACIOCÍNIO LÓGICO
 1. Números inteiros, racionais, porcentagem, regra de três simples e composta.
 2. Estruturas lógicas, lógica de argumentação e resolução de problemas.`;
-      showToast('Exemplo de texto de edital preenchido!');
+      showToast('Exemplo de edital preenchido! Clique em Montar Edital Verticalizado & Salvar.');
     }
 
     async function handleVerticalPdfUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      event.target.value = '';
-      if (!file) return;
-
-      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-      if (!isPdf) {
-        setVerticalPdfStatus('Selecione um arquivo válido no formato <strong>.PDF</strong> ou use a opção <strong>Colar Texto do PDF</strong>.', 'error');
-        document.getElementById('vert-pdf-fallback-panel').classList.remove('hidden');
-        return;
-      }
-
-      setVerticalPdfStatus(`Lendo o arquivo <strong>${file.name}</strong> e extraindo o conteúdo programático...`, 'info');
-
       try {
-        if (!window.pdfjsLib) {
-          throw new Error('Biblioteca PDF.js indisponível neste navegador.');
+        const inputEl = event && event.target ? event.target : document.getElementById('vert-pdf-file-input');
+        const file = inputEl && inputEl.files ? inputEl.files[0] : null;
+        if (inputEl) inputEl.value = '';
+        if (!file) return;
+
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+        if (!isPdf) {
+          setVerticalPdfStatus('Selecione um arquivo <strong>.PDF</strong> válido ou use <strong>Colar Texto do Edital</strong>.', 'error');
+          toggleVerticalPdfFallbackText();
+          return;
         }
 
+        setVerticalPdfStatus(`Carregando leitor e lendo <strong>${file.name}</strong>...`, 'info');
+
+        const pdfjsLib = await ensurePdfJsLoaded();
         const arrayBuffer = await file.arrayBuffer();
-        const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+        const typedArray = new Uint8Array(arrayBuffer);
+        const loadingTask = pdfjsLib.getDocument({ data: typedArray, stopAtErrors: false });
         const pdfDoc = await loadingTask.promise;
-        const maxPages = Math.min(pdfDoc.numPages, 40);
+
+        const maxPages = Math.min(pdfDoc.numPages || 1, 35);
         let fullText = '';
 
         for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
-          const page = await pdfDoc.getPage(pageNum);
-          const textContent = await page.getTextContent();
-          const pageLines = [];
-          let currentY = null;
-          let lineBuf = '';
+          try {
+            const page = await pdfDoc.getPage(pageNum);
+            const textContent = await page.getTextContent();
+            const pageLines = [];
+            let currentY = null;
+            let lineBuf = '';
 
-          textContent.items.forEach(item => {
-            if (!item.str || !item.str.trim()) return;
-            const y = item.transform ? Math.round(item.transform[5]) : null;
-            if (currentY !== null && y !== null && Math.abs(y - currentY) > 6) {
-              pageLines.push(lineBuf.trim());
-              lineBuf = item.str.trim();
-            } else {
-              lineBuf += (lineBuf ? ' ' : '') + item.str.trim();
+            for (const item of (textContent.items || [])) {
+              if (!item || typeof item.str !== 'string') continue;
+              const piece = item.str.trim();
+              if (!piece) continue;
+              const y = Array.isArray(item.transform) ? Math.round(item.transform[5]) : null;
+              if (currentY !== null && y !== null && Math.abs(y - currentY) > 6) {
+                if (lineBuf.trim()) pageLines.push(lineBuf.trim());
+                lineBuf = piece;
+              } else {
+                lineBuf += (lineBuf ? ' ' : '') + piece;
+              }
+              currentY = y;
             }
-            currentY = y;
-          });
-          if (lineBuf.trim()) pageLines.push(lineBuf.trim());
-          fullText += pageLines.join('\n') + '\n';
+            if (lineBuf.trim()) pageLines.push(lineBuf.trim());
+            fullText += pageLines.join('\n') + '\n';
+          } catch (pageErr) {
+            console.warn(`Aviso na página ${pageNum} do PDF:`, pageErr);
+          }
         }
 
         const cleanText = fullText.replace(/\r\n/g, '\n').trim();
-        if (!cleanText || cleanText.length < 25) {
+        if (!cleanText || cleanText.length < 20) {
           setVerticalPdfStatus(
-            `Não foi possível extrair texto selecionável de <strong>${file.name}</strong> (o PDF pode ser escaneado/imagem). Cole o texto do edital abaixo para montar automaticamente!`,
+            `O PDF <strong>${file.name}</strong> parece ser escaneado (imagem) ou não possui texto selecionável. Use <strong>Colar Texto do Edital</strong> abaixo para gerar o verticalizado!`,
             'warning'
           );
           document.getElementById('vert-pdf-fallback-panel').classList.remove('hidden');
@@ -1674,11 +2185,9 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
         const detectedBanca = detectBancaFromText(cleanText);
 
         appState.verticalGuide.title = `EDITAL VERTICALIZADO — ${cleanFileTitle}`;
-        if (detectedBanca) {
-          appState.verticalGuide.banca = `Banca ${detectedBanca} • Extraído de PDF`;
-        } else {
-          appState.verticalGuide.banca = `Extraído de: ${file.name}`;
-        }
+        appState.verticalGuide.banca = detectedBanca
+          ? `Banca ${detectedBanca} • PDF: ${file.name}`
+          : `PDF: ${file.name}`;
         appState.verticalGuide.subjects = parsedSubjects;
 
         saveState();
@@ -1686,14 +2195,14 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
 
         const totalTopics = parsedSubjects.reduce((acc, s) => acc + s.topics.length, 0);
         setVerticalPdfStatus(
-          `PDF <strong>${file.name}</strong> processado com sucesso! Foram montadas <strong>${parsedSubjects.length} disciplinas</strong> e <strong>${totalTopics} tópicos</strong> no modelo verticalizado com suas cores e já salvos no site.`,
+          `PDF <strong>${file.name}</strong> montado com sucesso: <strong>${parsedSubjects.length} disciplinas</strong> e <strong>${totalTopics} tópicos</strong> com suas cores escolhidas e salvos no site!`,
           'success'
         );
         showToast('Edital Verticalizado montado a partir do PDF e salvo no site!');
       } catch (err) {
-        console.error('Erro ao processar PDF:', err);
+        console.error('Erro ao ler PDF:', err);
         setVerticalPdfStatus(
-          `Erro ao ler o PDF diretamente no navegador (${err.message || 'arquivo protegido ou sem texto'}). Cole o texto do edital no campo abaixo para gerar o verticalizado!`,
+          `Não foi possível ler o PDF automaticamente (${err && err.message ? err.message : 'erro de leitura'}). Cole o texto do edital em <strong>Colar Texto do Edital</strong> para montar!`,
           'error'
         );
         document.getElementById('vert-pdf-fallback-panel').classList.remove('hidden');
@@ -1701,13 +2210,13 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
     }
 
     function detectBancaFromText(text) {
-      const bancas = ['VUNESP', 'FGV', 'CEBRASPE', 'CESPE', 'FCC', 'IBFC', 'QUADRIX', 'AOCP', 'CONSULPLAN', 'VUNESP'];
-      const upper = text.toUpperCase();
+      const bancas = ['VUNESP', 'FGV', 'CEBRASPE', 'CESPE', 'FCC', 'IBFC', 'QUADRIX', 'AOCP', 'CONSULPLAN'];
+      const upper = String(text || '').toUpperCase();
       return bancas.find(b => new RegExp(`\\b${b}\\b`).test(upper)) || '';
     }
 
     function parseEditalTextToSubjects(rawText, sourceLabel = 'PDF') {
-      const lines = rawText
+      const lines = String(rawText || '')
         .split('\n')
         .map(l => l.replace(/\s+/g, ' ').trim())
         .filter(l => l.length > 2);
@@ -1715,7 +2224,7 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
       const subjects = [];
       let currentSubject = null;
 
-      const subjectKeywords = /^(LÍNGUA PORTUGUESA|PORTUGUÊS|MATEMÁTICA|RACIOCÍNIO LÓGICO|DIREITO CONSTITUCIONAL|DIREITO ADMINISTRATIVO|DIREITO PENAL|DIREITO PROCESSUAL PENAL|LEGISLAÇÃO|CONHECIMENTOS GERAIS|CONHECIMENTOS ESPECÍFICOS|INFORMÁTICA|NOÇÕES DE INFORMÁTICA|HISTÓRIA|GEOGRAFIA|ATUALIDADES|CRIMINOLOGIA|LEGISLAÇÃO MUNICIPAL|CONHECIMENTOS LOCAIS)/i;
+      const subjectKeywords = /^(LÍNGUA PORTUGUESA|PORTUGUÊS|MATEMÁTICA|RACIOCÍNIO LÓGICO|DIREITO CONSTITUCIONAL|DIREITO ADMINISTRATIVO|DIREITO PENAL|DIREITO PROCESSUAL PENAL|LEGISLAÇÃO|CONHECIMENTOS GERAIS|CONHECIMENTOS ESPECÍFICOS|INFORMÁTICA|NOÇÕES DE INFORMÁTICA|HISTÓRIA|GEOGRAFIA|ATUALIDADES|CRIMINOLOGIA|LEGISLAÇÃO MUNICIPAL)/i;
 
       lines.forEach((line, idx) => {
         const isAllCapsHeading =
@@ -1732,7 +2241,7 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
             currentSubject.name = line;
           } else {
             currentSubject = {
-              id: 'vs_pdf_' + Date.now() + '_' + idx,
+              id: `vs_pdf_${Date.now()}_${idx}`,
               name: line.toUpperCase(),
               weight: 'PDF',
               topics: []
@@ -1744,7 +2253,7 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
 
         if (!currentSubject) {
           currentSubject = {
-            id: 'vs_pdf_base_' + Date.now(),
+            id: `vs_pdf_base_${Date.now()}`,
             name: `CONTEÚDO PROGRAMÁTICO (${sourceLabel.toUpperCase()})`,
             weight: 'PDF',
             topics: []
@@ -1752,18 +2261,9 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
           subjects.push(currentSubject);
         }
 
-        const isNumberedTopic = /^(\d{1,2}[\.)]|•|-|–)\s+/.test(line);
-        if (isNumberedTopic && currentSubject.topics.length > 0) {
-          const prev = currentSubject.topics[currentSubject.topics.length - 1];
-          if (prev.text.length < 45 && !/[.!?]$/.test(prev.text)) {
-            prev.text = `${prev.text} ${line}`;
-            return;
-          }
-        }
-
         if (currentSubject.topics.length > 0) {
           const lastTopic = currentSubject.topics[currentSubject.topics.length - 1];
-          const startsNewItem = /^(\d{1,2}[\.)]|•|–)\s+/.test(line) || /^[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/.test(line);
+          const startsNewItem = /^(\d{1,2}[\.)]|•|–)\s+/.test(line);
           if (!startsNewItem && lastTopic.text.length < 280) {
             lastTopic.text = `${lastTopic.text} ${line}`;
             return;
@@ -1771,7 +2271,7 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
         }
 
         currentSubject.topics.push({
-          id: 'vt_pdf_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 5),
+          id: `vt_pdf_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 5)}`,
           text: line,
           theory: false,
           review: false,
@@ -1782,19 +2282,17 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
       const nonEmpty = subjects.filter(s => s.topics.length > 0);
       if (nonEmpty.length > 0) return nonEmpty;
 
-      const fallbackTopics = lines.slice(0, 25).map((line, i) => ({
-        id: 'vt_fb_' + Date.now() + '_' + i,
-        text: line,
-        theory: false,
-        review: false,
-        questions: false
-      }));
-
       return [{
-        id: 'vs_fb_' + Date.now(),
+        id: `vs_fb_${Date.now()}`,
         name: 'CONTEÚDO EXTRAÍDO DO EDITAL (PDF)',
         weight: 'PDF',
-        topics: fallbackTopics
+        topics: lines.slice(0, 25).map((line, i) => ({
+          id: `vt_fb_${Date.now()}_${i}`,
+          text: line,
+          theory: false,
+          review: false,
+          questions: false
+        }))
       }];
     }
 
@@ -1806,7 +2304,7 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
         return;
       }
 
-      const parsedSubjects = parseEditalTextToSubjects(rawText, 'Texto do Edital');
+      const parsedSubjects = parseEditalTextToSubjects(rawText, 'Edital');
       const detectedBanca = detectBancaFromText(rawText);
       if (detectedBanca) {
         appState.verticalGuide.banca = `Banca ${detectedBanca} • Edital Importado`;
@@ -1861,8 +2359,8 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
       const weightInput = document.getElementById('vert-new-weight');
       const name = nameInput.value.trim().toUpperCase();
       const weight = weightInput.value.trim() || 'Edital';
-
       if (!name) return;
+
       appState.verticalGuide.subjects.push({
         id: 'vs_' + Date.now(),
         name,
@@ -1941,7 +2439,6 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
       const { primary, accent, header, surface } = vg.colors;
       const previewEl = document.getElementById('vertical-sheet-preview');
 
-      // Calcula progresso total de marcações
       let totalChecks = 0;
       let doneChecks = 0;
       vg.subjects.forEach(s => {
@@ -1958,7 +2455,6 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
       previewEl.style.borderColor = accent;
 
       previewEl.innerHTML = `
-        <!-- Cabeçalho do Edital Verticalizado -->
         <div style="background-color: ${primary}; border-bottom: 3px solid ${accent};" class="p-5 sm:p-6 text-white">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span style="background-color: ${accent}; color: #060D1A;" class="text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full">
@@ -1970,12 +2466,11 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
           </div>
           <h3 class="text-xl sm:text-2xl font-black tracking-tight text-white">${vg.title}</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 text-xs text-slate-200">
-            <div class="bg-black/20 px-3 py-2 rounded-xl"><strong style="color: ${accent};">Data / Prazo:</strong> ${vg.date}</div>
-            <div class="bg-black/20 px-3 py-2 rounded-xl"><strong style="color: ${accent};">Etapas:</strong> ${vg.stages}</div>
+            <div class="bg-black/20 px-3 py-2 rounded-xl"><strong style="color: ${accent};">Prova / Prazo:</strong> ${vg.date}</div>
+            <div class="bg-black/20 px-3 py-2 rounded-xl"><strong style="color: ${accent};">Etapas / TAF:</strong> ${vg.stages}</div>
           </div>
         </div>
 
-        <!-- Disciplinas e Tabela Verticalizada -->
         <div class="p-4 sm:p-6 space-y-6">
           ${vg.subjects.map(subj => `
             <div style="border-color: ${accent}40; background-color: ${primary}55;" class="rounded-2xl border overflow-hidden">
@@ -2037,15 +2532,19 @@ MATEMÁTICA E RACIOCÍNIO LÓGICO
     function printTargetElement(elementId) {
       const el = document.getElementById(elementId);
       if (!el) return;
+      document.querySelectorAll('.print-target').forEach(node => {
+        node.classList.toggle('print-hidden', node.id !== elementId);
+      });
       document.body.classList.add('printing-mode');
       window.print();
       setTimeout(() => {
         document.body.classList.remove('printing-mode');
+        document.querySelectorAll('.print-target').forEach(node => node.classList.remove('print-hidden'));
       }, 600);
     }
 
     // =========================================================
-    // 4B. CRIADOR DE RESUMOS BIZURADOS (COLAR TEXTO + VER + BAIXAR)
+    // 4B. CRIADOR DE RESUMOS BIZURADOS
     // =========================================================
     function fillSampleSummaryInput() {
       document.getElementById('sum-materia').value = 'Língua Portuguesa';
@@ -2061,14 +2560,14 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
     }
 
     function buildStructuredSummaryFromRaw(materia, titulo, banca, rawText, customBizu) {
-      const sentences = rawText
+      const sentences = String(rawText || '')
         .split(/\n+|\.(?=\s|$)/)
         .map(s => s.trim())
         .filter(s => s.length > 8);
 
       const topics = sentences.slice(0, 6).map((s, idx) => {
         const clean = s.endsWith('.') ? s : s + '.';
-        return `${idx + 1}. ${clean}`;
+        return /^\d+[\.)]\s/.test(clean) ? clean : `${idx + 1}. ${clean}`;
       });
 
       const foundTrap = sentences.find(s => /não ocorre|proibid|facultativ|exceç|cuidado|troca|errad/i.test(s));
@@ -2077,7 +2576,7 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
         : `PEGADINHA: Atenção às exceções e inversões de ordem cobradas pela banca ${banca}.`;
 
       const bizu = customBizu && customBizu.trim().length > 0
-        ? (customBizu.toUpperCase().includes('COMO LEMBRAR') || customBizu.toUpperCase().includes('BIZU') ? customBizu.trim() : `COMO LEMBRAR: ${customBizu.trim()}`)
+        ? (/^(COMO LEMBRAR|BIZU)/i.test(customBizu.trim()) ? customBizu.trim() : `COMO LEMBRAR: ${customBizu.trim()}`)
         : `COMO LEMBRAR: Foque nas palavras-chave de "${titulo}" e revise em D+1 e D+7.`;
 
       const tableRows = [
@@ -2245,13 +2744,13 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
             <h3 class="text-xl font-black text-white">${sum.titulo}</h3>
           </div>
           <div class="flex flex-wrap gap-1.5 no-print">
-            <button onclick="downloadSummaryTXT('${sum.id}')" class="px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold" title="Baixar .TXT">
+            <button type="button" onclick="downloadSummaryTXT('${sum.id}')" class="px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
               <i class="fa-solid fa-file-lines text-gold-400 mr-1"></i> .TXT
             </button>
-            <button onclick="downloadSummaryHTML('${sum.id}')" class="px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold" title="Baixar .HTML">
+            <button type="button" onclick="downloadSummaryHTML('${sum.id}')" class="px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
               <i class="fa-solid fa-code text-gold-400 mr-1"></i> .HTML
             </button>
-            <button onclick="printTargetElement('active-summary-viewer')" class="px-3 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold" title="Imprimir / Salvar PDF">
+            <button type="button" onclick="printTargetElement('active-summary-viewer')" class="px-3 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold">
               <i class="fa-solid fa-print mr-1"></i> PDF
             </button>
           </div>
@@ -2264,7 +2763,6 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
           </ul>
         </div>
 
-        <!-- Quadro Comparativo / Resumo -->
         <div class="overflow-x-auto rounded-xl border border-navy-800">
           <table class="w-full text-left border-collapse text-xs">
             <thead class="bg-navy-900 text-gold-400 uppercase text-[11px]">
@@ -2296,10 +2794,10 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
         </div>
 
         <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-navy-800 no-print">
-          <button onclick="sendSummaryToStudyRoom('${sum.id}')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
+          <button type="button" onclick="sendSummaryToStudyRoom('${sum.id}')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-200 text-xs font-bold">
             <i class="fa-solid fa-book-open text-gold-400 mr-1"></i> Enviar p/ Sala de Estudos
           </button>
-          <button onclick="sendSummaryToFlashcards('${sum.id}')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-400 text-xs font-bold">
+          <button type="button" onclick="sendSummaryToFlashcards('${sum.id}')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-400 text-xs font-bold">
             <i class="fa-solid fa-clone mr-1"></i> Criar Flashcard
           </button>
         </div>
@@ -2325,14 +2823,14 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
               <div class="font-bold text-xs text-white mt-0.5 line-clamp-2">${s.titulo}</div>
             </div>
             <div class="flex items-center justify-between gap-2 pt-1">
-              <button onclick="selectSummaryToView('${s.id}')" class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-[11px] font-extrabold">
+              <button type="button" onclick="selectSummaryToView('${s.id}')" class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-[11px] font-extrabold">
                 <i class="fa-solid fa-eye mr-1"></i> Ver
               </button>
               <div class="flex items-center gap-1.5">
-                <button onclick="downloadSummaryTXT('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 text-[11px] font-bold" title="Baixar">
+                <button type="button" onclick="downloadSummaryTXT('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 text-[11px] font-bold" title="Baixar">
                   <i class="fa-solid fa-download"></i>
                 </button>
-                <button onclick="deleteSummary('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-[11px] font-bold" title="Excluir">
+                <button type="button" onclick="deleteSummary('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-[11px] font-bold" title="Excluir">
                   <i class="fa-solid fa-trash"></i>
                 </button>
               </div>
@@ -2343,7 +2841,7 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
     }
 
     // =========================================================
-    // 5. CENTRAL DE QUESTÕES & BANCO DE ERROS INTEGRADO
+    // 5. CENTRAL DE QUESTÕES & BANCO DE ERROS
     // =========================================================
     function switchQuestionSubtab(sub) {
       const btnPraticar = document.getElementById('subtab-btn-praticar');
@@ -2696,10 +3194,10 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
             </div>
 
             <div class="flex items-center gap-2">
-              <button onclick="transformErrorToStudy('${err.id}')" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-400 text-xs font-bold transition">
+              <button type="button" onclick="transformErrorToStudy('${err.id}')" class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-400 text-xs font-bold transition">
                 <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Gerar Flashcard & D+1
               </button>
-              <button onclick="removeErrorItem('${err.id}')" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition" title="Marcar como dominado">
+              <button type="button" onclick="removeErrorItem('${err.id}')" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition">
                 <i class="fa-solid fa-check"></i> Superado
               </button>
             </div>
@@ -2759,10 +3257,10 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
             </div>
 
             <div class="flex flex-col sm:flex-row gap-1.5 shrink-0 no-print">
-              <button onclick="completeRevision('${rev.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+              <button type="button" onclick="completeRevision('${rev.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
                 <i class="fa-solid fa-check"></i> Revisar
               </button>
-              <button onclick="rescheduleRevision('${rev.id}')" class="px-2.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-300 text-xs font-bold transition" title="Adiar 1 dia">
+              <button type="button" onclick="rescheduleRevision('${rev.id}')" class="px-2.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-navy-700 text-slate-300 text-xs font-bold transition">
                 +1d
               </button>
             </div>
@@ -2797,8 +3295,7 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
       isFlashcardFlipped = !isFlashcardFlipped;
       const inner = document.getElementById('fc-card-inner');
       if (inner) {
-        if (isFlashcardFlipped) inner.classList.add('rotate-y-180');
-        else inner.classList.remove('rotate-y-180');
+        inner.classList.toggle('rotate-y-180', isFlashcardFlipped);
       }
     }
 
@@ -2843,13 +3340,13 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
         <div class="mt-4 no-print">
           <span class="block text-center text-[11px] font-bold text-slate-400 mb-2">Como foi sua lembrança?</span>
           <div class="grid grid-cols-3 gap-2">
-            <button onclick="rateFlashcard('Difícil')" class="py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-bold text-xs border border-rose-500/30 transition">
+            <button type="button" onclick="rateFlashcard('Difícil')" class="py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-bold text-xs border border-rose-500/30 transition">
               Difícil
             </button>
-            <button onclick="rateFlashcard('Médio')" class="py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-bold text-xs border border-amber-500/30 transition">
+            <button type="button" onclick="rateFlashcard('Médio')" class="py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-bold text-xs border border-amber-500/30 transition">
               Médio
             </button>
-            <button onclick="rateFlashcard('Fácil')" class="py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold text-xs border border-emerald-500/30 transition">
+            <button type="button" onclick="rateFlashcard('Fácil')" class="py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 font-bold text-xs border border-emerald-500/30 transition">
               Fácil
             </button>
           </div>
@@ -2915,7 +3412,7 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
             <div class="bg-navy-950 px-3.5 py-2 rounded-xl border border-gold-500/40 font-mono font-black text-gold-400 text-base">
               <i class="fa-regular fa-clock mr-1"></i> <span id="simulado-countdown">05:00</span>
             </div>
-            <button onclick="cancelSimulado()" class="text-xs text-slate-400 hover:text-white underline">Cancelar</button>
+            <button type="button" onclick="cancelSimulado()" class="text-xs text-slate-400 hover:text-white underline">Cancelar</button>
           </div>
         </div>
 
@@ -2937,7 +3434,7 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
         </div>
 
         <div class="flex justify-end pt-2">
-          <button onclick="finishSimulado()" class="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-xs shadow-lg">
+          <button type="button" onclick="finishSimulado()" class="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-black text-xs shadow-lg">
             Finalizar e Corrigir Simulado
           </button>
         </div>
@@ -3068,10 +3565,18 @@ A banca VUNESP cobra muito crase facultativa antes de pronome possessivo feminin
       showToast('Dados restaurados para o padrão GCM Campinas 2027!', 'warning');
     }
 
-    // Inicialização
+    // Inicialização Única
     window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('sum-banca').value = `${appState.config.banca} • ${appState.config.concurso}`;
-      renderDashboard();
+      try {
+        const sumBancaEl = document.getElementById('sum-banca');
+        if (sumBancaEl) {
+          sumBancaEl.value = `${appState.config.banca} • ${appState.config.concurso}`;
+        }
+        renderDashboard();
+        ensurePdfJsLoaded().catch(() => {});
+      } catch (err) {
+        console.error('Erro na inicialização:', err);
+      }
     });
   </script>
 </body>
