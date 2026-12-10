@@ -745,7 +745,20 @@
       </div>
       <div class="modal-body stack-md">
         <form id="form-novo-resumo" class="stack-sm">
-          <input type="text" id="resumo-titulo" required placeholder="Título do resumo (ex: Lei 13.022/14 — Competências e Princípios)" class="input-navy" />
+          <div class="grid-2 grid-2-sm">
+            <select id="resumo-materia" class="input-navy">
+              <option value="Língua Portuguesa">Língua Portuguesa</option>
+              <option value="Direito Penal">Direito Penal</option>
+              <option value="Direito Processual Penal">Direito Processual Penal</option>
+              <option value="Legislação da Guarda">Legislação da Guarda</option>
+              <option value="Direitos Humanos e Cidadania">Direitos Humanos e Cidadania</option>
+              <option value="Legislação de Trânsito e Ambiental">Legislação de Trânsito e Ambiental</option>
+              <option value="Direito Tributário">Direito Tributário</option>
+              <option value="Aspectos Geográficos e Urbanos (Campinas - SP)">Aspectos Geográficos e Urbanos (Campinas - SP)</option>
+              <option value="Outras Matérias">Outras Matérias</option>
+            </select>
+            <input type="text" id="resumo-titulo" required placeholder="Título do resumo (ex: Concordância Verbal ou Peculato - Art. 312)" class="input-navy" />
+          </div>
           <div class="grid-2 grid-2-sm">
             <textarea id="resumo-conceito" rows="2" required placeholder="Conceito Direto..." class="input-navy"></textarea>
             <textarea id="resumo-palavras" rows="2" placeholder="Palavras-Chave VUNESP..." class="input-navy"></textarea>
@@ -1562,6 +1575,7 @@
     let qFilterTop = 'TODOS';
     let qFilterStatus = 'TODAS';
     let qFilterBusca = '';
+    let resumoFilterMateria = 'TODAS';
 
     function cloneDefault() {
       return JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -2262,13 +2276,86 @@
       }).join('');
     }
 
+    function inferResumoMateria(r) {
+      if (r && r.materia && String(r.materia).trim()) {
+        return String(r.materia).trim();
+      }
+      const txt = `${r?.titulo || ''} ${r?.conceito || ''}`.toLowerCase();
+      if (txt.includes('português') || txt.includes('portugues') || txt.includes('concordância') || txt.includes('concordancia') || txt.includes('crase') || txt.includes('regência')) {
+        return 'Língua Portuguesa';
+      }
+      if (txt.includes('processual penal') || txt.includes('inquérito') || txt.includes('flagrante')) {
+        return 'Direito Processual Penal';
+      }
+      if (txt.includes('direito penal') || txt.includes('adm. pública') || txt.includes('administração pública') || txt.includes('peculato') || txt.includes('concussão') || txt.includes('corrupção') || txt.includes('prevaricação') || txt.includes('descaminho') || txt.includes('contrabando')) {
+        return 'Direito Penal';
+      }
+      if (txt.includes('13.022') || txt.includes('13.675') || txt.includes('13.060') || txt.includes('12.341') || txt.includes('11.615') || txt.includes('guarda')) {
+        return 'Legislação da Guarda';
+      }
+      if (txt.includes('direitos humanos') || txt.includes('eca') || txt.includes('idoso') || txt.includes('maria da penha') || txt.includes('dudh') || txt.includes('14.187')) {
+        return 'Direitos Humanos e Cidadania';
+      }
+      if (txt.includes('trânsito') || txt.includes('transito') || txt.includes('ctb') || txt.includes('ambiental') || txt.includes('9.605')) {
+        return 'Legislação de Trânsito e Ambiental';
+      }
+      if (txt.includes('tributário') || txt.includes('tributario') || txt.includes('ctn') || txt.includes('taxa')) {
+        return 'Direito Tributário';
+      }
+      if (txt.includes('campinas') || txt.includes('rmc') || txt.includes('zonas') || txt.includes('distritos')) {
+        return 'Aspectos Geográficos e Urbanos (Campinas - SP)';
+      }
+      return 'Outras Matérias';
+    }
+
     function renderResumosModalList() {
       const box = document.getElementById('lista-resumos-bizurados');
       if (!box) return;
-      box.innerHTML = (appState.resumos || []).map(r => `
+      const resumos = appState.resumos || [];
+      if (!resumos.length) {
+        box.innerHTML = `<p style="margin:0;font-size:12px;color:#94a3b8;">Nenhum resumo salvo ainda. Crie o primeiro acima.</p>`;
+        return;
+      }
+
+      const grouped = {};
+      resumos.forEach(r => {
+        const mat = inferResumoMateria(r);
+        if (!grouped[mat]) grouped[mat] = [];
+        grouped[mat].push(r);
+      });
+
+      const ordemMaterias = [
+        'Língua Portuguesa',
+        'Direito Penal',
+        'Direito Processual Penal',
+        'Legislação da Guarda',
+        'Direitos Humanos e Cidadania',
+        'Legislação de Trânsito e Ambiental',
+        'Direito Tributário',
+        'Aspectos Geográficos e Urbanos (Campinas - SP)',
+        'Outras Matérias'
+      ];
+
+      const todasChaves = [
+        ...ordemMaterias.filter(m => grouped[m] && grouped[m].length),
+        ...Object.keys(grouped).filter(m => !ordemMaterias.includes(m))
+      ];
+
+      const materiaAtiva = (resumoFilterMateria !== 'TODAS' && grouped[resumoFilterMateria] && grouped[resumoFilterMateria].length)
+        ? resumoFilterMateria
+        : todasChaves[0];
+
+      resumoFilterMateria = materiaAtiva;
+      const items = grouped[materiaAtiva] || [];
+
+      const selectOptionsHtml = todasChaves.map(m =>
+        `<option value="${esc(m)}" ${m === materiaAtiva ? 'selected' : ''}>📚 ${esc(m)}</option>`
+      ).join('');
+
+      const cards = items.map(r => `
         <div class="card-navy stack-xs" style="border-color:rgba(251,191,36,0.25);">
           <div class="row-between">
-            <span style="font-size:13px;font-weight:800;color:#fcd34d;">⚡ REVISÃO BIZURADA: ${esc(r.titulo)}</span>
+            <span style="font-size:13px;font-weight:800;color:#fcd34d;">⚡ ${esc(r.titulo)}</span>
             <button type="button" data-action="delete-resumo" data-id="${r.id}" style="background:transparent;padding:0;font-size:12px;font-weight:700;color:#94a3b8;">Excluir</button>
           </div>
           <p style="margin:0;font-size:12px;color:#e2e8f0;"><strong>Conceito Direto:</strong> ${esc(r.conceito || r.conteudo || '')}</p>
@@ -2277,6 +2364,18 @@
           ${r.checklist ? `<p style="margin:0;font-size:12px;color:#6ee7b7;"><strong>Checklist:</strong> ${esc(r.checklist)}</p>` : ''}
         </div>
       `).join('');
+
+      box.innerHTML = `
+        <div class="card-navy stack-sm" style="background-color:#111a2e;border-color:rgba(96,165,250,0.28);">
+          <div class="row-between" style="padding-bottom:8px;border-bottom:1px solid rgba(148,163,184,0.16);gap:10px;">
+            <select id="resumo-filtro-materia" class="input-navy" style="font-size:14px;font-weight:900;color:#38bdf8;padding:8px 12px;flex:1;min-width:0;">
+              ${selectOptionsHtml}
+            </select>
+            <span style="padding:2px 9px;border-radius:999px;background:rgba(56,189,248,0.14);color:#7dd3fc;font-size:11px;font-weight:800;white-space:nowrap;flex-shrink:0;">${items.length} ${items.length === 1 ? 'resumo' : 'resumos'}</span>
+          </div>
+          <div class="stack-sm">${cards}</div>
+        </div>
+      `;
     }
 
     function applyActiveTabStyles() {
@@ -2780,6 +2879,9 @@
       } else if (e.target.id === 'q-filter-topico') {
         qFilterTop = e.target.value;
         renderQuestoesTab();
+      } else if (e.target.id === 'resumo-filtro-materia') {
+        resumoFilterMateria = e.target.value;
+        renderResumosModalList();
       } else if (e.target.id === 'q-filter-status') {
         qFilterStatus = e.target.value;
         renderQuestoesTab();
@@ -2866,6 +2968,7 @@
       appState.resumos = appState.resumos || [];
       appState.resumos.unshift({
         id: 'res-' + Date.now(),
+        materia: document.getElementById('resumo-materia').value,
         titulo: document.getElementById('resumo-titulo').value.trim(),
         conceito: document.getElementById('resumo-conceito').value.trim(),
         palavras: document.getElementById('resumo-palavras').value.trim(),
