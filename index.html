@@ -5,15 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>OPERAÇÃO APROVA — GCM Campinas 2027 (VUNESP)</title>
 
-  <!-- Fonte Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- PDF.js para leitura de edital/apostila em PDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <style>
@@ -26,6 +21,8 @@
       --gold: #f59e0b;
       --gold-bright: #fbbf24;
       --emerald-main: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
     }
 
     * {
@@ -37,37 +34,140 @@
       margin: 0;
       padding: 0;
       background-color: var(--bg-navy);
-      color: #f8fafc;
+      color: var(--text-main);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
       min-height: 100vh;
+      font-size: 14px;
+      line-height: 1.45;
     }
 
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .min-w-0 { min-width: 0; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .w-full { width: 100%; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-pre-line { white-space: pre-line; }
+    .tabular-nums-clean { font-variant-numeric: tabular-nums; }
+
+    /* Layout & Espaçamentos */
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 84px;
+    }
+
+    .app-main-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .app-main {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px 24px;
+    }
+
+    .stack-xs > * + * { margin-top: 6px; }
+    .stack-sm > * + * { margin-top: 10px; }
+    .stack-md > * + * { margin-top: 16px; }
+    .stack-lg > * + * { margin-top: 22px; }
+
+    .row-gap-1 { display: flex; align-items: center; gap: 6px; }
+    .row-gap-2 { display: flex; align-items: center; gap: 8px; }
+    .row-gap-3 { display: flex; align-items: center; gap: 12px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+    @media (max-width: 639px) {
+      .grid-2-sm { grid-template-columns: 1fr; }
+      .grid-3-sm { grid-template-columns: 1fr; }
+    }
+
+    @media (min-width: 640px) {
+      .app-main { padding: 24px 24px 36px; }
+      .grid-2-sm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3-sm { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* Superfícies */
     .panel-navy {
       background-color: var(--bg-panel);
       border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px;
     }
 
     .card-navy {
       background-color: var(--bg-card);
       border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
     }
 
+    .subbox-navy {
+      background-color: rgba(11, 18, 32, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    /* Inputs e Botões */
     .input-navy {
+      width: 100%;
       background-color: var(--bg-input);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: inherit;
     }
 
     .input-navy:focus {
       outline: none;
-      border-color: #f59e0b;
+      border-color: var(--gold);
     }
+
+    textarea.input-navy {
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.08s ease, opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:active { transform: scale(0.99); }
 
     .btn-amber-solid {
       background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
       color: #070b14;
       font-weight: 800;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .btn-amber-solid:hover {
@@ -77,661 +177,1049 @@
     .btn-gold-outline-card {
       background: linear-gradient(180deg, rgba(245, 158, 11, 0.12) 0%, rgba(22, 32, 51, 0.96) 100%);
       border: 1px solid rgba(245, 158, 11, 0.55);
-    }
-
-    .btn-gold-outline-card:hover {
-      border-color: rgba(251, 191, 36, 0.95);
+      border-radius: 16px;
+      padding: 14px;
     }
 
     .btn-resumos-navy {
       background-color: #162033;
-      border: 1px solid rgba(96, 165, 250, 0.28);
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      color: #e0f2fe;
+      font-weight: 800;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .btn-caveira-olive {
       background-color: #1f1b13;
-      border: 1px solid rgba(245, 158, 11, 0.38);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      color: #fde68a;
+      font-weight: 800;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .btn-nuvem-teal {
       background-color: #0d2b26;
-      border: 1px solid rgba(16, 185, 129, 0.38);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      color: #a7f3d0;
+      font-weight: 800;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
     }
 
     .btn-registrar-blue {
       background-color: #102447;
-      border: 1px solid rgba(59, 130, 246, 0.38);
+      border: 1px solid rgba(59, 130, 246, 0.42);
+      color: #dbeafe;
+      font-weight: 800;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
-    .tabular-nums-clean {
-      font-variant-numeric: tabular-nums;
+    .btn-dark {
+      background-color: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #e2e8f0;
+      font-weight: 700;
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    .btn-dark:hover { background-color: #273549; }
+
+    .btn-emerald {
+      background-color: #059669;
+      color: #ffffff;
+      font-weight: 800;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-    ::-webkit-scrollbar-track {
-      background: #070b14;
+
+    .btn-emerald:hover { background-color: #10b981; }
+
+    .btn-rose {
+      background-color: #e11d48;
+      color: #ffffff;
+      font-weight: 800;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #23324d;
+
+    .btn-rose:hover { background-color: #f43f5e; }
+
+    /* Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(11, 18, 32, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Desktop Sidebar */
+    .desk-sidebar { display: none; }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .app-shell { padding-bottom: 0; }
+      .desk-sidebar {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 248px;
+        background-color: var(--bg-panel);
+        border-right: 1px solid var(--border-soft);
+        z-index: 35;
+      }
+      .app-main-col { padding-left: 248px; }
+      .mob-bottom-nav { display: none !important; }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .desk-nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: transparent;
+      text-align: left;
+    }
+
+    .desk-nav-btn:hover { background-color: rgba(30, 41, 59, 0.75); }
+    .desk-nav-btn.is-active {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      color: #070b14;
+      font-weight: 800;
+    }
+
+    /* Barra Inferior Mobile */
+    .mob-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background-color: rgba(11, 18, 32, 0.97);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 6px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+    }
+
+    .mob-nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 5px;
+      border-radius: 8px;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 10px;
+      font-weight: 700;
+      min-width: 38px;
+      line-height: 1.15;
+    }
+
+    .mob-nav-btn .nav-icon { font-size: 15px; margin-bottom: 2px; }
+    .mob-nav-btn .nav-q-badge {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+    .mob-nav-btn.is-active { color: #fbbf24; font-weight: 800; }
+
+    .dot-indicator {
+      position: absolute;
+      top: 2px;
+      right: 5px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
     }
+
+    /* Modais & Banners */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background-color: rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-panel);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-box-lg { max-width: 860px; }
+
+    .modal-head {
+      padding: 14px 18px;
+      background-color: #0b1220;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-foot {
+      padding: 12px 18px;
+      background-color: #0b1220;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    #top-alert-banner {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      width: 92%;
+      max-width: 580px;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65);
+    }
+
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background-color: #0d2b26;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin: 0;
+      color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title { font-size: 36px; }
+    }
+
+    .crono-display {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      .crono-display { font-size: 46px; }
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background-color: #1e293b;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: #fbbf24;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .alt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background-color: #0b1220;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #e2e8f0;
+      font-size: 12px;
+      line-height: 1.4;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .alt-btn:hover { border-color: rgba(251, 191, 36, 0.55); }
+    .alt-btn.is-correct {
+      background-color: rgba(16, 185, 129, 0.16);
+      border-color: #10b981;
+      color: #a7f3d0;
+      font-weight: 700;
+    }
+    .alt-btn.is-wrong {
+      background-color: rgba(244, 63, 94, 0.16);
+      border-color: #f43f5e;
+      color: #fecdd3;
+      font-weight: 700;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #070b14; }
+    ::-webkit-scrollbar-thumb { background: #23324d; border-radius: 999px; }
   </style>
 </head>
-<body class="pb-24 md:pb-8">
+<body>
 
-  <!-- Banner de Notificação no Topo (sem alert()) -->
-  <div id="top-alert-banner" class="fixed top-3 left-1/2 -translate-x-1/2 z-[9999] hidden w-[92%] max-w-xl rounded-xl px-4 py-3 text-xs sm:text-sm font-bold shadow-2xl border items-center justify-between gap-3">
+  <!-- Banner de Notificação -->
+  <div id="top-alert-banner" class="hidden" style="background-color:#162033;border:1px solid #f59e0b;color:#fde68a;">
     <span id="top-alert-text"></span>
-    <button type="button" id="btn-close-alert" class="px-2 py-0.5 rounded bg-black/30 hover:bg-black/50 text-white text-xs">✕</button>
+    <button type="button" id="btn-close-alert" style="background:rgba(0,0,0,0.35);color:#fff;padding:3px 8px;border-radius:7px;font-size:11px;font-weight:800;">✕</button>
   </div>
 
-  <!-- Modal de Confirmação Customizado (sem confirm()) -->
-  <div id="confirm-dialog" class="fixed inset-0 z-[9990] hidden items-center justify-center bg-black/80 p-4">
-    <div class="card-navy rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-      <h3 id="confirm-dialog-title" class="text-base sm:text-lg font-extrabold text-white">Confirmar ação</h3>
-      <p id="confirm-dialog-msg" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
-      <div class="flex justify-end gap-2.5 pt-2">
-        <button type="button" id="confirm-dialog-cancel" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-slate-200">Cancelar</button>
-        <button type="button" id="confirm-dialog-ok" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white">Confirmar</button>
+  <!-- Modal Confirmação -->
+  <div id="confirm-dialog" class="modal-backdrop hidden" style="z-index:9990;">
+    <div class="modal-box" style="max-width:420px;padding:20px;">
+      <div class="stack-md">
+        <h3 id="confirm-dialog-title" style="margin:0;font-size:17px;font-weight:800;">Confirmar ação</h3>
+        <p id="confirm-dialog-msg" style="margin:0;font-size:13px;color:#cbd5e1;"></p>
+        <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:6px;">
+          <button type="button" id="confirm-dialog-cancel" class="btn-dark">Cancelar</button>
+          <button type="button" id="confirm-dialog-ok" class="btn-rose">Confirmar</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: SINCRONIZAÇÃO NA NUVEM (FIREBASE FIRESTORE) EXATO ==================== -->
-  <div id="cloud-sync-modal" class="fixed inset-0 z-[9600] hidden items-center justify-center bg-black/85 p-3 sm:p-5 overflow-y-auto">
-    <div class="panel-navy rounded-2xl w-full max-w-lg max-h-[94vh] flex flex-col overflow-hidden border border-slate-700/80 shadow-2xl my-auto">
-      <!-- Cabeçalho do Modal -->
-      <div class="px-5 py-4 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="text-xl shrink-0">☁️</span>
-          <h2 class="text-base sm:text-lg font-extrabold text-white leading-snug">
-            Sincronização na Nuvem (Firebase Firestore)
-          </h2>
+  <!-- MODAL: SINCRONIZAÇÃO NA NUVEM (FIREBASE FIRESTORE) -->
+  <div id="cloud-sync-modal" class="modal-backdrop hidden" style="z-index:9600;">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="row-gap-2 min-w-0">
+          <span style="font-size:18px;">☁️</span>
+          <h2 style="margin:0;font-size:16px;font-weight:800;">Sincronização na Nuvem (Firebase Firestore)</h2>
         </div>
-        <button type="button" data-action="close-cloud-modal" class="w-9 h-9 rounded-xl bg-[#162033] hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm flex items-center justify-center shrink-0">✕</button>
+        <button type="button" data-action="close-cloud-modal" class="btn-dark" style="padding:6px 11px;">✕</button>
       </div>
 
-      <!-- Corpo rolável -->
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1">
-        <!-- Caixa Informativa Superior -->
-        <div class="rounded-xl bg-[#162033] border border-slate-700/80 p-3.5 space-y-1.5 text-xs">
-          <p class="font-bold leading-relaxed">
-            <span class="text-amber-400">Projeto: <span id="cloud-info-project">operacaooaprova</span> • Coleção:</span>
-            <span class="text-white font-extrabold"> operacao_aprova_perfis</span>
-          </p>
-          <p class="text-slate-300 leading-relaxed">
-            Use o mesmo <strong class="text-white">ID de Perfil</strong> no celular e no computador e toque em <strong class="text-white">Enviar para a Nuvem</strong> ou <strong class="text-white">Baixar da Nuvem</strong>.
-          </p>
-          <p id="cloud-modal-status-line" class="text-emerald-400 font-bold pt-0.5">
+      <div class="modal-body stack-sm">
+        <div class="card-navy stack-xs" style="font-size:12px;">
+          <div style="font-weight:700;">
+            <span style="color:#fbbf24;">Projeto: <span id="cloud-info-project">operacaooaprova</span> • Coleção:</span>
+            <span style="color:#fff;font-weight:800;"> operacao_aprova_perfis</span>
+          </div>
+          <div style="color:#cbd5e1;">
+            Use o mesmo <strong style="color:#fff;">ID de Perfil</strong> no celular e no computador e toque em <strong style="color:#fff;">Enviar para a Nuvem</strong> ou <strong style="color:#fff;">Baixar da Nuvem</strong>.
+          </div>
+          <div id="cloud-modal-status-line" style="color:#34d399;font-weight:700;padding-top:2px;">
             Status: Firestore (pronto) • Perfil: tz-eletrica-gcm-campinas
-          </p>
+          </div>
         </div>
 
-        <!-- Campos na ordem exata da captura -->
-        <div class="space-y-3">
+        <div class="stack-sm">
           <div>
-            <label for="cfg-project-id" class="block text-xs font-bold text-slate-200 mb-1">Project ID</label>
-            <input type="text" id="cfg-project-id" value="operacaooaprova" class="cloud-cfg-input input-navy w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium" />
+            <label for="cfg-project-id" style="display:block;font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:4px;">Project ID</label>
+            <input type="text" id="cfg-project-id" value="operacaooaprova" class="cloud-cfg-input input-navy" />
+          </div>
+          <div>
+            <label for="cfg-api-key" style="display:block;font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:4px;">API Key</label>
+            <input type="text" id="cfg-api-key" value="AIzaSyBnFcI7-7nDMLbUAuW5fnLSQCzxSjC8d8M" class="cloud-cfg-input input-navy" />
+          </div>
+          <div>
+            <label for="cfg-auth-domain" style="display:block;font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:4px;">Auth Domain</label>
+            <input type="text" id="cfg-auth-domain" value="operacaooaprova.firebaseapp.com" class="cloud-cfg-input input-navy" />
+          </div>
+          <div>
+            <label for="cfg-storage-bucket" style="display:block;font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:4px;">Storage Bucket</label>
+            <input type="text" id="cfg-storage-bucket" value="operacaooaprova.firebasestorage.app" class="cloud-cfg-input input-navy" />
+          </div>
+          <div>
+            <label for="cfg-messaging-sender-id" style="display:block;font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:4px;">Messaging Sender ID</label>
+            <input type="text" id="cfg-messaging-sender-id" value="903056745450" class="cloud-cfg-input input-navy" />
+          </div>
+          <div>
+            <label for="cfg-app-id" style="display:block;font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:4px;">App ID</label>
+            <input type="text" id="cfg-app-id" value="1:903056745450:web:e39f7c3373b7651f13889" class="cloud-cfg-input input-navy" />
+          </div>
+          <div>
+            <label for="cfg-measurement-id" style="display:block;font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:4px;">Measurement ID</label>
+            <input type="text" id="cfg-measurement-id" value="G-WKG4B1HNKP" class="cloud-cfg-input input-navy" />
+          </div>
+          <div>
+            <label for="cfg-profile-id" style="display:block;font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:4px;">ID de Perfil (Igual no Celular e no Computador)</label>
+            <input type="text" id="cfg-profile-id" value="tz-eletrica-gcm-campinas" class="cloud-cfg-input input-navy" style="font-weight:700;" />
           </div>
 
-          <div>
-            <label for="cfg-api-key" class="block text-xs font-bold text-slate-200 mb-1">API Key</label>
-            <input type="text" id="cfg-api-key" value="AIzaSyBnFcI7-7nDMLbUAuW5fnLSQCzxSjC8d8M" class="cloud-cfg-input input-navy w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium" />
-          </div>
-
-          <div>
-            <label for="cfg-auth-domain" class="block text-xs font-bold text-slate-200 mb-1">Auth Domain</label>
-            <input type="text" id="cfg-auth-domain" value="operacaooaprova.firebaseapp.com" class="cloud-cfg-input input-navy w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium" />
-          </div>
-
-          <div>
-            <label for="cfg-storage-bucket" class="block text-xs font-bold text-slate-200 mb-1">Storage Bucket</label>
-            <input type="text" id="cfg-storage-bucket" value="operacaooaprova.firebasestorage.app" class="cloud-cfg-input input-navy w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium" />
-          </div>
-
-          <div>
-            <label for="cfg-messaging-sender-id" class="block text-xs font-bold text-slate-200 mb-1">Messaging Sender ID</label>
-            <input type="text" id="cfg-messaging-sender-id" value="903056745450" class="cloud-cfg-input input-navy w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium" />
-          </div>
-
-          <div>
-            <label for="cfg-app-id" class="block text-xs font-bold text-slate-200 mb-1">App ID</label>
-            <input type="text" id="cfg-app-id" value="1:903056745450:web:e39f7c3373b7651f13889" class="cloud-cfg-input input-navy w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium" />
-          </div>
-
-          <div>
-            <label for="cfg-measurement-id" class="block text-xs font-bold text-slate-200 mb-1">Measurement ID</label>
-            <input type="text" id="cfg-measurement-id" value="G-WKG4B1HNKP" class="cloud-cfg-input input-navy w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium" />
-          </div>
-
-          <div>
-            <label for="cfg-profile-id" class="block text-xs font-bold text-slate-200 mb-1">ID de Perfil (Igual no Celular e no Computador)</label>
-            <input type="text" id="cfg-profile-id" value="tz-eletrica-gcm-campinas" class="cloud-cfg-input input-navy w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white" />
-          </div>
-
-          <!-- Caixa Sincronização Automática -->
-          <label for="cfg-auto-sync" class="rounded-xl bg-[#162033] border border-slate-700/80 p-3.5 flex items-center justify-between gap-3 cursor-pointer">
-            <div class="space-y-0.5">
-              <div class="text-xs sm:text-sm font-extrabold text-white">Sincronização Automática</div>
-              <div class="text-[11px] text-slate-400 leading-snug">
-                Baixa ao abrir se houver versão mais nova e envia alterações automaticamente.
-              </div>
+          <label for="cfg-auto-sync" class="card-navy row-between" style="cursor:pointer;">
+            <div class="stack-xs">
+              <div style="font-size:13px;font-weight:800;color:#fff;">Sincronização Automática</div>
+              <div style="font-size:11px;color:#94a3b8;">Baixa ao abrir se houver versão mais nova e envia alterações automaticamente.</div>
             </div>
-            <input type="checkbox" id="cfg-auto-sync" checked class="w-5 h-5 accent-emerald-500 rounded shrink-0 cursor-pointer" />
+            <input type="checkbox" id="cfg-auto-sync" checked style="width:18px;height:18px;accent-color:#10b981;cursor:pointer;" />
           </label>
         </div>
 
-        <!-- Botões Inferiores Lado a Lado: Baixar da Nuvem (Pull) e Enviar para a Nuvem (Push) -->
-        <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <button type="button" data-action="firestore-pull" class="py-3 px-3 rounded-xl bg-[#162033] hover:bg-[#1e2c45] border border-slate-600/80 text-emerald-300 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 text-center">
-            <span>☁️</span>
-            <span>Baixar da Nuvem (Pull)</span>
+        <div class="grid-2" style="padding-top:4px;">
+          <button type="button" data-action="firestore-pull" class="btn-dark" style="padding:12px;color:#6ee7b7;border-color:rgba(16,185,129,0.45);">
+            <span>☁️</span><span>Baixar da Nuvem (Pull)</span>
           </button>
-          <button type="button" data-action="firestore-push" class="py-3 px-3 rounded-xl bg-[#059669] hover:bg-[#10b981] text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 text-center shadow">
-            <span>☁️</span>
-            <span>Enviar para a Nuvem (Push)</span>
+          <button type="button" data-action="firestore-push" class="btn-emerald" style="padding:12px;">
+            <span>☁️</span><span>Enviar para a Nuvem (Push)</span>
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: LETRA DA LEI DIÁRIA ==================== -->
-  <div id="law-daily-modal" class="fixed inset-0 z-[9500] hidden items-center justify-center bg-black/85 p-3 sm:p-5 overflow-y-auto">
-    <div class="panel-navy rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden border border-amber-500/45 shadow-2xl my-auto">
-      <div class="px-5 py-4 bg-[#0b1220] border-b border-slate-800 flex items-center justify-between gap-3">
+  <!-- MODAL: LETRA DA LEI DIÁRIA -->
+  <div id="law-daily-modal" class="modal-backdrop hidden">
+    <div class="modal-box modal-box-lg">
+      <div class="modal-head">
         <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-amber-500/15 border border-amber-400/40 text-amber-300">⚖️ Letra da Lei Diária</span>
-            <span id="law-modal-cycle-info" class="text-xs font-semibold text-amber-300"></span>
+          <div class="row-wrap">
+            <span style="padding:2px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(245,158,11,0.16);border:1px solid rgba(251,191,36,0.4);color:#fcd34d;">⚖️ Letra da Lei Diária</span>
+            <span id="law-modal-cycle-info" style="font-size:12px;font-weight:600;color:#fcd34d;"></span>
           </div>
-          <h2 class="text-base sm:text-xl font-black text-white mt-1">Revisão da Lei Seca — GCM Campinas 2027 (VUNESP)</h2>
+          <h2 style="margin:4px 0 0;font-size:18px;font-weight:900;">Revisão da Lei Seca — GCM Campinas 2027 (VUNESP)</h2>
         </div>
-        <button type="button" data-action="close-law-modal" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm">✕</button>
+        <button type="button" data-action="close-law-modal" class="btn-dark">✕</button>
       </div>
 
-      <div class="px-5 py-3 bg-[#0d1526] border-b border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-        <div class="flex flex-wrap gap-2">
-          <button type="button" id="law-tab-today" data-action="law-mode" data-mode="today" class="px-3.5 py-2 rounded-xl text-xs font-extrabold btn-amber-solid">
-            📅 Hoje no Ciclo
-          </button>
-          <button type="button" id="law-tab-tomorrow" data-action="law-mode" data-mode="tomorrow" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200">
-            ⏭️ Amanhã no Ciclo
-          </button>
-          <button type="button" id="law-tab-all" data-action="law-mode" data-mode="all" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200">
-            📚 Todas as Leis
-          </button>
-          <button type="button" data-action="toggle-new-law-form" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#162033] hover:bg-slate-700 border border-amber-500/35 text-amber-300">
-            + Novo Artigo
-          </button>
+      <div style="padding:12px 18px;background:#0d1526;border-bottom:1px solid rgba(148,163,184,0.16);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <div class="row-wrap">
+          <button type="button" id="law-tab-today" data-action="law-mode" data-mode="today" class="btn-amber-solid" style="padding:8px 12px;font-size:12px;">📅 Hoje no Ciclo</button>
+          <button type="button" id="law-tab-tomorrow" data-action="law-mode" data-mode="tomorrow" class="btn-dark">⏭️ Amanhã no Ciclo</button>
+          <button type="button" id="law-tab-all" data-action="law-mode" data-mode="all" class="btn-dark">📚 Todas as Leis</button>
+          <button type="button" data-action="toggle-new-law-form" class="btn-dark" style="color:#fcd34d;border-color:rgba(245,158,11,0.4);">+ Novo Artigo</button>
         </div>
-        <input type="text" id="law-search-box" placeholder="Filtrar lei, artigo ou tema..." class="input-navy w-full sm:w-64 px-3 py-2 rounded-xl text-xs" />
+        <input type="text" id="law-search-box" placeholder="Filtrar lei, artigo ou tema..." class="input-navy" style="max-width:250px;" />
       </div>
 
-      <!-- Formulário opcional para adicionar artigo personalizado -->
-      <form id="form-new-law" class="hidden px-5 py-3.5 bg-[#10192d] border-b border-slate-800 space-y-2.5">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <input type="text" id="new-law-title" required placeholder="Título (ex: Lei Orgânica Campinas - Art. 10)" class="sm:col-span-2 input-navy px-3 py-2 rounded-xl text-xs" />
-          <select id="new-law-cat" class="input-navy px-3 py-2 rounded-xl text-xs">
+      <form id="form-new-law" class="hidden stack-sm" style="padding:14px 18px;background:#10192d;border-bottom:1px solid rgba(148,163,184,0.16);">
+        <div class="grid-3 grid-3-sm">
+          <input type="text" id="new-law-title" required placeholder="Título (ex: Lei Orgânica Campinas - Art. 10)" class="input-navy" style="grid-column:span 2;" />
+          <select id="new-law-cat" class="input-navy">
             <option value="Legislação da Guarda">Legislação da Guarda</option>
             <option value="Direitos Humanos e Cidadania">Direitos Humanos e Cidadania</option>
             <option value="Direito Penal e Processual">Direito Penal e Processual</option>
             <option value="Legislação de Trânsito e Ambiental">Legislação de Trânsito e Ambiental</option>
           </select>
         </div>
-        <textarea id="new-law-text" rows="2" required placeholder="Texto literal / pontos-chave..." class="input-navy w-full px-3 py-2 rounded-xl text-xs"></textarea>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <input type="text" id="new-law-fix" placeholder="Pergunta de Fixação + Gabarito" class="input-navy px-3 py-2 rounded-xl text-xs" />
-          <input type="text" id="new-law-trap" placeholder="Pegadinha VUNESP" class="input-navy px-3 py-2 rounded-xl text-xs" />
+        <textarea id="new-law-text" rows="2" required placeholder="Texto literal / pontos-chave..." class="input-navy"></textarea>
+        <div class="grid-2 grid-2-sm">
+          <input type="text" id="new-law-fix" placeholder="Pergunta de Fixação + Gabarito" class="input-navy" />
+          <input type="text" id="new-law-trap" placeholder="Pegadinha VUNESP" class="input-navy" />
         </div>
-        <button type="submit" class="px-4 py-2 rounded-xl btn-amber-solid text-xs font-black">Salvar no Catálogo</button>
+        <button type="submit" class="btn-amber-solid">Salvar no Catálogo</button>
       </form>
 
-      <div class="px-5 py-2.5 bg-[#0b1220] border-b border-slate-800 flex items-center gap-2">
-        <label for="law-selector" class="text-[11px] font-bold uppercase text-slate-400 whitespace-nowrap">Lei Selecionada:</label>
-        <select id="law-selector" class="input-navy flex-1 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold"></select>
+      <div style="padding:10px 18px;background:#0b1220;border-bottom:1px solid rgba(148,163,184,0.16);display:flex;align-items:center;gap:8px;">
+        <label for="law-selector" style="font-size:11px;font-weight:700;text-transform:uppercase;color:#94a3b8;white-space:nowrap;">Lei Selecionada:</label>
+        <select id="law-selector" class="input-navy" style="font-weight:600;"></select>
       </div>
 
-      <div id="law-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1"></div>
+      <div id="law-modal-body" class="modal-body stack-md"></div>
 
-      <div class="px-5 py-3.5 bg-[#0b1220] border-t border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2">
-          <button type="button" data-action="law-prev" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200">← Anterior</button>
-          <button type="button" data-action="law-next" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200">Próxima →</button>
+      <div class="modal-foot">
+        <div class="row-gap-2">
+          <button type="button" data-action="law-prev" class="btn-dark">← Anterior</button>
+          <button type="button" data-action="law-next" class="btn-dark">Próxima →</button>
         </div>
-        <button type="button" data-action="law-complete-today" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white">
+        <button type="button" data-action="law-complete-today" class="btn-emerald">
           ✓ Concluir Revisão da Letra da Lei de Hoje (+20 min)
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: CRIADOR DE RESUMOS BIZURADOS ==================== -->
-  <div id="resumos-modal" class="fixed inset-0 z-[9500] hidden items-center justify-center bg-black/85 p-3 sm:p-5 overflow-y-auto">
-    <div class="panel-navy rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden border border-sky-500/35 shadow-2xl my-auto">
-      <div class="px-5 py-4 bg-[#0b1220] border-b border-slate-800 flex items-center justify-between gap-3">
-        <h2 class="text-base sm:text-lg font-black text-white">🪄 Criador de Resumos — REVISÃO BIZURADA (VUNESP)</h2>
-        <button type="button" data-action="close-resumos-modal" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm">✕</button>
+  <!-- MODAL: CRIADOR DE RESUMOS BIZURADOS -->
+  <div id="resumos-modal" class="modal-backdrop hidden">
+    <div class="modal-box modal-box-lg">
+      <div class="modal-head">
+        <h2 style="margin:0;font-size:16px;font-weight:900;">🪄 Criador de Resumos — REVISÃO BIZURADA (VUNESP)</h2>
+        <button type="button" data-action="close-resumos-modal" class="btn-dark">✕</button>
       </div>
-      <div class="p-5 overflow-y-auto space-y-4 flex-1">
-        <form id="form-novo-resumo" class="space-y-3">
-          <input type="text" id="resumo-titulo" required placeholder="Título do resumo (ex: Lei 13.022/14 — Competências e Princípios)" class="input-navy w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm" />
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <textarea id="resumo-conceito" rows="2" required placeholder="Conceito Direto..." class="input-navy w-full px-3 py-2 rounded-xl text-xs"></textarea>
-            <textarea id="resumo-palavras" rows="2" placeholder="Palavras-Chave VUNESP..." class="input-navy w-full px-3 py-2 rounded-xl text-xs"></textarea>
+      <div class="modal-body stack-md">
+        <form id="form-novo-resumo" class="stack-sm">
+          <input type="text" id="resumo-titulo" required placeholder="Título do resumo (ex: Lei 13.022/14 — Competências e Princípios)" class="input-navy" />
+          <div class="grid-2 grid-2-sm">
+            <textarea id="resumo-conceito" rows="2" required placeholder="Conceito Direto..." class="input-navy"></textarea>
+            <textarea id="resumo-palavras" rows="2" placeholder="Palavras-Chave VUNESP..." class="input-navy"></textarea>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <textarea id="resumo-pegadinha" rows="2" placeholder="Pegadinha de Prova..." class="input-navy w-full px-3 py-2 rounded-xl text-xs"></textarea>
-            <textarea id="resumo-checklist" rows="2" placeholder="Checklist de Revisão Rápida..." class="input-navy w-full px-3 py-2 rounded-xl text-xs"></textarea>
+          <div class="grid-2 grid-2-sm">
+            <textarea id="resumo-pegadinha" rows="2" placeholder="Pegadinha de Prova..." class="input-navy"></textarea>
+            <textarea id="resumo-checklist" rows="2" placeholder="Checklist de Revisão Rápida..." class="input-navy"></textarea>
           </div>
-          <button type="submit" class="px-4 py-2.5 rounded-xl btn-amber-solid text-xs sm:text-sm font-black">+ Gerar &amp; Salvar Revisão Bizurada</button>
+          <button type="submit" class="btn-amber-solid">+ Gerar &amp; Salvar Revisão Bizurada</button>
         </form>
-        <div id="lista-resumos-bizurados" class="space-y-3 pt-2"></div>
+        <div id="lista-resumos-bizurados" class="stack-sm"></div>
       </div>
     </div>
   </div>
 
-  <!-- LAYOUT PRINCIPAL: SIDEBAR DESKTOP + CONTEÚDO -->
-  <div class="min-h-screen flex flex-col md:flex-row">
+  <!-- LAYOUT PRINCIPAL -->
+  <div class="app-shell">
 
     <!-- SIDEBAR DESKTOP -->
-    <aside class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 panel-navy border-r border-slate-800/80 z-30">
-      <div class="p-5 border-b border-slate-800/80 flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl btn-amber-solid flex items-center justify-center text-lg shadow">🛡️</div>
-        <div>
-          <div class="text-sm font-black tracking-tight text-white">OPERAÇÃO APROVA</div>
-          <div class="text-[11px] font-semibold text-amber-400">GCM Campinas 2027 • VUNESP</div>
+    <aside class="desk-sidebar">
+      <div style="padding:18px;border-bottom:1px solid rgba(148,163,184,0.16);display:flex;align-items:center;gap:10px;">
+        <div class="brand-circle btn-amber-solid">🛡️</div>
+        <div class="min-w-0">
+          <div style="font-size:13px;font-weight:900;">OPERAÇÃO APROVA</div>
+          <div style="font-size:11px;font-weight:600;color:#fbbf24;">GCM Campinas 2027 • VUNESP</div>
         </div>
       </div>
 
-      <div class="p-3 space-y-1 flex-1 overflow-y-auto">
-        <button type="button" data-action="go-tab" data-tab="painel" class="desk-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-left">
-          <span>📊</span><span>Painel</span>
+      <div class="stack-xs" style="padding:10px;flex:1;overflow-y:auto;">
+        <button type="button" data-action="go-tab" data-tab="painel" class="desk-nav-btn">
+          <span class="row-gap-2"><span>📊</span><span>Painel</span></span>
         </button>
-        <button type="button" data-action="go-tab" data-tab="ciclo" class="desk-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-left">
-          <span>🔄</span><span>Ciclo</span>
+        <button type="button" data-action="go-tab" data-tab="ciclo" class="desk-nav-btn">
+          <span class="row-gap-2"><span>🔄</span><span>Ciclo</span></span>
         </button>
-        <button type="button" data-action="go-tab" data-tab="tempo" class="desk-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-left">
-          <span>⏱️</span><span>Tempo</span>
+        <button type="button" data-action="go-tab" data-tab="tempo" class="desk-nav-btn">
+          <span class="row-gap-2"><span>⏱️</span><span>Tempo</span></span>
         </button>
-        <button type="button" data-action="go-tab" data-tab="estudos" class="desk-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-left">
-          <span>📚</span><span>Estudos</span>
+        <button type="button" data-action="go-tab" data-tab="estudos" class="desk-nav-btn">
+          <span class="row-gap-2"><span>📚</span><span>Estudos</span></span>
         </button>
-        <button type="button" data-action="go-tab" data-tab="caveira" class="desk-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-left">
-          <span>☠️</span><span>Caveira</span>
+        <button type="button" data-action="go-tab" data-tab="caveira" class="desk-nav-btn">
+          <span class="row-gap-2"><span>☠️</span><span>Caveira</span></span>
         </button>
-        <button type="button" data-action="go-tab" data-tab="revisoes" class="desk-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold text-left">
-          <span class="flex items-center gap-3"><span>🧠</span><span>Revisões</span></span>
-          <span class="rev-count-badge px-2 py-0.5 text-[11px] font-black rounded-full bg-amber-500/20 text-amber-300">0</span>
+        <button type="button" data-action="go-tab" data-tab="questoes" class="desk-nav-btn">
+          <span class="row-gap-2"><span style="font-weight:900;width:18px;text-align:center;">Q</span><span>Questões</span></span>
+          <span class="q-count-badge" style="padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(245,158,11,0.18);color:#fcd34d;">0</span>
         </button>
-        <button type="button" data-action="go-tab" data-tab="dados" class="desk-nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-left">
-          <span>💾</span><span>Dados</span>
+        <button type="button" data-action="go-tab" data-tab="revisoes" class="desk-nav-btn">
+          <span class="row-gap-2"><span>🧠</span><span>Revisões</span></span>
+          <span class="rev-count-badge" style="padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(245,158,11,0.18);color:#fcd34d;">0</span>
+        </button>
+        <button type="button" data-action="go-tab" data-tab="dados" class="desk-nav-btn">
+          <span class="row-gap-2"><span>💾</span><span>Dados</span></span>
         </button>
       </div>
 
-      <div class="p-4 border-t border-slate-800/80 space-y-2">
-        <button type="button" data-action="open-law-modal" data-mode="today" class="w-full py-2.5 px-3 rounded-xl btn-amber-solid text-xs font-black flex items-center justify-center gap-2">
+      <div class="stack-sm" style="padding:14px;border-top:1px solid rgba(148,163,184,0.16);">
+        <button type="button" data-action="open-law-modal" data-mode="today" class="btn-amber-solid w-full">
           <span>⚖️</span><span>Letra da Lei Diária</span>
         </button>
-        <button type="button" data-action="open-cloud-modal" class="w-full py-2 px-3 rounded-xl btn-nuvem-teal text-emerald-200 text-xs font-extrabold flex items-center justify-center gap-2">
+        <button type="button" data-action="open-cloud-modal" class="btn-nuvem-teal w-full">
           <span>☁️</span><span>Sincronizar Nuvem</span>
         </button>
       </div>
     </aside>
 
     <!-- ÁREA PRINCIPAL -->
-    <div class="flex-1 md:pl-64 flex flex-col min-w-0">
+    <div class="app-main-col">
 
-      <!-- TOP HEADER BAR (EXATO COMO NA CAPTURA DE TELA) -->
-      <header class="sticky top-0 z-30 bg-[#0b1220]/95 backdrop-blur border-b border-slate-800/90 px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-full btn-amber-solid flex items-center justify-center text-base shrink-0 shadow">🛡️</div>
+      <!-- TOP HEADER BAR -->
+      <header class="top-header">
+        <div class="row-gap-2 min-w-0">
+          <div class="brand-circle btn-amber-solid">🛡️</div>
           <div class="min-w-0">
-            <div class="text-sm font-black text-white truncate">OPERAÇÃO <span class="text-amber-400">APROVA</span></div>
-            <div class="text-[11px] font-semibold text-slate-400 truncate">GCM Campinas 2027 • Banca VUNESP</div>
+            <div class="truncate" style="font-size:13px;font-weight:900;">OPERAÇÃO <span style="color:#fbbf24;">APROVA</span></div>
+            <div class="truncate" style="font-size:11px;font-weight:600;color:#94a3b8;">GCM Campinas 2027 • Banca VUNESP</div>
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button type="button" data-action="open-law-modal" data-mode="today" class="px-2.5 py-1.5 rounded-lg bg-[#1f1b13] hover:bg-[#2a2419] border border-amber-500/45 text-amber-300 text-xs font-extrabold flex items-center gap-1">
+        <div class="row-gap-1 shrink-0">
+          <button type="button" data-action="open-law-modal" data-mode="today" class="btn-dark" style="padding:6px 10px;background:#1f1b13;border-color:rgba(245,158,11,0.45);color:#fcd34d;">
             <span>⚖️</span><span>Lei</span>
           </button>
-          <button type="button" data-action="go-tab" data-tab="estudos" class="px-2.5 py-1.5 rounded-lg bg-[#1f1b13] hover:bg-[#2a2419] border border-amber-500/40 text-amber-200 text-xs font-bold flex items-center gap-1">
+          <button type="button" data-action="go-tab" data-tab="estudos" class="btn-dark" style="padding:6px 10px;background:#1f1b13;border-color:rgba(245,158,11,0.4);color:#fde68a;">
             <span>⊞</span><span>Vertical</span>
           </button>
-          <button type="button" data-action="open-cloud-modal" id="header-nuvem-btn" class="px-2.5 py-1.5 rounded-lg btn-nuvem-teal text-emerald-200 text-xs font-bold flex items-center gap-1.5">
+          <button type="button" data-action="open-cloud-modal" id="header-nuvem-btn" class="btn-nuvem-teal" style="padding:6px 10px;font-size:12px;">
             <span>☁️</span>
             <span id="header-nuvem-label">Nuvem</span>
-            <span id="header-nuvem-dot" class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+            <span id="header-nuvem-dot" style="width:7px;height:7px;border-radius:999px;background:#34d399;display:inline-block;"></span>
           </button>
-          <button type="button" data-action="open-cloud-modal" title="Configurações da Nuvem Firestore" class="w-8 h-8 rounded-lg bg-[#162033] hover:bg-[#1e2c45] border border-slate-700/80 text-slate-200 flex items-center justify-center text-sm">
-            ⚙️
-          </button>
+          <button type="button" data-action="open-cloud-modal" title="Configurações da Nuvem Firestore" class="btn-dark" style="padding:6px 9px;">⚙️</button>
         </div>
       </header>
 
-      <!-- CONTEÚDO DAS TELAS -->
-      <main class="flex-1 max-w-4xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-5">
+      <main class="app-main stack-lg">
 
-        <!-- ==================== ABA 1: PAINEL ==================== -->
-        <section id="view-painel" class="app-view space-y-5">
-          <!-- Pill de Status Firestore acima do Título -->
+        <!-- ABA 1: PAINEL -->
+        <section id="view-painel" class="app-view stack-lg">
           <div>
-            <button type="button" data-action="open-cloud-modal" id="firestore-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0d2b26] border border-emerald-500/35 text-emerald-300 text-xs font-bold">
+            <button type="button" data-action="open-cloud-modal" id="firestore-status-badge" class="pill-status">
               <span>☁️</span>
               <span id="firestore-status-text">Firestore (sincronizado)</span>
             </button>
           </div>
 
-          <!-- Hero Heading & Subtítulo -->
-          <div class="space-y-2">
-            <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
-              Disciplina, estratégia e aprovação.
-            </h1>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-2xl">
-              Seu ecossistema integrado para a <strong class="text-slate-200">GCM Campinas 2027 (VUNESP)</strong>: revise diariamente a Letra da Lei, analise editais em PDF, leve o conteúdo programático para o ciclo contínuo, revise com resumos bizurados e treine no Projeto Caveira.
+          <div class="stack-xs">
+            <h1 class="hero-title">Disciplina, estratégia e aprovação.</h1>
+            <p style="margin:0;font-size:13px;color:#94a3b8;max-width:680px;">
+              Seu ecossistema integrado para a <strong style="color:#e2e8f0;">GCM Campinas 2027 (VUNESP)</strong>: revise diariamente a Letra da Lei, analise editais em PDF, leve o conteúdo programático para o ciclo contínuo, revise com resumos bizurados e treine no Projeto Caveira e Banco de Questões.
             </p>
           </div>
 
-          <!-- Botões Empilhados no Estilo Exato da Captura -->
-          <div class="space-y-2.5">
-            <!-- 1. Botão Letra da Lei Diária com badge PENDENTE HOJE / CONCLUÍDA HOJE + Ciclo Hoje e Amanhã -->
-            <div class="btn-gold-outline-card rounded-2xl p-3.5 sm:p-4 space-y-2.5">
-              <button type="button" data-action="open-law-modal" data-mode="today" class="w-full flex items-center justify-between gap-2 text-left">
-                <span class="flex items-center gap-2.5 text-sm sm:text-base font-black text-amber-200">
-                  <span>⚖️</span>
-                  <span>Letra da Lei Diária</span>
+          <div class="stack-sm">
+            <div class="btn-gold-outline-card stack-sm">
+              <button type="button" data-action="open-law-modal" data-mode="today" class="row-between w-full" style="background:transparent;padding:0;color:#fef3c7;">
+                <span class="row-gap-2" style="font-size:15px;font-weight:900;">
+                  <span>⚖️</span><span>Letra da Lei Diária</span>
                 </span>
-                <span id="badge-lei-hoje" class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10px] sm:text-xs font-black uppercase tracking-wide">
+                <span id="badge-lei-hoje" style="padding:4px 10px;border-radius:8px;font-size:11px;font-weight:900;background:rgba(245,158,11,0.2);border:1px solid rgba(251,191,36,0.5);color:#fcd34d;">
                   PENDENTE HOJE
                 </span>
               </button>
 
-              <!-- Prévia Ligada ao Ciclo: Hoje e Amanhã -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-amber-500/20 text-xs">
-                <div class="rounded-xl bg-[#0b1220]/90 border border-slate-800/90 p-2.5 flex flex-col justify-between gap-1.5">
-                  <div>
-                    <div class="text-[10px] font-black uppercase text-amber-400">
-                      📅 Hoje (<span id="painel-hoje-dia"></span>): <span id="painel-hoje-materias" class="text-slate-200"></span>
-                    </div>
-                    <div id="painel-hoje-lei" class="font-bold text-white mt-0.5 line-clamp-1"></div>
+              <div class="grid-2 grid-2-sm" style="padding-top:10px;border-top:1px solid rgba(245,158,11,0.22);font-size:12px;">
+                <div class="subbox-navy stack-xs">
+                  <div style="font-size:10px;font-weight:900;text-transform:uppercase;color:#fbbf24;">
+                    📅 Hoje (<span id="painel-hoje-dia"></span>): <span id="painel-hoje-materias" style="color:#e2e8f0;"></span>
                   </div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-bold text-amber-300">🔥 Streak: <span id="painel-streak-count">0</span>d</span>
-                    <button type="button" data-action="law-complete-today" class="text-[11px] font-extrabold text-emerald-400 hover:underline">
-                      ✓ Concluir hoje
-                    </button>
+                  <div id="painel-hoje-lei" class="truncate" style="font-weight:700;color:#fff;"></div>
+                  <div class="row-between">
+                    <span style="font-size:11px;font-weight:700;color:#fcd34d;">🔥 Streak: <span id="painel-streak-count">0</span>d</span>
+                    <button type="button" data-action="law-complete-today" style="background:transparent;padding:0;font-size:11px;font-weight:800;color:#34d399;">✓ Concluir hoje</button>
                   </div>
                 </div>
 
-                <div class="rounded-xl bg-[#0b1220]/90 border border-slate-800/90 p-2.5 flex flex-col justify-between gap-1.5">
-                  <div>
-                    <div class="text-[10px] font-black uppercase text-sky-400">
-                      ⏭️ Amanhã (<span id="painel-amanha-dia"></span>): <span id="painel-amanha-materias" class="text-slate-200"></span>
-                    </div>
-                    <div id="painel-amanha-lei" class="font-bold text-sky-200 mt-0.5 line-clamp-1"></div>
+                <div class="subbox-navy stack-xs">
+                  <div style="font-size:10px;font-weight:900;text-transform:uppercase;color:#38bdf8;">
+                    ⏭️ Amanhã (<span id="painel-amanha-dia"></span>): <span id="painel-amanha-materias" style="color:#e2e8f0;"></span>
                   </div>
-                  <button type="button" data-action="open-law-modal" data-mode="tomorrow" class="self-start text-[11px] font-extrabold text-sky-400 hover:underline">
-                    Abrir lei de amanhã →
-                  </button>
+                  <div id="painel-amanha-lei" class="truncate" style="font-weight:700;color:#bae6fd;"></div>
+                  <button type="button" data-action="open-law-modal" data-mode="tomorrow" style="background:transparent;padding:0;font-size:11px;font-weight:800;color:#38bdf8;">Abrir lei de amanhã →</button>
                 </div>
               </div>
             </div>
 
-            <!-- 2. Analisar Edital & Verticalizar (Dourado Sólido) -->
-            <button type="button" data-action="go-tab" data-tab="estudos" class="w-full py-3.5 px-4 rounded-xl btn-amber-solid text-sm font-black flex items-center justify-center gap-2 shadow">
-              <span>⊞</span>
-              <span>Analisar Edital &amp; Verticalizar</span>
+            <button type="button" data-action="go-tab" data-tab="estudos" class="btn-amber-solid w-full" style="padding:13px 16px;font-size:14px;">
+              <span>⊞</span><span>Analisar Edital &amp; Verticalizar</span>
             </button>
 
-            <!-- 3. Criador de Resumos -->
-            <button type="button" data-action="open-resumos-modal" class="w-full py-3.5 px-4 rounded-xl btn-resumos-navy text-sky-100 text-sm font-extrabold flex items-center justify-center gap-2">
-              <span>🪄</span>
-              <span>Criador de Resumos</span>
+            <button type="button" data-action="open-resumos-modal" class="btn-resumos-navy w-full">
+              <span>🪄</span><span>Criador de Resumos</span>
             </button>
 
-            <!-- 4. Projeto Caveira -->
-            <button type="button" data-action="go-tab" data-tab="caveira" class="w-full py-3.5 px-4 rounded-xl btn-caveira-olive text-amber-200 text-sm font-extrabold flex items-center justify-center gap-2">
-              <span>☠️</span>
-              <span>Projeto Caveira</span>
+            <button type="button" data-action="go-tab" data-tab="caveira" class="btn-caveira-olive w-full">
+              <span>☠️</span><span>Projeto Caveira</span>
             </button>
 
-            <!-- 5. Sincronizar Nuvem (abre o modal exato do Firestore) -->
-            <button type="button" data-action="open-cloud-modal" class="w-full py-3.5 px-4 rounded-xl btn-nuvem-teal text-emerald-200 text-sm font-extrabold flex items-center justify-center gap-2">
-              <span>☁️</span>
-              <span>Sincronizar Nuvem</span>
+            <button type="button" data-action="go-tab" data-tab="questoes" class="btn-dark w-full" style="padding:12px 16px;font-size:13px;border-color:rgba(251,191,36,0.35);color:#fde68a;">
+              <span style="font-weight:900;">Q</span><span>Banco de Questões por Disciplina &amp; Tópico</span>
             </button>
 
-            <!-- 6. + Registrar Estudo / Questões -->
-            <button type="button" data-action="go-tab" data-tab="tempo" class="w-full py-3.5 px-4 rounded-xl btn-registrar-blue text-blue-100 text-sm font-extrabold flex items-center justify-center gap-2">
-              <span>⊕</span>
-              <span>+ Registrar Estudo / Questões</span>
+            <button type="button" data-action="open-cloud-modal" class="btn-nuvem-teal w-full" style="padding:12px 16px;">
+              <span>☁️</span><span>Sincronizar Nuvem</span>
+            </button>
+
+            <button type="button" data-action="go-tab" data-tab="tempo" class="btn-registrar-blue w-full">
+              <span>⊕</span><span>+ Registrar Estudo / Questões</span>
             </button>
           </div>
 
-          <!-- CARD: CRONÔMETRO LÍQUIDO -->
-          <div class="panel-navy rounded-2xl p-5 sm:p-6 space-y-4 text-center">
-            <div class="flex items-center justify-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-300">
-              <span class="text-amber-400">⏱</span>
-              <span>CRONÔMETRO LÍQUIDO</span>
+          <!-- CRONÔMETRO LÍQUIDO -->
+          <div class="panel-navy stack-md text-center" style="padding:22px 18px;">
+            <div style="font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#cbd5e1;">
+              <span style="color:#fbbf24;">⏱</span> CRONÔMETRO LÍQUIDO
             </div>
 
-            <div class="crono-display text-4xl sm:text-5xl font-black text-white tabular-nums-clean tracking-wider">
-              00 : 00 : 00
+            <div class="crono-display tabular-nums-clean">00 : 00 : 00</div>
+
+            <div class="row-wrap" style="justify-content:center;">
+              <button type="button" id="btn-crono-toggle" data-action="crono-toggle" class="btn-amber-solid" style="padding:10px 22px;">▶ Iniciar</button>
+              <button type="button" data-action="crono-save" class="btn-emerald" style="padding:10px 18px;">✓ Salvar</button>
+              <button type="button" data-action="crono-reset" title="Zerar cronômetro" class="btn-dark" style="padding:10px 13px;">↻</button>
             </div>
 
-            <div class="flex items-center justify-center gap-2.5 flex-wrap">
-              <button type="button" id="btn-crono-toggle" data-action="crono-toggle" class="px-6 py-2.5 rounded-xl btn-amber-solid text-xs sm:text-sm font-black">
-                ▶ Iniciar
-              </button>
-              <button type="button" data-action="crono-save" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold">
-                ✓ Salvar
-              </button>
-              <button type="button" data-action="crono-reset" title="Zerar cronômetro" class="w-10 h-10 rounded-xl bg-[#162033] hover:bg-[#1e2c45] border border-slate-700 text-slate-200 font-bold flex items-center justify-center">
-                ↻
-              </button>
-            </div>
-
-            <button type="button" data-action="go-tab" data-tab="tempo" class="w-full py-2.5 px-4 rounded-xl bg-[#0b1220] hover:bg-[#131e33] border border-slate-800 text-xs font-bold text-slate-300 flex items-center justify-center gap-2">
-              <span>📝</span>
-              <span>+ Adicionar Tempo, Disciplina e Questões</span>
+            <button type="button" data-action="go-tab" data-tab="tempo" class="subbox-navy w-full" style="color:#cbd5e1;font-size:12px;font-weight:700;">
+              📝 + Adicionar Tempo, Disciplina e Questões
             </button>
           </div>
 
-          <!-- CARDS DE KPIs (2x2) -->
-          <div class="grid grid-cols-2 gap-3 sm:gap-4">
-            <div class="card-navy rounded-2xl p-4 space-y-2">
-              <div class="flex items-center justify-between text-xs font-bold text-slate-400">
-                <span>Progresso Ciclo</span>
-                <span class="w-7 h-7 rounded-full bg-[#0f172a] border border-amber-500/35 text-amber-400 flex items-center justify-center text-xs">🔄</span>
+          <!-- CARDS KPI -->
+          <div class="grid-4">
+            <div class="card-navy stack-xs">
+              <div class="row-between" style="font-size:12px;font-weight:700;color:#94a3b8;">
+                <span>Progresso Ciclo</span><span>🔄</span>
               </div>
-              <div id="card-progresso-ciclo" class="text-2xl sm:text-3xl font-black text-white tabular-nums-clean">0%</div>
-              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                <div id="bar-progresso-ciclo" class="h-full bg-amber-400 rounded-full" style="width:0%"></div>
+              <div id="card-progresso-ciclo" class="kpi-value tabular-nums-clean">0%</div>
+              <div class="progress-track"><div id="bar-progresso-ciclo" class="progress-fill" style="width:0%;"></div></div>
+            </div>
+
+            <div class="card-navy stack-xs">
+              <div class="row-between" style="font-size:12px;font-weight:700;color:#94a3b8;">
+                <span>Tempo Estudado</span><span>🕒</span>
+              </div>
+              <div id="card-tempo-estudado" class="kpi-value tabular-nums-clean">0h 00m</div>
+              <div class="row-between" style="font-size:11px;">
+                <span style="color:#94a3b8;">Meta: <strong id="label-meta-diaria" style="color:#e2e8f0;">3h</strong></span>
+                <button type="button" data-action="go-tab" data-tab="tempo" style="background:transparent;padding:0;color:#fbbf24;font-weight:700;">Ver gráfico</button>
               </div>
             </div>
 
-            <div class="card-navy rounded-2xl p-4 space-y-2">
-              <div class="flex items-center justify-between text-xs font-bold text-slate-400">
-                <span>Tempo Estudado</span>
-                <span class="w-7 h-7 rounded-full bg-[#0f172a] border border-amber-500/35 text-amber-400 flex items-center justify-center text-xs">🕒</span>
+            <div class="card-navy stack-xs">
+              <div class="row-between" style="font-size:12px;font-weight:700;color:#94a3b8;">
+                <span>Revisões Pendentes</span><span>🔔</span>
               </div>
-              <div id="card-tempo-estudado" class="text-2xl sm:text-3xl font-black text-white tabular-nums-clean">0h 00m</div>
-              <div class="flex items-center justify-between text-[11px]">
-                <span class="text-slate-400">Meta diária: <strong id="label-meta-diaria" class="text-slate-200">3h</strong></span>
-                <button type="button" data-action="go-tab" data-tab="tempo" class="text-amber-400 font-bold hover:underline">Ver gráfico</button>
-              </div>
+              <div id="card-revisoes-pendentes" class="kpi-value tabular-nums-clean">0</div>
+              <button type="button" data-action="go-tab" data-tab="revisoes" style="background:transparent;padding:0;font-size:11px;color:#fbbf24;font-weight:700;text-align:left;">Abrir fila →</button>
             </div>
 
-            <div class="card-navy rounded-2xl p-4 space-y-2">
-              <div class="flex items-center justify-between text-xs font-bold text-slate-400">
-                <span>Revisões Pendentes</span>
-                <span class="w-7 h-7 rounded-full bg-[#0f172a] border border-amber-500/35 text-amber-400 flex items-center justify-center text-xs">🔔</span>
+            <div class="card-navy stack-xs">
+              <div class="row-between" style="font-size:12px;font-weight:700;color:#94a3b8;">
+                <span>Taxa de Acerto</span><span>🎯</span>
               </div>
-              <div id="card-revisoes-pendentes" class="text-2xl sm:text-3xl font-black text-white tabular-nums-clean">0</div>
-              <button type="button" data-action="go-tab" data-tab="revisoes" class="text-[11px] text-amber-400 font-bold hover:underline">Abrir fila →</button>
-            </div>
-
-            <div class="card-navy rounded-2xl p-4 space-y-2">
-              <div class="flex items-center justify-between text-xs font-bold text-slate-400">
-                <span>Taxa de Acerto</span>
-                <span class="w-7 h-7 rounded-full bg-[#0f172a] border border-emerald-500/35 text-emerald-400 flex items-center justify-center text-xs">🎯</span>
-              </div>
-              <div id="card-taxa-acerto" class="text-2xl sm:text-3xl font-black text-emerald-400 tabular-nums-clean">0%</div>
-              <div id="label-total-questoes" class="text-[11px] text-slate-400">0 questões resolvidas</div>
+              <div id="card-taxa-acerto" class="kpi-value tabular-nums-clean" style="color:#34d399;">0%</div>
+              <div id="label-total-questoes" style="font-size:11px;color:#94a3b8;">0 questões resolvidas</div>
             </div>
           </div>
         </section>
 
-        <!-- ==================== ABA 2: CICLO ==================== -->
-        <section id="view-ciclo" class="app-view hidden space-y-5">
-          <div class="panel-navy rounded-2xl p-5 sm:p-6 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- ABA 2: CICLO -->
+        <section id="view-ciclo" class="app-view hidden stack-lg">
+          <div class="panel-navy stack-md">
+            <div class="row-between row-wrap">
               <div>
-                <h2 class="text-xl font-black text-white">🔄 Ciclo de Estudos Semanal</h2>
-                <p class="text-xs sm:text-sm text-slate-400">Configure as disciplinas e a lei vinculada a cada dia. O Painel Inicial exibe automaticamente a leitura de Hoje e a de Amanhã.</p>
+                <h2 style="margin:0;font-size:19px;font-weight:900;">🔄 Ciclo de Estudos Semanal</h2>
+                <p style="margin:4px 0 0;font-size:12px;color:#94a3b8;">Configure as disciplinas e a lei vinculada a cada dia. O Painel Inicial exibe automaticamente a leitura de Hoje e a de Amanhã.</p>
               </div>
-              <button type="button" data-action="reset-cycle-checks" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">
-                ↺ Reiniciar Semana
-              </button>
+              <button type="button" data-action="reset-cycle-checks" class="btn-dark">↺ Reiniciar Semana</button>
             </div>
-            <div id="ciclo-semanal-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            <div id="ciclo-semanal-cards" class="grid-2 grid-2-sm"></div>
           </div>
         </section>
 
-        <!-- ==================== ABA 3: TEMPO ==================== -->
-        <section id="view-tempo" class="app-view hidden space-y-5">
-          <div class="panel-navy rounded-2xl p-5 sm:p-6 space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- ABA 3: TEMPO -->
+        <section id="view-tempo" class="app-view hidden stack-lg">
+          <div class="panel-navy stack-md">
+            <div class="row-between row-wrap">
               <div>
-                <h2 class="text-lg sm:text-xl font-black text-white">⏱️ Tempo, Disciplina e Questões</h2>
-                <p class="text-xs text-slate-400">Acompanhe o gráfico por disciplina, ajuste sua meta diária ou zere as horas.</p>
+                <h2 style="margin:0;font-size:19px;font-weight:900;">⏱️ Tempo, Disciplina e Questões</h2>
+                <p style="margin:4px 0 0;font-size:12px;color:#94a3b8;">Acompanhe o gráfico por disciplina, ajuste sua meta diária ou zere as horas.</p>
               </div>
-              <div class="flex items-center gap-2">
-                <label class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+              <div class="row-gap-2">
+                <label class="row-gap-1" style="font-size:12px;font-weight:700;color:#cbd5e1;">
                   Meta (h):
-                  <input type="number" id="input-meta-diaria" min="1" max="16" value="3" class="input-navy w-14 px-2 py-1 rounded-lg text-xs text-center font-bold" />
+                  <input type="number" id="input-meta-diaria" min="1" max="16" value="3" class="input-navy" style="width:56px;padding:6px 8px;text-align:center;" />
                 </label>
-                <button type="button" data-action="zerar-horas" class="px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 text-xs font-extrabold">
-                  🗑️ Zerar Horas
-                </button>
+                <button type="button" data-action="zerar-horas" class="btn-rose">🗑️ Zerar Horas</button>
               </div>
             </div>
 
-            <div id="grafico-disciplinas" class="space-y-3"></div>
+            <div id="grafico-disciplinas" class="stack-sm"></div>
 
-            <form id="form-registro-tempo" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 pt-3 border-t border-slate-800">
-              <select id="reg-disciplina" class="input-navy sm:col-span-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm">
+            <form id="form-registro-tempo" class="grid-2 grid-2-sm" style="padding-top:12px;border-top:1px solid rgba(148,163,184,0.16);">
+              <select id="reg-disciplina" class="input-navy">
                 <option value="Legislação da Guarda">Legislação da Guarda</option>
                 <option value="Língua Portuguesa">Língua Portuguesa</option>
-                <option value="Direito Penal e Processual">Direito Penal e Processual</option>
+                <option value="Direito Processual Penal">Direito Processual Penal</option>
+                <option value="Direito Penal">Direito Penal</option>
+                <option value="Direito Tributário">Direito Tributário</option>
                 <option value="Direitos Humanos e Cidadania">Direitos Humanos e Cidadania</option>
+                <option value="Aspectos Geográficos e Urbanos (Campinas - SP)">Aspectos Geográficos e Urbanos (Campinas - SP)</option>
                 <option value="Legislação de Trânsito e Ambiental">Legislação de Trânsito e Ambiental</option>
-                <option value="Matemática e Raciocínio Lógico">Matemática e Raciocínio Lógico</option>
-                <option value="Noções de Informática">Noções de Informática</option>
               </select>
-              <input type="number" id="reg-minutos" min="1" max="900" value="30" required placeholder="Minutos" class="input-navy px-3 py-2.5 rounded-xl text-xs sm:text-sm" />
-              <button type="submit" class="px-3 py-2.5 rounded-xl btn-amber-solid text-xs sm:text-sm font-black">+ Adicionar</button>
-              <input type="number" id="reg-questoes" min="0" max="500" value="10" placeholder="Questões" class="input-navy sm:col-span-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm" />
-              <input type="number" id="reg-acertos" min="0" max="500" value="8" placeholder="Acertos" class="input-navy sm:col-span-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm" />
+              <div class="row-gap-2">
+                <input type="number" id="reg-minutos" min="1" max="900" value="30" required placeholder="Minutos" class="input-navy" />
+                <button type="submit" class="btn-amber-solid" style="white-space:nowrap;">+ Adicionar</button>
+              </div>
+              <input type="number" id="reg-questoes" min="0" max="500" value="10" placeholder="Questões" class="input-navy" />
+              <input type="number" id="reg-acertos" min="0" max="500" value="8" placeholder="Acertos" class="input-navy" />
             </form>
 
-            <div class="space-y-2 pt-2 border-t border-slate-800">
-              <h3 class="text-xs font-extrabold uppercase text-slate-400">Histórico Recente de Sessões</h3>
-              <div id="historico-sessoes-list" class="space-y-2"></div>
+            <div class="stack-xs" style="padding-top:10px;border-top:1px solid rgba(148,163,184,0.16);">
+              <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#94a3b8;">Histórico Recente de Sessões</div>
+              <div id="historico-sessoes-list" class="stack-xs"></div>
             </div>
           </div>
         </section>
 
-        <!-- ==================== ABA 4: ESTUDOS & EDITAL VERTICALIZADO ==================== -->
-        <section id="view-estudos" class="app-view hidden space-y-5">
-          <div class="panel-navy rounded-2xl p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
+        <!-- ABA 4: ESTUDOS -->
+        <section id="view-estudos" class="app-view hidden stack-lg">
+          <div class="panel-navy stack-md">
+            <div class="row-between row-wrap">
               <div>
-                <h2 class="text-lg sm:text-xl font-black text-white">⊞ Edital Verticalizado — GCM Campinas 2027</h2>
-                <p class="text-xs text-slate-400">Marque Teoria, Revisão e Questões ou envie tópicos diretamente para a Fila de Revisões.</p>
+                <h2 style="margin:0;font-size:19px;font-weight:900;">⊞ Edital Verticalizado — GCM Campinas 2027</h2>
+                <p style="margin:4px 0 0;font-size:12px;color:#94a3b8;">Marque Teoria, Revisão e Questões ou envie tópicos diretamente para a Fila de Revisões.</p>
               </div>
-              <button type="button" data-action="open-law-modal" data-mode="all" class="px-3.5 py-2 rounded-xl btn-amber-solid text-xs font-black">⚖️ 16 Leis do Edital</button>
+              <button type="button" data-action="open-law-modal" data-mode="all" class="btn-amber-solid">⚖️ 16 Leis do Edital</button>
             </div>
-            <div id="lista-topicos-estudo" class="space-y-2.5"></div>
+            <div id="lista-topicos-estudo" class="stack-sm"></div>
           </div>
 
-          <div class="panel-navy rounded-2xl p-5 sm:p-6 space-y-4">
-            <h3 class="text-lg font-black text-white">📄 Analisar Edital em PDF ou Colar Texto</h3>
-            <input type="file" id="input-pdf-estudo" accept="application/pdf" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-amber-400 file:text-slate-950" />
-            <div id="pdf-nav-bar" class="hidden items-center justify-between gap-2">
-              <button type="button" data-action="pdf-page-prev" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-bold">◀ Ant</button>
-              <span id="pdf-page-counter" class="text-xs font-bold text-amber-300">1 / 1</span>
-              <button type="button" data-action="pdf-page-next" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-bold">Próx ▶</button>
+          <div class="panel-navy stack-md">
+            <h3 style="margin:0;font-size:17px;font-weight:900;">📄 Analisar Edital em PDF ou Colar Texto</h3>
+            <input type="file" id="input-pdf-estudo" accept="application/pdf" class="input-navy" />
+            <div id="pdf-nav-bar" class="hidden row-between">
+              <button type="button" data-action="pdf-page-prev" class="btn-dark">◀ Ant</button>
+              <span id="pdf-page-counter" style="font-size:12px;font-weight:700;color:#fcd34d;">1 / 1</span>
+              <button type="button" data-action="pdf-page-next" class="btn-dark">Próx ▶</button>
             </div>
-            <div class="rounded-xl bg-[#0b1220] border border-slate-800 p-2 min-h-[140px] flex items-center justify-center overflow-auto">
-              <canvas id="canvas-pdf-estudo" class="hidden max-w-full h-auto"></canvas>
-              <p id="msg-pdf-estudo" class="text-xs text-slate-400 text-center p-4">Carregue um arquivo PDF para visualizar aqui ou cole itens do edital abaixo para verticalizar.</p>
+            <div class="subbox-navy text-center" style="min-height:120px;overflow:auto;">
+              <canvas id="canvas-pdf-estudo" class="hidden" style="max-width:100%;height:auto;"></canvas>
+              <p id="msg-pdf-estudo" style="margin:24px 0;font-size:12px;color:#94a3b8;">Carregue um arquivo PDF para visualizar aqui ou cole itens do edital abaixo para verticalizar.</p>
             </div>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input type="text" id="input-novo-topico-edital" placeholder="Colar ou digitar novo tópico do edital..." class="input-navy flex-1 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm" />
-              <button type="button" data-action="add-edital-topic" class="px-4 py-2.5 rounded-xl btn-amber-solid text-xs sm:text-sm font-black">+ Verticalizar Tópico</button>
+            <div class="row-gap-2 row-wrap">
+              <input type="text" id="input-novo-topico-edital" placeholder="Colar ou digitar novo tópico do edital..." class="input-navy flex-1" />
+              <button type="button" data-action="add-edital-topic" class="btn-amber-solid">+ Verticalizar Tópico</button>
             </div>
           </div>
         </section>
 
-        <!-- ==================== ABA 5: CAVEIRA ==================== -->
-        <section id="view-caveira" class="app-view hidden space-y-5">
-          <div class="panel-navy rounded-2xl p-5 sm:p-6 space-y-5">
+        <!-- ABA 5: CAVEIRA -->
+        <section id="view-caveira" class="app-view hidden stack-lg">
+          <div class="panel-navy stack-md">
             <div>
-              <h2 class="text-xl font-black text-white">☠️ Projeto Caveira — Banco de Erros &amp; Pegadinhas</h2>
-              <p class="text-xs sm:text-sm text-slate-400">Cadastre questões erradas ou pegadinhas da VUNESP, refaça e envie para a Fila de Revisões.</p>
+              <h2 style="margin:0;font-size:19px;font-weight:900;">☠️ Projeto Caveira — Banco de Erros &amp; Pegadinhas</h2>
+              <p style="margin:4px 0 0;font-size:12px;color:#94a3b8;">Cadastre questões erradas ou pegadinhas da VUNESP, refaça e envie para a Fila de Revisões.</p>
             </div>
-            <form id="form-caveira-erro" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input type="text" id="caveira-lei" required placeholder="Lei / Assunto (ex: Lei 13.022/2014 - Art. 13)" class="input-navy px-3.5 py-2.5 rounded-xl text-xs sm:text-sm" />
-              <input type="text" id="caveira-detalhe" required placeholder="Resumo da pegadinha ou questão difícil..." class="input-navy px-3.5 py-2.5 rounded-xl text-xs sm:text-sm" />
-              <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-black">+ Registrar no Projeto Caveira</button>
+            <form id="form-caveira-erro" class="stack-sm">
+              <div class="grid-2 grid-2-sm">
+                <input type="text" id="caveira-lei" required placeholder="Lei / Assunto (ex: Lei 13.022/2014 - Art. 13)" class="input-navy" />
+                <input type="text" id="caveira-detalhe" required placeholder="Resumo da pegadinha ou questão difícil..." class="input-navy" />
+              </div>
+              <button type="submit" class="btn-rose w-full">+ Registrar no Projeto Caveira</button>
             </form>
-            <div id="lista-caveira-erros" class="space-y-3"></div>
+            <div id="lista-caveira-erros" class="stack-sm"></div>
           </div>
         </section>
 
-        <!-- ==================== ABA 6: REVISÕES ==================== -->
-        <section id="view-revisoes" class="app-view hidden space-y-5">
-          <div class="panel-navy rounded-2xl p-5 sm:p-6 space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- ABA 6: Q (QUESTÕES POR DISCIPLINA E TÓPICO) -->
+        <section id="view-questoes" class="app-view hidden stack-lg">
+          <div class="panel-navy stack-md">
+            <div class="row-between row-wrap">
               <div>
-                <h2 class="text-xl font-black text-white">🧠 Fila de Revisões</h2>
-                <p class="text-xs sm:text-sm text-slate-400">Clique em <strong>✓ Revisar</strong> para avançar o ciclo (24h → 7d → 15d → 30d) ou em <strong>🗑️ Excluir</strong> ao lado para remover.</p>
+                <h2 style="margin:0;font-size:19px;font-weight:900;">Q • Banco de Questões — GCM Campinas 2027 (VUNESP)</h2>
+                <p style="margin:4px 0 0;font-size:12px;color:#94a3b8;">Organizado por disciplina e tópico. Resolva, veja gabarito/comentário, mande erros ao Caveira ou cadastre/importe questões.</p>
               </div>
-              <form id="form-nova-revisao" class="flex flex-wrap gap-2 w-full sm:w-auto">
-                <input type="text" id="input-nova-revisao" required placeholder="Novo tema para revisar..." class="input-navy flex-1 sm:w-56 px-3.5 py-2 rounded-xl text-xs sm:text-sm" />
-                <button type="submit" class="px-4 py-2 rounded-xl btn-amber-solid text-xs font-black">+ Adicionar</button>
+              <div class="row-gap-2 row-wrap">
+                <span id="q-contador-resumo" style="padding:5px 11px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(245,158,11,0.15);border:1px solid rgba(251,191,36,0.4);color:#fcd34d;">0 questões</span>
+                <button type="button" data-action="toggle-q-cadastro" class="btn-amber-solid">+ Cadastrar / Importar</button>
+              </div>
+            </div>
+
+            <!-- Painel de Cadastro & Importação (oculto por padrão para manter a tela limpa) -->
+            <div id="q-cadastro-panel" class="hidden card-navy stack-md" style="border-color:rgba(251,191,36,0.45);">
+              <div class="row-between">
+                <strong style="font-size:13px;color:#fcd34d;">✍️ Cadastrar Nova Questão</strong>
+                <button type="button" data-action="toggle-q-cadastro" class="btn-dark" style="padding:5px 10px;">Fechar ✕</button>
+              </div>
+
+              <form id="form-nova-questao" class="stack-sm">
+                <div class="grid-3 grid-3-sm">
+                  <select id="q-form-disciplina" class="input-navy"></select>
+                  <select id="q-form-topico" class="input-navy"></select>
+                  <select id="q-form-dificuldade" class="input-navy">
+                    <option value="Fácil">Fácil</option>
+                    <option value="Médio" selected>Médio</option>
+                    <option value="Difícil">Difícil</option>
+                  </select>
+                </div>
+
+                <div class="grid-2 grid-2-sm">
+                  <input type="text" id="q-form-banca" value="VUNESP • GCM Campinas" placeholder="Banca / Referência" class="input-navy" />
+                  <select id="q-form-gabarito" class="input-navy">
+                    <option value="A">Gabarito: Alternativa A</option>
+                    <option value="B">Gabarito: Alternativa B</option>
+                    <option value="C">Gabarito: Alternativa C</option>
+                    <option value="D">Gabarito: Alternativa D</option>
+                    <option value="E">Gabarito: Alternativa E</option>
+                  </select>
+                </div>
+
+                <textarea id="q-form-enunciado" rows="2" required placeholder="Enunciado completo da questão..." class="input-navy"></textarea>
+
+                <div class="grid-2 grid-2-sm">
+                  <input type="text" id="q-alt-a" required placeholder="Alternativa A" class="input-navy" />
+                  <input type="text" id="q-alt-b" required placeholder="Alternativa B" class="input-navy" />
+                  <input type="text" id="q-alt-c" required placeholder="Alternativa C" class="input-navy" />
+                  <input type="text" id="q-alt-d" required placeholder="Alternativa D" class="input-navy" />
+                  <input type="text" id="q-alt-e" placeholder="Alternativa E (opcional)" class="input-navy" />
+                </div>
+
+                <textarea id="q-form-comentario" rows="2" placeholder="Comentário explicativo e fundamentação legal..." class="input-navy"></textarea>
+                <button type="submit" class="btn-amber-solid">+ Salvar Questão no Banco</button>
+              </form>
+
+              <div class="stack-sm" style="padding-top:12px;border-top:1px solid rgba(148,163,184,0.16);">
+                <div class="row-between row-wrap">
+                  <strong style="font-size:13px;color:#6ee7b7;">📥 Importar Lote em JSON</strong>
+                  <button type="button" data-action="q-insert-sample" class="btn-dark">Inserir modelo JSON</button>
+                </div>
+                <textarea id="q-import-json" rows="4" placeholder='[{"disciplina":"Direito Processual Penal","topico":"Inquérito Policial","dificuldade":"Médio","enunciado":"...","alternativas":{"A":"...","B":"...","C":"...","D":"..."},"correta":"A","comentario":"..."}]' class="input-navy"></textarea>
+                <button type="button" data-action="q-import-submit" class="btn-emerald">Importar Questões para o Banco</button>
+              </div>
+            </div>
+
+            <!-- Filtros por Disciplina e Tópico -->
+            <div class="card-navy stack-sm">
+              <div class="grid-3 grid-3-sm">
+                <div>
+                  <label for="q-filter-disciplina" style="display:block;font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:4px;">Disciplina</label>
+                  <select id="q-filter-disciplina" class="input-navy"></select>
+                </div>
+                <div>
+                  <label for="q-filter-topico" style="display:block;font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:4px;">Tópico</label>
+                  <select id="q-filter-topico" class="input-navy"></select>
+                </div>
+                <div>
+                  <label for="q-filter-status" style="display:block;font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:4px;">Status / Dificuldade</label>
+                  <select id="q-filter-status" class="input-navy">
+                    <option value="TODAS">Todas as questões</option>
+                    <option value="NAO_RESPONDIDA">Não respondidas</option>
+                    <option value="ACERTOU">Acertadas</option>
+                    <option value="ERROU">Erradas</option>
+                    <option value="Fácil">Dificuldade: Fácil</option>
+                    <option value="Médio">Dificuldade: Médio</option>
+                    <option value="Difícil">Dificuldade: Difícil</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="row-gap-2 row-wrap">
+                <input type="text" id="q-filter-busca" placeholder="Buscar palavra-chave, artigo ou lei..." class="input-navy flex-1" />
+                <button type="button" data-action="q-clear-filters" class="btn-dark">Limpar filtros</button>
+              </div>
+            </div>
+
+            <!-- Lista de Questões Agrupadas por Disciplina e Tópico -->
+            <div id="q-lista-container" class="stack-md"></div>
+          </div>
+        </section>
+
+        <!-- ABA 7: REVISÕES -->
+        <section id="view-revisoes" class="app-view hidden stack-lg">
+          <div class="panel-navy stack-md">
+            <div class="row-between row-wrap">
+              <div>
+                <h2 style="margin:0;font-size:19px;font-weight:900;">🧠 Fila de Revisões</h2>
+                <p style="margin:4px 0 0;font-size:12px;color:#94a3b8;">Clique em <strong>✓ Revisar</strong> para avançar o ciclo (24h → 7d → 15d → 30d) ou em <strong>🗑️ Excluir</strong> ao lado para remover.</p>
+              </div>
+              <form id="form-nova-revisao" class="row-gap-2 row-wrap">
+                <input type="text" id="input-nova-revisao" required placeholder="Novo tema para revisar..." class="input-navy" style="width:210px;" />
+                <button type="submit" class="btn-amber-solid">+ Adicionar</button>
               </form>
             </div>
-            <div id="lista-fila-revisoes" class="space-y-2.5"></div>
+            <div id="lista-fila-revisoes" class="stack-sm"></div>
           </div>
         </section>
 
-        <!-- ==================== ABA 7: DADOS ==================== -->
-        <section id="view-dados" class="app-view hidden space-y-5">
-          <div class="panel-navy rounded-2xl p-5 sm:p-6 space-y-4">
-            <h2 class="text-lg sm:text-xl font-black text-white">💾 Backup &amp; Nuvem Firestore</h2>
-            <p class="text-xs sm:text-sm text-slate-400">
+        <!-- ABA 8: DADOS -->
+        <section id="view-dados" class="app-view hidden stack-lg">
+          <div class="panel-navy stack-md">
+            <h2 style="margin:0;font-size:19px;font-weight:900;">💾 Backup &amp; Nuvem Firestore</h2>
+            <p style="margin:0;font-size:13px;color:#94a3b8;">
               Gerencie a sincronização em tempo real com o Firebase Firestore ou exporte/importe seu backup local em JSON.
             </p>
-            <div class="flex flex-wrap gap-2.5">
-              <button type="button" data-action="open-cloud-modal" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold">
-                ☁️ Configurar / Sincronizar Nuvem
-              </button>
-              <button type="button" data-action="export-backup" class="px-4 py-2.5 rounded-xl btn-amber-solid text-xs sm:text-sm font-black">
-                ⬇ Exportar Backup JSON
-              </button>
-              <label class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+            <div class="row-wrap">
+              <button type="button" data-action="open-cloud-modal" class="btn-emerald">☁️ Configurar / Sincronizar Nuvem</button>
+              <button type="button" data-action="export-backup" class="btn-amber-solid">⬇ Exportar Backup JSON</button>
+              <label class="btn-dark" style="cursor:pointer;">
                 ⬆ Importar Backup JSON
                 <input type="file" id="input-import-json" accept="application/json" class="hidden" />
               </label>
-              <button type="button" data-action="reset-all-data" class="px-4 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 text-xs sm:text-sm font-extrabold">
-                ⚠️ Resetar Dados Locais
-              </button>
+              <button type="button" data-action="reset-all-data" class="btn-rose">⚠️ Resetar Dados Locais</button>
             </div>
           </div>
         </section>
@@ -740,43 +1228,40 @@
     </div>
   </div>
 
-  <!-- BARRA INFERIOR MOBILE (EXATA COMO NA CAPTURA DE TELA) -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0b1220]/95 backdrop-blur border-t border-slate-800/90 px-1 py-1.5 flex items-center justify-around">
-    <button type="button" data-action="go-tab" data-tab="painel" class="mob-nav-btn flex flex-col items-center py-1 px-2 rounded-lg text-[10px] font-bold">
-      <span class="text-base">📊</span><span>Painel</span>
+  <!-- BARRA INFERIOR MOBILE (CAVEIRA + Q AO LADO DE CAVEIRA) -->
+  <nav class="mob-bottom-nav" aria-label="Navegação inferior">
+    <button type="button" data-action="go-tab" data-tab="painel" class="mob-nav-btn">
+      <span class="nav-icon">📊</span><span>Painel</span>
     </button>
-    <button type="button" data-action="go-tab" data-tab="ciclo" class="mob-nav-btn flex flex-col items-center py-1 px-2 rounded-lg text-[10px] font-bold">
-      <span class="text-base">🔄</span><span>Ciclo</span>
+    <button type="button" data-action="go-tab" data-tab="ciclo" class="mob-nav-btn">
+      <span class="nav-icon">🔄</span><span>Ciclo</span>
     </button>
-    <button type="button" data-action="go-tab" data-tab="tempo" class="mob-nav-btn flex flex-col items-center py-1 px-2 rounded-lg text-[10px] font-bold">
-      <span class="text-base">⏱️</span><span>Tempo</span>
+    <button type="button" data-action="go-tab" data-tab="tempo" class="mob-nav-btn">
+      <span class="nav-icon">⏱️</span><span>Tempo</span>
     </button>
-    <button type="button" data-action="go-tab" data-tab="estudos" class="mob-nav-btn flex flex-col items-center py-1 px-2 rounded-lg text-[10px] font-bold">
-      <span class="text-base">📚</span><span>Estudos</span>
+    <button type="button" data-action="go-tab" data-tab="estudos" class="mob-nav-btn">
+      <span class="nav-icon">📚</span><span>Estudos</span>
     </button>
-    <button type="button" data-action="go-tab" data-tab="caveira" class="mob-nav-btn flex flex-col items-center py-1 px-2 rounded-lg text-[10px] font-bold relative">
-      <span class="text-base">☠️</span><span>Caveira</span>
-      <span id="mob-caveira-dot" class="w-1.5 h-1.5 rounded-full bg-rose-500 absolute top-1 right-2.5 hidden"></span>
+    <button type="button" data-action="go-tab" data-tab="caveira" class="mob-nav-btn">
+      <span class="nav-icon">☠️</span><span>Caveira</span>
+      <span id="mob-caveira-dot" class="dot-indicator hidden" style="background:#f43f5e;"></span>
     </button>
-    <button type="button" data-action="go-tab" data-tab="revisoes" class="mob-nav-btn flex flex-col items-center py-1 px-2 rounded-lg text-[10px] font-bold relative">
-      <span class="text-base">🧠</span><span>Revisões</span>
-      <span id="mob-rev-dot" class="w-2 h-2 rounded-full bg-amber-400 absolute top-1 right-2.5 hidden"></span>
+    <button type="button" data-action="go-tab" data-tab="questoes" class="mob-nav-btn">
+      <span class="nav-q-badge">Q</span><span>Questões</span>
     </button>
-    <button type="button" data-action="go-tab" data-tab="dados" class="mob-nav-btn flex flex-col items-center py-1 px-2 rounded-lg text-[10px] font-bold">
-      <span class="text-base">💾</span><span>Dados</span>
+    <button type="button" data-action="go-tab" data-tab="revisoes" class="mob-nav-btn">
+      <span class="nav-icon">🧠</span><span>Revisões</span>
+      <span id="mob-rev-dot" class="dot-indicator hidden" style="background:#fbbf24;"></span>
+    </button>
+    <button type="button" data-action="go-tab" data-tab="dados" class="mob-nav-btn">
+      <span class="nav-icon">💾</span><span>Dados</span>
     </button>
   </nav>
 
-  <!-- SCRIPT PRINCIPAL COM FIREBASE JS SDK v11 (ESM MODULAR) -->
   <script type="module">
     import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-    /**
-     * ============================================================================
-     * 16 LEIS E DECRETOS COMPLETOS — EDITAL GCM CAMPINAS 2027 (BANCA VUNESP)
-     * ============================================================================
-     */
     const BASE_LAWS_CATALOG = [
       {
         id: 'lei-01',
@@ -979,14 +1464,34 @@
       }
     ];
 
-    /**
-     * ============================================================================
-     * ESTADO & PERSISTÊNCIA LOCAL + FIRESTORE
-     * ============================================================================
-     */
-    const STORAGE_KEY = 'operacao_aprova_gcm_campinas_vunesp_v3';
     const DIAS_NOMES = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
     const REV_INTERVALS = ['24h', '7d', '15d', '30d'];
+
+    const Q_TAXONOMIA = {
+      'Direito Processual Penal': [
+        'Inquérito Policial',
+        'Prisão, Medidas Cautelares e Liberdade Provisória',
+        'Prisão em Flagrante'
+      ],
+      'Direito Penal': [
+        'Crimes contra a Pessoa',
+        'Crimes contra o Patrimônio',
+        'Crimes contra a Administração Pública'
+      ],
+      'Direito Tributário': [
+        'Taxas (Arts. 77 a 79 do CTN)'
+      ],
+      'Direitos Humanos e Cidadania': [
+        'Declaração Universal dos Direitos Humanos'
+      ],
+      'Aspectos Geográficos e Urbanos (Campinas - SP)': [
+        'Geografia da RMC e Cidades Limítrofes',
+        'Divisão por Zonas e Organização Territorial/Administrativa',
+        'Distritos, Próprios Públicos e Centros de Referência'
+      ]
+    };
+
+    const STORAGE_KEY = 'operacao_aprova_gcm_campinas_vunesp_v3';
 
     const DEFAULT_CLOUD_CFG = {
       projectId: 'operacaooaprova',
@@ -1037,7 +1542,9 @@
       revisoes: [
         { id: 'r1', titulo: 'Lei 13.022/2014 — Art. 13, § único (Vedação a regulamento militar)', intervaloIdx: 0 },
         { id: 'r2', titulo: 'Lei 11.340/2006 — Art. 24-A (Descumprimento de medida protetiva)', intervaloIdx: 0 }
-      ]
+      ],
+      questoesBanco: [],
+      questoesRespostas: {}
     };
 
     let appState = loadAppState();
@@ -1051,20 +1558,30 @@
     let pdfPageNum = 1;
     let confirmActionFn = null;
     let autoPushTimer = null;
+    let qFilterDisc = 'TODAS';
+    let qFilterTop = 'TODOS';
+    let qFilterStatus = 'TODAS';
+    let qFilterBusca = '';
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
 
     function loadAppState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_DATA);
+        if (!raw) return cloneDefault();
         const parsed = JSON.parse(raw);
         return {
-          ...structuredClone(DEFAULT_DATA),
+          ...cloneDefault(),
           ...parsed,
           cloudConfig: { ...DEFAULT_CLOUD_CFG, ...(parsed.cloudConfig || {}) },
-          weeklyCycle: { ...DEFAULT_DATA.weeklyCycle, ...(parsed.weeklyCycle || {}) }
+          weeklyCycle: { ...DEFAULT_DATA.weeklyCycle, ...(parsed.weeklyCycle || {}) },
+          questoesBanco: Array.isArray(parsed.questoesBanco) ? parsed.questoesBanco : [],
+          questoesRespostas: parsed.questoesRespostas && typeof parsed.questoesRespostas === 'object' ? parsed.questoesRespostas : {}
         };
       } catch (e) {
-        return structuredClone(DEFAULT_DATA);
+        return cloneDefault();
       }
     }
 
@@ -1095,13 +1612,18 @@
     function showBanner(msg, variant = 'info') {
       const banner = document.getElementById('top-alert-banner');
       const text = document.getElementById('top-alert-text');
-      banner.className = 'fixed top-3 left-1/2 -translate-x-1/2 z-[9999] w-[92%] max-w-xl rounded-xl px-4 py-3 text-xs sm:text-sm font-bold shadow-2xl border flex items-center justify-between gap-3 ';
       if (variant === 'success') {
-        banner.className += 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200';
+        banner.style.backgroundColor = '#064e3b';
+        banner.style.borderColor = '#10b981';
+        banner.style.color = '#a7f3d0';
       } else if (variant === 'error') {
-        banner.className += 'bg-rose-950/95 border-rose-500/60 text-rose-200';
+        banner.style.backgroundColor = '#4c0519';
+        banner.style.borderColor = '#f43f5e';
+        banner.style.color = '#fecdd3';
       } else {
-        banner.className += 'bg-[#162033]/95 border-amber-400/60 text-amber-200';
+        banner.style.backgroundColor = '#162033';
+        banner.style.borderColor = '#f59e0b';
+        banner.style.color = '#fde68a';
       }
       text.textContent = msg;
       banner.classList.remove('hidden');
@@ -1113,15 +1635,11 @@
       document.getElementById('confirm-dialog-title').textContent = title;
       document.getElementById('confirm-dialog-msg').textContent = message;
       confirmActionFn = onOk;
-      const dlg = document.getElementById('confirm-dialog');
-      dlg.classList.remove('hidden');
-      dlg.classList.add('flex');
+      document.getElementById('confirm-dialog').classList.remove('hidden');
     }
 
     function closeConfirm() {
-      const dlg = document.getElementById('confirm-dialog');
-      dlg.classList.add('hidden');
-      dlg.classList.remove('flex');
+      document.getElementById('confirm-dialog').classList.add('hidden');
       confirmActionFn = null;
     }
 
@@ -1202,11 +1720,6 @@
       };
     }
 
-    /**
-     * ============================================================================
-     * FIREBASE FIRESTORE v11 (MODULAR) — PULL & PUSH
-     * ============================================================================
-     */
     async function getFirestoreInstance() {
       const cfg = appState.cloudConfig || DEFAULT_CLOUD_CFG;
       const appName = `op-aprova-${cfg.projectId}-${cfg.apiKey.slice(0, 8)}`;
@@ -1292,10 +1805,12 @@
 
         const preservedCloudCfg = { ...appState.cloudConfig };
         appState = {
-          ...structuredClone(DEFAULT_DATA),
+          ...cloneDefault(),
           ...remoteObj,
           cloudConfig: preservedCloudCfg,
-          weeklyCycle: { ...DEFAULT_DATA.weeklyCycle, ...(remoteObj.weeklyCycle || {}) }
+          weeklyCycle: { ...DEFAULT_DATA.weeklyCycle, ...(remoteObj.weeklyCycle || {}) },
+          questoesBanco: Array.isArray(remoteObj.questoesBanco) ? remoteObj.questoesBanco : (appState.questoesBanco || []),
+          questoesRespostas: remoteObj.questoesRespostas || (appState.questoesRespostas || {})
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
         const hhmm = nowHHMM();
@@ -1342,21 +1857,13 @@
       document.getElementById('cloud-info-project').textContent = cfg.projectId;
       const statusLine = document.getElementById('cloud-modal-status-line');
       statusLine.textContent = `Status: ${syncStatus.label} • Perfil: ${cfg.profileId}`;
-      statusLine.className = syncStatus.ok
-        ? 'text-emerald-400 font-bold pt-0.5'
-        : 'text-rose-400 font-bold pt-0.5';
+      statusLine.style.color = syncStatus.ok ? '#34d399' : '#fb7185';
     }
 
-    /**
-     * ============================================================================
-     * RENDERIZAÇÃO DA INTERFACE
-     * ============================================================================
-     */
     function renderAll() {
       const todayInfo = getLawForDayOffset(0);
       const tomorrowInfo = getLawForDayOffset(1);
 
-      // Status Nuvem no Header e no Painel
       document.getElementById('firestore-status-text').textContent = syncStatus.label;
       document.getElementById('header-nuvem-label').textContent = syncStatus.shortTime
         ? `Nuvem (${syncStatus.shortTime})`
@@ -1364,21 +1871,28 @@
       const dot = document.getElementById('header-nuvem-dot');
       const badgeTop = document.getElementById('firestore-status-badge');
       if (syncStatus.ok) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 inline-block';
-        badgeTop.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0d2b26] border border-emerald-500/35 text-emerald-300 text-xs font-bold';
+        dot.style.background = '#34d399';
+        badgeTop.style.backgroundColor = '#0d2b26';
+        badgeTop.style.borderColor = 'rgba(16, 185, 129, 0.35)';
+        badgeTop.style.color = '#6ee7b7';
       } else {
-        dot.className = 'w-2 h-2 rounded-full bg-rose-400 inline-block';
-        badgeTop.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-950/80 border border-rose-500/40 text-rose-300 text-xs font-bold';
+        dot.style.background = '#fb7185';
+        badgeTop.style.backgroundColor = '#4c0519';
+        badgeTop.style.borderColor = 'rgba(244, 63, 94, 0.45)';
+        badgeTop.style.color = '#fecdd3';
       }
 
-      // Letra da Lei Diária (Hoje & Amanhã do Ciclo)
       const badgeHoje = document.getElementById('badge-lei-hoje');
       if (todayInfo.doneToday) {
         badgeHoje.textContent = 'CONCLUÍDA HOJE';
-        badgeHoje.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[10px] sm:text-xs font-black uppercase tracking-wide';
+        badgeHoje.style.background = 'rgba(16, 185, 129, 0.2)';
+        badgeHoje.style.borderColor = 'rgba(52, 211, 153, 0.5)';
+        badgeHoje.style.color = '#6ee7b7';
       } else {
         badgeHoje.textContent = 'PENDENTE HOJE';
-        badgeHoje.className = 'px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10px] sm:text-xs font-black uppercase tracking-wide';
+        badgeHoje.style.background = 'rgba(245, 158, 11, 0.2)';
+        badgeHoje.style.borderColor = 'rgba(251, 191, 36, 0.5)';
+        badgeHoje.style.color = '#fcd34d';
       }
 
       document.getElementById('painel-hoje-dia').textContent = todayInfo.dayName;
@@ -1390,7 +1904,6 @@
       document.getElementById('painel-amanha-materias').textContent = tomorrowInfo.cycleItem.materias;
       document.getElementById('painel-amanha-lei').textContent = tomorrowInfo.law.titulo;
 
-      // KPIs Inferiores
       const daysArr = Object.values(appState.weeklyCycle);
       const doneDays = daysArr.filter(d => d.done).length;
       const pctCiclo = Math.round((doneDays / 7) * 100);
@@ -1406,16 +1919,14 @@
 
       const revCount = appState.revisoes.length;
       document.getElementById('card-revisoes-pendentes').textContent = String(revCount);
-      document.querySelectorAll('.rev-count-badge').forEach(el => {
-        el.textContent = String(revCount);
-      });
-      const mobRevDot = document.getElementById('mob-rev-dot');
-      if (revCount > 0) mobRevDot.classList.remove('hidden');
-      else mobRevDot.classList.add('hidden');
+      document.querySelectorAll('.rev-count-badge').forEach(el => { el.textContent = String(revCount); });
+      document.getElementById('mob-rev-dot').classList.toggle('hidden', revCount === 0);
 
-      const mobCavDot = document.getElementById('mob-caveira-dot');
-      if (appState.caveiraItems.length > 0) mobCavDot.classList.remove('hidden');
-      else mobCavDot.classList.add('hidden');
+      const qCount = (appState.questoesBanco || []).length;
+      document.querySelectorAll('.q-count-badge').forEach(el => { el.textContent = String(qCount); });
+      document.getElementById('q-contador-resumo').textContent = `${qCount} ${qCount === 1 ? 'questão' : 'questões'}`;
+
+      document.getElementById('mob-caveira-dot').classList.toggle('hidden', appState.caveiraItems.length === 0);
 
       const totalQ = appState.sessions.reduce((s, item) => s + (Number(item.questoes) || 0), 0);
       const totalA = appState.sessions.reduce((s, item) => s + (Number(item.acertos) || 0), 0);
@@ -1427,6 +1938,7 @@
       renderTempoTab();
       renderEstudosTab();
       renderCaveiraTab();
+      renderQuestoesTab();
       renderRevisoesTab();
       renderResumosModalList();
       applyActiveTabStyles();
@@ -1446,26 +1958,26 @@
       container.innerHTML = [1, 2, 3, 4, 5, 6, 0].map(dow => {
         const cfg = appState.weeklyCycle[dow];
         const tag = dow === todayDow
-          ? '<span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black">HOJE</span>'
+          ? '<span style="padding:2px 7px;border-radius:6px;background:#fbbf24;color:#070b14;font-size:10px;font-weight:900;">HOJE</span>'
           : dow === tomorrowDow
-          ? '<span class="px-2 py-0.5 rounded bg-sky-400 text-slate-950 text-[10px] font-black">AMANHÃ</span>'
+          ? '<span style="padding:2px 7px;border-radius:6px;background:#38bdf8;color:#070b14;font-size:10px;font-weight:900;">AMANHÃ</span>'
           : '';
         return `
-          <div class="card-navy rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" data-cycle-dow="${dow}" data-cycle-field="done" ${cfg.done ? 'checked' : ''} class="cycle-check w-4 h-4 accent-emerald-500" />
-                <span class="text-sm font-black ${cfg.done ? 'line-through text-slate-400' : 'text-white'}">${DIAS_NOMES[dow]}</span>
+          <div class="card-navy stack-sm">
+            <div class="row-between">
+              <label class="row-gap-2" style="cursor:pointer;">
+                <input type="checkbox" data-cycle-dow="${dow}" data-cycle-field="done" ${cfg.done ? 'checked' : ''} class="cycle-check" style="width:16px;height:16px;accent-color:#10b981;" />
+                <span style="font-size:13px;font-weight:800;${cfg.done ? 'text-decoration:line-through;color:#94a3b8;' : 'color:#fff;'}">${DIAS_NOMES[dow]}</span>
               </label>
               ${tag}
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-400 mb-1">Matérias Programadas</label>
-              <input type="text" data-cycle-dow="${dow}" data-cycle-field="materias" value="${esc(cfg.materias)}" class="cycle-edit input-navy w-full px-3 py-2 rounded-xl text-xs" />
+              <label style="display:block;font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:4px;">Matérias Programadas</label>
+              <input type="text" data-cycle-dow="${dow}" data-cycle-field="materias" value="${esc(cfg.materias)}" class="cycle-edit input-navy" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-400 mb-1">Grupo de Leis (Letra da Lei Diária)</label>
-              <select data-cycle-dow="${dow}" data-cycle-field="categoria" class="cycle-edit input-navy w-full px-3 py-2 rounded-xl text-xs">
+              <label style="display:block;font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:4px;">Grupo de Leis (Letra da Lei Diária)</label>
+              <select data-cycle-dow="${dow}" data-cycle-field="categoria" class="cycle-edit input-navy">
                 ${categorias.map(c => `<option value="${c}" ${cfg.categoria === c ? 'selected' : ''}>${c}</option>`).join('')}
               </select>
             </div>
@@ -1482,17 +1994,17 @@
       });
       const rows = Object.entries(map).sort((a, b) => b[1] - a[1]);
       if (!rows.length) {
-        box.innerHTML = `<p class="text-xs text-slate-400">Nenhum minuto registrado ainda. Use o cronômetro ou o formulário abaixo.</p>`;
+        box.innerHTML = `<p style="margin:0;font-size:12px;color:#94a3b8;">Nenhum minuto registrado ainda. Use o cronômetro ou o formulário abaixo.</p>`;
       } else {
         const maxVal = Math.max(...rows.map(r => r[1]), 1);
         box.innerHTML = rows.map(([disc, mins]) => `
-          <div class="space-y-1">
-            <div class="flex justify-between text-xs font-bold">
-              <span class="text-slate-200">${esc(disc)}</span>
-              <span class="text-amber-400 tabular-nums-clean">${mins} min (${(mins / 60).toFixed(1)}h)</span>
+          <div class="stack-xs">
+            <div class="row-between" style="font-size:12px;font-weight:700;">
+              <span>${esc(disc)}</span>
+              <span class="tabular-nums-clean" style="color:#fbbf24;">${mins} min (${(mins / 60).toFixed(1)}h)</span>
             </div>
-            <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
-              <div class="h-full bg-amber-400 rounded-full" style="width:${Math.round((mins / maxVal) * 100)}%"></div>
+            <div class="progress-track" style="height:8px;">
+              <div class="progress-fill" style="width:${Math.round((mins / maxVal) * 100)}%;"></div>
             </div>
           </div>
         `).join('');
@@ -1501,15 +2013,15 @@
       const histBox = document.getElementById('historico-sessoes-list');
       const recent = [...appState.sessions].reverse().slice(0, 8);
       if (!recent.length) {
-        histBox.innerHTML = `<p class="text-xs text-slate-500">Sem registros recentes.</p>`;
+        histBox.innerHTML = `<p style="margin:0;font-size:12px;color:#64748b;">Sem registros recentes.</p>`;
       } else {
         histBox.innerHTML = recent.map(s => `
-          <div class="card-navy rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+          <div class="card-navy row-between" style="padding:10px 12px;font-size:12px;">
             <div>
-              <span class="font-bold text-white">${esc(s.disciplina)}</span>
-              <span class="text-slate-400"> • ${esc(s.date)}</span>
+              <strong style="color:#fff;">${esc(s.disciplina)}</strong>
+              <span style="color:#94a3b8;"> • ${esc(s.date)}</span>
             </div>
-            <div class="font-bold text-amber-300 tabular-nums-clean">
+            <div class="tabular-nums-clean" style="font-weight:700;color:#fcd34d;">
               ${s.minutos} min ${s.questoes ? `• ${s.acertos}/${s.questoes} Q` : ''}
             </div>
           </div>
@@ -1520,27 +2032,25 @@
     function renderEstudosTab() {
       const list = document.getElementById('lista-topicos-estudo');
       list.innerHTML = appState.editalTopics.map(t => `
-        <div class="card-navy rounded-xl p-3.5 space-y-2.5">
-          <div class="flex items-start justify-between gap-3">
+        <div class="card-navy stack-sm">
+          <div class="row-between" style="align-items:flex-start;">
             <div>
-              <div class="text-[10px] font-extrabold uppercase text-amber-400">${esc(t.materia)}</div>
-              <div class="text-xs sm:text-sm font-semibold text-slate-100 mt-0.5">${esc(t.titulo)}</div>
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#fbbf24;">${esc(t.materia)}</div>
+              <div style="font-size:13px;font-weight:600;color:#f1f5f9;margin-top:2px;">${esc(t.titulo)}</div>
             </div>
-            <button type="button" data-action="topic-to-review" data-title="${esc(t.titulo)}" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-bold shrink-0">
-              + Revisar
-            </button>
+            <button type="button" data-action="topic-to-review" data-title="${esc(t.titulo)}" class="btn-dark" style="padding:6px 10px;color:#fcd34d;">+ Revisar</button>
           </div>
-          <div class="flex flex-wrap gap-4 text-xs text-slate-300 pt-1 border-t border-slate-800/80">
-            <label class="flex items-center gap-1.5 cursor-pointer">
-              <input type="checkbox" data-action="toggle-topic-step" data-id="${t.id}" data-step="teoria" ${t.teoria ? 'checked' : ''} class="accent-amber-400" />
+          <div class="row-wrap" style="font-size:12px;color:#cbd5e1;padding-top:8px;border-top:1px solid rgba(148,163,184,0.14);">
+            <label class="row-gap-1" style="cursor:pointer;">
+              <input type="checkbox" data-action="toggle-topic-step" data-id="${t.id}" data-step="teoria" ${t.teoria ? 'checked' : ''} style="accent-color:#fbbf24;" />
               <span>Teoria</span>
             </label>
-            <label class="flex items-center gap-1.5 cursor-pointer">
-              <input type="checkbox" data-action="toggle-topic-step" data-id="${t.id}" data-step="revisao" ${t.revisao ? 'checked' : ''} class="accent-sky-400" />
+            <label class="row-gap-1" style="cursor:pointer;">
+              <input type="checkbox" data-action="toggle-topic-step" data-id="${t.id}" data-step="revisao" ${t.revisao ? 'checked' : ''} style="accent-color:#38bdf8;" />
               <span>Revisão</span>
             </label>
-            <label class="flex items-center gap-1.5 cursor-pointer">
-              <input type="checkbox" data-action="toggle-topic-step" data-id="${t.id}" data-step="questoes" ${t.questoes ? 'checked' : ''} class="accent-emerald-400" />
+            <label class="row-gap-1" style="cursor:pointer;">
+              <input type="checkbox" data-action="toggle-topic-step" data-id="${t.id}" data-step="questoes" ${t.questoes ? 'checked' : ''} style="accent-color:#34d399;" />
               <span>Questões</span>
             </label>
           </div>
@@ -1551,44 +2061,201 @@
     function renderCaveiraTab() {
       const list = document.getElementById('lista-caveira-erros');
       if (!appState.caveiraItems.length) {
-        list.innerHTML = `<p class="text-xs text-slate-400">Nenhum erro registrado ainda no Projeto Caveira.</p>`;
+        list.innerHTML = `<p style="margin:0;font-size:12px;color:#94a3b8;">Nenhum erro registrado ainda no Projeto Caveira.</p>`;
         return;
       }
       list.innerHTML = appState.caveiraItems.map(item => `
-        <div class="card-navy rounded-xl p-4 border-l-4 border-l-rose-500 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-black text-rose-400">${esc(item.lei)}</span>
-            <div class="flex items-center gap-2">
-              <button type="button" data-action="caveira-to-review" data-title="${esc(item.lei + ' — ' + item.detalhe)}" class="text-xs font-bold text-amber-300 hover:underline">+ Revisar</button>
-              <button type="button" data-action="delete-caveira" data-id="${item.id}" class="text-xs font-bold text-slate-400 hover:text-rose-400">Excluir</button>
+        <div class="card-navy stack-xs" style="border-left:4px solid #f43f5e;">
+          <div class="row-between">
+            <span style="font-size:12px;font-weight:800;color:#fb7185;">${esc(item.lei)}</span>
+            <div class="row-gap-2">
+              <button type="button" data-action="caveira-to-review" data-title="${esc(item.lei + ' — ' + item.detalhe)}" style="background:transparent;padding:0;font-size:12px;font-weight:700;color:#fcd34d;">+ Revisar</button>
+              <button type="button" data-action="delete-caveira" data-id="${item.id}" style="background:transparent;padding:0;font-size:12px;font-weight:700;color:#94a3b8;">Excluir</button>
             </div>
           </div>
-          <p class="text-xs sm:text-sm text-slate-200">${esc(item.detalhe)}</p>
+          <p style="margin:0;font-size:13px;color:#e2e8f0;">${esc(item.detalhe)}</p>
         </div>
       `).join('');
+    }
+
+    function syncFormTopicosSelect(selectedDisc) {
+      const discSelect = document.getElementById('q-form-disciplina');
+      const topSelect = document.getElementById('q-form-topico');
+      const discs = Object.keys(Q_TAXONOMIA);
+      const activeDisc = selectedDisc || discSelect.value || discs[0];
+      discSelect.innerHTML = discs.map(d => `<option value="${esc(d)}" ${d === activeDisc ? 'selected' : ''}>${esc(d)}</option>`).join('');
+      const topics = Q_TAXONOMIA[activeDisc] || ['Geral'];
+      topSelect.innerHTML = topics.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+    }
+
+    function syncFilterSelects() {
+      const fDisc = document.getElementById('q-filter-disciplina');
+      const fTop = document.getElementById('q-filter-topico');
+      const discs = Object.keys(Q_TAXONOMIA);
+
+      fDisc.innerHTML = `<option value="TODAS">Todas as disciplinas</option>` +
+        discs.map(d => `<option value="${esc(d)}" ${d === qFilterDisc ? 'selected' : ''}>${esc(d)}</option>`).join('');
+
+      const topicOptions = qFilterDisc !== 'TODAS' && Q_TAXONOMIA[qFilterDisc]
+        ? Q_TAXONOMIA[qFilterDisc]
+        : Object.values(Q_TAXONOMIA).flat();
+
+      if (!topicOptions.includes(qFilterTop)) qFilterTop = 'TODOS';
+
+      fTop.innerHTML = `<option value="TODOS">Todos os tópicos</option>` +
+        topicOptions.map(t => `<option value="${esc(t)}" ${t === qFilterTop ? 'selected' : ''}>${esc(t)}</option>`).join('');
+    }
+
+    function renderQuestoesTab() {
+      syncFormTopicosSelect();
+      syncFilterSelects();
+
+      const banco = Array.isArray(appState.questoesBanco) ? appState.questoesBanco : [];
+      const respostas = appState.questoesRespostas || {};
+      const busca = qFilterBusca.trim().toLowerCase();
+
+      const filtradas = banco.filter(q => {
+        if (qFilterDisc !== 'TODAS' && q.disciplina !== qFilterDisc) return false;
+        if (qFilterTop !== 'TODOS' && q.topico !== qFilterTop) return false;
+
+        const resp = respostas[q.id];
+        if (qFilterStatus === 'NAO_RESPONDIDA' && resp) return false;
+        if (qFilterStatus === 'ACERTOU' && (!resp || !resp.acertou)) return false;
+        if (qFilterStatus === 'ERROU' && (!resp || resp.acertou)) return false;
+        if ((qFilterStatus === 'Fácil' || qFilterStatus === 'Médio' || qFilterStatus === 'Difícil') && q.dificuldade !== qFilterStatus) return false;
+
+        if (busca) {
+          const altsTxt = Object.values(q.alternativas || {}).join(' ');
+          const hay = `${q.disciplina || ''} ${q.topico || ''} ${q.banca || ''} ${q.enunciado || ''} ${altsTxt} ${q.comentario || ''}`.toLowerCase();
+          if (!hay.includes(busca)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('q-lista-container');
+
+      if (!banco.length) {
+        container.innerHTML = `
+          <div class="card-navy stack-sm text-center" style="padding:24px;">
+            <div style="font-size:14px;font-weight:800;color:#fde68a;">Nenhuma questão cadastrada na aba Q ainda</div>
+            <p style="margin:0;font-size:12px;color:#94a3b8;">Clique em <strong>+ Cadastrar / Importar</strong> acima para adicionar questões por disciplina e tópico ou colar um lote em JSON.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (!filtradas.length) {
+        container.innerHTML = `
+          <div class="card-navy text-center" style="padding:20px;">
+            <p style="margin:0;font-size:12px;color:#94a3b8;">Nenhuma questão encontrada para o filtro selecionado.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Agrupa por Disciplina -> Tópico
+      const grouped = {};
+      filtradas.forEach(q => {
+        const disc = q.disciplina || 'Sem Disciplina';
+        const top = q.topico || 'Geral';
+        if (!grouped[disc]) grouped[disc] = {};
+        if (!grouped[disc][top]) grouped[disc][top] = [];
+        grouped[disc][top].push(q);
+      });
+
+      container.innerHTML = Object.entries(grouped).map(([disc, topMap]) => {
+        const totalDisc = Object.values(topMap).reduce((acc, arr) => acc + arr.length, 0);
+        const topHtml = Object.entries(topMap).map(([top, qs]) => {
+          const cardsHtml = qs.map((q, idx) => {
+            const resp = respostas[q.id];
+            const letras = ['A', 'B', 'C', 'D', 'E'].filter(l => q.alternativas && q.alternativas[l]);
+
+            const altsHtml = letras.map(letra => {
+              let cls = 'alt-btn';
+              if (resp) {
+                if (letra === q.correta) cls += ' is-correct';
+                else if (letra === resp.marcada && !resp.acertou) cls += ' is-wrong';
+              }
+              return `
+                <button type="button" data-action="q-responder" data-qid="${q.id}" data-letra="${letra}" class="${cls}">
+                  <strong style="flex-shrink:0;">${letra})</strong>
+                  <span>${esc(q.alternativas[letra])}</span>
+                </button>
+              `;
+            }).join('');
+
+            const feedbackHtml = resp ? `
+              <div class="subbox-navy stack-xs" style="border-color:${resp.acertou ? 'rgba(16,185,129,0.45)' : 'rgba(244,63,94,0.45)'};">
+                <div style="font-size:12px;font-weight:800;color:${resp.acertou ? '#34d399' : '#fb7185'};">
+                  ${resp.acertou ? '✓ Resposta correta!' : `✕ Você marcou ${esc(resp.marcada)} • Gabarito: ${esc(q.correta)}`}
+                </div>
+                ${q.comentario ? `<p style="margin:0;font-size:12px;color:#e2e8f0;line-height:1.45;">${esc(q.comentario)}</p>` : ''}
+              </div>
+            ` : '';
+
+            return `
+              <div class="card-navy stack-sm">
+                <div class="row-between row-wrap">
+                  <div class="row-wrap">
+                    <span style="padding:2px 8px;border-radius:6px;background:rgba(251,191,36,0.14);color:#fcd34d;font-size:11px;font-weight:800;">#${idx + 1}</span>
+                    <span style="font-size:11px;font-weight:700;color:#94a3b8;">${esc(q.banca || 'VUNESP • GCM Campinas')}</span>
+                    <span style="padding:2px 8px;border-radius:999px;background:#0b1220;border:1px solid rgba(148,163,184,0.2);font-size:10px;font-weight:700;color:#cbd5e1;">${esc(q.dificuldade || 'Médio')}</span>
+                  </div>
+                  <div class="row-gap-2">
+                    <button type="button" data-action="q-to-caveira" data-qid="${q.id}" style="background:transparent;padding:0;font-size:11px;font-weight:700;color:#fb7185;">☠️ Caveira</button>
+                    <button type="button" data-action="q-to-revisao" data-qid="${q.id}" style="background:transparent;padding:0;font-size:11px;font-weight:700;color:#fcd34d;">+ Revisar</button>
+                    <button type="button" data-action="q-delete" data-qid="${q.id}" style="background:transparent;padding:0;font-size:11px;font-weight:700;color:#94a3b8;">Excluir</button>
+                  </div>
+                </div>
+
+                <p style="margin:0;font-size:13px;font-weight:600;color:#f8fafc;line-height:1.5;">${esc(q.enunciado)}</p>
+
+                <div class="stack-xs">${altsHtml}</div>
+                ${feedbackHtml}
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="stack-sm">
+              <div class="row-between" style="padding-left:4px;">
+                <span style="font-size:13px;font-weight:800;color:#38bdf8;">▸ ${esc(top)}</span>
+                <span style="font-size:11px;font-weight:700;color:#94a3b8;">${qs.length} ${qs.length === 1 ? 'questão' : 'questões'}</span>
+              </div>
+              <div class="stack-sm">${cardsHtml}</div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="card-navy stack-md" style="background-color:#111a2e;">
+            <div class="row-between" style="padding-bottom:8px;border-bottom:1px solid rgba(148,163,184,0.16);">
+              <h3 style="margin:0;font-size:15px;font-weight:900;color:#fbbf24;">${esc(disc)}</h3>
+              <span style="padding:2px 9px;border-radius:999px;background:rgba(251,191,36,0.14);color:#fcd34d;font-size:11px;font-weight:800;">${totalDisc}</span>
+            </div>
+            <div class="stack-md">${topHtml}</div>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderRevisoesTab() {
       const list = document.getElementById('lista-fila-revisoes');
       if (!appState.revisoes.length) {
-        list.innerHTML = `<p class="text-xs text-slate-400">Nenhuma revisão pendente na fila.</p>`;
+        list.innerHTML = `<p style="margin:0;font-size:12px;color:#94a3b8;">Nenhuma revisão pendente na fila.</p>`;
         return;
       }
       list.innerHTML = appState.revisoes.map(rev => {
         const etapa = REV_INTERVALS[rev.intervaloIdx || 0] || '24h';
         return `
-          <div class="card-navy rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="card-navy row-between row-wrap">
             <div class="min-w-0 flex-1">
-              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">Intervalo ${esc(etapa)}</span>
-              <p class="text-sm font-bold text-white mt-1">${esc(rev.titulo)}</p>
+              <span style="padding:2px 8px;border-radius:6px;background:rgba(245,158,11,0.16);color:#fcd34d;font-size:10px;font-weight:800;text-transform:uppercase;">Intervalo ${esc(etapa)}</span>
+              <p style="margin:4px 0 0;font-size:13px;font-weight:700;color:#fff;">${esc(rev.titulo)}</p>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" data-action="revisar-item" data-id="${rev.id}" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
-                ✓ Revisar
-              </button>
-              <button type="button" data-action="excluir-revisao" data-id="${rev.id}" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">
-                🗑️ Excluir
-              </button>
+            <div class="row-gap-2 shrink-0">
+              <button type="button" data-action="revisar-item" data-id="${rev.id}" class="btn-emerald">✓ Revisar</button>
+              <button type="button" data-action="excluir-revisao" data-id="${rev.id}" class="btn-rose">🗑️ Excluir</button>
             </div>
           </div>
         `;
@@ -1599,15 +2266,15 @@
       const box = document.getElementById('lista-resumos-bizurados');
       if (!box) return;
       box.innerHTML = (appState.resumos || []).map(r => `
-        <div class="card-navy rounded-xl p-4 space-y-2 border border-amber-500/25">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-sm font-black text-amber-300">⚡ REVISÃO BIZURADA: ${esc(r.titulo)}</span>
-            <button type="button" data-action="delete-resumo" data-id="${r.id}" class="text-xs font-bold text-slate-400 hover:text-rose-400">Excluir</button>
+        <div class="card-navy stack-xs" style="border-color:rgba(251,191,36,0.25);">
+          <div class="row-between">
+            <span style="font-size:13px;font-weight:800;color:#fcd34d;">⚡ REVISÃO BIZURADA: ${esc(r.titulo)}</span>
+            <button type="button" data-action="delete-resumo" data-id="${r.id}" style="background:transparent;padding:0;font-size:12px;font-weight:700;color:#94a3b8;">Excluir</button>
           </div>
-          <p class="text-xs text-slate-200"><strong class="text-white">Conceito Direto:</strong> ${esc(r.conceito || r.conteudo || '')}</p>
-          ${r.palavras ? `<p class="text-xs text-sky-300"><strong>Palavras-Chave VUNESP:</strong> ${esc(r.palavras)}</p>` : ''}
-          ${r.pegadinha ? `<p class="text-xs text-rose-300"><strong>Pegadinha de Prova:</strong> ${esc(r.pegadinha)}</p>` : ''}
-          ${r.checklist ? `<p class="text-xs text-emerald-300"><strong>Checklist:</strong> ${esc(r.checklist)}</p>` : ''}
+          <p style="margin:0;font-size:12px;color:#e2e8f0;"><strong>Conceito Direto:</strong> ${esc(r.conceito || r.conteudo || '')}</p>
+          ${r.palavras ? `<p style="margin:0;font-size:12px;color:#7dd3fc;"><strong>Palavras-Chave VUNESP:</strong> ${esc(r.palavras)}</p>` : ''}
+          ${r.pegadinha ? `<p style="margin:0;font-size:12px;color:#fda4af;"><strong>Pegadinha de Prova:</strong> ${esc(r.pegadinha)}</p>` : ''}
+          ${r.checklist ? `<p style="margin:0;font-size:12px;color:#6ee7b7;"><strong>Checklist:</strong> ${esc(r.checklist)}</p>` : ''}
         </div>
       `).join('');
     }
@@ -1618,27 +2285,14 @@
       if (activeView) activeView.classList.remove('hidden');
 
       document.querySelectorAll('.desk-nav-btn').forEach(btn => {
-        if (btn.dataset.tab === appState.activeTab) {
-          btn.className = 'desk-nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-black text-left btn-amber-solid';
-        } else {
-          btn.className = 'desk-nav-btn w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-left text-slate-300 hover:bg-slate-800/70';
-        }
+        btn.classList.toggle('is-active', btn.dataset.tab === appState.activeTab);
       });
 
       document.querySelectorAll('.mob-nav-btn').forEach(btn => {
-        if (btn.dataset.tab === appState.activeTab) {
-          btn.className = 'mob-nav-btn flex flex-col items-center py-1 px-2 rounded-lg text-[10px] font-black text-amber-400 relative';
-        } else {
-          btn.className = 'mob-nav-btn flex flex-col items-center py-1 px-2 rounded-lg text-[10px] font-bold text-slate-400 relative';
-        }
+        btn.classList.toggle('is-active', btn.dataset.tab === appState.activeTab);
       });
     }
 
-    /**
-     * ============================================================================
-     * MODAL LETRA DA LEI DIÁRIA
-     * ============================================================================
-     */
     function openLawModal(mode = 'today') {
       currentLawMode = mode;
       revealFixacao = false;
@@ -1650,16 +2304,12 @@
       } else if (!currentLawId) {
         currentLawId = allLaws[0].id;
       }
-      const modal = document.getElementById('law-daily-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      document.getElementById('law-daily-modal').classList.remove('hidden');
       renderLawModal();
     }
 
     function closeLawModal() {
-      const modal = document.getElementById('law-daily-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById('law-daily-modal').classList.add('hidden');
     }
 
     function renderLawModal() {
@@ -1667,9 +2317,11 @@
       ['today', 'tomorrow', 'all'].forEach(m => {
         const btn = document.getElementById(`law-tab-${m}`);
         if (!btn) return;
-        btn.className = m === currentLawMode
-          ? 'px-3.5 py-2 rounded-xl text-xs font-extrabold btn-amber-solid'
-          : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200';
+        btn.className = m === currentLawMode ? 'btn-amber-solid' : 'btn-dark';
+        if (m === currentLawMode) {
+          btn.style.padding = '8px 12px';
+          btn.style.fontSize = '12px';
+        }
       });
 
       const cycleInfo = document.getElementById('law-modal-cycle-info');
@@ -1703,39 +2355,34 @@
       const gabaritoTxt = fixParts[1] ? fixParts[1].trim() : '';
 
       document.getElementById('law-modal-body').innerHTML = `
-        <div class="space-y-1">
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/15 border border-amber-400/40 text-amber-300">${esc(law.categoria)}</span>
-          <h3 class="text-lg sm:text-xl font-black text-white pt-1">${esc(law.titulo)}</h3>
+        <div class="stack-xs">
+          <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(245,158,11,0.15);border:1px solid rgba(251,191,36,0.4);color:#fcd34d;">${esc(law.categoria)}</span>
+          <h3 style="margin:4px 0 0;font-size:18px;font-weight:900;">${esc(law.titulo)}</h3>
         </div>
 
-        <div class="card-navy rounded-2xl p-4 sm:p-5 space-y-2.5">
-          <h4 class="text-xs font-black uppercase tracking-wider text-amber-400">[LETRA DA LEI / PONTOS-CHAVE]</h4>
-          <ul class="space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
-            ${law.pontos.map(p => `<li class="flex gap-2"><span class="text-amber-400 font-black">•</span><span>${esc(p)}</span></li>`).join('')}
-          </ul>
-        </div>
-
-        <div class="card-navy rounded-2xl p-4 sm:p-5 border border-sky-500/30 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="text-xs font-black uppercase tracking-wider text-sky-400">[FIXAÇÃO]</h4>
-            ${gabaritoTxt ? `<button type="button" data-action="toggle-fix-gabarito" class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 text-[11px] font-extrabold">${revealFixacao ? 'Ocultar Gabarito' : 'Revelar Gabarito'}</button>` : ''}
+        <div class="card-navy stack-sm">
+          <div style="font-size:11px;font-weight:900;text-transform:uppercase;color:#fbbf24;">[LETRA DA LEI / PONTOS-CHAVE]</div>
+          <div class="stack-xs" style="font-size:13px;color:#e2e8f0;">
+            ${law.pontos.map(p => `<div class="row-gap-2" style="align-items:flex-start;"><span style="color:#fbbf24;font-weight:900;">•</span><span>${esc(p)}</span></div>`).join('')}
           </div>
-          <p class="text-xs sm:text-sm text-slate-100 whitespace-pre-line leading-relaxed">${esc(perguntaTxt)}</p>
-          ${gabaritoTxt && revealFixacao ? `<div class="p-3 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-xs sm:text-sm font-bold text-emerald-300">Gabarito: ${esc(gabaritoTxt)}</div>` : ''}
         </div>
 
-        <div class="card-navy rounded-2xl p-4 sm:p-5 border border-rose-500/35 space-y-2">
-          <h4 class="text-xs font-black uppercase tracking-wider text-rose-400">[PEGADINHA VUNESP]</h4>
-          <p class="text-xs sm:text-sm text-rose-100 whitespace-pre-line leading-relaxed">${esc(law.pegadinha)}</p>
+        <div class="card-navy stack-sm" style="border-color:rgba(56,189,248,0.35);">
+          <div class="row-between">
+            <span style="font-size:11px;font-weight:900;text-transform:uppercase;color:#38bdf8;">[FIXAÇÃO]</span>
+            ${gabaritoTxt ? `<button type="button" data-action="toggle-fix-gabarito" class="btn-dark" style="padding:5px 10px;color:#7dd3fc;">${revealFixacao ? 'Ocultar Gabarito' : 'Revelar Gabarito'}</button>` : ''}
+          </div>
+          <p class="whitespace-pre-line" style="margin:0;font-size:13px;color:#f1f5f9;">${esc(perguntaTxt)}</p>
+          ${gabaritoTxt && revealFixacao ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(6,78,59,0.75);border:1px solid rgba(16,185,129,0.5);font-size:13px;font-weight:700;color:#6ee7b7;">Gabarito: ${esc(gabaritoTxt)}</div>` : ''}
+        </div>
+
+        <div class="card-navy stack-xs" style="border-color:rgba(244,63,94,0.35);">
+          <div style="font-size:11px;font-weight:900;text-transform:uppercase;color:#fb7185;">[PEGADINHA VUNESP]</div>
+          <p class="whitespace-pre-line" style="margin:0;font-size:13px;color:#fecdd3;">${esc(law.pegadinha)}</p>
         </div>
       `;
     }
 
-    /**
-     * ============================================================================
-     * CRONÔMETRO & PDF
-     * ============================================================================
-     */
     function refreshCronoText() {
       const h = String(Math.floor(cronoSec / 3600)).padStart(2, '0');
       const m = String(Math.floor((cronoSec % 3600) / 60)).padStart(2, '0');
@@ -1760,16 +2407,10 @@
       canvas.classList.remove('hidden');
       document.getElementById('msg-pdf-estudo').classList.add('hidden');
       document.getElementById('pdf-nav-bar').classList.remove('hidden');
-      document.getElementById('pdf-nav-bar').classList.add('flex');
       document.getElementById('pdf-page-counter').textContent = `${n} / ${pdfInstance.numPages}`;
       await page.render({ canvasContext: ctx, viewport: vp }).promise;
     }
 
-    /**
-     * ============================================================================
-     * DELEGAÇÃO DE EVENTOS
-     * ============================================================================
-     */
     document.addEventListener('click', async (e) => {
       const target = e.target.closest('[data-action]');
       if (!target) return;
@@ -1781,15 +2422,11 @@
         renderAll();
       } else if (act === 'open-cloud-modal') {
         populateCloudInputsFromState();
-        const m = document.getElementById('cloud-sync-modal');
-        m.classList.remove('hidden');
-        m.classList.add('flex');
+        document.getElementById('cloud-sync-modal').classList.remove('hidden');
       } else if (act === 'close-cloud-modal') {
         readCloudInputsToState();
         persistState(false);
-        const m = document.getElementById('cloud-sync-modal');
-        m.classList.add('hidden');
-        m.classList.remove('flex');
+        document.getElementById('cloud-sync-modal').classList.add('hidden');
         renderAll();
       } else if (act === 'firestore-push') {
         await pushToFirestore(false);
@@ -1805,14 +2442,10 @@
         revealFixacao = !revealFixacao;
         renderLawModal();
       } else if (act === 'open-resumos-modal') {
-        const m = document.getElementById('resumos-modal');
-        m.classList.remove('hidden');
-        m.classList.add('flex');
+        document.getElementById('resumos-modal').classList.remove('hidden');
         renderResumosModalList();
       } else if (act === 'close-resumos-modal') {
-        const m = document.getElementById('resumos-modal');
-        m.classList.add('hidden');
-        m.classList.remove('flex');
+        document.getElementById('resumos-modal').classList.add('hidden');
       } else if (act === 'delete-resumo') {
         appState.resumos = (appState.resumos || []).filter(r => r.id !== target.dataset.id);
         persistState();
@@ -1929,6 +2562,135 @@
         appState.caveiraItems = appState.caveiraItems.filter(c => c.id !== target.dataset.id);
         persistState();
         renderAll();
+      } else if (act === 'toggle-q-cadastro') {
+        document.getElementById('q-cadastro-panel').classList.toggle('hidden');
+      } else if (act === 'q-clear-filters') {
+        qFilterDisc = 'TODAS';
+        qFilterTop = 'TODOS';
+        qFilterStatus = 'TODAS';
+        qFilterBusca = '';
+        document.getElementById('q-filter-busca').value = '';
+        document.getElementById('q-filter-status').value = 'TODAS';
+        renderQuestoesTab();
+      } else if (act === 'q-insert-sample') {
+        const sample = [
+          {
+            disciplina: 'Direito Processual Penal',
+            topico: 'Inquérito Policial',
+            dificuldade: 'Médio',
+            banca: 'VUNESP • GCM Campinas',
+            enunciado: 'Nos termos do Código de Processo Penal, a autoridade policial poderá mandar arquivar autos de inquérito?',
+            alternativas: {
+              A: 'Sim, quando não houver indícios suficientes de autoria.',
+              B: 'Não, em nenhuma hipótese poderá a autoridade policial mandar arquivar autos de inquérito.',
+              C: 'Sim, nos crimes de ação penal privada.',
+              D: 'Sim, mediante autorização do escrivão.'
+            },
+            correta: 'B',
+            comentario: 'Art. 17 do CPP: a autoridade policial não poderá mandar arquivar autos de inquérito.'
+          },
+          {
+            disciplina: 'Direito Tributário',
+            topico: 'Taxas (Arts. 77 a 79 do CTN)',
+            dificuldade: 'Fácil',
+            banca: 'VUNESP • GCM Campinas',
+            enunciado: 'Segundo o CTN, as taxas têm como fato gerador o exercício regular do poder de polícia ou a utilização, efetiva ou potencial, de serviço público:',
+            alternativas: {
+              A: 'Geral e indivisível.',
+              B: 'Específico e divisível, prestado ao contribuinte ou posto à sua disposição.',
+              C: 'Exclusivamente prestado em caráter emergencial.',
+              D: 'Remunerado mediante contribuição de melhoria.'
+            },
+            correta: 'B',
+            comentario: 'Art. 77 do CTN: utilização, efetiva ou potencial, de serviço público específico e divisível.'
+          }
+        ];
+        document.getElementById('q-import-json').value = JSON.stringify(sample, null, 2);
+      } else if (act === 'q-import-submit') {
+        const raw = (document.getElementById('q-import-json').value || '').trim();
+        if (!raw) {
+          showBanner('Cole um JSON válido para importar.', 'error');
+          return;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          const list = Array.isArray(parsed) ? parsed : [parsed];
+          let added = 0;
+          list.forEach((item, i) => {
+            if (!item || !item.enunciado) return;
+            appState.questoesBanco.push({
+              id: 'q-' + Date.now() + '-' + i + '-' + Math.random().toString(36).slice(2, 6),
+              disciplina: item.disciplina || 'Direito Processual Penal',
+              topico: item.topico || 'Inquérito Policial',
+              dificuldade: item.dificuldade || 'Médio',
+              banca: item.banca || 'VUNESP • GCM Campinas',
+              enunciado: String(item.enunciado).trim(),
+              alternativas: item.alternativas || {},
+              correta: String(item.correta || 'A').toUpperCase(),
+              comentario: String(item.comentario || '').trim()
+            });
+            added++;
+          });
+          if (added > 0) {
+            document.getElementById('q-import-json').value = '';
+            persistState();
+            renderAll();
+            showBanner(`${added} ${added === 1 ? 'questão importada' : 'questões importadas'} com sucesso!`, 'success');
+          } else {
+            showBanner('Nenhuma questão válida encontrada no JSON.', 'error');
+          }
+        } catch (err) {
+          showBanner('JSON inválido: ' + err.message, 'error');
+        }
+      } else if (act === 'q-responder') {
+        const qid = target.dataset.qid;
+        const letra = target.dataset.letra;
+        const q = (appState.questoesBanco || []).find(item => item.id === qid);
+        if (!q) return;
+        const prev = appState.questoesRespostas[qid];
+        const acertou = letra === q.correta;
+        appState.questoesRespostas[qid] = { marcada: letra, acertou };
+
+        if (!prev) {
+          appState.sessions.push({
+            id: 's-' + Date.now(),
+            disciplina: q.disciplina || 'Legislação da Guarda',
+            minutos: 0,
+            questoes: 1,
+            acertos: acertou ? 1 : 0,
+            date: getDateStr(0)
+          });
+        }
+        persistState();
+        renderAll();
+      } else if (act === 'q-to-caveira') {
+        const q = (appState.questoesBanco || []).find(item => item.id === target.dataset.qid);
+        if (!q) return;
+        appState.caveiraItems.unshift({
+          id: 'c-' + Date.now(),
+          lei: `${q.disciplina} — ${q.topico}`,
+          detalhe: `${q.enunciado} (Gabarito: ${q.correta}${q.comentario ? ' — ' + q.comentario : ''})`
+        });
+        persistState();
+        renderAll();
+        showBanner('Questão enviada para o Projeto Caveira!', 'success');
+      } else if (act === 'q-to-revisao') {
+        const q = (appState.questoesBanco || []).find(item => item.id === target.dataset.qid);
+        if (!q) return;
+        appState.revisoes.unshift({
+          id: 'r-' + Date.now(),
+          titulo: `[${q.topico}] ${q.enunciado.slice(0, 110)}`,
+          intervaloIdx: 0
+        });
+        persistState();
+        renderAll();
+        showBanner('Questão enviada para a Fila de Revisões!', 'success');
+      } else if (act === 'q-delete') {
+        appState.questoesBanco = (appState.questoesBanco || []).filter(item => item.id !== target.dataset.qid);
+        delete appState.questoesRespostas[target.dataset.qid];
+        persistState();
+        renderAll();
+        showBanner('Questão removida.', 'info');
       } else if (act === 'revisar-item') {
         const item = appState.revisoes.find(r => r.id === target.dataset.id);
         if (item) {
@@ -1962,7 +2724,7 @@
           'Resetar Dados Locais',
           'Isso restaurará os dados locais padrão deste navegador (seus dados na nuvem permanecem salvos no Firestore). Continuar?',
           () => {
-            appState = structuredClone(DEFAULT_DATA);
+            appState = cloneDefault();
             persistState(false);
             renderAll();
             showBanner('Dados locais restaurados.', 'info');
@@ -2009,7 +2771,61 @@
         appState.metaDiariaHoras = Math.max(1, Number(e.target.value) || 3);
         persistState();
         renderAll();
+      } else if (e.target.id === 'q-form-disciplina') {
+        syncFormTopicosSelect(e.target.value);
+      } else if (e.target.id === 'q-filter-disciplina') {
+        qFilterDisc = e.target.value;
+        qFilterTop = 'TODOS';
+        renderQuestoesTab();
+      } else if (e.target.id === 'q-filter-topico') {
+        qFilterTop = e.target.value;
+        renderQuestoesTab();
+      } else if (e.target.id === 'q-filter-status') {
+        qFilterStatus = e.target.value;
+        renderQuestoesTab();
       }
+    });
+
+    document.getElementById('q-filter-busca').addEventListener('input', (e) => {
+      qFilterBusca = e.target.value;
+      renderQuestoesTab();
+    });
+
+    document.getElementById('form-nova-questao').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const alternativas = {
+        A: document.getElementById('q-alt-a').value.trim(),
+        B: document.getElementById('q-alt-b').value.trim(),
+        C: document.getElementById('q-alt-c').value.trim(),
+        D: document.getElementById('q-alt-d').value.trim()
+      };
+      const altE = document.getElementById('q-alt-e').value.trim();
+      if (altE) alternativas.E = altE;
+
+      const novaQ = {
+        id: 'q-' + Date.now(),
+        disciplina: document.getElementById('q-form-disciplina').value,
+        topico: document.getElementById('q-form-topico').value,
+        dificuldade: document.getElementById('q-form-dificuldade').value,
+        banca: document.getElementById('q-form-banca').value.trim() || 'VUNESP • GCM Campinas',
+        enunciado: document.getElementById('q-form-enunciado').value.trim(),
+        alternativas,
+        correta: document.getElementById('q-form-gabarito').value,
+        comentario: document.getElementById('q-form-comentario').value.trim()
+      };
+
+      appState.questoesBanco.unshift(novaQ);
+      document.getElementById('q-form-enunciado').value = '';
+      document.getElementById('q-alt-a').value = '';
+      document.getElementById('q-alt-b').value = '';
+      document.getElementById('q-alt-c').value = '';
+      document.getElementById('q-alt-d').value = '';
+      document.getElementById('q-alt-e').value = '';
+      document.getElementById('q-form-comentario').value = '';
+
+      persistState();
+      renderAll();
+      showBanner('Questão salva no Banco Q!', 'success');
     });
 
     document.getElementById('law-selector').addEventListener('change', (e) => {
@@ -2128,7 +2944,7 @@
       try {
         const parsed = JSON.parse(await f.text());
         appState = {
-          ...structuredClone(DEFAULT_DATA),
+          ...cloneDefault(),
           ...parsed,
           cloudConfig: { ...DEFAULT_CLOUD_CFG, ...(parsed.cloudConfig || {}) }
         };
@@ -2150,7 +2966,6 @@
       closeConfirm();
     });
 
-    // Inicialização + Pull Automático Inteligente se habilitado
     window.addEventListener('DOMContentLoaded', async () => {
       refreshCronoText();
       renderAll();
@@ -2161,4 +2976,3 @@
   </script>
 </body>
 </html>
-```
