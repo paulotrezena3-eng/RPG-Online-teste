@@ -4862,9 +4862,14 @@
             <div class="text-sm font-bold text-white mt-1">${escapeHtml(rev.assunto)}</div>
             <div class="text-[11px] text-slate-400 mt-0.5">Prevista para: ${escapeHtml(rev.dueDate)}</div>
           </div>
-          <button type="button" data-action="complete-revision" data-id="${escapeHtml(rev.id)}" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shrink-0 no-print">
-            <i class="fa-solid fa-check mr-1"></i> Revisar
-          </button>
+          <div class="flex items-center gap-2 shrink-0 no-print">
+            <button type="button" data-action="complete-revision" data-id="${escapeHtml(rev.id)}" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">
+              <i class="fa-solid fa-check mr-1"></i> Revisar
+            </button>
+            <button type="button" data-action="delete-revision" data-id="${escapeHtml(rev.id)}" aria-label="Excluir revisão" title="Excluir revisão" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-extrabold transition">
+              <i class="fa-solid fa-trash mr-1"></i> Excluir
+            </button>
+          </div>
         </div>
       `).join('');
     }
@@ -4875,7 +4880,18 @@
       rev.status = 'Concluída';
       saveState();
       renderRevisions();
+      if (currentTabName === 'dashboard') renderDashboard();
       showToast(`Revisão (${rev.stage}) de "${rev.assunto}" concluída!`);
+    }
+
+    function deleteRevision(revId) {
+      const target = appState.revisions.find(r => r.id === revId);
+      if (!target) return;
+      appState.revisions = appState.revisions.filter(r => r.id !== revId);
+      saveState();
+      renderRevisions();
+      if (currentTabName === 'dashboard') renderDashboard();
+      showToast(`Revisão (${target.stage}) de "${target.assunto}" excluída.`, 'warning');
     }
 
     function toggleFlashcardForm() {
@@ -5444,6 +5460,9 @@
             break;
           case 'complete-revision':
             completeRevision(id);
+            break;
+          case 'delete-revision':
+            deleteRevision(id);
             break;
           case 'flip-card':
             flipFlashcard();
